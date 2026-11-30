@@ -1,0 +1,761 @@
+{
+"journeys": [
+{
+"id": "abraham",
+"icon": "⭐",
+"color": "#f08c00",
+"title": "Abraham's Journey",
+"sub": "From Ur to the Promised Land, about 2000 BC",
+"stops": [
+{
+"name": "Ur",
+"lat": 30.963,
+"lng": 46.103,
+"ref": "GEN.11.31",
+"note": "Abram grows up in this great Sumerian city."
+},
+{
+"name": "Haran",
+"lat": 36.865,
+"lng": 39.031,
+"ref": "GEN.12.4",
+"note": "God calls Abram to leave his country at age 75."
+},
+{
+"name": "Shechem",
+"lat": 32.213,
+"lng": 35.281,
+"ref": "GEN.12.6-7",
+"note": "God promises: “To your offspring I will give this land.”"
+},
+{
+"name": "Bethel",
+"lat": 31.93,
+"lng": 35.22,
+"ref": "GEN.12.8",
+"note": "Abram builds an altar and calls on the LORD."
+},
+{
+"name": "Egypt",
+"lat": 29.85,
+"lng": 31.25,
+"ref": "GEN.12.10",
+"note": "A famine drives Abram south to Egypt."
+},
+{
+"name": "Hebron",
+"lat": 31.532,
+"lng": 35.099,
+"ref": "GEN.13.18",
+"note": "Abram settles by the oaks of Mamre."
+},
+{
+"name": "Beersheba",
+"lat": 31.245,
+"lng": 34.791,
+"ref": "GEN.21.33",
+"note": "Abraham plants a tree and worships the Everlasting God."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "GEN.22.2",
+"note": "Mount Moriah: God provides a ram in place of Isaac."
+}
+]
+},
+{
+"id": "exodus",
+"icon": "🔥",
+"color": "#e03131",
+"title": "The Exodus",
+"sub": "Moses leads Israel out of Egypt, about 1446 BC (traditional route)",
+"stops": [
+{
+"name": "Rameses",
+"lat": 30.8,
+"lng": 31.83,
+"ref": "EXO.12.37",
+"note": "Israel leaves Egypt after the Passover."
+},
+{
+"name": "Succoth",
+"lat": 30.55,
+"lng": 32.1,
+"ref": "EXO.13.20",
+"note": "God leads them by a pillar of cloud and fire."
+},
+{
+"name": "Red Sea",
+"lat": 29.95,
+"lng": 32.55,
+"ref": "EXO.14.21-22",
+"note": "The sea parts and Israel crosses on dry ground."
+},
+{
+"name": "Marah",
+"lat": 29.3,
+"lng": 32.9,
+"ref": "EXO.15.23-25",
+"note": "Bitter water is made sweet."
+},
+{
+"name": "Elim",
+"lat": 29.1,
+"lng": 33.05,
+"ref": "EXO.15.27",
+"note": "Twelve springs and seventy palm trees."
+},
+{
+"name": "Mount Sinai",
+"lat": 28.539,
+"lng": 33.975,
+"ref": "EXO.19.20",
+"note": "God gives the Ten Commandments."
+},
+{
+"name": "Kadesh Barnea",
+"lat": 30.69,
+"lng": 34.49,
+"ref": "NUM.13.26",
+"note": "The spies return; Israel refuses to enter and wanders 40 years."
+},
+{
+"name": "Mount Nebo",
+"lat": 31.768,
+"lng": 35.725,
+"ref": "DEU.34.1",
+"note": "Moses sees the Promised Land before he dies."
+},
+{
+"name": "Jericho",
+"lat": 31.871,
+"lng": 35.444,
+"ref": "JOS.6.20",
+"note": "The walls fall under Joshua."
+}
+]
+},
+{
+"id": "david",
+"icon": "👑",
+"color": "#7048e8",
+"title": "David's Life",
+"sub": "Shepherd, giant-slayer, fugitive and king, about 1000 BC",
+"stops": [
+{
+"name": "Bethlehem",
+"lat": 31.705,
+"lng": 35.2,
+"ref": "1SA.16.13",
+"note": "Samuel anoints the shepherd boy David."
+},
+{
+"name": "Valley of Elah",
+"lat": 31.69,
+"lng": 34.96,
+"ref": "1SA.17.49",
+"note": "David defeats Goliath with a sling."
+},
+{
+"name": "Gibeah",
+"lat": 31.82,
+"lng": 35.23,
+"ref": "1SA.18.10",
+"note": "David plays music for King Saul."
+},
+{
+"name": "En Gedi",
+"lat": 31.461,
+"lng": 35.392,
+"ref": "1SA.24.3-4",
+"note": "David spares Saul in a cave."
+},
+{
+"name": "Ziklag",
+"lat": 31.38,
+"lng": 34.7,
+"ref": "1SA.27.6",
+"note": "David lives among the Philistines."
+},
+{
+"name": "Hebron",
+"lat": 31.532,
+"lng": 35.099,
+"ref": "2SA.2.4",
+"note": "David is crowned king of Judah."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "2SA.5.7",
+"note": "David captures Jerusalem, the City of David."
+}
+]
+},
+{
+"id": "elijah",
+"icon": "🌩️",
+"color": "#0c8599",
+"title": "Elijah the Prophet",
+"sub": "Fire, famine and a gentle whisper, about 860 BC",
+"stops": [
+{
+"name": "Kerith Brook",
+"lat": 32.3,
+"lng": 35.62,
+"ref": "1KI.17.3-6",
+"note": "Ravens feed Elijah during the drought."
+},
+{
+"name": "Zarephath",
+"lat": 33.46,
+"lng": 35.3,
+"ref": "1KI.17.9-16",
+"note": "A widow's flour and oil never run out."
+},
+{
+"name": "Mount Carmel",
+"lat": 32.73,
+"lng": 35.05,
+"ref": "1KI.18.38",
+"note": "Fire falls from heaven."
+},
+{
+"name": "Jezreel",
+"lat": 32.556,
+"lng": 35.327,
+"ref": "1KI.18.46",
+"note": "Elijah outruns Ahab’s chariot."
+},
+{
+"name": "Beersheba",
+"lat": 31.245,
+"lng": 34.791,
+"ref": "1KI.19.3",
+"note": "Elijah flees from Jezebel."
+},
+{
+"name": "Mount Sinai",
+"lat": 28.539,
+"lng": 33.975,
+"ref": "1KI.19.12",
+"note": "God speaks in a gentle whisper at Horeb."
+}
+]
+},
+{
+"id": "jonah",
+"icon": "🐋",
+"color": "#1971c2",
+"title": "Jonah",
+"sub": "The prophet who ran the wrong way, about 760 BC",
+"stops": [
+{
+"name": "Joppa",
+"lat": 32.054,
+"lng": 34.752,
+"ref": "JON.1.3",
+"note": "Jonah boards a ship to flee from God."
+},
+{
+"name": "Tarshish (Spain?)",
+"lat": 37.25,
+"lng": -6.95,
+"ref": "JON.1.3",
+"note": "Where Jonah was headed: the far west."
+},
+{
+"name": "Nineveh",
+"lat": 36.36,
+"lng": 43.15,
+"ref": "JON.3.5",
+"note": "The whole city repents."
+}
+]
+},
+{
+"id": "jesus",
+"icon": "✝️",
+"color": "#e8590c",
+"title": "Life of Jesus",
+"sub": "Places of Jesus’ life and ministry, about 4 BC–AD 30",
+"stops": [
+{
+"name": "Bethlehem",
+"lat": 31.705,
+"lng": 35.2,
+"ref": "LUK.2.7",
+"note": "Jesus is born and laid in a manger."
+},
+{
+"name": "Egypt",
+"lat": 29.85,
+"lng": 31.25,
+"ref": "MAT.2.14",
+"note": "The family escapes Herod."
+},
+{
+"name": "Nazareth",
+"lat": 32.7,
+"lng": 35.3,
+"ref": "LUK.2.51",
+"note": "Jesus grows up here."
+},
+{
+"name": "Bethany beyond the Jordan",
+"lat": 31.837,
+"lng": 35.551,
+"ref": "JHN.1.28",
+"note": "John baptizes Jesus in the Jordan."
+},
+{
+"name": "Cana",
+"lat": 32.75,
+"lng": 35.34,
+"ref": "JHN.2.11",
+"note": "Water into wine: the first sign."
+},
+{
+"name": "Capernaum",
+"lat": 32.881,
+"lng": 35.575,
+"ref": "MAT.4.13",
+"note": "Jesus’ home base by the Sea of Galilee."
+},
+{
+"name": "Bethsaida",
+"lat": 32.91,
+"lng": 35.63,
+"ref": "MRK.6.45",
+"note": "Near here Jesus feeds 5,000 and walks on water."
+},
+{
+"name": "Caesarea Philippi",
+"lat": 33.248,
+"lng": 35.694,
+"ref": "MAT.16.16",
+"note": "Peter: “You are the Messiah.”"
+},
+{
+"name": "Sychar",
+"lat": 32.21,
+"lng": 35.28,
+"ref": "JHN.4.7",
+"note": "The woman at the well."
+},
+{
+"name": "Jericho",
+"lat": 31.871,
+"lng": 35.444,
+"ref": "LUK.19.5",
+"note": "Zacchaeus climbs a tree."
+},
+{
+"name": "Bethany",
+"lat": 31.771,
+"lng": 35.262,
+"ref": "JHN.11.43",
+"note": "Lazarus is raised."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "LUK.24.6",
+"note": "The cross and the empty tomb."
+},
+{
+"name": "Emmaus",
+"lat": 31.84,
+"lng": 35.0,
+"ref": "LUK.24.31",
+"note": "The risen Jesus is recognized breaking bread."
+}
+]
+},
+{
+"id": "paul1",
+"icon": "⛵",
+"color": "#2f9e44",
+"title": "Paul's 1st Journey",
+"sub": "With Barnabas, about AD 46–48 (Acts 13–14)",
+"stops": [
+{
+"name": "Antioch",
+"lat": 36.202,
+"lng": 36.16,
+"ref": "ACT.13.2-3",
+"note": "The church sends Barnabas and Saul."
+},
+{
+"name": "Seleucia",
+"lat": 36.12,
+"lng": 35.93,
+"ref": "ACT.13.4",
+"note": "They sail for Cyprus."
+},
+{
+"name": "Salamis",
+"lat": 35.18,
+"lng": 33.9,
+"ref": "ACT.13.5",
+"note": "Preaching in the synagogues."
+},
+{
+"name": "Paphos",
+"lat": 34.76,
+"lng": 32.42,
+"ref": "ACT.13.12",
+"note": "The governor believes."
+},
+{
+"name": "Perga",
+"lat": 36.96,
+"lng": 30.85,
+"ref": "ACT.13.13",
+"note": "John Mark goes home."
+},
+{
+"name": "Pisidian Antioch",
+"lat": 38.306,
+"lng": 31.189,
+"ref": "ACT.13.44",
+"note": "Almost the whole city gathers to hear."
+},
+{
+"name": "Iconium",
+"lat": 37.871,
+"lng": 32.485,
+"ref": "ACT.14.1",
+"note": "Many Jews and Greeks believe."
+},
+{
+"name": "Lystra",
+"lat": 37.58,
+"lng": 32.45,
+"ref": "ACT.14.10",
+"note": "A lame man walks; Paul is stoned."
+},
+{
+"name": "Derbe",
+"lat": 37.35,
+"lng": 33.36,
+"ref": "ACT.14.21",
+"note": "Many disciples are made."
+},
+{
+"name": "Attalia",
+"lat": 36.89,
+"lng": 30.7,
+"ref": "ACT.14.25",
+"note": "They sail home."
+},
+{
+"name": "Antioch",
+"lat": 36.202,
+"lng": 36.16,
+"ref": "ACT.14.27",
+"note": "They report all God has done."
+}
+]
+},
+{
+"id": "paul2",
+"icon": "⛵",
+"color": "#1098ad",
+"title": "Paul's 2nd Journey",
+"sub": "With Silas, about AD 49–52 (Acts 15–18)",
+"stops": [
+{
+"name": "Antioch",
+"lat": 36.202,
+"lng": 36.16,
+"ref": "ACT.15.40",
+"note": "Paul chooses Silas."
+},
+{
+"name": "Derbe",
+"lat": 37.35,
+"lng": 33.36,
+"ref": "ACT.16.1",
+"note": "Timothy joins them nearby."
+},
+{
+"name": "Troas",
+"lat": 39.75,
+"lng": 26.16,
+"ref": "ACT.16.9",
+"note": "A vision: “Come over to Macedonia and help us.”"
+},
+{
+"name": "Neapolis",
+"lat": 40.94,
+"lng": 24.41,
+"ref": "ACT.16.11",
+"note": "First steps into Europe."
+},
+{
+"name": "Philippi",
+"lat": 41.013,
+"lng": 24.286,
+"ref": "ACT.16.25-26",
+"note": "Singing in prison; an earthquake opens the doors."
+},
+{
+"name": "Thessalonica",
+"lat": 40.64,
+"lng": 22.94,
+"ref": "ACT.17.4",
+"note": "A church is born amid riots."
+},
+{
+"name": "Berea",
+"lat": 40.52,
+"lng": 22.2,
+"ref": "ACT.17.11",
+"note": "They examine the Scriptures daily."
+},
+{
+"name": "Athens",
+"lat": 37.972,
+"lng": 23.726,
+"ref": "ACT.17.23",
+"note": "“To an unknown god.”"
+},
+{
+"name": "Corinth",
+"lat": 37.906,
+"lng": 22.879,
+"ref": "ACT.18.11",
+"note": "Paul stays 18 months."
+},
+{
+"name": "Ephesus",
+"lat": 37.94,
+"lng": 27.341,
+"ref": "ACT.18.19",
+"note": "A brief stop."
+},
+{
+"name": "Caesarea",
+"lat": 32.5,
+"lng": 34.89,
+"ref": "ACT.18.22",
+"note": "Landing in Judea."
+},
+{
+"name": "Antioch",
+"lat": 36.202,
+"lng": 36.16,
+"ref": "ACT.18.22",
+"note": "Back home."
+}
+]
+},
+{
+"id": "paul3",
+"icon": "⛵",
+"color": "#ae3ec9",
+"title": "Paul's 3rd Journey",
+"sub": "About AD 53–57 (Acts 18–21)",
+"stops": [
+{
+"name": "Antioch",
+"lat": 36.202,
+"lng": 36.16,
+"ref": "ACT.18.23",
+"note": "Strengthening the disciples."
+},
+{
+"name": "Ephesus",
+"lat": 37.94,
+"lng": 27.341,
+"ref": "ACT.19.10",
+"note": "Two years of teaching; all Asia hears."
+},
+{
+"name": "Philippi",
+"lat": 41.013,
+"lng": 24.286,
+"ref": "ACT.20.6",
+"note": "Through Macedonia."
+},
+{
+"name": "Corinth",
+"lat": 37.906,
+"lng": 22.879,
+"ref": "ACT.20.2-3",
+"note": "Three months in Greece."
+},
+{
+"name": "Troas",
+"lat": 39.75,
+"lng": 26.16,
+"ref": "ACT.20.9-10",
+"note": "Eutychus falls from a window and lives."
+},
+{
+"name": "Assos",
+"lat": 39.49,
+"lng": 26.34,
+"ref": "ACT.20.13",
+"note": "Paul walks while the others sail."
+},
+{
+"name": "Miletus",
+"lat": 37.53,
+"lng": 27.28,
+"ref": "ACT.20.36-37",
+"note": "A tearful goodbye to the Ephesian elders."
+},
+{
+"name": "Rhodes",
+"lat": 36.44,
+"lng": 28.22,
+"ref": "ACT.21.1",
+"note": "Sailing south."
+},
+{
+"name": "Tyre",
+"lat": 33.27,
+"lng": 35.2,
+"ref": "ACT.21.4",
+"note": "A week with the disciples."
+},
+{
+"name": "Caesarea",
+"lat": 32.5,
+"lng": 34.89,
+"ref": "ACT.21.11",
+"note": "Agabus warns of chains."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "ACT.21.33",
+"note": "Paul is arrested."
+}
+]
+},
+{
+"id": "rome",
+"icon": "⚓",
+"color": "#495057",
+"title": "Voyage to Rome",
+"sub": "Paul the prisoner, shipwreck and all, about AD 59–60 (Acts 27–28)",
+"stops": [
+{
+"name": "Caesarea",
+"lat": 32.5,
+"lng": 34.89,
+"ref": "ACT.27.1",
+"note": "Paul sails under guard."
+},
+{
+"name": "Sidon",
+"lat": 33.56,
+"lng": 35.37,
+"ref": "ACT.27.3",
+"note": "Friends care for him."
+},
+{
+"name": "Myra",
+"lat": 36.26,
+"lng": 29.98,
+"ref": "ACT.27.5-6",
+"note": "They change ships."
+},
+{
+"name": "Fair Havens",
+"lat": 34.93,
+"lng": 24.81,
+"ref": "ACT.27.8",
+"note": "Paul warns them to stay."
+},
+{
+"name": "Malta",
+"lat": 35.95,
+"lng": 14.4,
+"ref": "ACT.28.1",
+"note": "Shipwrecked: all 276 survive."
+},
+{
+"name": "Syracuse",
+"lat": 37.07,
+"lng": 15.29,
+"ref": "ACT.28.12",
+"note": "Three days in Sicily."
+},
+{
+"name": "Rhegium",
+"lat": 38.11,
+"lng": 15.65,
+"ref": "ACT.28.13",
+"note": "Toward Italy."
+},
+{
+"name": "Puteoli",
+"lat": 40.82,
+"lng": 14.12,
+"ref": "ACT.28.14",
+"note": "Believers welcome Paul."
+},
+{
+"name": "Rome",
+"lat": 41.893,
+"lng": 12.483,
+"ref": "ACT.28.30-31",
+"note": "Two years preaching boldly."
+}
+]
+},
+{
+"id": "exile",
+"icon": "⛓️",
+"color": "#5c940d",
+"title": "Exile & Return",
+"sub": "Judah is taken to Babylon and comes home, 605–444 BC",
+"stops": [
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "2KI.25.9",
+"note": "Babylon burns the temple, 586 BC."
+},
+{
+"name": "Riblah",
+"lat": 34.45,
+"lng": 36.55,
+"ref": "2KI.25.6-7",
+"note": "King Zedekiah is judged."
+},
+{
+"name": "Babylon",
+"lat": 32.536,
+"lng": 44.421,
+"ref": "DAN.1.1-6",
+"note": "Daniel and friends in the king’s court."
+},
+{
+"name": "Susa",
+"lat": 32.19,
+"lng": 48.26,
+"ref": "EST.2.17",
+"note": "Esther becomes queen."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "NEH.6.15",
+"note": "The walls are rebuilt in 52 days."
+}
+]
+}
+]
+}

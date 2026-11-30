@@ -657,3 +657,58 @@ body.kids-mode #view { font-family: 'Fredoka', var(--font-ui); }
 .prog-row { display: grid; grid-template-columns: 120px 1fr 52px; gap: 10px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 14px; }
 .prog-row:first-child { border-top: 0; }
 .prog-row .progress { height: 10px; }
+
+/* ---------- Grow: plans, prayer, memory, maps, word study, verse images ---------- */
+.grow-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.grow-item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; text-align: center; align-items: center; box-shadow: var(--shadow, none); }
+.grow-item span { font-size: 26px; }
+.grow-item b { font-size: 13.5px; line-height: 1.2; }
+.grow-item small { color: var(--text-2); font-size: 11.5px; }
+.pbar { height: 8px; border-radius: 99px; background: var(--card-2); overflow: hidden; margin-top: 10px; }
+.pbar i { display: block; height: 100%; background: var(--c, var(--accent)); border-radius: 99px; transition: width .4s var(--ease); }
+.plan-card, .plan-mini { display: block; border-left: 5px solid var(--c, var(--accent)); }
+.plan-icon { font-size: 30px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); flex: none; }
+.plan-icon.big { font-size: 46px; width: 80px; height: 80px; margin: 0 auto 8px; border-radius: 24px; }
+.plan-hero { text-align: center; border-top: 5px solid var(--c); }
+.plan-hero .row { text-align: left; }
+.plan-day { display: flex; gap: 12px; align-items: flex-start; margin-top: 10px; padding: 12px 14px; }
+.plan-day.done { opacity: .7; }
+.plan-day.next { border: 2px solid var(--c, var(--accent)); }
+.plan-day .chips { margin-top: 6px; }
+.check { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line); background: var(--card-2); font-weight: 800; color: #fff; flex: none; font-size: 16px; }
+.plan-day.done .check { background: var(--c, var(--accent)); border-color: transparent; }
+.prayer-hero { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--card)), var(--card)); }
+.prayer .pr-text { margin: 8px 0 6px; white-space: pre-wrap; font-size: 16px; }
+.prayer.ans { border-left: 5px solid #f59f00; }
+.pr-answer { background: color-mix(in srgb, #f59f00 14%, transparent); border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+.chip.sm { height: 26px; font-size: 12px; padding: 0 9px; }
+.mv-card { margin-top: 10px; }
+.mv-text { font-family: var(--font-read, Literata, serif); font-size: 21px; line-height: 1.7; margin-top: 8px; }
+.mv-blank { color: var(--gold); font-weight: 700; letter-spacing: .05em; }
+.mv-box { color: var(--gold); font-size: 9px; width: 54px; letter-spacing: 1px; }
+.shake { animation: shake .35s; background: #ffe3e3 !important; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.center { text-align: center; }
+.vi-wrap { background: var(--card-2); border-radius: 14px; padding: 10px; display: grid; place-items: center; }
+.vi-wrap canvas { max-width: 100%; max-height: 46vh; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+.vi-bgs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px; }
+.vi-bg { width: 44px; height: 44px; border-radius: 12px; border: 2px solid transparent; flex: none; background-size: cover; background-position: center; image-rendering: pixelated; }
+.vi-bg.sel { border-color: var(--gold); box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--gold); }
+.ws-words { display: flex; flex-wrap: wrap; gap: 6px; }
+.ws-word { display: flex; flex-direction: column; align-items: center; padding: 6px 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); min-width: 54px; }
+.ws-word.sel { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--card)); }
+.ws-word.dim { opacity: .6; }
+.ws-o { font-size: 20px; font-family: 'SBL Hebrew', 'Ezra SIL', 'Times New Roman', serif; }
+.ws-t { font-size: 11px; color: var(--text-2); font-style: italic; }
+.ws-g { font-size: 12px; font-weight: 600; direction: ltr; }
+.ws-detail { margin-top: 12px; }
+.ws-big { font-size: 34px; font-family: 'SBL Hebrew', 'Times New Roman', serif; }
+.ws-gloss { font-size: 18px; font-weight: 700; margin: 6px 0; color: var(--gold); }
+.ws-def { font-size: 13.5px; color: var(--text-2); line-height: 1.55; max-height: 260px; overflow: auto; }
+.tiny { font-size: 11px; }
+.bible-map { height: 52vh; min-height: 300px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #e8f1f8; display: grid; place-items: center; }
+.bible-map.leaflet-container { display: block; }
+.map-pin { width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font: 700 13px Outfit, sans-serif; display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.map-stop { border-left: 4px solid transparent; cursor: pointer; }
+.map-stop.sel { border-left-color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--card)); }
+.map-num { width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; font-size: 13px; }

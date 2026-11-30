@@ -82,6 +82,7 @@ export async function render(ctx) {
   // ---------- mark read ----------
   const markRead = (on = true) => {
     if (on) state.read[chKey] = Date.now(); else delete state.read[chKey];
+    if (on && !isX) import('./plans.js').then(m => { m.onChapterRead(); save(); });
     save();
     const b = el.querySelector('#markRead');
     b.className = 'btn ' + (on ? '' : 'primary');
@@ -120,6 +121,9 @@ export async function render(ctx) {
         <button data-a="share"><span>↗</span>${t('share')}</button>
         <button data-a="listen"><span>🔊</span>${t('listen')}</button>
         ${isX ? '' : `<button data-a="compare"><span>⚖️</span>${t('r.compare', 'Compare')}</button>`}
+        <button data-a="image"><span>🖼️</span>${t('r.image', 'Image')}</button>
+        <button data-a="memorize"><span>🧠</span>${t('r.memorize', 'Memorize')}</button>
+        ${isX ? '' : `<button data-a="words"><span>🔍</span>${t('r.words', 'Word study')}</button>`}
       </div>`, { onClose: clearSel });
     s.el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const c = b.dataset.c;
@@ -135,6 +139,9 @@ export async function render(ctx) {
     s.el.querySelector('[data-a="listen"]').onclick = () => { const v = Math.min(...sel); s.close(); listen(v); };
     s.el.querySelector('[data-a="note"]').onclick = () => noteSheet();
     const cmp = s.el.querySelector('[data-a="compare"]'); if (cmp) cmp.onclick = () => compareSheet();
+    s.el.querySelector('[data-a="image"]').onclick = () => { const txt = selText(), ref = selRef(); s.close(); import('../verseimg.js').then(m => m.open(txt, ref + (isX ? '' : ' ' + bible.tr(trId).short))); };
+    s.el.querySelector('[data-a="memorize"]').onclick = () => { const vs = [...sel].sort((a, b) => a - b); const txt = selText(), ref = selRef(); s.close(); import('./memory.js').then(m => m.add({ key: keyOf(vs[0]) + (vs.length > 1 ? '-' + vs[vs.length - 1] : ''), ref, text: txt, tr: isX ? '' : trId, url: location.hash })); };
+    const wd = s.el.querySelector('[data-a="words"]'); if (wd) wd.onclick = () => { const v = Math.min(...sel); s.close(); import('../wordstudy.js').then(m => m.open(bookId, ch, v)); };
   }
 
   function noteSheet() {

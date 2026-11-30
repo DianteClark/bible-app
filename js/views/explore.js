@@ -34,6 +34,11 @@ export async function render(ctx) {
       <span><b>${t('kids')}</b><br><span class="small">${t('h.kidssub', 'Stories, quizzes & memory verses for little ones')}</span></span>
       <span class="chev">›</span>
     </a>
+    <a class="kids-banner pop" href="#/maps" style="--kb:#1971c2;background:linear-gradient(135deg,#d0ebff,#e3fafc)">
+      <span class="kb-emoji">🗺️</span>
+      <span><b>${t('mp.title', 'Bible Maps')}</b><br><span class="small">${t('mp.banner', "Follow Abraham, the Exodus, Jesus and Paul's journeys")}</span></span>
+      <span class="chev">›</span>
+    </a>
     <div class="explore-grid">${SECTIONS.map((s, i) => `
       <a class="explore-card pop" style="--c:${s.color};animation-delay:${i * 40}ms" href="#/explore/${s.id}">
         <span class="ec-icon">${s.icon}</span>

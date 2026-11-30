@@ -5,6 +5,7 @@ import * as tts from '../tts.js';
 import { CONFIG } from '../config.js';
 import { t, translateButton, lang as uiLang, content } from '../i18n.js';
 import { spotsStrip } from '../spots.js';
+import { plansCard } from './plans.js';
 
 function greeting() {
   const h = new Date().getHours();
@@ -35,6 +36,7 @@ export async function render(ctx) {
   const stories = await content('stories').catch(() => ({ stories: [] }));
   const nextStory = stories.stories.find(s => !state.stories[s.id]) || stories.stories[0];
   const lv = level();
+  const memDue = Object.values(state.memory || {}).filter(c => (c.due || 0) <= Date.now()).length;
   const last = state.last;
   const dateStr = date.toLocaleDateString(uiLang(), { weekday: 'long', month: 'long', day: 'numeric' });
   const dailyDone = state.trivia.daily[todayKey()];
@@ -55,6 +57,8 @@ export async function render(ctx) {
         <button class="btn sm primary" id="listen">🔊 ${t('listen')}</button>
         <button class="btn sm" id="save">${saved ? '★ ' + t('saved') : '☆ ' + t('save')}</button>
         <button class="btn sm" id="share">↗ ${t('share')}</button>
+        <button class="btn sm" id="img">🖼️ ${t('r.image', 'Image')}</button>
+        <button class="btn sm" id="mem">🧠</button>
         <a class="btn sm ghost" href="${bible.readerUrl(item.ref, tr)}">${t('readch')} ›</a>
       </div>
     </section>
@@ -79,6 +83,13 @@ export async function render(ctx) {
       <a class="stat" href="#/trivia"><b>${lv.level}</b><span>${esc(lv.title)}</span></a>
     </div>
 
+    <div class="section"><div class="section-head"><h2>🌱 ${t('h.grow', 'Grow')}</h2><a href="#/plans">${t('pl.all', 'All plans')} ›</a></div>
+      <div class="stack">${plansCard()}</div>
+      <div class="grow-row">
+        <a class="grow-item" href="#/prayer"><span>🙏</span><b>${t('pr.title', 'Prayer Journal')}</b><small>${(state.prayers || []).filter(p => !p.ans).length} ${t('pr.praying', 'Praying')}</small></a>
+        <a class="grow-item" href="#/memory"><span>🧠</span><b>${t('mv.title', 'Memory Verses')}</b><small>${memDue ? `⏰ ${memDue} ${t('mv.due', 'Due today')}` : Object.keys(state.memory || {}).length + ' ' + t('mv.verses', 'Verses')}</small></a>
+        <a class="grow-item" href="#/maps"><span>🗺️</span><b>${t('mp.title', 'Bible Maps')}</b><small>${t('mp.sub', 'Where it happened')}</small></a>
+      </div></div>
     ${state.spots?.length ? `<div class="section"><div class="section-head"><h2>📍 ${t('h.spots', 'Your reading spots')}</h2></div>${spotsStrip()}</div>` : ''}
     <div class="section grid-2">
       ${last ? `<a class="tile" href="${last.x ? `#/x/${last.x}/${last.ch}${last.v ? '?v=' + last.v : ''}` : `#/read/${last.tr}/${last.book}/${last.ch}${last.v ? '?v=' + last.v : ''}`}">
@@ -116,6 +127,8 @@ export async function render(ctx) {
     e.target.textContent = on ? '★ ' + t('saved') : '☆ ' + t('save');
     toast(on ? t('h.highlighted', 'Highlighted in your Bible') : t('h.unhighlighted', 'Removed highlight'));
   };
+  el.querySelector('#img').onclick = () => import('../verseimg.js').then(m => m.open(plain(text), label + ' ' + bible.tr(tr).short));
+  el.querySelector('#mem').onclick = () => import('./memory.js').then(m => m.add({ key: item.ref, ref: label, text: plain(text), tr, url: bible.readerUrl(item.ref, tr) }));
   el.querySelector('#share').onclick = () => share({ title: label, text: `“${plain(text)}” — ${label}\n\n${item.meaning}`, url: location.origin + location.pathname });
 }
 

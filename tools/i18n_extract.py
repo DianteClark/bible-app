@@ -10,11 +10,11 @@ overlays it on the English data at load time, so refs/ids never change.
 import json, os, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calendar', 'enoch', 'names', 'people', 'jesus', 'extra']
+FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calendar', 'enoch', 'names', 'people', 'jesus', 'extra', 'maps']
 # keys whose string values are translatable
 TX = {'title', 'subtitle', 'text', 'takeaway', 'q', 'a', 'why', 'context', 'meaning', 'reflect', 'summary', 'about', 'intro',
       'note', 'name', 'role', 'jesus', 'when', 'modern', 'season', 'label', 'simple', 'big', 'ask', 'tagline', 'who', 'k', 'v',
-      'range', 'blurb', 'chapters_label', 'kind'}
+      'range', 'blurb', 'chapters_label', 'kind', 'sub'}
 SKIP_FILE_KEYS = {('calendar', 'name'), ('enoch', 'name')}   # Hebrew month names, angel names stay as-is
 
 def walk(obj, path, fname, out):
@@ -101,6 +101,11 @@ def extract_ui():
     ach = open(os.path.join(ROOT, 'js', 'achievements.js'), encoding='utf-8').read()
     for aid, name, desc, cat in re.findall(r"\{ id: '(\w+)', icon: '[^']*', name: '((?:\\'|[^'])*)', desc: '((?:\\'|[^'])*)', cat: '(\w+)'", ach):
         ui['ach.' + aid] = name.replace("\\'", "'"); ui['achd.' + aid] = desc.replace("\\'", "'"); ui['achc.' + cat] = cat
+    pl = open(os.path.join(ROOT, 'js', 'views', 'plans.js'), encoding='utf-8').read()
+    for pid, title, sub in re.findall(r"\{ id: '(\w+)', icon: '[^']*', color: '[^']*', title: '((?:\\'|[^'])*)', sub: '((?:\\'|[^'])*)'", pl):
+        ui['plan.' + pid] = title.replace("\\'", "'"); ui['plan.' + pid + '.sub'] = sub.replace("\\'", "'")
+    pr = open(os.path.join(ROOT, 'js', 'views', 'prayer.js'), encoding='utf-8').read()
+    for cid, name in re.findall(r"\['(\w+)', '[^']*', '(\w+)'\]", pr): ui['pr.c.' + cid] = name
     return ui
 
 if __name__ == '__main__' and len(sys.argv) == 1:

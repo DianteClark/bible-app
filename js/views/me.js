@@ -31,6 +31,9 @@ export async function render(ctx) {
     </div>
     <div class="section list">
       <a class="list-item" href="#/me/progress"><span>📊</span><div class="li-main"><div class="li-title">${esc(tx('progress'))}</div><div class="li-sub">${(Object.keys(state.read).filter(k => !k.startsWith('x:')).length / 1189 * 100).toFixed(1)}% · 📍 ${spots().length}</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/plans"><span>📅</span><div class="li-main"><div class="li-title">${tx('pl.title', 'Reading Plans')}</div><div class="li-sub">${Object.keys(state.plans || {}).length}</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/prayer"><span>🙏</span><div class="li-main"><div class="li-title">${tx('pr.title', 'Prayer Journal')}</div><div class="li-sub">${(state.prayers || []).length}</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/memory"><span>🧠</span><div class="li-main"><div class="li-title">${tx('mv.title', 'Memory Verses')}</div><div class="li-sub">${Object.keys(state.memory || {}).length}</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/me/achievements"><span>🏅</span><div class="li-main"><div class="li-title">${tx('m.ach', 'Achievements')}</div><div class="li-sub">${unlockedCount()} / ${ACHIEVEMENTS.length}</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/me/highlights"><span>🖍️</span><div class="li-main"><div class="li-title">${tx('m.hl', 'Highlights')}</div><div class="li-sub">${hl}</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/me/notes"><span>📝</span><div class="li-main"><div class="li-title">${tx('m.notes', 'Notes')}</div><div class="li-sub">${notes}</div></div><span class="chev">›</span></a>
@@ -136,6 +139,7 @@ const SUB = {
     el.innerHTML = `
       <div class="card stack">
         <div><b>${tx('m.deftr', 'Default translation')}</b><select class="input" id="tr" style="margin-top:6px">${bible.translations().map(x => `<option value="${x.id}" ${x.id === s.tr ? 'selected' : ''}>${esc(x.name)} (${esc(x.langName)})</option>`).join('')}</select></div>
+        <div class="row"><div style="flex:1"><b>📥 ${tx('off.title', 'Read offline')}</b><div class="small muted" id="offInfo">${state.offline?.[s.tr] ? '✓ ' + tx('off.have', 'Downloaded on this device') : tx('off.sub', 'Download this translation so it works with no signal')}</div></div><button class="btn sm" id="offBtn">${state.offline?.[s.tr] ? '↻' : '⬇ ' + tx('off.dl', 'Download')}</button></div>
         <div><b>${tx('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>
         <div><div class="row"><b>${tx('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
       </div>
@@ -161,6 +165,19 @@ const SUB = {
       </div>
       <p class="small muted center" style="margin-top:22px">Bible texts are public domain (BSB, KJV, WEB-family, and others) or freely licensed. Lost books are public-domain translations. Radio by Radio Browser.</p>`;
     const q = x => el.querySelector(x);
+    q('#offBtn').onclick = async () => {
+      const b = q('#offBtn'), info = q('#offInfo'); b.disabled = true;
+      const ids = Object.keys(t.books), c = await caches.open('lamp-data');
+      let n = 0;
+      for (const id of ids) {
+        const url = new URL(`data/bible/${t.id}/${id}.json`, location.href).href;
+        try { if (!(await c.match(url))) await c.add(url); } catch { }
+        info.textContent = `⬇ ${++n} / ${ids.length}`;
+      }
+      state.offline ||= {}; state.offline[t.id] = Date.now(); save();
+      info.textContent = '✓ ' + tx('off.have', 'Downloaded on this device'); b.disabled = false; b.textContent = '↻';
+      toast('📥 ' + t.short + ' ' + tx('off.ready', 'is ready offline'));
+    };
     q('#tr').onchange = e => { s.tr = e.target.value; explore().trs[s.tr] = 1; save(); toast('Translation updated'); SUB.settings(ctx); };
     el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { s.theme = b.dataset.t; save(); applySettings(); el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b)); });
     q('#font').oninput = e => { s.font = +e.target.value; q('#fs').textContent = s.font + 'px'; applySettings(); save(); };
