@@ -31,14 +31,14 @@ export async function render({ el, setTitle, params }) {
     <div id="map" class="bible-map"><div class="spinner"></div></div>
     <div class="row" style="gap:8px;margin:10px 0"><button class="btn sm" id="prev">‹</button><b id="stopName" style="flex:1;text-align:center"></b><button class="btn sm primary" id="next">›</button></div>
     <div class="stack" id="stops">${j.stops.map((s, i) => `<div class="card map-stop" data-i="${i}" style="--c:${j.color}"><div class="row"><span class="map-num">${i + 1}</span><div style="flex:1;min-width:0"><b>${esc(s.name)}</b><div class="small">${esc(s.note)}</div><a class="small link" href="${bible.readerUrl(s.ref)}">${esc(bible.refLabel(s.ref))} ›</a></div></div></div>`).join('')}</div>
-    <p class="tiny muted">${t('mp.credit', 'Some locations are approximate or debated.')} Map © OpenStreetMap contributors © CARTO</p>`;
+    <p class="tiny muted">${t('mp.credit', 'Some locations are approximate or debated.')} Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>`;
   let L;
   try { L = await loadLeaflet(); } catch { el.querySelector('#map').innerHTML = `<div class="empty small">${t('mp.offline', 'The map needs an internet connection. The stops are listed below.')}</div>`; }
   let map, markers = [], cur = 0;
   if (L) {
     const box = el.querySelector('#map'); box.innerHTML = '';
     map = L.map(box, { zoomControl: true, attributionControl: false, scrollWheelZoom: false });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 12, subdomains: 'abcd' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12 }).addTo(map);
     const pts = j.stops.map(s => [s.lat, s.lng]);
     L.polyline(pts, { color: j.color, weight: 4, opacity: .85, dashArray: '8 8' }).addTo(map);
     markers = j.stops.map((s, i) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', html: `<div class="map-pin" style="--c:${j.color}">${i + 1}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }) })
