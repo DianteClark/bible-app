@@ -712,3 +712,6 @@ body.kids-mode #view { font-family: 'Fredoka', var(--font-ui); }
 .map-stop { border-left: 4px solid transparent; cursor: pointer; }
 .map-stop.sel { border-left-color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--card)); }
 .map-num { width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; font-size: 13px; }
+.nar-list { max-height: 56vh; overflow: auto; }
+.list-item.nar { width: 100%; text-align: left; background: none; border-left: 0; border-right: 0; border-bottom: 0; font: inherit; color: inherit; }
+.nar-ic { font-size: 22px; }

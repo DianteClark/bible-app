@@ -80,15 +80,16 @@ export function playStream(url, st) {
   $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾';
 }
 /** Play a narrated Bible chapter in the mini player. */
-export function playChapter(url, title, { onEnded } = {}) {
+export function playChapter(url, title, { onEnded, start = 0, credit = '' } = {}) {
   stopAll();
   $('#miniTitle').innerHTML = `🎙️ ${esc(title)}`;
   $('#miniFrame').innerHTML = `<div style="padding:4px 14px 12px">
     <input type="range" class="range" id="abSeek" min="0" max="100" value="0" style="width:100%">
     <div class="row" style="gap:6px"><button class="btn sm" id="abBack">↺ 15</button><button class="btn sm primary" id="abPP">⏸</button><button class="btn sm" id="abFwd">15 ↻</button><button class="btn sm" id="abRate">1×</button><span class="spacer"></span><span class="small muted" id="abTime">…</span></div>
-    <div class="tiny muted" style="margin-top:4px">World English Bible · read by Winfred Henson (public domain) · ebible.org</div></div>`;
+    <div class="tiny muted" style="margin-top:4px">${esc(credit)}${start ? ' · ' + 'starts near this chapter' : ''}</div></div>`;
   audio = new Audio(url);
   audio.preload = 'auto';
+  if (start) audio.addEventListener('loadedmetadata', () => { if (isFinite(audio.duration)) audio.currentTime = Math.max(0, start * audio.duration - 4); }, { once: true });
   const fmt = x => isFinite(x) ? `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}` : '–';
   const pp = $('#abPP'), seek = $('#abSeek');
   audio.play().catch(() => { pp.textContent = '▶'; });
@@ -104,7 +105,7 @@ export function playChapter(url, title, { onEnded } = {}) {
   const rates = [1, 1.25, 1.5, 1.75, 0.75];
   $('#abRate').onclick = e => { const r = rates[(rates.indexOf(audio.playbackRate) + 1) % rates.length]; audio.playbackRate = r; e.target.textContent = r + '×'; };
   if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title, artist: 'World English Bible', album: 'Lamp Audio Bible', artwork: [{ src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title, artist: credit.split(' · ')[0] || 'Audio Bible', album: 'Lamp Audio Bible', artwork: [{ src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
     navigator.mediaSession.setActionHandler('play', () => audio && audio.play());
     navigator.mediaSession.setActionHandler('pause', () => audio && audio.pause());
     navigator.mediaSession.setActionHandler('seekbackward', () => audio && (audio.currentTime -= 15));

@@ -5199,6 +5199,9 @@
 "au.ttssub": "Lee la traducción que elegiste, en cualquier idioma, versículo por versículo",
 "au.remember": "Recordar mi elección",
 "au.pref": "Cuando toco escuchar",
-"au.ask": "Preguntarme"
+"au.ask": "Preguntarme",
+"au.narrator": "Narrador favorito",
+"au.change": "Cambiar",
+"au.auto": "Automático (el mejor para tu idioma)"
 }
 }
