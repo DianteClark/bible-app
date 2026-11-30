@@ -1,8 +1,10 @@
 // Worship: live Christian radio, artist players, and paste-any-link player.
 // Music never streams from this app's server; it plays through official embeds
 // (Spotify, YouTube, Apple Music, SoundCloud) or the stations' own public streams.
+import { t } from '../i18n.js';
 import { $, esc, getJSON, toast, sheet } from '../ui.js';
 import { state, save } from '../store.js';
+import * as sfx from '../sfx.js';
 
 const RB_HOSTS = ['de1.api.radio-browser.info', 'de2.api.radio-browser.info', 'fi1.api.radio-browser.info', 'nl1.api.radio-browser.info', 'at1.api.radio-browser.info'];
 let rbHost = null;
@@ -61,12 +63,12 @@ export function playEmbed(embed, title) {
 }
 export function playStream(url, st) {
   stopAll();
-  $('#miniTitle').textContent = `📻 ${st.name}${st.call ? ' · ' + st.call : ''}`;
+  $('#miniTitle').innerHTML = `<span class="eq"><i></i><i></i><i></i></span> ${esc(st.name)}${st.call ? ' · ' + esc(st.call) : ''}`;
   $('#miniFrame').innerHTML = `<div style="padding:4px 14px 12px" class="row"><button class="btn sm primary" id="radioPP">⏸ Pause</button><span class="small muted" id="radioStatus">Connecting…</span></div>`;
   audio = new Audio(url);
   audio.play().catch(() => { $('#radioStatus').textContent = 'Tap play to start'; $('#radioPP').textContent = '▶ Play'; });
-  audio.onplaying = () => { $('#radioStatus').textContent = 'Live'; $('#radioPP').textContent = '⏸ Pause'; };
-  audio.onpause = () => { $('#radioPP') && ($('#radioPP').textContent = '▶ Play'); };
+  audio.onplaying = () => { $('#radioStatus').textContent = '● Live'; $('#radioPP').textContent = '⏸ Pause'; $('#miniPlayer').classList.add('playing'); };
+  audio.onpause = () => { $('#radioPP') && ($('#radioPP').textContent = '▶ Play'); $('#miniPlayer').classList.remove('playing'); };
   audio.onerror = () => { $('#radioStatus').textContent = 'Stream unavailable right now'; };
   $('#radioPP').onclick = () => audio.paused ? audio.play() : audio.pause();
   if ('mediaSession' in navigator) {
@@ -89,11 +91,11 @@ export function wireMini() {
 // ---------- view ----------
 export async function render(ctx) {
   const { el, setTitle, query } = ctx;
-  setTitle('Worship');
+  setTitle(t('tab.worship'));
   const data = await getJSON('data/music.json');
   const tab = query.t || 'radio';
   el.innerHTML = `
-    <div class="chips">${[['radio', '📻 Radio'], ['artists', '🎤 Artists'], ['mine', '💾 My music']].map(([k, v]) => `<a class="chip ${tab === k ? 'active' : ''}" href="#/worship?t=${k}">${v}</a>`).join('')}</div>
+    <div class="chips">${[['radio', '📻 ' + t('radio')], ['artists', '🎤 ' + t('artists')], ['mine', '💾 ' + t('mymusic')]].map(([k, v]) => `<a class="chip ${tab === k ? 'active' : ''}" href="#/worship?t=${k}">${v}</a>`).join('')}</div>
     <div id="wbody" class="section" style="margin-top:12px"></div>`;
   const body = el.querySelector('#wbody');
   if (tab === 'radio') return radio(body, data);
@@ -101,53 +103,92 @@ export async function render(ctx) {
   return mine(body);
 }
 
+const favs = () => { state.music.favStations ||= {}; state.music.favArtists ||= {}; state.music.recent ||= []; return state.music; };
+const stKey = st => st.id || st.uuid || st.url;
+function remember(st, url) {
+  const m = favs(); const key = stKey(st);
+  m.recent = [{ ...st, url, key, t: Date.now() }, ...m.recent.filter(r => r.key !== key)].slice(0, 8); save();
+}
+function stationRow(st, i, extra = '') {
+  const fav = !!favs().favStations[stKey(st)];
+  return `<div class="list-item station-row" data-row="${i}">
+    <button class="st-play" data-play="${i}"><span class="avatar st-av" style="background:${st.color || 'var(--card-2)'}">${st.icon || (st.pinned ? '⭐' : '📻')}</span>
+    <span class="li-main"><span class="li-title">${esc(st.name)} ${st.call ? `<span class="small muted">${esc(st.call)}</span>` : ''}</span>
+    <span class="li-sub">${esc([st.where, st.style].filter(Boolean).join(' · '))}${extra}</span></span></button>
+    <button class="heart ${fav ? 'on' : ''}" data-fav="${i}" aria-label="Favorite">${fav ? '♥' : '♡'}</button></div>`;
+}
+function wireRows(container, list, onPlay) {
+  container.querySelectorAll('[data-play]').forEach(b => b.onclick = () => onPlay(list[+b.dataset.play], b));
+  container.querySelectorAll('[data-fav]').forEach(b => b.onclick = () => {
+    const st = list[+b.dataset.fav], m = favs(), k = stKey(st);
+    if (m.favStations[k]) { delete m.favStations[k]; toast('Removed from favorites'); }
+    else { m.favStations[k] = { ...st, key: k, t: Date.now() }; toast('♥ Added to favorites'); sfx.play('tap'); }
+    save(); b.classList.toggle('on', !!m.favStations[k]); b.textContent = m.favStations[k] ? '♥' : '♡'; b.classList.add('bump'); setTimeout(() => b.classList.remove('bump'), 400);
+  });
+}
+async function playStation(st, btn) {
+  if (st.url) { remember(st, st.url); return playStream(st.url, st); }
+  const chev = btn?.querySelector('.st-av'); const old = chev?.textContent; if (chev) chev.textContent = '⏳';
+  const found = await resolveStation(st);
+  if (chev) chev.textContent = old;
+  if (found) { const url = found.url_resolved || found.url; remember(st, url); playStream(url, st); }
+  else sheet(`<h3>${esc(st.name)}</h3><p class="muted">We couldn't find a stream for this station that plays inside the app right now. You can listen on the station's own site:</p><a class="btn primary block" href="${st.home}" target="_blank" rel="noopener">Open ${esc(st.name)} ↗</a>`);
+}
+
 async function radio(body, data) {
+  const m = favs();
+  const favList = Object.values(m.favStations).sort((a, b) => b.t - a.t);
+  const COLORS = ['#ffd43b', '#ff8787', '#74c0fc', '#8ce99a', '#b197fc', '#ffa94d'];
+  data.stations.forEach((st, i) => st.color ||= COLORS[i % COLORS.length]);
   body.innerHTML = `
-    <div class="section-head"><h2>Featured stations</h2></div>
-    <div class="list" id="featured">${data.stations.map(st => `
-      <button class="list-item" data-st="${st.id}">
-        <div class="avatar" style="width:46px;height:46px;font-size:20px">${st.pinned ? '⭐' : '📻'}</div>
-        <div class="li-main"><div class="li-title">${esc(st.name)} ${st.call ? `<span class="small muted">${esc(st.call)}</span>` : ''}</div>
-        <div class="li-sub">${esc(st.where)} · ${esc(st.style)}</div></div><span class="chev">▶</span></button>`).join('')}</div>
-    <p class="small muted">Radio keeps playing while you read. Stations come from <a class="link" href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>, a free open directory.</p>
+    ${favList.length ? `<div class="section-head"><h2>♥ Your favorites</h2></div><div class="list" id="favs">${favList.map((st, i) => stationRow(st, i)).join('')}</div>` : ''}
+    ${m.recent.length ? `<div class="section-head" style="margin-top:20px"><h2>🕘 Recently played</h2></div><div class="chips" id="recent">${m.recent.map((r, i) => `<button class="chip" data-r="${i}">${esc(r.name)}</button>`).join('')}</div>` : ''}
+    <div class="section-head" style="margin-top:20px"><h2>Featured stations</h2></div>
+    <div class="list" id="featured">${data.stations.map((st, i) => stationRow(st, i)).join('')}</div>
+    <p class="small muted">Tap ♡ to save a station. Radio keeps playing while you read. Stations come from <a class="link" href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>, a free open directory.</p>
     <div class="section-head" style="margin-top:22px"><h2>Browse by genre</h2></div>
     <div class="chips" id="genres">${data.genres.map((g, i) => `<button class="chip ${i === 0 ? 'active' : ''}" data-tag="${esc(g.tag)}">${esc(g.label)}</button>`).join('')}</div>
+    <input class="input" id="rsearch" placeholder="Search any station by name…" style="margin-bottom:10px">
     <div class="list" id="glist"><div class="spinner"></div></div>`;
-  body.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => {
-    const st = data.stations.find(s => s.id === b.dataset.st);
-    b.querySelector('.chev').textContent = '…';
-    const found = await resolveStation(st);
-    b.querySelector('.chev').textContent = '▶';
-    if (found) playStream(found.url_resolved || found.url, st);
-    else sheet(`<h3>${esc(st.name)}</h3><p class="muted">We couldn't find a stream for this station that plays inside the app right now. You can listen on the station's own site:</p><a class="btn primary block" href="${st.home}" target="_blank" rel="noopener">Open ${esc(st.name)} ↗</a>`);
-  });
-  const loadTag = async (tag) => {
+  if (favList.length) wireRows(body.querySelector('#favs'), favList, playStation);
+  wireRows(body.querySelector('#featured'), data.stations, playStation);
+  body.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const r = m.recent[+b.dataset.r]; playStream(r.url, r); remember(r, r.url); });
+  const showList = (res, label) => {
     const list = body.querySelector('#glist');
-    list.innerHTML = '<div class="spinner"></div>';
-    try {
-      const res = httpsOnly(await rb(`stations/bytagexact/${encodeURIComponent(tag)}?hidebroken=true&order=clickcount&reverse=true&limit=60`)).slice(0, 40);
-      if (!res.length) { list.innerHTML = '<div class="empty">No stations found.</div>'; return; }
-      list.innerHTML = res.map((s, i) => `<button class="list-item" data-i="${i}">
-        <div class="li-main"><div class="li-title">${esc(s.name.trim())}</div><div class="li-sub">${esc([s.state, s.country].filter(Boolean).join(', '))}${s.bitrate ? ' · ' + s.bitrate + 'kbps' : ''}</div></div><span class="chev">▶</span></button>`).join('');
-      list.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const s = res[+b.dataset.i]; playStream(s.url_resolved || s.url, { name: s.name.trim(), style: tag }); });
-    } catch { list.innerHTML = '<div class="empty">Couldn\'t reach the radio directory. Check your connection.</div>'; }
+    const sts = res.slice(0, 40).map(s => ({ uuid: s.stationuuid, name: s.name.trim(), url: s.url_resolved || s.url, where: [s.state, s.country].filter(Boolean).join(', '), style: label, icon: '📻', home: s.homepage }));
+    if (!sts.length) { list.innerHTML = '<div class="empty">No stations found.</div>'; return; }
+    list.innerHTML = sts.map((st, i) => stationRow(st, i)).join('');
+    wireRows(list, sts, playStation);
+  };
+  const loadTag = async (tag) => {
+    const list = body.querySelector('#glist'); list.innerHTML = '<div class="spinner"></div>';
+    try { showList(httpsOnly(await rb(`stations/bytagexact/${encodeURIComponent(tag)}?hidebroken=true&order=clickcount&reverse=true&limit=60`)), tag); }
+    catch { list.innerHTML = '<div class="empty">Couldn\'t reach the radio directory. Check your connection.</div>'; }
   };
   body.querySelectorAll('[data-tag]').forEach(b => b.onclick = () => { body.querySelectorAll('[data-tag]').forEach(x => x.classList.toggle('active', x === b)); loadTag(b.dataset.tag); });
+  let tmr; body.querySelector('#rsearch').oninput = e => {
+    clearTimeout(tmr); const q = e.target.value.trim(); if (q.length < 3) return;
+    tmr = setTimeout(async () => { try { showList(httpsOnly(await rb(`stations/byname/${encodeURIComponent(q)}?hidebroken=true&order=clickcount&reverse=true&limit=40`)), 'search'); } catch { } }, 400);
+  };
   loadTag(data.genres[0].tag);
 }
 
 function artists(body, data) {
+  const m = favs();
+  const list = [...data.artists].sort((a, b) => (!!m.favArtists[b.name]) - (!!m.favArtists[a.name]));
   body.innerHTML = `
     <p class="small muted" style="margin-top:0">Tap an artist to play. Spotify plays full songs if you're signed in to Spotify in this browser (otherwise 30-second previews). YouTube always plays full songs.</p>
-    <div class="artist-grid">${data.artists.map((a, i) => `
-      <button class="artist" data-i="${i}">
+    <div class="artist-grid">${list.map((a, i) => `
+      <button class="artist pop" data-i="${i}" style="animation-delay:${i * 30}ms">
         <div class="a-avatar" style="background:${a.color}">${esc(a.name[0].toUpperCase())}</div>
+        ${m.favArtists[a.name] ? '<span class="a-fav">♥</span>' : ''}
         <div class="a-name">${esc(a.name)}</div><div class="a-sub">${esc(a.style)}</div></button>`).join('')}</div>`;
-  body.querySelectorAll('[data-i]').forEach(b => b.onclick = () => artistSheet(data.artists[+b.dataset.i]));
+  body.querySelectorAll('[data-i]').forEach(b => b.onclick = () => artistSheet(list[+b.dataset.i], () => artists(body, data)));
 }
-function artistSheet(a) {
+function artistSheet(a, refresh) {
   const q = encodeURIComponent(a.name);
-  const s = sheet(`<h3>${esc(a.name)}</h3><p class="muted small" style="margin-top:-6px">${esc(a.style)}</p>
+  const isFav = () => !!favs().favArtists[a.name];
+  const s = sheet(`<div class="row"><h3 style="flex:1">${esc(a.name)}</h3><button class="heart ${isFav() ? 'on' : ''}" id="afav">${isFav() ? '♥' : '♡'}</button></div><p class="muted small" style="margin-top:-6px">${esc(a.style)}</p>
     ${a.spotify ? `<div class="embed-wrap"><iframe src="https://open.spotify.com/embed/artist/${a.spotify}?theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
       <button class="btn primary block" style="margin-top:10px" id="pin">Keep playing while I read</button>` : ''}
     <div class="link-row" style="margin-top:12px">
@@ -156,6 +197,7 @@ function artistSheet(a) {
       <a class="btn sm" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${q}">YouTube Music ↗</a>
     </div>
     <p class="small muted" style="margin-top:14px">Tip: copy a song or playlist link from any of these apps and paste it under <b>My music</b> to play it right here.</p>`);
+  s.el.querySelector('#afav').onclick = e => { const m = favs(); if (m.favArtists[a.name]) delete m.favArtists[a.name]; else m.favArtists[a.name] = Date.now(); save(); e.target.textContent = isFav() ? '♥' : '♡'; e.target.classList.toggle('on', isFav()); refresh && refresh(); };
   const pin = s.el.querySelector('#pin');
   if (pin) pin.onclick = () => { playEmbed({ src: `https://open.spotify.com/embed/artist/${a.spotify}?theme=0`, h: 352 }, a.name); s.close(); };
 }

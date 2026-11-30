@@ -3,10 +3,12 @@ import { state, save, streak, level, vkey } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import { CONFIG } from '../config.js';
+import { t, translateButton, lang as uiLang } from '../i18n.js';
+import { spotsStrip } from '../spots.js';
 
 function greeting() {
   const h = new Date().getHours();
-  const part = h < 5 ? 'Peace tonight' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const part = t(h < 5 ? 'greet.night' : h < 12 ? 'greet.morning' : h < 17 ? 'greet.afternoon' : 'greet.evening');
   return part + (state.name ? `, ${esc(state.name)}` : '');
 }
 
@@ -34,8 +36,10 @@ export async function render(ctx) {
   const nextStory = stories.stories.find(s => !state.stories[s.id]) || stories.stories[0];
   const lv = level();
   const last = state.last;
-  const dateStr = date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  const dateStr = date.toLocaleDateString(uiLang(), { weekday: 'long', month: 'long', day: 'numeric' });
   const dailyDone = state.trivia.daily[todayKey()];
+  const conns = await getJSON('data/connections.json').catch(() => null);
+  const conn = conns ? conns.items[(dayOfYear() + 3) % conns.items.length] : null;
 
   el.innerHTML = `
     <div class="greet">
@@ -44,51 +48,63 @@ export async function render(ctx) {
     </div>
 
     <section class="verse-hero">
-      <div class="eyebrow">Verse of the day · ${esc(item.title || '')}</div>
-      <div class="vh-text">“${verseHtml(text)}”</div>
+      <div class="eyebrow">${t('votd')} · <span data-tx lang="en">${esc(item.title || '')}</span></div>
+      <div class="vh-text" translate="no">“${verseHtml(text)}”</div>
       <div class="vh-ref">${esc(label)} <span class="muted small">· ${esc(bible.tr(tr).short)}</span></div>
       <div class="vh-actions">
-        <button class="btn sm primary" id="listen">🔊 Listen</button>
-        <button class="btn sm" id="save">${saved ? '★ Saved' : '☆ Save'}</button>
-        <button class="btn sm" id="share">↗ Share</button>
-        <a class="btn sm ghost" href="${bible.readerUrl(item.ref, tr)}">Read chapter ›</a>
+        <button class="btn sm primary" id="listen">🔊 ${t('listen')}</button>
+        <button class="btn sm" id="save">${saved ? '★ ' + t('saved') : '☆ ' + t('save')}</button>
+        <button class="btn sm" id="share">↗ ${t('share')}</button>
+        <a class="btn sm ghost" href="${bible.readerUrl(item.ref, tr)}">${t('readch')} ›</a>
       </div>
     </section>
 
     <section class="card explain">
-      <h3>📜 The context</h3>
-      <p>${esc(item.context)}</p>
-      <h3>💡 In plain English</h3>
-      <p>${esc(item.meaning)}</p>
-      ${item.reflect ? `<div class="reflect">${esc(item.reflect)}</div>` : ''}
+      <div class="row" style="justify-content:flex-end;margin:-6px 0 4px" id="txRow"></div>
+      <h3>📜 ${t('context')}</h3>
+      <p data-tx lang="en" id="ctxText">${esc(item.context)}</p>
+      <h3>💡 ${t('plain')}</h3>
+      <p data-tx lang="en" id="meanText">${esc(item.meaning)}</p>
+      ${item.reflect ? `<div class="reflect" data-tx lang="en">${esc(item.reflect)}</div>` : ''}
     </section>
 
     <div class="row" style="justify-content:space-between;margin:10px 4px 0">
-      <a class="link" href="#/?d=${offset + 1}">‹ Previous day</a>
-      ${offset ? `<a class="link" href="#/?d=${offset - 1}">Next day ›</a>` : `<a class="link" href="#/daily">Archive</a>`}
+      <a class="link" href="#/?d=${offset + 1}">‹ ${t('prev')}</a>
+      ${offset ? `<a class="link" href="#/?d=${offset - 1}">Next day ›</a>` : `<a class="link" href="#/daily">${t('archive')}</a>`}
     </div>
 
     <div class="section stat-row">
-      <div class="stat fire"><b>${streak()}🔥</b><span>day streak</span></div>
-      <div class="stat"><b>${Object.keys(state.read).length}</b><span>chapters read</span></div>
+      <div class="stat fire"><b>${streak()}🔥</b><span>${t('streak')}</span></div>
+      <div class="stat"><b>${Object.keys(state.read).length}</b><span>${t('chapters')}</span></div>
       <a class="stat" href="#/trivia"><b>${lv.level}</b><span>${esc(lv.title)}</span></a>
     </div>
 
+    ${state.spots?.length ? `<div class="section"><div class="section-head"><h2>📍 Your reading spots</h2></div>${spotsStrip()}</div>` : ''}
     <div class="section grid-2">
-      ${last ? `<a class="tile" href="${last.x ? `#/x/${last.x}/${last.ch}` : `#/read/${last.tr}/${last.book}/${last.ch}`}">
-        <div class="t-emoji">📖</div><div class="t-title">Continue</div>
-        <div class="t-sub">${esc(last.x ? (bible.extra(last.x)?.name || '') : bible.bookName(last.book))} ${last.ch}</div></a>`
-      : `<a class="tile" href="#/read/${state.settings.tr}/JHN/1"><div class="t-emoji">📖</div><div class="t-title">Start reading</div><div class="t-sub">Try the Gospel of John</div></a>`}
-      ${nextStory ? `<a class="tile tile-scene" href="#/story/${nextStory.id}" style="background-image:linear-gradient(180deg,rgba(10,12,20,.15),rgba(10,12,20,.75)),url('assets/scenes/${nextStory.id}-t.webp')"><div class="t-emoji">${nextStory.art}</div><div class="t-title">Story mode</div><div class="t-sub">${esc(nextStory.title)}</div></a>` : ''}
-      <a class="tile" href="#/trivia/play?mode=daily"><div class="t-emoji">${dailyDone != null ? '✅' : '🎯'}</div><div class="t-title">Daily Challenge</div><div class="t-sub">${dailyDone != null ? `Done · ${dailyDone}/5` : '5 questions · 2× XP'}</div></a>
-      <a class="tile" href="#/worship"><div class="t-emoji">🎧</div><div class="t-title">Worship</div><div class="t-sub">Music while you read</div></a>
+      ${last ? `<a class="tile" href="${last.x ? `#/x/${last.x}/${last.ch}${last.v ? '?v=' + last.v : ''}` : `#/read/${last.tr}/${last.book}/${last.ch}${last.v ? '?v=' + last.v : ''}`}">
+        <div class="t-emoji">📖</div><div class="t-title">${t('continue')}</div>
+        <div class="t-sub">${esc(last.x ? (bible.extra(last.x)?.name || '') : bible.bookName(last.book))} ${last.ch}${last.v ? ':' + last.v : ''}</div></a>`
+      : `<a class="tile" href="#/read/${state.settings.tr}/JHN/1"><div class="t-emoji">📖</div><div class="t-title">${t('start')}</div><div class="t-sub">Try the Gospel of John</div></a>`}
+      ${nextStory ? `<a class="tile tile-scene" href="#/story/${nextStory.id}" style="background-image:linear-gradient(180deg,rgba(10,12,20,.15),rgba(10,12,20,.75)),url('assets/scenes/${nextStory.id}-t.webp')"><div class="t-emoji">${nextStory.art}</div><div class="t-title">${t('storymode')}</div><div class="t-sub">${esc(nextStory.title)}</div></a>` : ''}
+      <a class="tile" href="#/trivia/play?mode=daily"><div class="t-emoji">${dailyDone != null ? '✅' : '🎯'}</div><div class="t-title">${t('daily')}</div><div class="t-sub">${dailyDone != null ? `Done · ${dailyDone}/5` : '5 questions · 2× XP'}</div></a>
+      <a class="tile" href="#/worship"><div class="t-emoji">🎧</div><div class="t-title">Worship</div><div class="t-sub">Radio & music</div></a>
+    </div>
+    <a class="kids-banner pop section" href="#/kids"><span class="kb-emoji">🧸</span><span><b>${t('kids')}</b><br><span class="small">Stories, quizzes & memory verses for little ones</span></span><span class="chev">›</span></a>
+    ${conn ? `<a class="section card conn-today pop" href="#/explore/connections">
+      <div class="eyebrow">🧵 ${t('conn')}</div>
+      <div class="conn-refs" style="margin-top:6px"><span class="conn-ot">${esc(bible.refLabel(conn.ot))}</span><span class="conn-arrow">→</span><span class="conn-nt">${esc(bible.refLabel(conn.nt))}</span></div>
+      <div class="conn-title">${esc(conn.title)}</div><p class="small muted" style="margin:4px 0 0">${esc(conn.summary)}</p></a>` : ''}
+    <div class="section explore-strip">
+      ${[['timeline', '🕰️', 'Timeline'], ['calendar', '🌙', 'Feasts'], ['enoch', '📕', 'Enoch'], ['names', '✨', 'Names of God'], ['people', '👥', "Who's Who"], ['jesus', '✝️', 'Parables']].map(([id, ic, t]) => `<a class="strip-item" href="#/explore/${id}"><span>${ic}</span>${t}</a>`).join('')}
     </div>
   `;
 
+  const txRow = el.querySelector('#txRow'); txRow.innerHTML = translateButton(el.querySelector('.explain'));
   el.querySelector('#listen').onclick = () => {
     const parts = [{ id: 'ref', text: label + '.' }, ...verses.map(v => ({ id: v.v, text: v.text })),
-      { id: 'c', text: 'The context. ' + item.context }, { id: 'm', text: 'In plain English. ' + item.meaning }];
-    tts.play(parts, { lang: bible.tr(tr).lang, label: 'Verse of the day' });
+      { id: 'c', text: t('context') + '. ' + el.querySelector('#ctxText').textContent, lang: el.querySelector('#ctxText').getAttribute('lang') },
+      { id: 'm', text: t('plain') + '. ' + el.querySelector('#meanText').textContent, lang: el.querySelector('#meanText').getAttribute('lang') }];
+    tts.play(parts, { lang: bible.tr(tr).lang, label: t('votd') });
   };
   el.querySelector('#save').onclick = (e) => {
     for (let v = r.v1; v <= r.v2; v++) {
@@ -97,7 +113,7 @@ export async function render(ctx) {
     }
     save();
     const on = !!state.highlights[hk];
-    e.target.textContent = on ? '★ Saved' : '☆ Save';
+    e.target.textContent = on ? '★ ' + t('saved') : '☆ ' + t('save');
     toast(on ? 'Highlighted in your Bible' : 'Removed highlight');
   };
   el.querySelector('#share').onclick = () => share({ title: label, text: `“${plain(text)}” — ${label}\n\n${item.meaning}`, url: location.origin + location.pathname });

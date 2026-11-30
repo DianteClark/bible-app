@@ -1,3 +1,4 @@
+import { t as tx } from '../i18n.js';
 import { esc, verseHtml, toast, sheet, copy, share } from '../ui.js';
 import { state, save, streak, bestStreak, level, mergeState, replaceState } from '../store.js';
 import * as bible from '../bible.js';
@@ -5,11 +6,13 @@ import * as tts from '../tts.js';
 import * as sync from '../sync.js';
 import { ACHIEVEMENTS, unlockedCount, explore, evaluate } from '../achievements.js';
 import { applySettings } from '../app.js';
+import { pickLanguage, langInfo, lang as uiLang, canTranslate } from '../i18n.js';
+import { spots, spotUrl, spotRef } from '../spots.js';
 
 export async function render(ctx) {
   const { el, setTitle, params, mode } = ctx;
   if (mode === 'sub') return SUB[params[0]](ctx);
-  setTitle('Me');
+  setTitle(tx('me'));
   const lv = level();
   const hl = Object.keys(state.highlights).length, notes = Object.keys(state.notes).length, bms = Object.keys(state.bookmarks).length;
   el.innerHTML = `
@@ -27,6 +30,7 @@ export async function render(ctx) {
       <div class="stat"><b>${unlockedCount()}/${ACHIEVEMENTS.length}</b><span>achievements</span></div>
     </div>
     <div class="section list">
+      <a class="list-item" href="#/me/progress"><span>📊</span><div class="li-main"><div class="li-title">${esc(tx('progress'))}</div><div class="li-sub">${(Object.keys(state.read).filter(k => !k.startsWith('x:')).length / 1189 * 100).toFixed(1)}% of the Bible · ${spots().length} reading spots</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/me/achievements"><span>🏅</span><div class="li-main"><div class="li-title">Achievements</div><div class="li-sub">${unlockedCount()} unlocked</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/me/highlights"><span>🖍️</span><div class="li-main"><div class="li-title">Highlights</div><div class="li-sub">${hl} verses</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/me/notes"><span>📝</span><div class="li-main"><div class="li-title">Notes</div><div class="li-sub">${notes} notes</div></div><span class="chev">›</span></a>
@@ -34,9 +38,11 @@ export async function render(ctx) {
     </div>
     <div class="section list">
       <a class="list-item" href="#/me/sync"><span>🔄</span><div class="li-main"><div class="li-title">Move to another device</div><div class="li-sub">Transfer code: no account needed</div></div><span class="chev">›</span></a>
+      <button class="list-item" id="langBtn"><span>🌐</span><div class="li-main"><div class="li-title">${esc(tx('lang'))}</div><div class="li-sub">${esc(langInfo().flag + ' ' + langInfo().name)}</div></div><span class="chev">›</span></button>
       <a class="list-item" href="#/me/settings"><span>⚙️</span><div class="li-main"><div class="li-title">Settings</div><div class="li-sub">Theme, text, voice, translation</div></div><span class="chev">›</span></a>
     </div>
     <p class="center small muted" style="margin-top:26px">“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105</p>`;
+  el.querySelector('#langBtn').onclick = async () => { await pickLanguage(); location.reload(); };
   el.querySelector('#editName').onclick = () => {
     const s = sheet(`<h3>Your name</h3><input class="input" id="nm" value="${esc(state.name)}" placeholder="What should we call you?" maxlength="40"><button class="btn primary block" style="margin-top:12px" id="ok">Save</button>`);
     s.el.querySelector('#ok').onclick = () => { state.name = s.el.querySelector('#nm').value.trim(); save(); s.close(); render(ctx); };
@@ -58,6 +64,27 @@ const link = r => r.x ? `#/x/${r.b}/${r.c}?v=${r.v}` : `#/read/${bible.trFor(r.b
 const BOOK_ORDER = () => Object.fromEntries(bible.books().map((b, i) => [b.id, i]));
 
 const SUB = {
+  async progress({ el, setTitle }) {
+    setTitle(tx('progress'));
+    const books = bible.books();
+    const OT = ['law', 'history', 'poetry', 'major', 'minor'], NT = ['gospels', 'acts', 'paul', 'general', 'prophecy'];
+    const count = id => { const n = bible.tr('BSB').books[id] || bible.book(id).chapters; let c = 0; for (let i = 1; i <= n; i++) if (state.read[`${id}.${i}`]) c++; return [c, n]; };
+    const sum = secs => books.filter(b => secs.includes(b.section)).reduce((a, b) => { const [c, n] = count(b.id); return [a[0] + c, a[1] + n]; }, [0, 0]);
+    const [oc, on] = sum(OT), [nc, nn] = sum(NT);
+    const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+    const row = b => { const [c, n] = count(b.id); return `<a class="prog-row" href="#/book/${b.id}"><span>${esc(b.name)}</span><span class="progress"><i style="width:${c / n * 100}%"></i></span><span class="small muted">${c}/${n}</span></a>`; };
+    const sp = spots();
+    el.innerHTML = `
+      <div class="prog-big"><div class="eyebrow">Whole Bible</div><b>${pct(oc + nc, on + nn)}%</b><div class="progress" style="margin:8px auto 0;max-width:320px"><i style="width:${pct(oc + nc, on + nn)}%"></i></div><div class="small muted" style="margin-top:6px">${oc + nc} of ${on + nn} chapters</div></div>
+      <div class="section grid-2"><div class="stat"><b>${pct(oc, on)}%</b><span>Old Testament · ${oc}/${on}</span></div><div class="stat"><b>${pct(nc, nn)}%</b><span>New Testament · ${nc}/${nn}</span></div></div>
+      ${state.last ? `<div class="section"><a class="continue-card" href="${state.last.x ? `#/x/${state.last.x}/${state.last.ch}${state.last.v ? '?v=' + state.last.v : ''}` : `#/read/${state.last.tr}/${state.last.book}/${state.last.ch}${state.last.v ? '?v=' + state.last.v : ''}`}"><span class="cc-icon">📖</span><span style="flex:1"><span class="eyebrow">${esc(tx('continueAt'))}</span><br><b>${esc(state.last.x ? bible.extra(state.last.x)?.name : bible.bookName(state.last.book))} ${state.last.ch}${state.last.v ? ':' + state.last.v : ''}</b></span><span class="chev">›</span></a></div>` : ''}
+      <div class="section"><div class="section-head"><h2>📍 Reading spots</h2></div>
+        ${sp.length ? `<div class="list">${sp.map((p, i) => `<div class="list-item"><span class="sp-dot" style="background:${p.color}"></span><a class="li-main" href="${spotUrl(p)}"><div class="li-title">${esc(p.label)}</div><div class="li-sub">${esc(spotRef(p))} · saved ${new Date(p.t).toLocaleDateString()}</div></a><button class="icon-btn sm" data-del="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>`
+          : '<div class="spot-empty">📍 While reading, tap <b>📍</b> in the top bar to save a spot. You can keep as many as you like, e.g. one for a devotional, one for a study and one for Enoch.</div>'}</div>
+      <div class="section"><div class="section-head"><h2>Old Testament</h2></div><div class="list">${books.filter(b => OT.includes(b.section)).map(row).join('')}</div></div>
+      <div class="section"><div class="section-head"><h2>New Testament</h2></div><div class="list">${books.filter(b => NT.includes(b.section)).map(row).join('')}</div></div>`;
+    el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sp.splice(+b.dataset.del, 1); save(); SUB.progress({ el, setTitle }); });
+  },
   async highlights({ el, setTitle }) {
     setTitle('Highlights');
     const colors = ['all', 'yellow', 'green', 'blue', 'pink', 'purple'];
@@ -102,24 +129,24 @@ const SUB = {
   },
   async settings(ctx) {
     const { el, setTitle } = ctx;
-    setTitle('Settings');
+    setTitle(tx('settings'));
     const s = state.settings;
     const t = bible.tr(s.tr);
     const vs = tts.voices(t.lang);
     el.innerHTML = `
       <div class="card stack">
         <div><b>Default translation</b><select class="input" id="tr" style="margin-top:6px">${bible.translations().map(x => `<option value="${x.id}" ${x.id === s.tr ? 'selected' : ''}>${esc(x.name)} (${esc(x.langName)})</option>`).join('')}</select></div>
-        <div><b>Theme</b><div class="chips" style="margin-top:6px">${['dark', 'light', 'sepia', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>
+        <div><b>Theme</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>
         <div><div class="row"><b>Text size</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
       </div>
       <div class="section card stack">
         <b>Read-aloud voice</b>
-        ${tts.supported ? `<select class="input" id="voice"><option value="">Automatic (best available)</option>${vs.map(v => `<option ${v.name === s.voice ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
-        <div><div class="row"><b>Speed</b><span class="spacer"></span><span id="rt">${s.rate}×</span></div><input class="range" type="range" min="0.6" max="1.8" step="0.05" value="${s.rate}" id="rate"></div>
-        <button class="btn" id="test">🔊 Test voice</button>
+        ${tts.supported ? `<button class="btn" id="voicePick">🗣️ Choose voice, style, speed & pitch</button>
+        <div class="small muted">Current style: ${esc((tts.PRESETS[s.preset || 'natural'] || tts.PRESETS.natural).name)} · ${tts.voices().length} voices installed on this device</div>
         <p class="small muted" style="margin:0">Voices come free with your device. On iPhone, add higher-quality voices in Settings → Accessibility → Spoken Content → Voices.</p>`
         : '<p class="muted">Your browser doesn\'t support read-aloud.</p>'}
         <label class="row"><b style="flex:1">Continue into the next chapter</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
+        <label class="row"><b style="flex:1">Auto-translate explanations & stories into ${esc(langInfo().name)}${canTranslate() ? '' : ' (not supported in this browser)'}</b><span class="toggle"><input type="checkbox" id="autoTx" ${s.autoTx ? 'checked' : ''} ${canTranslate() ? '' : 'disabled'}><span></span></span></label>
         <label class="row"><b style="flex:1">Sound effects & vibration</b><span class="toggle"><input type="checkbox" id="sounds" ${s.sounds ? 'checked' : ''}><span></span></span></label>
       </div>
       <div class="section card stack">
@@ -138,12 +165,11 @@ const SUB = {
     el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { s.theme = b.dataset.t; save(); applySettings(); el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b)); });
     q('#font').oninput = e => { s.font = +e.target.value; q('#fs').textContent = s.font + 'px'; applySettings(); save(); };
     if (tts.supported) {
-      q('#voice').onchange = e => { s.voice = e.target.value; save(); };
-      q('#rate').oninput = e => { s.rate = +e.target.value; q('#rt').textContent = s.rate + '×'; save(); };
-      q('#test').onclick = () => tts.play([{ id: 1, text: 'The Lord is my shepherd; I shall not want.' }], { lang: t.lang === 'en' ? 'en' : t.lang, label: 'Voice test' });
+      q('#voicePick').onclick = () => tts.voiceSheet(t.lang);
     }
     q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
     q('#sounds').onchange = e => { s.sounds = e.target.checked; save(); };
+    q('#autoTx').onchange = e => { s.autoTx = e.target.checked; save(); };
     q('#backup').onclick = () => sync.downloadFile();
     q('#restore').onchange = async e => {
       const f = e.target.files[0]; if (!f) return;

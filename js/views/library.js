@@ -1,7 +1,9 @@
+import { t as tx } from '../i18n.js';
 import { esc, sheet, closeSheet } from '../ui.js';
 import { state, save } from '../store.js';
 import * as bible from '../bible.js';
 import { explore } from '../achievements.js';
+import { spotsStrip } from '../spots.js';
 
 const GROUPS = { modern: 'Modern English', classic: 'Classic English', literal: 'Word-for-word', catholic: 'Catholic', jewish: 'Jewish', historic: 'Historic English', original: 'Original languages', world: 'Other languages' };
 
@@ -61,7 +63,7 @@ export async function render(ctx) {
   }
 
   // ----- default: library -----
-  setTitle('Bible');
+  setTitle(tx('tab.bible'));
   const act = setActions(`<a class="icon-btn" href="#/search" aria-label="Search">⌕</a>`);
   const canon = state.settings.canon || 'protestant';
   const groups = bible.canonGroups(canon);
@@ -70,6 +72,15 @@ export async function render(ctx) {
     <div class="row" style="margin-bottom:12px">
       <button class="tr-pill" id="trPick">📖 ${esc(t.short)} ▾</button>
       <span class="small muted" style="flex:1">${esc(t.name)}</span>
+    </div>
+    ${state.last ? `<a class="continue-card pop" href="${state.last.x ? `#/x/${state.last.x}/${state.last.ch}${state.last.v ? '?v=' + state.last.v : ''}` : `#/read/${state.last.tr}/${state.last.book}/${state.last.ch}${state.last.v ? '?v=' + state.last.v : ''}`}">
+      <span class="cc-icon">📖</span><span style="flex:1"><span class="eyebrow">${esc(tx('continueAt'))}</span><br><b>${esc(state.last.x ? (bible.extra(state.last.x)?.name || '') : bible.bookName(state.last.book))} ${state.last.ch}${state.last.v ? ':' + state.last.v : ''}</b></span><span class="chev">›</span></a>` : ''}
+    ${spotsStrip()}
+    <div class="lib-shortcuts">
+      <a class="lib-sc" href="#/explore/enoch">📕 Enoch</a>
+      <a class="lib-sc" href="#/lost">🗝️ Lost Books</a>
+      <a class="lib-sc" href="#/me/progress">📊 Progress</a>
+      <a class="lib-sc" href="#/search">🔍 ${esc(tx('search'))}</a>
     </div>
     <div class="chips" id="canons">${Object.entries(bible.CANONS).map(([k, c]) => `<button class="chip ${k === canon ? 'active' : ''}" data-canon="${k}">${c.name}</button>`).join('')}</div>
     <div class="canon-note">${esc(bible.CANONS[canon].note)}</div>
@@ -80,6 +91,9 @@ export async function render(ctx) {
       const p = bookProgress(id, n);
       return `<a class="book-btn ${bible.tr(trId).books[id] ? '' : ''}" href="#/book/${id}">${esc(b.name)}<small>${n} ch${use !== trId ? ' · ' + esc(bible.tr(use).short) : ''}</small>${p ? `<span class="bp" style="width:${p * 100}%"></span>` : ''}</a>`;
     }).join('')}</div></div>`).join('')}
+    ${canon === 'ethiopian' ? `<div class="book-group"><h3>Ethiopian canon: Enoch & Jubilees</h3><div class="book-grid">
+      <a class="book-btn" href="#/xbook/1-enoch">1 Enoch<small>108 ch · Lost Books</small></a>
+      <a class="book-btn" href="#/xbook/book-of-jubilees">Jubilees<small>50 ch · Lost Books</small></a></div></div>` : ''}
     <div class="section">
       <a class="collection-card" href="#/lost">
         <div class="eyebrow">Beyond the canon</div>

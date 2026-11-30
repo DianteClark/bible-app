@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lamp — Bible</title>
 <meta name="description" content="Daily verses explained in plain English, the full Bible in 38 free translations, story mode, trivia and worship music.">
-<meta name="theme-color" content="#14161f">
+<meta name="theme-color" content="#fff7ec">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="assets/theme/theme.css">
 </head>
@@ -23,6 +23,7 @@
     <button class="icon-btn" id="backBtn" aria-label="Back" hidden>‹</button>
     <h1 class="topbar-title" id="topTitle">Lamp</h1>
     <div class="topbar-actions" id="topActions"></div>
+    <a class="me-btn" id="meBtn" href="#/me" aria-label="My profile"><span id="meAvatar">🕯️</span></a>
   </header>
   <main id="view" tabindex="-1"></main>
   <div id="miniPlayer" class="mini-player" hidden>
@@ -37,16 +38,17 @@
     <button class="icon-btn" id="ttsPrev" aria-label="Previous verse">⏮</button>
     <button class="icon-btn big" id="ttsPlay" aria-label="Pause">⏸</button>
     <button class="icon-btn" id="ttsNext" aria-label="Next verse">⏭</button>
+    <button class="icon-btn" id="ttsVoice" aria-label="Choose voice">🗣️</button>
     <span class="tts-label" id="ttsLabel"></span>
     <button class="icon-btn" id="ttsStop" aria-label="Stop reading">✕</button>
   </div>
   <nav class="tabbar" id="tabbar">
-    <a href="#/" data-tab="home"><span class="ti">☀</span><span>Today</span></a>
-    <a href="#/read" data-tab="read"><span class="ti">📖</span><span>Bible</span></a>
-    <a href="#/stories" data-tab="stories"><span class="ti">🧭</span><span>Stories</span></a>
-    <a href="#/trivia" data-tab="trivia"><span class="ti">🏆</span><span>Trivia</span></a>
-    <a href="#/worship" data-tab="worship"><span class="ti">🎧</span><span>Worship</span></a>
-    <a href="#/me" data-tab="me"><span class="ti">✦</span><span>Me</span></a>
+    <a href="#/" data-tab="home"><span class="ti">☀️</span><span data-i18n="tab.today">Today</span></a>
+    <a href="#/read" data-tab="read"><span class="ti">📖</span><span data-i18n="tab.bible">Bible</span></a>
+    <a href="#/stories" data-tab="stories"><span class="ti">📚</span><span data-i18n="tab.stories">Stories</span></a>
+    <a href="#/explore" data-tab="explore"><span class="ti">🧭</span><span data-i18n="tab.explore">Explore</span></a>
+    <a href="#/trivia" data-tab="trivia"><span class="ti">🏆</span><span data-i18n="tab.trivia">Trivia</span></a>
+    <a href="#/worship" data-tab="worship"><span class="ti">🎧</span><span data-i18n="tab.worship">Worship</span></a>
   </nav>
 </div>
 <div id="sheetRoot"></div>

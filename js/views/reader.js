@@ -5,6 +5,8 @@ import * as tts from '../tts.js';
 import { pickTranslation } from './library.js';
 import { explore } from '../achievements.js';
 import { applySettings } from '../app.js';
+import { t } from '../i18n.js';
+import { spots, spotSheet } from '../spots.js';
 
 const COLORS = ['yellow', 'green', 'blue', 'pink', 'purple'];
 const COMPARE = ['BSB', 'KJV', 'NHEB', 'BBE', 'ASV', 'YLT', 'DRC', 'JPS', 'GNV'];
@@ -41,6 +43,7 @@ export async function render(ctx) {
     ${isX ? '' : `<button class="btn sm" id="trBtn" style="height:32px">${esc(bible.tr(trId).short)}</button>`}
     <button class="icon-btn" id="playBtn" aria-label="Listen">🔊</button>
     <button class="icon-btn" id="aaBtn" aria-label="Text settings">Aa</button>
+    <button class="icon-btn" id="spotBtn" aria-label="Reading spots">📍</button>
     <button class="icon-btn ${state.bookmarks[chKey] ? 'on' : ''}" id="bmBtn" aria-label="Bookmark">${state.bookmarks[chKey] ? '★' : '☆'}</button>`);
 
   const nums = verses.map((t, i) => t ? i + 1 : null).filter(Boolean);
@@ -55,13 +58,13 @@ export async function render(ctx) {
   const isRead = !!state.read[chKey];
 
   el.innerHTML = `
-    <article class="reader ${state.settings.layout === 'line' ? 'line-mode' : 'para-mode'}" ${rtl ? 'dir="rtl" lang="he"' : ''}>
+    <article translate="no" class="reader ${state.settings.layout === 'line' ? 'line-mode' : 'para-mode'}" ${rtl ? 'dir="rtl" lang="he"' : ''}>
       <div class="ch-sub">${esc(isX ? 'Lost Books' : bible.SECTIONS[bible.book(bookId).section])}</div>
       <h2 class="ch-title">${esc(name)}</h2>
       <span class="ch-num-big">${ch}</span>
       <div id="verses">${body || '<p class="muted center">This chapter is empty in this translation.</p>'}</div>
     </article>
-    <div class="mark-read center"><button class="btn ${isRead ? '' : 'primary'}" id="markRead">${isRead ? '✓ Chapter read' : 'Mark chapter as read'}</button></div>
+    <div class="mark-read center"><button class="btn ${isRead ? '' : 'primary'}" id="markRead">${isRead ? '✓ ' + t('isread') : t('markread')}</button></div>
     <div class="reader-nav">
       ${prev ? `<a class="btn" href="${url(prev)}">‹ ${isX ? 'Chapter ' + prev.ch : esc(bible.bookName(prev.book)) + ' ' + prev.ch}</a>` : '<span class="spacer"></span>'}
       ${next ? `<a class="btn" href="${url(next)}">${isX ? 'Chapter ' + next.ch : esc(bible.bookName(next.book)) + ' ' + next.ch} ›</a>` : '<span class="spacer"></span>'}
@@ -82,7 +85,7 @@ export async function render(ctx) {
     save();
     const b = el.querySelector('#markRead');
     b.className = 'btn ' + (on ? '' : 'primary');
-    b.textContent = on ? '✓ Chapter read' : 'Mark chapter as read';
+    b.textContent = on ? '✓ ' + t('isread') : t('markread');
   };
   el.querySelector('#markRead').onclick = () => { const on = !state.read[chKey]; markRead(on); if (on) toast('Nice! Chapter complete'); };
 
@@ -192,6 +195,22 @@ export async function render(ctx) {
   const trBtn = actions.querySelector('#trBtn');
   if (trBtn) trBtn.onclick = () => pickTranslation(id => { state.settings.tr = id; save(); location.hash = `#/read/${id}/${bookId}/${ch}`; }, { bookId, current: trId });
   actions.querySelector('#aaBtn').onclick = () => textSheet();
+  const here = () => isX ? { x: bookId, ch, v: curV } : { tr: trId, book: bookId, ch, v: curV };
+  const paintSpot = () => { const on = spots().some(p => (isX ? p.x === bookId : p.book === bookId) && p.ch === ch); actions.querySelector('#spotBtn').classList.toggle('on', on); };
+  actions.querySelector('#spotBtn').onclick = () => spotSheet(here(), paintSpot);
+  paintSpot();
+
+  // ---------- remember the exact verse you're on ----------
+  let curV = +query.v || nums[0] || 1, saveT = null;
+  const io = new IntersectionObserver(entries => {
+    const vis = vEls().filter(n => { const r = n.getBoundingClientRect(); return r.bottom > 90 && r.top < innerHeight * .45; });
+    if (!vis.length) return;
+    curV = +vis[0].dataset.v;
+    clearTimeout(saveT);
+    saveT = setTimeout(() => { if (state.last && state.last.ch === ch) { state.last.v = curV; save(); } }, 500);
+  }, { threshold: [0, 1] });
+  vEls().forEach(n => io.observe(n));
+  if (query.v && state.last) state.last.v = +query.v;
 
   function textSheet() {
     const s = state.settings;
@@ -200,7 +219,7 @@ export async function render(ctx) {
         <div><div class="row"><b>Text size</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
         <div><div class="row"><b>Line spacing</b><span class="spacer"></span><span id="ls">${s.leading}</span></div><input class="range" type="range" min="1.4" max="2.2" step="0.05" value="${s.leading}" id="lead"></div>
         <div><b>Layout</b><div class="chips" style="margin-top:6px"><button class="chip ${s.layout !== 'line' ? 'active' : ''}" data-l="para">Paragraph</button><button class="chip ${s.layout === 'line' ? 'active' : ''}" data-l="line">Verse by verse</button></div></div>
-        <div><b>Theme</b><div class="chips" style="margin-top:6px">${['dark', 'light', 'sepia', 'auto'].map(t => `<button class="chip ${s.theme === t ? 'active' : ''}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
+        <div><b>Theme</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(t => `<button class="chip ${s.theme === t ? 'active' : ''}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
         <label class="row"><b style="flex:1">Keep reading aloud into the next chapter</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
       </div>`);
     const q = x => sh.el.querySelector(x);
@@ -232,5 +251,5 @@ export async function render(ctx) {
   el.addEventListener('touchstart', ts, { passive: true });
   el.addEventListener('touchend', te, { passive: true });
 
-  return () => { el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); closeSheet(); if (!sessionStorage.getItem('lamp.autoplay')) tts.stop(true); };
+  return () => { io.disconnect(); el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); closeSheet(); if (!sessionStorage.getItem('lamp.autoplay')) tts.stop(true); };
 }

@@ -1,0 +1,90 @@
+{
+  "title": "The Book of Enoch",
+  "tagline": "The ancient book quoted in Jude, preserved by the Ethiopian church and found among the Dead Sea Scrolls.",
+  "facts": [
+    { "k": "Also called", "v": "1 Enoch, or Ethiopic Enoch" },
+    { "k": "Written", "v": "In stages, roughly 300 BC to the 1st century AD" },
+    { "k": "Original language", "v": "Aramaic (and maybe Hebrew); fully preserved only in Ge'ez (Ethiopic)" },
+    { "k": "Length", "v": "108 chapters in 5 \"books\"" },
+    { "k": "Canon", "v": "Scripture in the Ethiopian Orthodox Tewahedo Church; not in Jewish, Catholic, Protestant or most Orthodox Bibles" },
+    { "k": "Dead Sea Scrolls", "v": "Aramaic fragments of 4 of its 5 books were found at Qumran (not the Parables)" },
+    { "k": "Translation here", "v": "R. H. Charles (1917), public domain" }
+  ],
+  "who": "Enoch was the seventh generation from Adam (Jude 14), the father of Methuselah and great-grandfather of Noah. Genesis says only that he \"walked with God; and he was not, for God took him\" (Genesis 5:24). Hebrews 11:5 says he was taken \"so that he did not see death.\" That mystery made him a favorite figure in later Jewish writing: if Enoch went to heaven alive, what did he see?",
+  "why": "1 Enoch isn't in most Bibles, but it was well known in Jesus' day. Jude quotes it directly, and 1 & 2 Peter seem to echo it. Reading it helps you understand how people in New Testament times thought about angels, judgment, the Messiah and the flood. Most churches read it the way you'd read an important historical document, not as Scripture.",
+  "sections": [
+    { "title": "The Book of the Watchers", "chapters": "1–36", "from": 1, "to": 36, "icon": "👁️",
+      "about": "The most famous part. Angels called the Watchers come down to earth, take human wives, and father giants called the Nephilim. They teach humans forbidden secrets like weapon-making and sorcery, and violence fills the earth. God sends archangels to bind the fallen angels until judgment, and the flood cleanses the world. Then Enoch is taken on a guided tour of heaven, the ends of the earth, the place of the dead and the tree of life.",
+      "highlights": [
+        { "label": "The prophecy Jude quotes", "x": "1.9" },
+        { "label": "200 angels descend on Mount Hermon", "x": "6.6" },
+        { "label": "Azazel teaches weapons and ornaments", "x": "8.1" },
+        { "label": "The archangels cry out to God", "x": "9.1" },
+        { "label": "\"Bind Azazel hand and foot\"", "x": "10.4" },
+        { "label": "The seven archangels named", "x": "20.1" },
+        { "label": "The hollow places of the dead", "x": "22.2" }
+      ] },
+    { "title": "The Book of Parables (Similitudes)", "chapters": "37–71", "from": 37, "to": 70, "icon": "👑",
+      "about": "Three long visions about the coming judgment and a heavenly figure called \"the Son of Man,\" \"the Elect One\" and \"the Righteous One,\" who sits on a throne of glory and judges kings. Jesus' favorite title for Himself was \"the Son of Man\" (from Daniel 7:13), and these chapters show how that title was understood around His time. This is the one section not found among the Dead Sea Scrolls, so scholars debate its date.",
+      "highlights": [
+        { "label": "The first parable begins", "x": "38.1" },
+        { "label": "The Elect One", "x": "39.5" },
+        { "label": "The Head of Days and the Son of Man", "x": "45.1" },
+        { "label": "The Son of Man revealed", "x": "68.27" }
+      ] },
+    { "title": "The Astronomical Book", "chapters": "72–82", "from": 71, "to": 81, "icon": "🌙",
+      "about": "The angel Uriel shows Enoch how the sun, moon and stars move through \"gates\" in the sky. It teaches a 364-day solar calendar of exactly 52 weeks, so feasts always land on the same weekday. The community behind the Dead Sea Scrolls used this calendar instead of the temple's lunar one.",
+      "highlights": [
+        { "label": "The courses of the luminaries", "x": "71.1" },
+        { "label": "The 364-day year", "x": "74.2" },
+        { "label": "The heavenly tablets", "x": "80.1" }
+      ] },
+    { "title": "The Book of Dream Visions", "chapters": "83–90", "from": 82, "to": 89, "icon": "🐑",
+      "about": "Two dreams Enoch tells his son Methuselah. The first foresees the flood. The second, the \"Animal Apocalypse,\" retells all of Israel's history using animals: Adam is a white bull, Israel is sheep, the nations are wild beasts, and at the end a white bull appears and all the animals are transformed.",
+      "highlights": [
+        { "label": "Enoch shows Methuselah his visions", "x": "82.1" },
+        { "label": "History told with animals", "x": "84.8" },
+        { "label": "The shepherds and the sheep", "x": "89.1" }
+      ] },
+    { "title": "The Epistle of Enoch", "chapters": "91–108", "from": 90, "to": 108, "icon": "✉️",
+      "about": "Enoch's final words to his children: encouragement for the righteous and warnings (\"Woe to you...\") for the rich and oppressive. It includes the \"Apocalypse of Weeks,\" which divides world history into ten \"weeks.\" The book ends with the miraculous birth of Noah, whose face shone so brightly his father Lamech was frightened.",
+      "highlights": [
+        { "label": "\"The book written by Enoch\"", "x": "90.1" },
+        { "label": "The Apocalypse of Weeks", "x": "92.3" },
+        { "label": "The birth of Noah", "x": "106.1" }
+      ] }
+  ],
+  "angels": [
+    { "name": "Uriel", "role": "Over the world and Tartarus; Enoch's guide to the stars", "x": "20.2" },
+    { "name": "Raphael", "role": "Over the spirits of men; heals the earth and binds Azazel", "x": "20.3" },
+    { "name": "Raguel", "role": "Takes vengeance on the world of the luminaries", "x": "20.4" },
+    { "name": "Michael", "role": "Over the best part of mankind and over chaos; Israel's guardian", "x": "20.5" },
+    { "name": "Saraqael", "role": "Over the spirits who sin", "x": "20.6" },
+    { "name": "Gabriel", "role": "Over Paradise, the serpents and the Cherubim", "x": "20.7" },
+    { "name": "Remiel", "role": "Over those who rise", "x": "20.8" }
+  ],
+  "watchers": [
+    { "name": "Semjaza (Shemihazah)", "role": "Leader of the 200 Watchers who swore an oath on Mount Hermon" },
+    { "name": "Azazel", "role": "Taught weapon-making, metalwork and cosmetics; bound in the desert of Dudael" },
+    { "name": "Baraqiel", "role": "Taught astrology" },
+    { "name": "Kokabiel", "role": "Taught the signs of the stars (constellations)" },
+    { "name": "Armaros", "role": "Taught enchantments and how to undo spells" },
+    { "name": "Penemue", "role": "Taught writing with ink and paper (chapter 69)" }
+  ],
+  "bible": [
+    { "ref": "GEN.5.21-24", "note": "The only Old Testament account of Enoch: he walked with God and was taken." },
+    { "ref": "GEN.6.1-4", "note": "The \"sons of God\" and the Nephilim. 1 Enoch is an extended retelling of these four verses." },
+    { "ref": "JUD.1.14-15", "note": "Jude directly quotes 1 Enoch 1:9: \"Behold, the Lord comes with ten thousands of His holy ones.\"" },
+    { "ref": "JUD.1.6", "note": "Angels who left their proper home, kept in chains for judgment, closely matching 1 Enoch 10." },
+    { "ref": "2PE.2.4-5", "note": "Angels who sinned cast into Tartarus, mentioned right beside Noah and the flood." },
+    { "ref": "1PE.3.19-20", "note": "Christ proclaimed to \"spirits in prison\" who disobeyed in Noah's day. Many scholars see an Enoch background." },
+    { "ref": "HEB.11.5", "note": "Enoch was taken \"so that he did not see death,\" commended as one who pleased God." },
+    { "ref": "LUK.3.37", "note": "Enoch appears in Luke's genealogy of Jesus." },
+    { "ref": "DAN.7.13-14", "note": "\"One like a son of man\" coming with the clouds, the vision the Parables build on." }
+  ],
+  "also": [
+    { "id": "2-enoch", "name": "2 Enoch", "note": "Also called the Secrets of Enoch; a separate, later book about Enoch's journey through seven heavens." },
+    { "id": "book-of-jubilees", "name": "Jubilees", "note": "Another book from the Ethiopian canon. It retells Genesis, mentions Enoch, and shares Enoch's 364-day calendar." },
+    { "id": "book-of-jasher", "name": "Jasher", "note": "A medieval-era retelling of Genesis to Joshua (not the ancient book mentioned in Joshua 10:13). It also tells Enoch's story." }
+  ]
+}

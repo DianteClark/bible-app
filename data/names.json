@@ -1,0 +1,27 @@
+{
+  "intro": "In the Bible, a name tells you who someone is. God reveals Himself through many names, each showing a different side of His character.",
+  "names": [
+    { "name": "Elohim", "meaning": "God, the Mighty Creator", "about": "The very first name for God in the Bible. It's plural in form but used with singular verbs, a hint of God's majesty and fullness.", "ref": "GEN.1.1" },
+    { "name": "YHWH (Yahweh), \"the LORD\"", "meaning": "I AM, the ever-present one", "about": "God's personal covenant name, revealed to Moses at the burning bush. Most English Bibles print it as LORD in small capitals, appearing about 6,800 times.", "ref": "EXO.3.14-15" },
+    { "name": "Adonai", "meaning": "Lord, Master", "about": "A title of respect and authority. Jewish readers say \"Adonai\" aloud instead of pronouncing God's holy name YHWH.", "ref": "PSA.8.1" },
+    { "name": "El Shaddai", "meaning": "God Almighty", "about": "The name God used with Abraham, Isaac and Jacob. It points to His all-sufficient power to keep His promises.", "ref": "GEN.17.1" },
+    { "name": "El Elyon", "meaning": "God Most High", "about": "Melchizedek blessed Abraham by \"God Most High, Creator of heaven and earth.\" No one is above Him.", "ref": "GEN.14.19-20" },
+    { "name": "El Roi", "meaning": "The God who sees me", "about": "Named by Hagar, a runaway servant, when God found her alone in the desert.", "ref": "GEN.16.13" },
+    { "name": "El Olam", "meaning": "The Everlasting God", "about": "Abraham called on this name at Beersheba. God has no beginning and no end.", "ref": "GEN.21.33" },
+    { "name": "YHWH Yireh (Jehovah Jireh)", "meaning": "The LORD will provide", "about": "Abraham's name for the mountain where God provided a ram in place of Isaac.", "ref": "GEN.22.14" },
+    { "name": "YHWH Rapha", "meaning": "The LORD who heals", "about": "Revealed after God made the bitter waters of Marah sweet.", "ref": "EXO.15.26" },
+    { "name": "YHWH Nissi", "meaning": "The LORD is my banner", "about": "Moses built an altar with this name after victory over the Amalekites. God is the flag His people rally around.", "ref": "EXO.17.15" },
+    { "name": "YHWH Shalom", "meaning": "The LORD is peace", "about": "Gideon's altar, built after he was terrified to meet the angel of the LORD and God told him, \"Peace! Do not be afraid.\"", "ref": "JDG.6.24" },
+    { "name": "YHWH Sabaoth", "meaning": "The LORD of Hosts (armies)", "about": "The commander of heaven's armies. Hannah first prays to God by this name.", "ref": "1SA.1.11" },
+    { "name": "YHWH Ra'ah", "meaning": "The LORD is my shepherd", "about": "The opening of Psalm 23: God guides, feeds and protects His people like a shepherd.", "ref": "PSA.23.1" },
+    { "name": "YHWH Tsidkenu", "meaning": "The LORD our righteousness", "about": "Jeremiah's name for the coming righteous King from David's line.", "ref": "JER.23.6" },
+    { "name": "YHWH Shammah", "meaning": "The LORD is there", "about": "The final words of Ezekiel: the name of the restored city where God lives with His people.", "ref": "EZK.48.35" },
+    { "name": "Ancient of Days", "meaning": "The eternal Judge", "about": "Daniel's vision of God on a fiery throne, with hair white like wool.", "ref": "DAN.7.9" },
+    { "name": "Abba, Father", "meaning": "Father (close, family word)", "about": "Jesus prayed \"Abba\" in Gethsemane, and the Spirit lets believers call God \"Abba\" too.", "ref": "ROM.8.15" },
+    { "name": "Immanuel", "meaning": "God with us", "about": "The name Isaiah prophesied and Matthew applied to Jesus.", "ref": "MAT.1.23" },
+    { "name": "Jesus (Yeshua)", "meaning": "The LORD saves", "about": "The angel told Joseph to give Him this name \"because He will save His people from their sins.\"", "ref": "MAT.1.21" },
+    { "name": "Christ (Messiah)", "meaning": "The Anointed One", "about": "The promised King anointed by God. \"Christ\" is Greek; \"Messiah\" is Hebrew.", "ref": "JHN.1.41" },
+    { "name": "Alpha and Omega", "meaning": "The beginning and the end", "about": "The first and last letters of the Greek alphabet. God and Jesus both use this title in Revelation.", "ref": "REV.22.13" },
+    { "name": "Holy Spirit, the Helper", "meaning": "Advocate, Comforter", "about": "Jesus promised \"another Helper\" (Greek: Paraclete), one called alongside to help.", "ref": "JHN.14.26" }
+  ]
+}

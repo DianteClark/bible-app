@@ -6,6 +6,7 @@ import * as tts from './tts.js';
 import { evaluate, setContext } from './achievements.js';
 import { CONFIG } from './config.js';
 import * as music from './views/worship.js';
+import { applyStatic, pickLanguage } from './i18n.js';
 
 const routes = [
   [/^\/?$/, () => import('./views/home.js'), 'home'],
@@ -22,8 +23,13 @@ const routes = [
   [/^\/trivia\/play$/, () => import('./views/trivia.js'), 'trivia', 'play'],
   [/^\/worship$/, () => import('./views/worship.js'), 'worship'],
   [/^\/me$/, () => import('./views/me.js'), 'me'],
-  [/^\/me\/(highlights|notes|bookmarks|achievements|settings|sync)$/, () => import('./views/me.js'), 'me', 'sub'],
+  [/^\/me\/(highlights|notes|bookmarks|achievements|settings|sync|progress)$/, () => import('./views/me.js'), 'me', 'sub'],
   [/^\/daily$/, () => import('./views/home.js'), 'home', 'archive'],
+  [/^\/explore$/, () => import('./views/explore.js'), 'explore'],
+  [/^\/explore\/(\w+)$/, () => import('./views/explore.js'), 'explore'],
+  [/^\/kids$/, () => import('./views/kids.js'), 'explore'],
+  [/^\/kids\/(stories|questions|verses|quiz)$/, () => import('./views/kids.js'), 'explore'],
+  [/^\/kids\/(story)\/([\w-]+)$/, () => import('./views/kids.js'), 'explore'],
 ];
 
 let cleanup = null, navDepth = 0;
@@ -31,7 +37,7 @@ const view = $('#view');
 
 export function applySettings() {
   const s = state.settings;
-  const theme = s.theme === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : s.theme;
+  const theme = s.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'bright') : s.theme;
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.setProperty('--reader-size', s.font + 'px');
   document.documentElement.style.setProperty('--reader-leading', s.leading);
@@ -57,8 +63,9 @@ async function route() {
   if (!entry) { location.hash = '#/'; return; }
   const [, loader, tab, mode] = entry;
   $$('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
-  const isRoot = ['/', '/read', '/stories', '/trivia', '/worship', '/me'].includes(path);
+  const isRoot = ['/', '/read', '/stories', '/trivia', '/worship', '/me', '/explore'].includes(path);
   $('#backBtn').hidden = isRoot;
+  $('#meBtn').hidden = !isRoot || path === '/me';
   try { cleanup && cleanup(); } catch { }
   cleanup = null;
   setActions('');
@@ -79,7 +86,9 @@ async function boot() {
   music.wireMini();
   $('#backBtn').onclick = () => { if (navDepth > 0) history.back(); else location.hash = '#/'; };
   window.addEventListener('hashchange', () => { navDepth++; route(); });
+  applyStatic();
   await bible.init();
+  if (!state.settings.lang) await pickLanguage({ first: true });
   try {
     const [stories, trivia] = await Promise.all([fetch('data/stories.json').then(r => r.json()), fetch('data/trivia.json').then(r => r.json())]);
     setContext({ storyTotal: stories.stories.length, catTotal: trivia.categories.length });

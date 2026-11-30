@@ -10,8 +10,8 @@ const DEFAULT = () => ({
   name: '',
   created: Date.now(),
   settings: {
-    tr: 'BSB', theme: 'dark', font: 19, leading: 1.75, layout: 'para',
-    rate: 1, voice: '', canon: 'protestant', autoNext: true, sounds: true,
+    tr: 'BSB', theme: 'bright', font: 19, leading: 1.75, layout: 'para',
+    rate: 1, pitch: 1, preset: 'natural', voices: {}, voice: '', canon: 'protestant', autoNext: true, sounds: true, lang: '', themeV: 2,
   },
   highlights: {},   // key "TR?:BOOK.C.V" -> { c: color, t }
   notes: {},        // same key -> { text, t }
@@ -43,6 +43,8 @@ function merge(base, over) {
 }
 
 export const state = load();
+// v2: the app went bright by default
+if ((state.settings.themeV || 1) < 2) { state.settings.theme = 'bright'; state.settings.themeV = 2; }
 let saveTimer = null;
 export function save() {
   clearTimeout(saveTimer);

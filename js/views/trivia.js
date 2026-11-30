@@ -1,3 +1,4 @@
+import { t as tx } from '../i18n.js';
 import { esc, getJSON, shuffle, seeded, todayKey, confetti, toast } from '../ui.js';
 import { state, save, level, markActive } from '../store.js';
 import * as bible from '../bible.js';
@@ -11,7 +12,7 @@ export async function render(ctx) {
   const data = await getJSON('data/trivia.json');
   if (ctx.mode === 'play') return play(ctx, data);
   const { el, setTitle } = ctx;
-  setTitle('Trivia');
+  setTitle(tx('tab.trivia'));
   const lv = level(), t = state.trivia;
   const dailyScore = t.daily[todayKey()];
   const acc = t.answered ? Math.round(t.correct / t.answered * 100) : 0;

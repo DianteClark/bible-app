@@ -1,3 +1,4 @@
+import { t as tx } from '../i18n.js';
 import { esc, verseHtml } from '../ui.js';
 import { state } from '../store.js';
 import * as bible from '../bible.js';
@@ -8,7 +9,7 @@ let token = 0;
 
 export async function render(ctx) {
   const { el, setTitle, query } = ctx;
-  setTitle('Search');
+  setTitle(tx('search'));
   const trId = state.settings.tr;
   const scope = query.s || 'all';
   el.innerHTML = `

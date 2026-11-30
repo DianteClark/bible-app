@@ -1,3 +1,4 @@
+import { t, translateButton } from '../i18n.js';
 import { esc, verseHtml, getJSON, toast, confetti } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
@@ -8,7 +9,7 @@ export async function render(ctx) {
   const data = await getJSON('data/stories.json');
   if (ctx.mode === 'story') return story(ctx, data);
   const { el, setTitle } = ctx;
-  setTitle('Story Mode');
+  setTitle(t('storymode'));
   const done = data.stories.filter(s => state.stories[s.id]).length;
   el.innerHTML = `
     <div class="card">
@@ -47,8 +48,10 @@ async function story(ctx, data) {
       <div class="muted">${esc(s.subtitle)}</div>
       <div class="timeline-bar">${data.stories.map((x, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>
     </div>
-    <div class="story-body">
-      ${s.scenes.map(sc => `<div class="story-scene"><h3>${esc(sc.title)}</h3>${sc.text.split('\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`).join('')}
+    <div class="story-body" id="sbody">
+      <div class="row" style="justify-content:flex-end" id="stx"></div>
+      ${s.scenes.map(sc => `<div class="story-scene"><h3 data-tx lang="en">${esc(sc.title)}</h3>${sc.text.split('\n').map(p => `<p data-tx lang="en">${esc(p)}</p>`).join('')}</div>`).join('')}
+      <p data-tx lang="en" id="takeTx" hidden>${esc(s.takeaway)}</p>
     </div>
     ${kv ? `<div class="section keyverse"><div class="eyebrow">Key verse</div><div class="kv-text">“${verseHtml(kv.verses.map(v => v.text).join(' '))}”</div><a class="kbd-ref" href="${bible.readerUrl(s.keyverse, kv.tr)}">${esc(bible.refLabel(s.keyverse))} ›</a></div>` : ''}
     <div class="section card parchment"><div class="eyebrow">Why it matters</div><p style="margin:8px 0 0;line-height:1.6">${esc(s.takeaway)}</p></div>
@@ -60,6 +63,7 @@ async function story(ctx, data) {
       ${next ? `<a class="btn" href="#/story/${next.id}">${esc(next.title)} ›</a>` : '<span class="spacer"></span>'}
     </div>`;
 
+  el.querySelector('#stx').innerHTML = translateButton(el.querySelector('#sbody'));
   // Quick check quiz to "collect" the story
   const qbox = el.querySelector('#quiz');
   let qi = 0, right = 0;
@@ -91,7 +95,7 @@ async function story(ctx, data) {
   act.querySelector('#listen').onclick = () => {
     if (tts.isPlaying()) return tts.stop();
     const items = [{ id: 't', text: s.title + '. ' + s.subtitle + '.' }];
-    s.scenes.forEach((sc, k) => { items.push({ id: 'h' + k, text: sc.title + '.' }); sc.text.split('\n').forEach((p, m) => items.push({ id: `p${k}.${m}`, text: p })); });
+    el.querySelectorAll('#sbody [data-tx]:not([hidden])').forEach((n, k) => items.push({ id: 'p' + k, text: n.textContent, lang: n.getAttribute('lang') }));
     if (kv) items.push({ id: 'kv', text: 'Key verse. ' + kv.verses.map(v => v.text).join(' ') + ' ' + bible.refLabel(s.keyverse) });
     items.push({ id: 'w', text: 'Why it matters. ' + s.takeaway });
     tts.play(items, { lang: 'en', label: s.title });

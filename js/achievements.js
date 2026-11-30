@@ -63,6 +63,13 @@ export const ACHIEVEMENTS = [
   { id: 'listen10', icon: '🎧', name: 'Hearing the Word', desc: 'Listen to 10 minutes of read-aloud', cat: 'Explorer', test: () => (state.listenSecs || 0) >= 600 },
   { id: 'listen60', icon: '📻', name: 'Faith Comes by Hearing', desc: 'Listen to 60 minutes (Romans 10:17)', cat: 'Explorer', test: () => (state.listenSecs || 0) >= 3600 },
   { id: 'music', icon: '🎶', name: 'Make a Joyful Noise', desc: 'Save a song or playlist to Worship', cat: 'Explorer', test: () => state.music.saved.length >= 1 },
+  { id: 'explore3', icon: '🧭', name: 'Explorer', desc: 'Open 3 Explore sections', cat: 'Explorer', test: () => Object.keys(explore().sections || {}).length >= 3 },
+  { id: 'exploreAll', icon: '🗺️', name: 'Cartographer', desc: 'Open all 7 Explore sections', cat: 'Explorer', test: () => Object.keys(explore().sections || {}).length >= 7 },
+  { id: 'favStation', icon: '📻', name: 'Tuned In', desc: 'Favorite a radio station', cat: 'Explorer', test: () => Object.keys(state.music.favStations || {}).length >= 1 },
+  { id: 'kids10', icon: '🧸', name: 'Star Collector', desc: 'Earn 10 stars in Kids Zone', cat: 'Kids', test: () => (state.kids?.stars || 0) >= 10 },
+  { id: 'kids50', icon: '🌠', name: 'Superstar', desc: 'Earn 50 stars in Kids Zone', cat: 'Kids', test: () => (state.kids?.stars || 0) >= 50 },
+  { id: 'kidsVerse5', icon: '💡', name: 'Hidden in My Heart', desc: 'Learn 5 memory verses', cat: 'Kids', test: () => Object.keys(state.kids?.verses || {}).length >= 5 },
+  { id: 'kidsStories', icon: '📚', name: 'Bookworm', desc: 'Read 10 Kids Zone stories', cat: 'Kids', test: () => Object.keys(state.kids?.stories || {}).length >= 10 },
   { id: 'synced', icon: '🔄', name: 'Everywhere I Go', desc: 'Move your progress to another device', cat: 'Explorer', test: () => explore().synced > 0 },
 ];
 

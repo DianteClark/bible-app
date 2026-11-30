@@ -101,6 +101,18 @@ TRANSLATIONS = [
  ('CUV','ChiUn','和合本 (繁體)','CUV','zh','中文','world',False,'Chinese Union Version.'),
  ('VIET','Viet','Kinh Thánh 1934','VI1934','vi','Tiếng Việt','world',False,'Vietnamese Bible.'),
  ('TAG','TagAngBiblia','Ang Biblia (1905)','ABTAG','tl','Tagalog','world',False,'Tagalog Bible.'),
+ ('KRV','KorRV','개역성경 (Korean Revised)','KRV','ko','한국어','world',False,'Korean Bible.'),
+ ('JKG','JapKougo','口語訳聖書 (1955)','口語訳','ja','日本語','world',False,'Japanese Colloquial Bible.'),
+ ('PLG','PolGdanska','Biblia Gdańska (1881)','BG','pl','Polski','world',False,'Polish Bible.'),
+ ('UKR','UkrOgienko','Біблія (переклад Огієнка)','UKR','uk','Українська','world',False,'Ukrainian Bible.'),
+ ('BKR','CzeBKR','Bible kralická','BKR','cs','Čeština','world',False,'Czech Bible.'),
+ ('FPR','FinPR','Pyhä Raamattu (1938)','PR38','fi','Suomi','world',False,'Finnish Bible.'),
+ ('DAN','DaOT1871NT1907','Bibelen (1871/1907)','DA','da','Dansk','world',False,'Danish Bible.'),
+ ('NOR','Norsk','Bibelen (1930)','NO30','no','Norsk','world',False,'Norwegian Bible.'),
+ ('GRV','GreVamvas','Αγία Γραφή (Βάμβας)','Vamvas','el','Ελληνικά','world',False,'Modern Greek Bible.'),
+ ('HEM','HebModern','תנ״ך וברית חדשה','HEB','he','עברית','world',True,'Modern Hebrew Bible.'),
+ ('SRK','SrKDEkavski','Библија (Даничић-Караџић)','SRKD','sr','Српски','world',False,'Serbian Bible.'),
+ ('EPO','Esperanto','La Sankta Biblio (Londona)','LB','eo','Esperanto','world',False,'Esperanto Bible.'),
 ]
 
 def clean(text, tid):
