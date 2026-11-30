@@ -3,7 +3,7 @@ import { state, save, streak, level, vkey } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import { CONFIG } from '../config.js';
-import { t, translateButton, lang as uiLang } from '../i18n.js';
+import { t, translateButton, lang as uiLang, content } from '../i18n.js';
 import { spotsStrip } from '../spots.js';
 
 function greeting() {
@@ -14,7 +14,7 @@ function greeting() {
 
 export async function render(ctx) {
   const { el, setTitle, mode, query } = ctx;
-  const daily = await getJSON('data/daily.json');
+  const daily = await content('daily');
   const list = daily.verses;
   if (mode === 'archive') return archive(ctx, list);
 
@@ -32,19 +32,19 @@ export async function render(ctx) {
   const hk = vkey(r.book, r.ch, r.v1);
   const saved = !!state.highlights[hk];
 
-  const stories = await getJSON('data/stories.json').catch(() => ({ stories: [] }));
+  const stories = await content('stories').catch(() => ({ stories: [] }));
   const nextStory = stories.stories.find(s => !state.stories[s.id]) || stories.stories[0];
   const lv = level();
   const last = state.last;
   const dateStr = date.toLocaleDateString(uiLang(), { weekday: 'long', month: 'long', day: 'numeric' });
   const dailyDone = state.trivia.daily[todayKey()];
-  const conns = await getJSON('data/connections.json').catch(() => null);
+  const conns = await content('connections').catch(() => null);
   const conn = conns ? conns.items[(dayOfYear() + 3) % conns.items.length] : null;
 
   el.innerHTML = `
     <div class="greet">
       <div class="eyebrow">${esc(dateStr)}</div>
-      <h2>${offset ? 'From the archive' : greeting()}</h2>
+      <h2>${offset ? t('h.fromarchive', 'From the archive') : greeting()}</h2>
     </div>
 
     <section class="verse-hero">
@@ -79,23 +79,23 @@ export async function render(ctx) {
       <a class="stat" href="#/trivia"><b>${lv.level}</b><span>${esc(lv.title)}</span></a>
     </div>
 
-    ${state.spots?.length ? `<div class="section"><div class="section-head"><h2>📍 Your reading spots</h2></div>${spotsStrip()}</div>` : ''}
+    ${state.spots?.length ? `<div class="section"><div class="section-head"><h2>📍 ${t('h.spots', 'Your reading spots')}</h2></div>${spotsStrip()}</div>` : ''}
     <div class="section grid-2">
       ${last ? `<a class="tile" href="${last.x ? `#/x/${last.x}/${last.ch}${last.v ? '?v=' + last.v : ''}` : `#/read/${last.tr}/${last.book}/${last.ch}${last.v ? '?v=' + last.v : ''}`}">
         <div class="t-emoji">📖</div><div class="t-title">${t('continue')}</div>
         <div class="t-sub">${esc(last.x ? (bible.extra(last.x)?.name || '') : bible.bookName(last.book))} ${last.ch}${last.v ? ':' + last.v : ''}</div></a>`
-      : `<a class="tile" href="#/read/${state.settings.tr}/JHN/1"><div class="t-emoji">📖</div><div class="t-title">${t('start')}</div><div class="t-sub">Try the Gospel of John</div></a>`}
+      : `<a class="tile" href="#/read/${state.settings.tr}/JHN/1"><div class="t-emoji">📖</div><div class="t-title">${t('start')}</div><div class="t-sub">${t('h.tryjohn', 'Try the Gospel of John')}</div></a>`}
       ${nextStory ? `<a class="tile tile-scene" href="#/story/${nextStory.id}" style="background-image:linear-gradient(180deg,rgba(10,12,20,.15),rgba(10,12,20,.75)),url('assets/scenes/${nextStory.id}-t.webp')"><div class="t-emoji">${nextStory.art}</div><div class="t-title">${t('storymode')}</div><div class="t-sub">${esc(nextStory.title)}</div></a>` : ''}
-      <a class="tile" href="#/trivia/play?mode=daily"><div class="t-emoji">${dailyDone != null ? '✅' : '🎯'}</div><div class="t-title">${t('daily')}</div><div class="t-sub">${dailyDone != null ? `Done · ${dailyDone}/5` : '5 questions · 2× XP'}</div></a>
-      <a class="tile" href="#/worship"><div class="t-emoji">🎧</div><div class="t-title">Worship</div><div class="t-sub">Radio & music</div></a>
+      <a class="tile" href="#/trivia/play?mode=daily"><div class="t-emoji">${dailyDone != null ? '✅' : '🎯'}</div><div class="t-title">${t('daily')}</div><div class="t-sub">${dailyDone != null ? `✓ ${dailyDone}/5` : t('h.dailysub', '5 questions · 2× XP')}</div></a>
+      <a class="tile" href="#/worship"><div class="t-emoji">🎧</div><div class="t-title">${t('tab.worship')}</div><div class="t-sub">${t('h.radiomusic', 'Radio & music')}</div></a>
     </div>
-    <a class="kids-banner pop section" href="#/kids"><span class="kb-emoji">🧸</span><span><b>${t('kids')}</b><br><span class="small">Stories, quizzes & memory verses for little ones</span></span><span class="chev">›</span></a>
+    <a class="kids-banner pop section" href="#/kids"><span class="kb-emoji">🧸</span><span><b>${t('kids')}</b><br><span class="small">${t('h.kidssub', 'Stories, quizzes & memory verses for little ones')}</span></span><span class="chev">›</span></a>
     ${conn ? `<a class="section card conn-today pop" href="#/explore/connections">
       <div class="eyebrow">🧵 ${t('conn')}</div>
       <div class="conn-refs" style="margin-top:6px"><span class="conn-ot">${esc(bible.refLabel(conn.ot))}</span><span class="conn-arrow">→</span><span class="conn-nt">${esc(bible.refLabel(conn.nt))}</span></div>
       <div class="conn-title">${esc(conn.title)}</div><p class="small muted" style="margin:4px 0 0">${esc(conn.summary)}</p></a>` : ''}
     <div class="section explore-strip">
-      ${[['timeline', '🕰️', 'Timeline'], ['calendar', '🌙', 'Feasts'], ['enoch', '📕', 'Enoch'], ['names', '✨', 'Names of God'], ['people', '👥', "Who's Who"], ['jesus', '✝️', 'Parables']].map(([id, ic, t]) => `<a class="strip-item" href="#/explore/${id}"><span>${ic}</span>${t}</a>`).join('')}
+      ${[['timeline', '🕰️', t('x.timeline', 'Timeline')], ['calendar', '🌙', t('x.feasts', 'Feasts')], ['enoch', '📕', 'Enoch'], ['names', '✨', t('x.names', 'Names of God')], ['people', '👥', t('x.people', "Who's Who")], ['jesus', '✝️', t('x.parables', 'Parables')]].map(([id, ic, lbl]) => `<a class="strip-item" href="#/explore/${id}"><span>${ic}</span>${lbl}</a>`).join('')}
     </div>
   `;
 
@@ -114,13 +114,13 @@ export async function render(ctx) {
     save();
     const on = !!state.highlights[hk];
     e.target.textContent = on ? '★ ' + t('saved') : '☆ ' + t('save');
-    toast(on ? 'Highlighted in your Bible' : 'Removed highlight');
+    toast(on ? t('h.highlighted', 'Highlighted in your Bible') : t('h.unhighlighted', 'Removed highlight'));
   };
   el.querySelector('#share').onclick = () => share({ title: label, text: `“${plain(text)}” — ${label}\n\n${item.meaning}`, url: location.origin + location.pathname });
 }
 
 async function archive({ el, setTitle }, list) {
-  setTitle('Daily archive');
+  setTitle(t('archive'));
   const rows = [];
   for (let d = 0; d < 60; d++) {
     const date = new Date(); date.setDate(date.getDate() - d);

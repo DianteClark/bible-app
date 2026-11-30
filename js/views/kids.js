@@ -4,13 +4,13 @@ import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import * as sfx from '../sfx.js';
-import { translateButton } from '../i18n.js';
+import { translateButton, content, t } from '../i18n.js';
 
 const kidsState = () => (state.kids ||= { stories: {}, verses: {}, stars: 0 });
 
 export async function render(ctx) {
   document.body.classList.add('kids-mode');
-  const [kids, stories] = await Promise.all([getJSON('data/kids.json'), getJSON('data/stories.json')]);
+  const [kids, stories] = await Promise.all([content('kids'), content('stories')]);
   const sub = ctx.params[0];
   markActive();
   const cleanup = () => { document.body.classList.remove('kids-mode'); tts.stop(true); };
@@ -24,25 +24,25 @@ export async function render(ctx) {
 }
 
 function hub({ el, setTitle }, kids, stories) {
-  setTitle('Kids Zone');
+  setTitle(t('kids'));
   const k = kidsState();
   el.innerHTML = `
     <div class="kids-hero pop">
-      <div class="kh-stars">⭐ ${k.stars} stars</div>
-      <h2>Hi friend! 👋</h2>
-      <p>What do you want to do today?</p>
+      <div class="kh-stars">⭐ ${k.stars}</div>
+      <h2>${t('k.hi', 'Hi friend!')} 👋</h2>
+      <p>${t('k.what', 'What do you want to do today?')}</p>
     </div>
     <div class="kids-grid">
-      <a class="kid-tile pop" style="--c:#ff922b" href="#/kids/stories"><span>📚</span><b>Story Time</b><small>${Object.keys(k.stories).length}/${stories.stories.length} read</small></a>
-      <a class="kid-tile pop" style="--c:#4dabf7;animation-delay:60ms" href="#/kids/quiz"><span>🎯</span><b>Quiz Game</b><small>Win stars!</small></a>
-      <a class="kid-tile pop" style="--c:#51cf66;animation-delay:120ms" href="#/kids/verses"><span>💡</span><b>Memory Verses</b><small>${Object.keys(k.verses).length}/${kids.verses.length} learned</small></a>
-      <a class="kid-tile pop" style="--c:#cc5de8;animation-delay:180ms" href="#/kids/questions"><span>❓</span><b>Big Questions</b><small>Who made God?</small></a>
+      <a class="kid-tile pop" style="--c:#ff922b" href="#/kids/stories"><span>📚</span><b>${t('k.stories', 'Story Time')}</b><small>${Object.keys(k.stories).length}/${stories.stories.length}</small></a>
+      <a class="kid-tile pop" style="--c:#4dabf7;animation-delay:60ms" href="#/kids/quiz"><span>🎯</span><b>${t('k.quiz', 'Quiz Game')}</b><small>${t('k.win', 'Win stars!')}</small></a>
+      <a class="kid-tile pop" style="--c:#51cf66;animation-delay:120ms" href="#/kids/verses"><span>💡</span><b>${t('k.verses', 'Memory Verses')}</b><small>${Object.keys(k.verses).length}/${kids.verses.length}</small></a>
+      <a class="kid-tile pop" style="--c:#cc5de8;animation-delay:180ms" href="#/kids/questions"><span>❓</span><b>${t('k.questions', 'Big Questions')}</b><small>❓</small></a>
     </div>
-    <p class="center small muted" style="margin-top:20px">Grown-ups: everything in Kids Zone can be read aloud. Tap 🔊 on any page.</p>`;
+    <p class="center small muted" style="margin-top:20px">${t('k.grownups', 'Grown-ups: everything in Kids Zone can be read aloud. Tap 🔊 on any page.')}</p>`;
 }
 
 function storyList({ el, setTitle }, kids, stories) {
-  setTitle('Story Time');
+  setTitle(t('k.stories', 'Story Time'));
   const k = kidsState();
   el.innerHTML = `<div class="kid-story-grid">${stories.stories.map((s, i) => `
     <a class="kid-story pop ${k.stories[s.id] ? 'done' : ''}" href="#/kids/story/${s.id}" style="animation-delay:${Math.min(i, 10) * 30}ms">
@@ -62,10 +62,10 @@ async function story({ el, setTitle, setActions, params }, kids, stories) {
     <h2 class="kid-title">${esc(s.title)}</h2>
     <div id="kbody"><div class="row" style="justify-content:flex-end" id="ktx"></div>
     <div class="kid-text">${kid.text.map((t, j) => `<p data-p="${j}" data-tx lang="en">${esc(t)}</p>`).join('')}</div>
-    <div class="kid-big pop">💛 <b>Big idea:</b> <span data-tx lang="en">${esc(kid.big)}</span></div>
-    <div class="kid-ask">🗣️ <b>Talk about it:</b> <span data-tx lang="en">${esc(kid.ask)}</span></div></div>
-    <div class="center" style="margin-top:20px"><button class="btn primary big-btn" id="done">⭐ I read it!</button></div>
-    <div class="reader-nav">${next ? `<a class="btn" href="#/kids/story/${next.id}">Next: ${esc(next.title)} ›</a>` : '<a class="btn" href="#/kids">Back to Kids Zone</a>'}</div>`;
+    <div class="kid-big pop">💛 <b>${t('k.bigidea', 'Big idea')}:</b> <span data-tx lang="en">${esc(kid.big)}</span></div>
+    <div class="kid-ask">🗣️ <b>${t('k.talk', 'Talk about it')}:</b> <span data-tx lang="en">${esc(kid.ask)}</span></div></div>
+    <div class="center" style="margin-top:20px"><button class="btn primary big-btn" id="done">⭐ ${t('k.iread', 'I read it!')}</button></div>
+    <div class="reader-nav">${next ? `<a class="btn" href="#/kids/story/${next.id}">${t('next')}: ${esc(next.title)} ›</a>` : `<a class="btn" href="#/kids">${t('kids')}</a>`}</div>`;
   el.querySelector('#ktx').innerHTML = translateButton(el.querySelector('#kbody'));
   act.querySelector('#read').onclick = () => {
     if (tts.isPlaying()) return tts.stop();
@@ -79,40 +79,40 @@ async function story({ el, setTitle, setActions, params }, kids, stories) {
   };
   el.querySelector('#done').onclick = () => {
     const k = kidsState();
-    if (!k.stories[id]) { k.stories[id] = Date.now(); k.stars += 3; save(); confetti(90); sfx.play('complete'); toast('+3 stars! ⭐⭐⭐', 'award'); }
-    else toast('You already read this one! ⭐');
+    if (!k.stories[id]) { k.stories[id] = Date.now(); k.stars += 3; save(); confetti(90); sfx.play('complete'); toast('+3 ⭐⭐⭐', 'award'); }
+    else toast('⭐ ✓');
   };
 }
 
 function questions({ el, setTitle }, kids) {
-  setTitle('Big Questions');
+  setTitle(t('k.questions', 'Big Questions'));
   el.innerHTML = `<div class="stack">${kids.questions.map((q, i) => `
     <details class="kid-q pop" style="animation-delay:${i * 30}ms"><summary>❓ ${esc(q.q)}</summary><p>${esc(q.a)}</p>
-      <div class="row"><a class="chip" href="${bible.readerUrl(q.ref)}">📖 ${esc(bible.refLabel(q.ref))}</a><button class="chip" data-say="${i}">🔊 Read it</button></div></details>`).join('')}</div>`;
+      <div class="row"><a class="chip" href="${bible.readerUrl(q.ref)}">📖 ${esc(bible.refLabel(q.ref))}</a><button class="chip" data-say="${i}">🔊 ${t('listen')}</button></div></details>`).join('')}</div>`;
   el.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const q = kids.questions[+b.dataset.say]; tts.play([{ id: 1, text: q.q }, { id: 2, text: q.a }], { lang: 'en', label: 'Big Questions', kid: true }); });
 }
 
 async function verses({ el, setTitle }, kids) {
-  setTitle('Memory Verses');
+  setTitle(t('k.verses', 'Memory Verses'));
   const k = kidsState();
   const texts = await Promise.all(kids.verses.map(v => bible.passage(v.ref, 'BBE').catch(() => bible.passage(v.ref))));
-  el.innerHTML = `<p class="muted center">Tap a card to flip it. Say the verse out loud 3 times, then tap “I know it!”</p>
+  el.innerHTML = `<p class="muted center">${t('k.flipinfo', 'Tap a card to flip it. Say the verse out loud 3 times, then tap “I know it!”')}</p>
     <div class="verse-cards">${kids.verses.map((v, i) => `
       <div class="flip pop ${k.verses[v.ref] ? 'learned' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 40}ms">
-        <div class="flip-inner"><div class="flip-front"><div class="fc-ref">${esc(bible.refLabel(v.ref))}</div><div class="fc-simple">${esc(v.simple)}</div><div class="small">tap to flip</div></div>
+        <div class="flip-inner"><div class="flip-front"><div class="fc-ref">${esc(bible.refLabel(v.ref))}</div><div class="fc-simple">${esc(v.simple)}</div><div class="small">${t('k.tapflip', 'tap to flip')}</div></div>
         <div class="flip-back"><div class="fc-verse">“${verseHtml(texts[i].verses.map(x => x.text).join(' '))}”</div>
-          <div class="row" style="justify-content:center;margin-top:10px"><button class="chip" data-say="${i}">🔊</button><button class="chip ${k.verses[v.ref] ? 'active' : ''}" data-know="${i}">${k.verses[v.ref] ? '⭐ Learned' : 'I know it!'}</button></div></div></div>
+          <div class="row" style="justify-content:center;margin-top:10px"><button class="chip" data-say="${i}">🔊</button><button class="chip ${k.verses[v.ref] ? 'active' : ''}" data-know="${i}">${k.verses[v.ref] ? '⭐ ' + t('k.learned', 'Learned') : t('k.know', 'I know it!')}</button></div></div></div>
       </div>`).join('')}</div>`;
   el.querySelectorAll('.flip').forEach(f => f.onclick = e => { if (e.target.closest('button')) return; f.classList.toggle('flipped'); sfx.play('tap'); });
   el.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const i = +b.dataset.say; tts.play([{ id: 1, text: bible.refLabel(kids.verses[i].ref) + '. ' + texts[i].verses.map(x => x.text).join(' ') }], { lang: 'en', label: 'Memory verse', kid: true }); });
   el.querySelectorAll('[data-know]').forEach(b => b.onclick = () => {
     const v = kids.verses[+b.dataset.know];
-    if (!k.verses[v.ref]) { k.verses[v.ref] = Date.now(); k.stars += 2; save(); confetti(60); sfx.play('achievement'); toast('+2 stars! You learned a verse!', 'award'); b.textContent = '⭐ Learned'; b.classList.add('active'); b.closest('.flip').classList.add('learned'); }
+    if (!k.verses[v.ref]) { k.verses[v.ref] = Date.now(); k.stars += 2; save(); confetti(60); sfx.play('achievement'); toast('+2 ⭐', 'award'); b.textContent = '⭐ ' + t('k.learned', 'Learned'); b.classList.add('active'); b.closest('.flip').classList.add('learned'); }
   });
 }
 
 function quiz({ el, setTitle }, stories) {
-  setTitle('Quiz Game');
+  setTitle(t('k.quiz', 'Quiz Game'));
   const pool = shuffle(stories.stories.flatMap(s => s.quiz.map(q => ({ ...q, story: s }))) ).slice(0, 6);
   let i = 0, right = 0;
   const show = () => {
@@ -121,9 +121,9 @@ function quiz({ el, setTitle }, stories) {
       const k = kidsState(); k.stars += stars; save();
       if (right >= 4) confetti(120);
       sfx.play(right >= 4 ? 'achievement' : 'complete');
-      el.innerHTML = `<div class="result-hero"><div class="rh-medal">${'⭐'.repeat(Math.max(1, Math.min(3, Math.ceil(right / 2))))}</div><div class="banner-title">${right >= 5 ? 'Amazing!' : right >= 3 ? 'Great job!' : 'Good try!'}</div>
-        <p class="kid-text">You got ${right} out of ${pool.length} right!<br>+${stars} stars</p></div>
-        <div class="grid-2"><a class="btn primary big-btn" href="#/kids/quiz?r=${Date.now()}">Play again</a><a class="btn big-btn" href="#/kids">Kids Zone</a></div>`;
+      el.innerHTML = `<div class="result-hero"><div class="rh-medal">${'⭐'.repeat(Math.max(1, Math.min(3, Math.ceil(right / 2))))}</div><div class="banner-title">${right >= 5 ? t('k.amazing', 'Amazing!') : right >= 3 ? t('tv.great', 'Great job!') : t('k.goodtry', 'Good try!')}</div>
+        <p class="kid-text">${right} / ${pool.length} ✓<br>+${stars} ⭐</p></div>
+        <div class="grid-2"><a class="btn primary big-btn" href="#/kids/quiz?r=${Date.now()}">${t('tv.again', 'Play again')}</a><a class="btn big-btn" href="#/kids">${t('kids')}</a></div>`;
       return;
     }
     const q = pool[i];

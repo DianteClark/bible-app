@@ -87,8 +87,8 @@ async function boot() {
   $('#backBtn').onclick = () => { if (navDepth > 0) history.back(); else location.hash = '#/'; };
   window.addEventListener('hashchange', () => { navDepth++; route(); });
   applyStatic();
-  await bible.init();
   if (!state.settings.lang) await pickLanguage({ first: true });
+  await bible.init();
   try {
     const [stories, trivia] = await Promise.all([fetch('data/stories.json').then(r => r.json()), fetch('data/trivia.json').then(r => r.json())]);
     setContext({ storyTotal: stories.stories.length, catTotal: trivia.categories.length });

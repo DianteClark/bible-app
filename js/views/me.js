@@ -4,9 +4,9 @@ import { state, save, streak, bestStreak, level, mergeState, replaceState } from
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import * as sync from '../sync.js';
-import { ACHIEVEMENTS, unlockedCount, explore, evaluate } from '../achievements.js';
+import { ACHIEVEMENTS, unlockedCount, explore, evaluate, achName, achDesc } from '../achievements.js';
 import { applySettings } from '../app.js';
-import { pickLanguage, langInfo, lang as uiLang, canTranslate } from '../i18n.js';
+import { pickLanguage, langInfo, lang as uiLang, canTranslate, hasPack } from '../i18n.js';
 import { spots, spotUrl, spotRef } from '../spots.js';
 
 export async function render(ctx) {
@@ -19,27 +19,27 @@ export async function render(ctx) {
     <div class="card profile-head">
       <div class="avatar">🕯️</div>
       <div style="flex:1;min-width:0">
-        <div class="h" style="font-family:var(--font-display);font-size:22px;font-weight:700">${esc(state.name || 'Friend')}</div>
-        <div class="small muted">Level ${lv.level} ${esc(lv.title)} · ${state.trivia.xp} XP</div>
+        <div class="h" style="font-family:var(--font-display);font-size:22px;font-weight:700">${esc(state.name || tx('m.friend', 'Friend'))}</div>
+        <div class="small muted">${tx('tv.level', 'Level')} ${lv.level} ${esc(tx('lvl.' + lv.title, lv.title))} · ${state.trivia.xp} XP</div>
       </div>
-      <button class="btn sm" id="editName">Edit</button>
+      <button class="btn sm" id="editName">✎</button>
     </div>
     <div class="section stat-row">
-      <div class="stat fire"><b>${streak()}🔥</b><span>streak (best ${bestStreak()})</span></div>
-      <div class="stat"><b>${Object.keys(state.read).length}</b><span>chapters</span></div>
-      <div class="stat"><b>${unlockedCount()}/${ACHIEVEMENTS.length}</b><span>achievements</span></div>
+      <div class="stat fire"><b>${streak()}🔥</b><span>${tx('streak')} (${tx('tv.best', 'Best')} ${bestStreak()})</span></div>
+      <div class="stat"><b>${Object.keys(state.read).length}</b><span>${tx('chs', 'chapters')}</span></div>
+      <div class="stat"><b>${unlockedCount()}/${ACHIEVEMENTS.length}</b><span>${tx('m.ach', 'Achievements')}</span></div>
     </div>
     <div class="section list">
-      <a class="list-item" href="#/me/progress"><span>📊</span><div class="li-main"><div class="li-title">${esc(tx('progress'))}</div><div class="li-sub">${(Object.keys(state.read).filter(k => !k.startsWith('x:')).length / 1189 * 100).toFixed(1)}% of the Bible · ${spots().length} reading spots</div></div><span class="chev">›</span></a>
-      <a class="list-item" href="#/me/achievements"><span>🏅</span><div class="li-main"><div class="li-title">Achievements</div><div class="li-sub">${unlockedCount()} unlocked</div></div><span class="chev">›</span></a>
-      <a class="list-item" href="#/me/highlights"><span>🖍️</span><div class="li-main"><div class="li-title">Highlights</div><div class="li-sub">${hl} verses</div></div><span class="chev">›</span></a>
-      <a class="list-item" href="#/me/notes"><span>📝</span><div class="li-main"><div class="li-title">Notes</div><div class="li-sub">${notes} notes</div></div><span class="chev">›</span></a>
-      <a class="list-item" href="#/me/bookmarks"><span>★</span><div class="li-main"><div class="li-title">Bookmarks</div><div class="li-sub">${bms} chapters</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/me/progress"><span>📊</span><div class="li-main"><div class="li-title">${esc(tx('progress'))}</div><div class="li-sub">${(Object.keys(state.read).filter(k => !k.startsWith('x:')).length / 1189 * 100).toFixed(1)}% · 📍 ${spots().length}</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/me/achievements"><span>🏅</span><div class="li-main"><div class="li-title">${tx('m.ach', 'Achievements')}</div><div class="li-sub">${unlockedCount()} / ${ACHIEVEMENTS.length}</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/me/highlights"><span>🖍️</span><div class="li-main"><div class="li-title">${tx('m.hl', 'Highlights')}</div><div class="li-sub">${hl}</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/me/notes"><span>📝</span><div class="li-main"><div class="li-title">${tx('m.notes', 'Notes')}</div><div class="li-sub">${notes}</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/me/bookmarks"><span>★</span><div class="li-main"><div class="li-title">${tx('m.bm', 'Bookmarks')}</div><div class="li-sub">${bms}</div></div><span class="chev">›</span></a>
     </div>
     <div class="section list">
-      <a class="list-item" href="#/me/sync"><span>🔄</span><div class="li-main"><div class="li-title">Move to another device</div><div class="li-sub">Transfer code: no account needed</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/me/sync"><span>🔄</span><div class="li-main"><div class="li-title">${tx('m.move', 'Move to another device')}</div><div class="li-sub">${tx('m.movesub', 'Transfer code: no account needed')}</div></div><span class="chev">›</span></a>
       <button class="list-item" id="langBtn"><span>🌐</span><div class="li-main"><div class="li-title">${esc(tx('lang'))}</div><div class="li-sub">${esc(langInfo().flag + ' ' + langInfo().name)}</div></div><span class="chev">›</span></button>
-      <a class="list-item" href="#/me/settings"><span>⚙️</span><div class="li-main"><div class="li-title">Settings</div><div class="li-sub">Theme, text, voice, translation</div></div><span class="chev">›</span></a>
+      <a class="list-item" href="#/me/settings"><span>⚙️</span><div class="li-main"><div class="li-title">${tx('settings')}</div><div class="li-sub">${tx('m.setsub', 'Theme, text, voice, translation')}</div></div><span class="chev">›</span></a>
     </div>
     <p class="center small muted" style="margin-top:26px">“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105</p>`;
   el.querySelector('#langBtn').onclick = async () => { await pickLanguage(); location.reload(); };
@@ -86,7 +86,7 @@ const SUB = {
     el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sp.splice(+b.dataset.del, 1); save(); SUB.progress({ el, setTitle }); });
   },
   async highlights({ el, setTitle }) {
-    setTitle('Highlights');
+    setTitle(tx('m.hl', 'Highlights'));
     const colors = ['all', 'yellow', 'green', 'blue', 'pink', 'purple'];
     let filter = 'all', sort = 'recent';
     const draw = async () => {
@@ -104,7 +104,7 @@ const SUB = {
     draw();
   },
   async notes({ el, setTitle }) {
-    setTitle('Notes');
+    setTitle(tx('m.notes', 'Notes'));
     const keys = Object.keys(state.notes).sort((a, b) => state.notes[b].t - state.notes[a].t);
     if (!keys.length) { el.innerHTML = '<div class="empty"><div class="big">📝</div>Tap a verse while reading and choose <b>Note</b>.</div>'; return; }
     el.innerHTML = `<div class="row" style="margin-bottom:10px"><span class="spacer"></span><button class="btn sm" id="exp">Export notes</button></div><div class="list">${keys.map(k => { const r = refFromKey(k), n = state.notes[k];
@@ -112,20 +112,20 @@ const SUB = {
     el.querySelector('#exp').onclick = () => share({ title: 'My Bible notes', text: keys.map(k => `${state.notes[k].ref || label(refFromKey(k))}\n${state.notes[k].text}`).join('\n\n') });
   },
   async bookmarks({ el, setTitle }) {
-    setTitle('Bookmarks');
+    setTitle(tx('m.bm', 'Bookmarks'));
     const keys = Object.keys(state.bookmarks).sort((a, b) => state.bookmarks[b] - state.bookmarks[a]);
     if (!keys.length) { el.innerHTML = '<div class="empty"><div class="big">☆</div>Tap the star while reading to bookmark a chapter.</div>'; return; }
     el.innerHTML = `<div class="list">${keys.map(k => { const x = k.startsWith('x:'); const [b, c] = k.replace(/^x:/, '').split('.');
       return `<a class="list-item" href="${x ? `#/x/${b}/${c}` : `#/read/${bible.trFor(b)}/${b}/${c}`}"><span>★</span><div class="li-main"><div class="li-title">${esc(x ? bible.extra(b)?.name : bible.bookName(b))} ${c}</div><div class="li-sub">${new Date(state.bookmarks[k]).toLocaleDateString()}</div></div><span class="chev">›</span></a>`; }).join('')}</div>`;
   },
   async achievements({ el, setTitle }) {
-    setTitle('Achievements');
+    setTitle(tx('m.ach', 'Achievements'));
     evaluate(true);
     const cats = [...new Set(ACHIEVEMENTS.map(a => a.cat))];
-    el.innerHTML = `<div class="card"><div class="eyebrow">Collection</div><div class="h" style="font-family:var(--font-display);font-size:24px;font-weight:700">${unlockedCount()} of ${ACHIEVEMENTS.length} unlocked</div>
+    el.innerHTML = `<div class="card"><div class="eyebrow">🏅</div><div class="h" style="font-family:var(--font-display);font-size:24px;font-weight:700">${unlockedCount()} / ${ACHIEVEMENTS.length}</div>
       <div class="progress" style="margin-top:10px"><i style="width:${unlockedCount() / ACHIEVEMENTS.length * 100}%"></i></div></div>` +
-      cats.map(c => `<div class="section"><div class="section-head"><h2>${c}</h2></div><div class="medal-grid">${ACHIEVEMENTS.filter(a => a.cat === c).map(a => `
-        <div class="medal ${state.ach[a.id] ? '' : 'locked'}" title="${esc(a.desc)}"><div class="m-icon">${a.icon}</div><div class="m-name">${esc(a.name)}</div><div class="m-sub">${esc(a.desc)}</div></div>`).join('')}</div></div>`).join('');
+      cats.map(c => `<div class="section"><div class="section-head"><h2>${tx('achc.' + c, c)}</h2></div><div class="medal-grid">${ACHIEVEMENTS.filter(a => a.cat === c).map(a => `
+        <div class="medal ${state.ach[a.id] ? '' : 'locked'}" title="${esc(achDesc(a))}"><div class="m-icon">${a.icon}</div><div class="m-name">${esc(achName(a))}</div><div class="m-sub">${esc(achDesc(a))}</div></div>`).join('')}</div></div>`).join('');
   },
   async settings(ctx) {
     const { el, setTitle } = ctx;
@@ -135,19 +135,19 @@ const SUB = {
     const vs = tts.voices(t.lang);
     el.innerHTML = `
       <div class="card stack">
-        <div><b>Default translation</b><select class="input" id="tr" style="margin-top:6px">${bible.translations().map(x => `<option value="${x.id}" ${x.id === s.tr ? 'selected' : ''}>${esc(x.name)} (${esc(x.langName)})</option>`).join('')}</select></div>
-        <div><b>Theme</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>
-        <div><div class="row"><b>Text size</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
+        <div><b>${tx('m.deftr', 'Default translation')}</b><select class="input" id="tr" style="margin-top:6px">${bible.translations().map(x => `<option value="${x.id}" ${x.id === s.tr ? 'selected' : ''}>${esc(x.name)} (${esc(x.langName)})</option>`).join('')}</select></div>
+        <div><b>${tx('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>
+        <div><div class="row"><b>${tx('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
       </div>
       <div class="section card stack">
-        <b>Read-aloud voice</b>
-        ${tts.supported ? `<button class="btn" id="voicePick">🗣️ Choose voice, style, speed & pitch</button>
+        <b>${tx('m.voice', 'Read-aloud voice')}</b>
+        ${tts.supported ? `<button class="btn" id="voicePick">🗣️ ${tx('m.choosevoice', 'Choose voice, style, speed & pitch')}</button>
         <div class="small muted">Current style: ${esc((tts.PRESETS[s.preset || 'natural'] || tts.PRESETS.natural).name)} · ${tts.voices().length} voices installed on this device</div>
         <p class="small muted" style="margin:0">Voices come free with your device. On iPhone, add higher-quality voices in Settings → Accessibility → Spoken Content → Voices.</p>`
         : '<p class="muted">Your browser doesn\'t support read-aloud.</p>'}
-        <label class="row"><b style="flex:1">Continue into the next chapter</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
-        <label class="row"><b style="flex:1">Auto-translate explanations & stories into ${esc(langInfo().name)}${canTranslate() ? '' : ' (not supported in this browser)'}</b><span class="toggle"><input type="checkbox" id="autoTx" ${s.autoTx ? 'checked' : ''} ${canTranslate() ? '' : 'disabled'}><span></span></span></label>
-        <label class="row"><b style="flex:1">Sound effects & vibration</b><span class="toggle"><input type="checkbox" id="sounds" ${s.sounds ? 'checked' : ''}><span></span></span></label>
+        <label class="row"><b style="flex:1">${tx('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
+        ${hasPack() ? '' : `<label class="row"><b style="flex:1">Auto-translate explanations & stories into ${esc(langInfo().name)}${canTranslate() ? '' : ' (not supported in this browser)'}</b><span class="toggle"><input type="checkbox" id="autoTx" ${s.autoTx ? 'checked' : ''} ${canTranslate() ? '' : 'disabled'}><span></span></span></label>`}
+        <label class="row"><b style="flex:1">${tx('m.sounds', 'Sound effects & vibration')}</b><span class="toggle"><input type="checkbox" id="sounds" ${s.sounds ? 'checked' : ''}><span></span></span></label>
       </div>
       <div class="section card stack">
         <b>Install as an app</b>
@@ -169,7 +169,7 @@ const SUB = {
     }
     q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
     q('#sounds').onchange = e => { s.sounds = e.target.checked; save(); };
-    q('#autoTx').onchange = e => { s.autoTx = e.target.checked; save(); };
+    q('#autoTx') && (q('#autoTx').onchange = e => { s.autoTx = e.target.checked; save(); });
     q('#backup').onclick = () => sync.downloadFile();
     q('#restore').onchange = async e => {
       const f = e.target.files[0]; if (!f) return;
@@ -179,7 +179,7 @@ const SUB = {
     q('#reset').onclick = () => { if (confirm('Erase all highlights, notes, progress and achievements on this device? This can\'t be undone.')) { replaceState({}); applySettings(); toast('Everything erased'); location.hash = '#/'; } };
   },
   async sync({ el, setTitle }) {
-    setTitle('Move to another device');
+    setTitle(tx('m.move', 'Move to another device'));
     const short = sync.shortCodesEnabled();
     el.innerHTML = `
       <div class="card stack">

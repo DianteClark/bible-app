@@ -10,11 +10,11 @@ const GROUPS = { modern: 'Modern English', classic: 'Classic English', literal: 
 export function pickTranslation(onPick, { bookId, current } = {}) {
   const trs = bible.translations();
   const cur = current || state.settings.tr;
-  let out = '<h3>Choose a translation</h3><p class="small muted" style="margin-top:-6px">All are public domain or free to share. ' + trs.length + ' available.</p>';
+  let out = `<h3>${tx('tr.choose', 'Choose a translation')}</h3><p class="small muted" style="margin-top:-6px">${tx('tr.free', 'All are public domain or free to share.')} ${trs.length}</p>`;
   for (const g of Object.keys(GROUPS)) {
     const items = trs.filter(t => t.group === g);
     if (!items.length) continue;
-    out += `<div class="book-group"><h3>${GROUPS[g]}</h3></div><div class="list">` + items.map(t => {
+    out += `<div class="book-group"><h3>${tx('trg.' + g, GROUPS[g])}</h3></div><div class="list">` + items.map(t => {
       const has = !bookId || t.books[bookId];
       return `<button class="list-item" data-tr="${t.id}" ${has ? '' : 'disabled style="opacity:.4"'}>
         <div class="li-main"><div class="li-title">${esc(t.name)} ${t.id === cur ? '<span class="badge-new">CURRENT</span>' : ''}</div>
@@ -39,7 +39,7 @@ export async function render(ctx) {
     const trId = bible.trFor(b.id);
     const n = bible.tr(trId).books[b.id];
     setTitle(b.name);
-    el.innerHTML = `<p class="muted small" style="margin:0 2px 14px">${esc(bible.SECTIONS[b.section])} · ${n} chapters · ${esc(bible.tr(trId).short)}</p>
+    el.innerHTML = `<p class="muted small" style="margin:0 2px 14px">${esc(bible.secName(b.section))} · ${n} ${tx('chs', 'chapters')} · ${esc(bible.tr(trId).short)}</p>
       <div class="ch-grid">${Array.from({ length: n }, (_, i) => `<a class="ch-btn row ${state.read[`${b.id}.${i + 1}`] ? 'read' : ''}" style="justify-content:center" href="#/read/${trId}/${b.id}/${i + 1}">${i + 1}</a>`).join('')}</div>`;
     return;
   }
@@ -51,14 +51,14 @@ export async function render(ctx) {
     return;
   }
   if (mode === 'lost') {
-    setTitle('Lost Books & Early Writings');
+    setTitle(tx('lost'));
     const all = bible.extras();
     const sec = (title, coll, intro) => `<div class="section"><div class="section-head"><h2>${title}</h2></div><p class="small muted" style="margin:-4px 2px 10px">${intro}</p><div class="list">` +
       all.filter(x => x.collection === coll).map(x => `<a class="list-item" href="#/xbook/${x.id}"><div class="li-main"><div class="li-title">${esc(x.name)}</div><div class="li-sub">${esc(x.blurb)}</div></div><span class="chev">›</span></a>`).join('') + '</div></div>';
-    el.innerHTML = `<div class="canon-note">These writings are <b>not part of the Bible</b> for most churches, but they were widely read by ancient Jews and early Christians, and some are scripture in the Ethiopian church. They're here so you can explore them for yourself. All are public-domain translations, mostly from the early 1900s.</div>` +
-      sec('Pseudepigrapha', 'pseud', 'Jewish writings from roughly 300 BC–AD 100, many written in the names of ancient heroes.') +
-      sec('Testaments of the Twelve Patriarchs', 'twelve', 'Deathbed speeches attributed to the twelve sons of Jacob.') +
-      sec('Early Church Writings', 'church', 'Written by Christians in the first two centuries. Some were read aloud in churches alongside scripture.');
+    el.innerHTML = `<div class="canon-note">${tx('lost.intro', 'These writings are not part of the Bible for most churches, but they were widely read by ancient Jews and early Christians, and some are scripture in the Ethiopian church. They are here so you can explore them for yourself. All are public-domain translations, mostly from the early 1900s.')}</div>` +
+      sec(tx('lost.pseud', 'Pseudepigrapha'), 'pseud', tx('lost.pseudsub', 'Jewish writings from roughly 300 BC–AD 100, many written in the names of ancient heroes.')) +
+      sec(tx('lost.twelve', 'Testaments of the Twelve Patriarchs'), 'twelve', tx('lost.twelvesub', 'Deathbed speeches attributed to the twelve sons of Jacob.')) +
+      sec(tx('lost.church', 'Early Church Writings'), 'church', tx('lost.churchsub', 'Written by Christians in the first two centuries. Some were read aloud in churches alongside scripture.'));
     return;
   }
 
@@ -78,12 +78,12 @@ export async function render(ctx) {
     ${spotsStrip()}
     <div class="lib-shortcuts">
       <a class="lib-sc" href="#/explore/enoch">📕 Enoch</a>
-      <a class="lib-sc" href="#/lost">🗝️ Lost Books</a>
-      <a class="lib-sc" href="#/me/progress">📊 Progress</a>
+      <a class="lib-sc" href="#/lost">🗝️ ${tx('lib.lostshort', 'Lost Books')}</a>
+      <a class="lib-sc" href="#/me/progress">📊 ${tx('lib.progress', 'Progress')}</a>
       <a class="lib-sc" href="#/search">🔍 ${esc(tx('search'))}</a>
     </div>
-    <div class="chips" id="canons">${Object.entries(bible.CANONS).map(([k, c]) => `<button class="chip ${k === canon ? 'active' : ''}" data-canon="${k}">${c.name}</button>`).join('')}</div>
-    <div class="canon-note">${esc(bible.CANONS[canon].note)}</div>
+    <div class="chips" id="canons">${Object.entries(bible.CANONS).map(([k, c]) => `<button class="chip ${k === canon ? 'active' : ''}" data-canon="${k}">${esc(bible.canonName(k))}</button>`).join('')}</div>
+    <div class="canon-note">${esc(bible.canonNote(canon))}</div>
     ${groups.map(g => `<div class="book-group"><h3>${esc(g.title)}</h3><div class="book-grid">${g.ids.map(id => {
       const b = bible.book(id); if (!b) return '';
       const use = bible.trFor(id, trId);
@@ -91,14 +91,14 @@ export async function render(ctx) {
       const p = bookProgress(id, n);
       return `<a class="book-btn ${bible.tr(trId).books[id] ? '' : ''}" href="#/book/${id}">${esc(b.name)}<small>${n} ch${use !== trId ? ' · ' + esc(bible.tr(use).short) : ''}</small>${p ? `<span class="bp" style="width:${p * 100}%"></span>` : ''}</a>`;
     }).join('')}</div></div>`).join('')}
-    ${canon === 'ethiopian' ? `<div class="book-group"><h3>Ethiopian canon: Enoch & Jubilees</h3><div class="book-grid">
+    ${canon === 'ethiopian' ? `<div class="book-group"><h3>${tx('lib.ethiopian', 'Ethiopian canon: Enoch & Jubilees')}</h3><div class="book-grid">
       <a class="book-btn" href="#/xbook/1-enoch">1 Enoch<small>108 ch · Lost Books</small></a>
       <a class="book-btn" href="#/xbook/book-of-jubilees">Jubilees<small>50 ch · Lost Books</small></a></div></div>` : ''}
     <div class="section">
       <a class="collection-card" href="#/lost">
-        <div class="eyebrow">Beyond the canon</div>
-        <div class="cc-title">🗝️ Lost Books & Early Writings</div>
-        <div class="small muted">1 Enoch, Jubilees, Jasher, the Testaments of the Twelve Patriarchs, the Didache, Shepherd of Hermas and more (${bible.extras().length} books).</div>
+        <div class="eyebrow">${tx('lib.beyond', 'Beyond the canon')}</div>
+        <div class="cc-title">🗝️ ${tx('lost')}</div>
+        <div class="small muted">${tx('lib.lostsub', '1 Enoch, Jubilees, Jasher, the Testaments of the Twelve Patriarchs, the Didache, Shepherd of Hermas and more')} (${bible.extras().length}).</div>
       </a>
     </div>`;
   el.querySelector('#trPick').onclick = () => pickTranslation(id => { state.settings.tr = id; explore().trs[id] = 1; save(); render(ctx); });

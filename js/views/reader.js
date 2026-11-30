@@ -59,7 +59,7 @@ export async function render(ctx) {
 
   el.innerHTML = `
     <article translate="no" class="reader ${state.settings.layout === 'line' ? 'line-mode' : 'para-mode'}" ${rtl ? 'dir="rtl" lang="he"' : ''}>
-      <div class="ch-sub">${esc(isX ? 'Lost Books' : bible.SECTIONS[bible.book(bookId).section])}</div>
+      <div class="ch-sub">${esc(isX ? t('lost') : bible.secName(bible.book(bookId).section))}</div>
       <h2 class="ch-title">${esc(name)}</h2>
       <span class="ch-num-big">${ch}</span>
       <div id="verses">${body || '<p class="muted center">This chapter is empty in this translation.</p>'}</div>
@@ -87,7 +87,7 @@ export async function render(ctx) {
     b.className = 'btn ' + (on ? '' : 'primary');
     b.textContent = on ? '✓ ' + t('isread') : t('markread');
   };
-  el.querySelector('#markRead').onclick = () => { const on = !state.read[chKey]; markRead(on); if (on) toast('Nice! Chapter complete'); };
+  el.querySelector('#markRead').onclick = () => { const on = !state.read[chKey]; markRead(on); if (on) toast(t('r.done', 'Nice! Chapter complete')); };
 
   // ---------- selection ----------
   let sel = new Set();
@@ -115,11 +115,11 @@ export async function render(ctx) {
       <div class="swatches">${COLORS.map(c => `<button class="swatch sw-${c} ${cur === c ? 'sel' : ''}" data-c="${c}" aria-label="${c}"></button>`).join('')}
         <button class="swatch sw-none" data-c="" aria-label="Remove highlight">✕</button></div>
       <div class="action-grid">
-        <button data-a="note"><span>📝</span>Note</button>
-        <button data-a="copy"><span>📋</span>Copy</button>
-        <button data-a="share"><span>↗</span>Share</button>
-        <button data-a="listen"><span>🔊</span>Listen</button>
-        ${isX ? '' : '<button data-a="compare"><span>⚖️</span>Compare</button>'}
+        <button data-a="note"><span>📝</span>${t('r.note', 'Note')}</button>
+        <button data-a="copy"><span>📋</span>${t('r.copy', 'Copy')}</button>
+        <button data-a="share"><span>↗</span>${t('share')}</button>
+        <button data-a="listen"><span>🔊</span>${t('listen')}</button>
+        ${isX ? '' : `<button data-a="compare"><span>⚖️</span>${t('r.compare', 'Compare')}</button>`}
       </div>`, { onClose: clearSel });
     s.el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const c = b.dataset.c;
@@ -142,8 +142,8 @@ export async function render(ctx) {
     const vs = [...sel];
     const s = sheet(`<h3>Note · ${esc(selRef())}</h3>
       <p class="small muted" style="margin-top:-6px">“${esc(selText().slice(0, 220))}${selText().length > 220 ? '…' : ''}”</p>
-      <textarea class="input" id="noteText" placeholder="What is God showing you here?">${esc(state.notes[k]?.text || '')}</textarea>
-      <div class="row" style="margin-top:12px"><button class="btn" id="delNote">Delete</button><span class="spacer"></span><button class="btn primary" id="saveNote">Save note</button></div>`, { onClose: clearSel });
+      <textarea class="input" id="noteText" placeholder="${t('r.noteph', 'What is God showing you here?')}">${esc(state.notes[k]?.text || '')}</textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" id="delNote">${t('r.delete', 'Delete')}</button><span class="spacer"></span><button class="btn primary" id="saveNote">${t('r.savenote', 'Save note')}</button></div>`, { onClose: clearSel });
     const ta = s.el.querySelector('#noteText'); setTimeout(() => ta.focus(), 300);
     s.el.querySelector('#saveNote').onclick = () => {
       const text = ta.value.trim();
@@ -214,13 +214,13 @@ export async function render(ctx) {
 
   function textSheet() {
     const s = state.settings;
-    const sh = sheet(`<h3>Reading settings</h3>
+    const sh = sheet(`<h3>${t('r.settings', 'Reading settings')}</h3>
       <div class="stack">
-        <div><div class="row"><b>Text size</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
-        <div><div class="row"><b>Line spacing</b><span class="spacer"></span><span id="ls">${s.leading}</span></div><input class="range" type="range" min="1.4" max="2.2" step="0.05" value="${s.leading}" id="lead"></div>
-        <div><b>Layout</b><div class="chips" style="margin-top:6px"><button class="chip ${s.layout !== 'line' ? 'active' : ''}" data-l="para">Paragraph</button><button class="chip ${s.layout === 'line' ? 'active' : ''}" data-l="line">Verse by verse</button></div></div>
-        <div><b>Theme</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(t => `<button class="chip ${s.theme === t ? 'active' : ''}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
-        <label class="row"><b style="flex:1">Keep reading aloud into the next chapter</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
+        <div><div class="row"><b>${t('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
+        <div><div class="row"><b>${t('r.spacing', 'Line spacing')}</b><span class="spacer"></span><span id="ls">${s.leading}</span></div><input class="range" type="range" min="1.4" max="2.2" step="0.05" value="${s.leading}" id="lead"></div>
+        <div><b>${t('r.layout', 'Layout')}</b><div class="chips" style="margin-top:6px"><button class="chip ${s.layout !== 'line' ? 'active' : ''}" data-l="para">${t('r.para', 'Paragraph')}</button><button class="chip ${s.layout === 'line' ? 'active' : ''}" data-l="line">${t('r.line', 'Verse by verse')}</button></div></div>
+        <div><b>${t('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(t => `<button class="chip ${s.theme === t ? 'active' : ''}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
+        <label class="row"><b style="flex:1">${t('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
       </div>`);
     const q = x => sh.el.querySelector(x);
     q('#font').oninput = e => { s.font = +e.target.value; q('#fs').textContent = s.font + 'px'; applySettings(); save(); };
@@ -233,7 +233,7 @@ export async function render(ctx) {
   function chapterSheet() {
     const s = sheet(`<h3>${esc(name)}</h3><div class="ch-grid">${Array.from({ length: total }, (_, i) =>
       `<a class="ch-btn row ${i + 1 === ch ? 'read' : ''}" style="justify-content:center" href="${isX ? `#/x/${bookId}/${i + 1}` : `#/read/${trId}/${bookId}/${i + 1}`}">${i + 1}</a>`).join('')}</div>
-      <a class="btn block" style="margin-top:16px" href="${isX ? '#/lost' : '#/read'}">All books</a>`);
+      <a class="btn block" style="margin-top:16px" href="${isX ? '#/lost' : '#/read'}">${t('r.allbooks', 'All books')}</a>`);
     s.el.querySelectorAll('a').forEach(a => a.addEventListener('click', () => s.close()));
   }
 

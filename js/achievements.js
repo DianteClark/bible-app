@@ -2,6 +2,9 @@
 import { state, save, streak, bestStreak, level } from './store.js';
 import { toast, confetti } from './ui.js';
 import * as sfx from './sfx.js';
+import { t } from './i18n.js';
+export const achName = a => t('ach.' + a.id, a.name);
+export const achDesc = a => t('achd.' + a.id, a.desc);
 
 export function explore() {
   state.explore ||= { lost: 0, deutero: 0, original: 0, trs: {}, synced: 0 };
@@ -87,7 +90,7 @@ export function evaluate(silent = false) {
   if (fresh.length) {
     save();
     if (!silent) {
-      fresh.forEach((a, i) => setTimeout(() => toast(`${a.icon}  Achievement: ${a.name}`, 'award'), i * 900));
+      fresh.forEach((a, i) => setTimeout(() => toast(`${a.icon}  ${achName(a)}`, 'award'), i * 900));
       confetti(60); sfx.play('achievement');
     }
   }

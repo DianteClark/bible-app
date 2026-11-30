@@ -163,7 +163,43 @@ const T = {
 const DICT = Object.fromEntries(Object.entries(T).map(([l, arr]) => [l, Object.fromEntries(KEYS.map((k, i) => [k, arr[i]]))]));
 export const lang = () => state.settings.lang || 'en';
 export const langInfo = (c = lang()) => LANGS.find(l => l.code === c) || LANGS[0];
-export function t(key) { return (DICT[lang()] || DICT.en)[key] || DICT.en[key] || key; }
+let PACK = null, PACK_LANG = null;
+/** t('key') for built-in strings, or t('key', 'English default') for strings that language packs translate. */
+export function t(key, def) {
+  const l = lang();
+  return (DICT[l] && DICT[l][key]) || (PACK && PACK_LANG === l && PACK.ui && PACK.ui[key]) || DICT.en[key] || def || key;
+}
+/** Load the content pack for the current language (data/i18n/<lang>.json), if one exists. */
+export async function loadPack() {
+  const l = lang();
+  if (l === 'en') { PACK = null; PACK_LANG = 'en'; return; }
+  if (PACK_LANG === l) return;
+  try { const r = await fetch(`data/i18n/${l}.json`); PACK = r.ok ? await r.json() : null; } catch { PACK = null; }
+  PACK_LANG = l;
+}
+export const hasPack = () => !!(PACK && PACK_LANG === lang());
+export const bookNameTx = id => (hasPack() && PACK.books && PACK.books[id]) || null;
+/** Overlay translated strings onto a content object (deep-cloned). */
+export function overlay(name, data) {
+  if (!hasPack()) return data;
+  const out = JSON.parse(JSON.stringify(data));
+  const pre = name + '|';
+  for (const k in PACK) {
+    if (!k.startsWith(pre)) continue;
+    const parts = k.slice(pre.length).split('.');
+    let o = out;
+    for (let i = 0; i < parts.length - 1 && o; i++) o = o[parts[i]];
+    if (o && parts.length) o[parts[parts.length - 1]] = PACK[k];
+  }
+  return out;
+}
+const contentCache = new Map();
+/** Fetch a content file (data/<name>.json) in the current language. */
+export async function content(name) {
+  const key = name + '|' + lang();
+  if (!contentCache.has(key)) contentCache.set(key, fetch(`data/${name}.json`).then(r => r.json()).then(d => overlay(name, d)));
+  return contentCache.get(key);
+}
 
 /** Update elements with data-i18n and the document language/direction. */
 export function applyStatic(root = document) {
@@ -179,6 +215,7 @@ export function setLang(code) {
   state.settings.tr = info.tr;
   save();
   applyStatic();
+  contentCache.clear();
   return prev !== code;
 }
 
@@ -230,7 +267,7 @@ export async function translateIn(root) {
 }
 /** A small "Translate" button that appears only when on-device translation is possible. */
 export function translateButton(root, onDone) {
-  if (!canTranslate()) return '';
+  if (!canTranslate() || hasPack()) return '';
   setTimeout(() => {
     const b = root.querySelector('.tx-btn'); if (!b) return;
     b.onclick = async () => {

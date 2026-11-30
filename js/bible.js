@@ -1,12 +1,15 @@
 // Bible data access: translations, books, chapters, references, canons.
 import { getJSON } from './ui.js';
 import { state } from './store.js';
+import { overlay, bookNameTx, loadPack, t } from './i18n.js';
 
 let _trs = null, _books = null, _extra = null;
 export async function init() {
+  await loadPack();
   [_trs, _books, _extra] = await Promise.all([
-    getJSON('data/translations.json'), getJSON('data/books.json'), getJSON('data/extra.json'),
+    getJSON('data/translations.json'), getJSON('data/books.json'), getJSON('data/extra.json').then(d => overlay('extra', d)),
   ]);
+  _books.forEach(b => { const n = bookNameTx(b.id); if (n) b.name = n; });
 }
 export const translations = () => _trs;
 export const books = () => _books;
@@ -14,7 +17,7 @@ export const extras = () => _extra;
 export const tr = id => _trs.find(t => t.id === id) || _trs[0];
 export const book = id => _books.find(b => b.id === id);
 export const extra = id => _extra.find(b => b.id === id);
-export const bookName = id => book(id)?.name || id;
+export const bookName = id => bookNameTx(id) || book(id)?.name || id;
 
 /** Pick the best translation that actually contains a book. */
 export function trFor(bookId, preferred = state.settings.tr) {
@@ -65,6 +68,9 @@ export function readerUrl(ref, trId) {
   return `#/read/${trId || trFor(r.book)}/${r.book}/${r.ch}${r.v1 ? '?v=' + r.v1 : ''}`;
 }
 
+export const secName = k => t('sec.' + k, SECTIONS[k]);
+export const canonName = k => t('canon.' + k, CANONS[k].name);
+export const canonNote = k => t('canonNote.' + k, CANONS[k].note);
 export const SECTIONS = {
   law: 'The Law', history: 'History', poetry: 'Poetry & Wisdom', major: 'Major Prophets', minor: 'Minor Prophets',
   gospels: 'Gospels', acts: 'Church History', paul: "Paul's Letters", general: 'General Letters', prophecy: 'Prophecy',
@@ -88,12 +94,12 @@ export const CANONS = {
 };
 /** Returns [{ title, ids }] groups to show in the library for the chosen canon. */
 export function canonGroups(canon) {
-  if (canon === 'jewish') return TANAKH.map(([title, ids]) => ({ title, ids }));
+  if (canon === 'jewish') return TANAKH.map(([title, ids], i) => ({ title: t('tanakh.' + i, title), ids }));
   const groups = [];
-  const add = (secs) => secs.forEach(s => groups.push({ title: SECTIONS[s], ids: _books.filter(b => b.section === s).map(b => b.id) }));
+  const add = (secs) => secs.forEach(s => groups.push({ title: secName(s), ids: _books.filter(b => b.section === s).map(b => b.id) }));
   add(OT);
-  if (canon !== 'protestant') groups.push({ title: SECTIONS.deutero, ids: CATHOLIC.filter(id => book(id)) });
-  if (canon === 'orthodox' || canon === 'ethiopian') groups.push({ title: SECTIONS.orthodox, ids: ORTHODOX_EXTRA.filter(id => book(id)) });
+  if (canon !== 'protestant') groups.push({ title: secName('deutero'), ids: CATHOLIC.filter(id => book(id)) });
+  if (canon === 'orthodox' || canon === 'ethiopian') groups.push({ title: secName('orthodox'), ids: ORTHODOX_EXTRA.filter(id => book(id)) });
   add(NT);
   return groups;
 }

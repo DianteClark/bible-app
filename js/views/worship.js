@@ -141,14 +141,14 @@ async function radio(body, data) {
   const COLORS = ['#ffd43b', '#ff8787', '#74c0fc', '#8ce99a', '#b197fc', '#ffa94d'];
   data.stations.forEach((st, i) => st.color ||= COLORS[i % COLORS.length]);
   body.innerHTML = `
-    ${favList.length ? `<div class="section-head"><h2>♥ Your favorites</h2></div><div class="list" id="favs">${favList.map((st, i) => stationRow(st, i)).join('')}</div>` : ''}
-    ${m.recent.length ? `<div class="section-head" style="margin-top:20px"><h2>🕘 Recently played</h2></div><div class="chips" id="recent">${m.recent.map((r, i) => `<button class="chip" data-r="${i}">${esc(r.name)}</button>`).join('')}</div>` : ''}
-    <div class="section-head" style="margin-top:20px"><h2>Featured stations</h2></div>
+    ${favList.length ? `<div class="section-head"><h2>♥ ${t('favorites')}</h2></div><div class="list" id="favs">${favList.map((st, i) => stationRow(st, i)).join('')}</div>` : ''}
+    ${m.recent.length ? `<div class="section-head" style="margin-top:20px"><h2>🕘 ${t('w.recent', 'Recently played')}</h2></div><div class="chips" id="recent">${m.recent.map((r, i) => `<button class="chip" data-r="${i}">${esc(r.name)}</button>`).join('')}</div>` : ''}
+    <div class="section-head" style="margin-top:20px"><h2>${t('w.featured', 'Featured stations')}</h2></div>
     <div class="list" id="featured">${data.stations.map((st, i) => stationRow(st, i)).join('')}</div>
-    <p class="small muted">Tap ♡ to save a station. Radio keeps playing while you read. Stations come from <a class="link" href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>, a free open directory.</p>
-    <div class="section-head" style="margin-top:22px"><h2>Browse by genre</h2></div>
+    <p class="small muted">${t('w.info', 'Tap ♡ to save a station. Radio keeps playing while you read.')} Radio Browser: <a class="link" href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>, a free open directory.</p>
+    <div class="section-head" style="margin-top:22px"><h2>${t('w.genre', 'Browse by genre')}</h2></div>
     <div class="chips" id="genres">${data.genres.map((g, i) => `<button class="chip ${i === 0 ? 'active' : ''}" data-tag="${esc(g.tag)}">${esc(g.label)}</button>`).join('')}</div>
-    <input class="input" id="rsearch" placeholder="Search any station by name…" style="margin-bottom:10px">
+    <input class="input" id="rsearch" placeholder="${t('w.search', 'Search any station by name…')}" style="margin-bottom:10px">
     <div class="list" id="glist"><div class="spinner"></div></div>`;
   if (favList.length) wireRows(body.querySelector('#favs'), favList, playStation);
   wireRows(body.querySelector('#featured'), data.stations, playStation);
@@ -177,7 +177,7 @@ function artists(body, data) {
   const m = favs();
   const list = [...data.artists].sort((a, b) => (!!m.favArtists[b.name]) - (!!m.favArtists[a.name]));
   body.innerHTML = `
-    <p class="small muted" style="margin-top:0">Tap an artist to play. Spotify plays full songs if you're signed in to Spotify in this browser (otherwise 30-second previews). YouTube always plays full songs.</p>
+    <p class="small muted" style="margin-top:0">${t('w.artistinfo', "Tap an artist to play. Spotify plays full songs if you're signed in to Spotify in this browser (otherwise 30-second previews). YouTube always plays full songs.")}</p>
     <div class="artist-grid">${list.map((a, i) => `
       <button class="artist pop" data-i="${i}" style="animation-delay:${i * 30}ms">
         <div class="a-avatar" style="background:${a.color}">${esc(a.name[0].toUpperCase())}</div>
@@ -206,12 +206,12 @@ function mine(body) {
   const saved = state.music.saved;
   body.innerHTML = `
     <div class="card">
-      <b>Play any song or playlist</b>
-      <p class="small muted" style="margin:4px 0 10px">Paste a link from Spotify, YouTube, YouTube Music, Apple Music or SoundCloud.</p>
+      <b>${t('w.playany', 'Play any song or playlist')}</b>
+      <p class="small muted" style="margin:4px 0 10px">${t('w.paste', 'Paste a link from Spotify, YouTube, YouTube Music, Apple Music or SoundCloud.')}</p>
       <form id="f" class="stack"><input class="input" id="url" placeholder="https://open.spotify.com/playlist/…" inputmode="url">
       <input class="input" id="title" placeholder="Name (optional)"><div class="row"><button class="btn" type="button" id="play">▶ Play</button><span class="spacer"></span><button class="btn primary">Save</button></div></form>
     </div>
-    <div class="section-head" style="margin-top:22px"><h2>Saved</h2></div>
+    <div class="section-head" style="margin-top:22px"><h2>${t('saved')}</h2></div>
     ${saved.length ? `<div class="list">${saved.map((m, i) => `<div class="list-item"><button class="li-main" style="text-align:left" data-play="${i}"><div class="li-title">${esc(m.title)}</div><div class="li-sub">${esc(m.kind)}</div></button><button class="icon-btn sm" data-del="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>`
       : '<div class="empty"><div class="big">🎶</div>Save your favorite worship playlists here.<br>They sync with your transfer code too.</div>'}`;
   const read = () => {
