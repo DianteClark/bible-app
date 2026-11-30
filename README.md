@@ -2,6 +2,8 @@
 
 > “Your word is a lamp to my feet and a light to my path.” — Psalm 119:105
 
+**🔗 Live app: https://dianteclark.github.io/bible-app/**
+
 A free, installable Bible web app (PWA). No accounts, no ads, and it works offline.
 
 ## Features
