@@ -2,6 +2,7 @@ import { esc, verseHtml, getJSON, toast, confetti } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
+import * as sfx from '../sfx.js';
 
 export async function render(ctx) {
   const data = await getJSON('data/stories.json');
@@ -50,10 +51,10 @@ async function story(ctx, data) {
       ${s.scenes.map(sc => `<div class="story-scene"><h3>${esc(sc.title)}</h3>${sc.text.split('\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`).join('')}
     </div>
     ${kv ? `<div class="section keyverse"><div class="eyebrow">Key verse</div><div class="kv-text">“${verseHtml(kv.verses.map(v => v.text).join(' '))}”</div><a class="kbd-ref" href="${bible.readerUrl(s.keyverse, kv.tr)}">${esc(bible.refLabel(s.keyverse))} ›</a></div>` : ''}
-    <div class="section card"><div class="eyebrow">Why it matters</div><p style="margin:8px 0 0;line-height:1.6">${esc(s.takeaway)}</p></div>
+    <div class="section card parchment"><div class="eyebrow">Why it matters</div><p style="margin:8px 0 0;line-height:1.6">${esc(s.takeaway)}</p></div>
     <div class="section"><div class="section-head"><h2>Read it in the Bible</h2></div>
       <div class="row wrap">${s.refs.map(r => `<a class="chip" href="${bible.readerUrl(r)}">${esc(bible.refLabel(r))}</a>`).join('')}</div></div>
-    <div class="section card" id="quiz"></div>
+    <div class="section card parchment" id="quiz"></div>
     <div class="reader-nav">
       ${prev ? `<a class="btn" href="#/story/${prev.id}">‹ ${esc(prev.title)}</a>` : '<span class="spacer"></span>'}
       ${next ? `<a class="btn" href="#/story/${next.id}">${esc(next.title)} ›</a>` : '<span class="spacer"></span>'}
@@ -66,6 +67,7 @@ async function story(ctx, data) {
     if (qi >= s.quiz.length) {
       const first = !state.stories[s.id];
       state.stories[s.id] = Date.now();
+      sfx.play('complete');
       if (first) { state.trivia.xp += 15 + right * 5; confetti(70); toast(`Story collected! +${15 + right * 5} XP`, 'award'); }
       save();
       qbox.innerHTML = `<div class="center"><div style="font-size:46px">${s.art}</div><h2 class="h">Story complete</h2><p class="muted">${right}/${s.quiz.length} correct${first ? ` · +${15 + right * 5} XP` : ''}</p>
@@ -80,7 +82,7 @@ async function story(ctx, data) {
       const j = +b.dataset.j;
       qbox.querySelectorAll('.answer').forEach(x => x.disabled = true);
       b.classList.add(j === q.c ? 'correct' : 'wrong');
-      if (j !== q.c) qbox.querySelector(`[data-j="${q.c}"]`).classList.add('correct'); else right++;
+      if (j !== q.c) { qbox.querySelector(`[data-j="${q.c}"]`).classList.add('correct'); sfx.play('wrong'); } else { right++; sfx.play('correct'); }
       setTimeout(() => { qi++; showQ(); }, 1100);
     });
   }

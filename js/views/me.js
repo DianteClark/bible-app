@@ -120,7 +120,7 @@ const SUB = {
         <p class="small muted" style="margin:0">Voices come free with your device. On iPhone, add higher-quality voices in Settings → Accessibility → Spoken Content → Voices.</p>`
         : '<p class="muted">Your browser doesn\'t support read-aloud.</p>'}
         <label class="row"><b style="flex:1">Continue into the next chapter</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
-        <label class="row"><b style="flex:1">Vibration in trivia</b><span class="toggle"><input type="checkbox" id="sounds" ${s.sounds ? 'checked' : ''}><span></span></span></label>
+        <label class="row"><b style="flex:1">Sound effects & vibration</b><span class="toggle"><input type="checkbox" id="sounds" ${s.sounds ? 'checked' : ''}><span></span></span></label>
       </div>
       <div class="section card stack">
         <b>Install as an app</b>

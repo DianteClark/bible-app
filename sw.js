@@ -1,8 +1,8 @@
 // Offline support: app shell is pre-cached; Bible data is cached as you read.
-const VERSION = 'lamp-v1';
+const VERSION = 'lamp-v2';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'assets/theme/theme.css', 'manifest.webmanifest',
-  'js/app.js', 'js/ui.js', 'js/store.js', 'js/bible.js', 'js/tts.js', 'js/sync.js', 'js/config.js', 'js/achievements.js',
+  'js/app.js', 'js/ui.js', 'js/store.js', 'js/bible.js', 'js/tts.js', 'js/sync.js', 'js/config.js', 'js/achievements.js', 'js/sfx.js', 'assets/kenney/ui/frame_gold.png', 'assets/kenney/ui/panel_brown_corners_a.png',
   'js/views/home.js', 'js/views/library.js', 'js/views/reader.js', 'js/views/search.js', 'js/views/stories.js',
   'js/views/trivia.js', 'js/views/worship.js', 'js/views/me.js',
   'data/translations.json', 'data/books.json', 'data/extra.json', 'data/daily.json', 'data/stories.json', 'data/trivia.json', 'data/music.json',

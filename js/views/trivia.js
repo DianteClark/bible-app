@@ -1,8 +1,10 @@
 import { esc, getJSON, shuffle, seeded, todayKey, confetti, toast } from '../ui.js';
 import { state, save, level, markActive } from '../store.js';
 import * as bible from '../bible.js';
+import * as sfx from '../sfx.js';
 
-const MEDAL = { gold: '🥇', silver: '🥈', bronze: '🥉' };
+const MEDAL = { gold: 'gold', silver: 'silver', bronze: 'bronze' };
+const medalImg = m => `<img class="medal-img" src="assets/kenney/medals/${m}.png" alt="${m} medal">`;
 const DIFF = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
 
 export async function render(ctx) {
@@ -41,7 +43,7 @@ export async function render(ctx) {
       <div class="medal-grid">${data.categories.map(c => {
         const m = t.medals[c.id], n = data.questions.filter(q => q.cat === c.id).length;
         return `<a class="medal ${m ? '' : 'locked'}" href="#/trivia/play?mode=cat&cat=${c.id}" style="${m ? '' : ''}">
-          <div class="m-icon">${m ? MEDAL[m] : c.icon}</div><div class="m-name" style="color:var(--text)">${esc(c.name)}</div>
+          <div class="m-icon">${m ? medalImg(m) : c.icon}</div><div class="m-name" style="color:var(--text)">${esc(c.name)}</div>
           <div class="m-sub">${m ? m[0].toUpperCase() + m.slice(1) : n + ' questions'}${t.best[c.id] != null ? ' · best ' + t.best[c.id] : ''}</div></a>`;
       }).join('')}</div>
     </div>
@@ -77,6 +79,7 @@ async function play(ctx, data) {
     timer = setInterval(() => {
       timeLeft--; const tEl = el.querySelector('.timer');
       if (tEl) { tEl.textContent = timeLeft + 's'; tEl.classList.toggle('low', timeLeft <= 10); }
+      if (timeLeft <= 5 && timeLeft > 0) sfx.play('tick');
       if (timeLeft <= 0) finish();
     }, 1000);
   }
@@ -109,12 +112,12 @@ async function play(ctx, data) {
       const gain = (q.d * 5 + 5 + (run >= 3 ? 2 * (run - 2) : 0)) * mult;
       xp += gain;
       btn.classList.add('correct');
-      if (state.settings.sounds && navigator.vibrate) navigator.vibrate(12);
+      sfx.play('correct'); sfx.buzz(12);
     } else {
       run = 0;
       btn.classList.add('wrong');
       el.querySelector(`.answer[data-j="${q.c}"]`).classList.add('correct');
-      if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+      sfx.play('wrong'); sfx.buzz([30, 40, 30]);
     }
     t.streakBest = Math.max(t.streakBest || 0, run);
     save();
@@ -145,12 +148,12 @@ async function play(ctx, data) {
     if (mode === 'lightning') t.lightning = Math.max(t.lightning, right);
     save();
     const after = level();
-    const icon = medal ? MEDAL[medal] : perfect ? '💯' : right / Math.max(total, 1) >= .7 ? '🌟' : mode === 'lightning' ? '⚡' : '📖';
+    const icon = medal ? medalImg(medal) : perfect ? '💯' : right / Math.max(total, 1) >= .7 ? '🌟' : mode === 'lightning' ? '⚡' : '📖';
     const headline = mode === 'lightning' ? `${right} correct!` : perfect ? 'Perfect!' : right / total >= .7 ? 'Great job!' : right / total >= .4 ? 'Good effort!' : 'Keep studying!';
     el.innerHTML = `
       <div class="result-hero">
         <div class="rh-medal">${icon}</div>
-        <h2>${headline}</h2>
+        <div class="banner-title">${headline}</div>
         <p class="muted">${mode === 'lightning' ? `in 60 seconds · best ${t.lightning}` : `${right} of ${total} correct`}</p>
         <div class="badge-new" style="display:inline-block;font-size:14px;padding:6px 14px">+${xp} XP${mult > 1 ? ' (2× daily bonus)' : ''}</div>
         ${newMedal ? `<p style="margin-top:14px"><b>New ${medal} medal in ${esc(catObj.name)}!</b></p>` : ''}
@@ -161,6 +164,7 @@ async function play(ctx, data) {
         <a class="btn" href="#/trivia">Trivia home</a>
       </div>`;
     if (perfect || newMedal || after.level > before) confetti(perfect ? 120 : 70);
+    sfx.play(after.level > before ? 'levelup' : (perfect || newMedal) ? 'achievement' : 'complete');
   }
 
   show();

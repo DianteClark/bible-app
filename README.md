@@ -37,7 +37,7 @@ No build step: it's plain HTML/CSS/JS modules.
 
 ## Deploy
 
-**GitHub Pages:** pushing to `main` runs `.github/workflows/pages.yml`. In the repo go to **Settings → Pages → Source: GitHub Actions** (one time).
+**GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / root. Every push to `main` goes live. Bump `VERSION` in `sw.js` when you change app files so installed apps refresh.
 
 **Cloudflare Pages (optional):** Connect the repo, set the build command to *(none)* and the output directory to `/`.
 
@@ -62,3 +62,4 @@ python3 tools/build_data.py /tmp/sbd/formats/json /tmp/dc
 - Lost books use public-domain translations (mostly R. H. Charles and others, early 1900s), via scrollmapper.
 - Music plays through official embeds (Spotify, YouTube, Apple Music, SoundCloud) and the stations' own public streams, listed via [Radio Browser](https://www.radio-browser.info). The app does not host any music.
 - Daily explanations, stories and trivia are original to this project.
+- UI art, medals and sound effects come from the [Kenney](https://kenney.nl) asset pack (CC0) in `assets/kenney/`, styled in `assets/theme/theme.css`.

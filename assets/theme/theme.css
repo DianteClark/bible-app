@@ -1,9 +1,54 @@
 /* ==========================================================
-   Theme override layer for UI/HUD asset packs.
-   Anything here wins over css/app.css. Examples:
-
-   :root { --gold: #7fd4ff; --hero-image: url('../img/hero.png'); }
-   .tabbar a[data-tab="home"] .ti { content: url('../img/tab-home.png'); }
-
-   Put images in assets/img/ and reference them from here.
+   Theme layer: Kenney asset pack (CC0, kenney.nl)
+   Loaded after css/app.css. Swap images in assets/kenney/ or
+   override any variable here to restyle the app.
    ========================================================== */
+:root {
+  --frame-gold: url('../kenney/ui/frame_gold.png');
+  --parchment: url('../kenney/ui/panel_brown_corners_a.png');
+  --parchment-dark: url('../kenney/ui/panel_brown_dark_corners_a.png');
+  --banner: url('../kenney/ui/banner_classic_curtain.png');
+  --ring: url('../kenney/ui/minimap_ring_brown_detail.png');
+  --parchment-ink: #4a3218;
+}
+
+/* Gold ornamental frame on the verse of the day and story heroes */
+.verse-hero, .story-hero { position: relative; }
+.verse-hero::after, .story-hero::after {
+  content: ''; position: absolute; inset: 8px; pointer-events: none;
+  border: 16px solid transparent; border-image: var(--frame-gold) 30 / 16px stretch;
+  opacity: .5;
+}
+.verse-hero { padding: 36px 32px 30px; }
+.story-hero { padding: 40px 32px; }
+
+/* Parchment panels for story mode */
+.parchment {
+  background: none; box-shadow: none; color: var(--parchment-ink);
+  border: 26px solid transparent; border-image: var(--parchment) 42 fill / 26px stretch;
+  padding: 6px 4px;
+}
+.parchment .eyebrow { color: #9a5b1c; }
+.parchment .muted, .parchment .h { color: var(--parchment-ink); }
+.parchment .q-text { color: var(--parchment-ink); }
+.parchment .answer {
+  background: rgba(255, 250, 235, .7); border-color: #c9a46b; color: var(--parchment-ink);
+}
+.parchment .answer.correct { background: #d9f1d6; border-color: #3f9b4f; }
+.parchment .answer.wrong { background: #f6d6cf; border-color: #c2412e; }
+.parchment .btn.primary { box-shadow: none; }
+
+/* Trivia: level badge in a carved ring, banners, medal art */
+.level-badge {
+  background: var(--ring) center / contain no-repeat, radial-gradient(circle, #f6e4bd 0 54%, transparent 55%);
+  color: #6b4216; box-shadow: none; width: 84px; height: 84px; font-size: 28px;
+}
+.banner-title {
+  display: inline-block; min-width: 240px; padding: 14px 34px 22px; margin: 8px auto 4px;
+  background: var(--banner) center / 100% 100% no-repeat;
+  color: #fff; font-family: var(--font-display); font-size: 26px; font-weight: 700;
+  text-shadow: 0 2px 0 rgba(120, 30, 20, .45);
+}
+.medal-img { width: 46px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.rh-medal .medal-img { width: 96px; }
+.medal.locked .medal-img { filter: grayscale(1) opacity(.35); }
