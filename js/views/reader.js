@@ -1,0 +1,236 @@
+import { esc, verseHtml, plain, sheet, closeSheet, toast, copy, share } from '../ui.js';
+import { state, save, vkey, markActive } from '../store.js';
+import * as bible from '../bible.js';
+import * as tts from '../tts.js';
+import { pickTranslation } from './library.js';
+import { explore } from '../achievements.js';
+import { applySettings } from '../app.js';
+
+const COLORS = ['yellow', 'green', 'blue', 'pink', 'purple'];
+const COMPARE = ['BSB', 'KJV', 'NHEB', 'BBE', 'ASV', 'YLT', 'DRC', 'JPS', 'GNV'];
+
+export async function render(ctx) {
+  const { el, setTitle, setActions, params, query, mode } = ctx;
+  const isX = mode === 'extra';
+  let trId, bookId, ch, name, verses, total, lang = 'en', rtl = false;
+  if (isX) {
+    const x = bible.extra(params[0]);
+    bookId = x.id; ch = +params[1]; name = x.name; total = x.chapters;
+    verses = await bible.extraChapter(bookId, ch);
+    explore().lost++;
+  } else {
+    [trId, bookId] = params; ch = +params[2];
+    const b = bible.book(bookId);
+    if (!b) { location.hash = '#/read'; return; }
+    if (!bible.tr(trId).books[bookId]) { location.replace(bible.readerUrl({ book: bookId, ch }, bible.trFor(bookId))); return; }
+    const t = bible.tr(trId);
+    name = b.name; total = t.books[bookId]; lang = t.lang; rtl = t.rtl;
+    verses = await bible.chapter(trId, bookId, ch);
+    if (['deutero', 'orthodox'].includes(b.section)) explore().deutero++;
+    if (t.group === 'original') explore().original++;
+    explore().trs[trId] = 1;
+  }
+  state.last = isX ? { x: bookId, ch } : { tr: trId, book: bookId, ch };
+  markActive(); save();
+
+  const chKey = isX ? `x:${bookId}.${ch}` : `${bookId}.${ch}`;
+  const keyOf = v => vkey(bookId, ch, v, isX);
+
+  setTitle(`${name} ${ch}`, () => chapterSheet());
+  const actions = setActions(`
+    ${isX ? '' : `<button class="btn sm" id="trBtn" style="height:32px">${esc(bible.tr(trId).short)}</button>`}
+    <button class="icon-btn" id="playBtn" aria-label="Listen">🔊</button>
+    <button class="icon-btn" id="aaBtn" aria-label="Text settings">Aa</button>
+    <button class="icon-btn ${state.bookmarks[chKey] ? 'on' : ''}" id="bmBtn" aria-label="Bookmark">${state.bookmarks[chKey] ? '★' : '☆'}</button>`);
+
+  const nums = verses.map((t, i) => t ? i + 1 : null).filter(Boolean);
+  const body = verses.map((t, i) => {
+    if (!t) return '';
+    const v = i + 1, k = keyOf(v), hl = state.highlights[k], note = state.notes[k];
+    return `<span class="verse ${hl ? 'hl-' + hl.c : ''}" data-v="${v}"><sup>${v}</sup>${verseHtml(t)}${note ? '<span class="note-dot" title="Has note">📝</span>' : ''}</span> `;
+  }).join('');
+  const prev = isX ? (ch > 1 ? { ch: ch - 1 } : null) : bible.prevChapter(bookId, ch, trId);
+  const next = isX ? (ch < total ? { ch: ch + 1 } : null) : bible.nextChapter(bookId, ch, trId);
+  const url = c => isX ? `#/x/${bookId}/${c.ch}` : `#/read/${trId}/${c.book}/${c.ch}`;
+  const isRead = !!state.read[chKey];
+
+  el.innerHTML = `
+    <article class="reader ${state.settings.layout === 'line' ? 'line-mode' : 'para-mode'}" ${rtl ? 'dir="rtl" lang="he"' : ''}>
+      <div class="ch-sub">${esc(isX ? 'Lost Books' : bible.SECTIONS[bible.book(bookId).section])}</div>
+      <h2 class="ch-title">${esc(name)}</h2>
+      <span class="ch-num-big">${ch}</span>
+      <div id="verses">${body || '<p class="muted center">This chapter is empty in this translation.</p>'}</div>
+    </article>
+    <div class="mark-read center"><button class="btn ${isRead ? '' : 'primary'}" id="markRead">${isRead ? '✓ Chapter read' : 'Mark chapter as read'}</button></div>
+    <div class="reader-nav">
+      ${prev ? `<a class="btn" href="${url(prev)}">‹ ${isX ? 'Chapter ' + prev.ch : esc(bible.bookName(prev.book)) + ' ' + prev.ch}</a>` : '<span class="spacer"></span>'}
+      ${next ? `<a class="btn" href="${url(next)}">${isX ? 'Chapter ' + next.ch : esc(bible.bookName(next.book)) + ' ' + next.ch} ›</a>` : '<span class="spacer"></span>'}
+    </div>
+    ${isX ? '' : `<p class="center small muted" style="margin-top:22px">${esc(bible.tr(trId).name)}</p>`}`;
+
+  const vEls = () => [...el.querySelectorAll('.verse')];
+  const vEl = v => el.querySelector(`.verse[data-v="${v}"]`);
+
+  if (query.v) {
+    const target = vEl(+query.v);
+    if (target) setTimeout(() => { target.scrollIntoView({ block: 'center' }); target.classList.add('flash'); }, 60);
+  }
+
+  // ---------- mark read ----------
+  const markRead = (on = true) => {
+    if (on) state.read[chKey] = Date.now(); else delete state.read[chKey];
+    save();
+    const b = el.querySelector('#markRead');
+    b.className = 'btn ' + (on ? '' : 'primary');
+    b.textContent = on ? '✓ Chapter read' : 'Mark chapter as read';
+  };
+  el.querySelector('#markRead').onclick = () => { const on = !state.read[chKey]; markRead(on); if (on) toast('Nice! Chapter complete'); };
+
+  // ---------- selection ----------
+  let sel = new Set();
+  const clearSel = () => { sel.forEach(v => vEl(v)?.classList.remove('sel')); sel = new Set(); };
+  el.querySelector('#verses').addEventListener('click', e => {
+    const s = e.target.closest('.verse'); if (!s) return;
+    const v = +s.dataset.v;
+    if (sel.has(v)) { sel.delete(v); s.classList.remove('sel'); }
+    else { sel.add(v); s.classList.add('sel'); }
+    if (sel.size) verseSheet(); else closeSheet();
+  });
+
+  const selText = () => [...sel].sort((a, b) => a - b).map(v => plain(verses[v - 1])).join(' ');
+  const selRef = () => {
+    const vs = [...sel].sort((a, b) => a - b);
+    const range = vs.length > 1 && vs[vs.length - 1] - vs[0] === vs.length - 1 ? `${vs[0]}–${vs[vs.length - 1]}` : vs.join(',');
+    return `${name} ${ch}:${range}`;
+  };
+
+  function verseSheet() {
+    const first = [...sel][0];
+    const cur = state.highlights[keyOf(first)]?.c;
+    const s = sheet(`
+      <h3>${esc(selRef())}</h3>
+      <div class="swatches">${COLORS.map(c => `<button class="swatch sw-${c} ${cur === c ? 'sel' : ''}" data-c="${c}" aria-label="${c}"></button>`).join('')}
+        <button class="swatch sw-none" data-c="" aria-label="Remove highlight">✕</button></div>
+      <div class="action-grid">
+        <button data-a="note"><span>📝</span>Note</button>
+        <button data-a="copy"><span>📋</span>Copy</button>
+        <button data-a="share"><span>↗</span>Share</button>
+        <button data-a="listen"><span>🔊</span>Listen</button>
+        ${isX ? '' : '<button data-a="compare"><span>⚖️</span>Compare</button>'}
+      </div>`, { onClose: clearSel });
+    s.el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+      const c = b.dataset.c;
+      for (const v of sel) {
+        const k = keyOf(v);
+        if (c) state.highlights[k] = { c, t: Date.now() }; else delete state.highlights[k];
+        const node = vEl(v); COLORS.forEach(x => node.classList.remove('hl-' + x)); if (c) node.classList.add('hl-' + c);
+      }
+      save(); s.close();
+    });
+    s.el.querySelector('[data-a="copy"]').onclick = () => { copy(`“${selText()}” — ${selRef()}${isX ? '' : ' (' + bible.tr(trId).short + ')'}`); s.close(); };
+    s.el.querySelector('[data-a="share"]').onclick = () => { share({ title: selRef(), text: `“${selText()}” — ${selRef()}` }); s.close(); };
+    s.el.querySelector('[data-a="listen"]').onclick = () => { const v = Math.min(...sel); s.close(); listen(v); };
+    s.el.querySelector('[data-a="note"]').onclick = () => noteSheet();
+    const cmp = s.el.querySelector('[data-a="compare"]'); if (cmp) cmp.onclick = () => compareSheet();
+  }
+
+  function noteSheet() {
+    const v = Math.min(...sel), k = keyOf(v);
+    const vs = [...sel];
+    const s = sheet(`<h3>Note · ${esc(selRef())}</h3>
+      <p class="small muted" style="margin-top:-6px">“${esc(selText().slice(0, 220))}${selText().length > 220 ? '…' : ''}”</p>
+      <textarea class="input" id="noteText" placeholder="What is God showing you here?">${esc(state.notes[k]?.text || '')}</textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" id="delNote">Delete</button><span class="spacer"></span><button class="btn primary" id="saveNote">Save note</button></div>`, { onClose: clearSel });
+    const ta = s.el.querySelector('#noteText'); setTimeout(() => ta.focus(), 300);
+    s.el.querySelector('#saveNote').onclick = () => {
+      const text = ta.value.trim();
+      if (text) state.notes[k] = { text, t: Date.now(), ref: selRef(), verses: vs };
+      else delete state.notes[k];
+      save(); s.close(); render(ctx);
+    };
+    s.el.querySelector('#delNote').onclick = () => { delete state.notes[k]; save(); s.close(); render(ctx); };
+  }
+
+  async function compareSheet() {
+    const vs = [...sel].sort((a, b) => a - b);
+    const s = sheet(`<h3>Compare · ${esc(selRef())}</h3><div id="cmp"><div class="spinner"></div></div>`, { onClose: clearSel });
+    const list = [...new Set([trId, ...COMPARE])].filter(id => bible.tr(id)?.books[bookId]);
+    const parts = await Promise.all(list.map(async id => {
+      try { const c = await bible.chapter(id, bookId, ch); return `<div class="compare-block"><div class="cb-tr">${esc(bible.tr(id).name)}</div><div class="cb-text">${vs.map(v => c[v - 1] ? verseHtml(c[v - 1]) : '').join(' ') || '<span class="muted">—</span>'}</div></div>`; }
+      catch { return ''; }
+    }));
+    const box = s.el.querySelector('#cmp'); if (box) box.innerHTML = parts.join('') + '<p class="small muted">Verse numbers can differ slightly between Catholic, Jewish and Protestant editions (especially in Psalms).</p>';
+  }
+
+  // ---------- read aloud ----------
+  function listen(fromV = nums[0]) {
+    const items = nums.filter(v => v >= fromV).map(v => ({ id: v, text: verses[v - 1] }));
+    if (fromV === nums[0]) items.unshift({ id: 0, text: `${name}, chapter ${ch}.` });
+    tts.play(items, {
+      lang, label: `${name} ${ch}`,
+      onItem: id => {
+        vEls().forEach(n => n.classList.remove('speaking'));
+        const n = vEl(id); if (n) { n.classList.add('speaking'); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      },
+      onEnd: () => {
+        vEls().forEach(n => n.classList.remove('speaking'));
+        markRead(true);
+        if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', '1'); location.hash = url(next); }
+      },
+      onStop: () => vEls().forEach(n => n.classList.remove('speaking')),
+    });
+  }
+  if (sessionStorage.getItem('lamp.autoplay')) { sessionStorage.removeItem('lamp.autoplay'); setTimeout(() => listen(), 400); }
+
+  // ---------- top actions ----------
+  actions.querySelector('#playBtn').onclick = () => { if (tts.isPlaying()) tts.stop(); else listen(); };
+  actions.querySelector('#bmBtn').onclick = (e) => {
+    if (state.bookmarks[chKey]) delete state.bookmarks[chKey]; else state.bookmarks[chKey] = Date.now();
+    save(); e.currentTarget.textContent = state.bookmarks[chKey] ? '★' : '☆'; e.currentTarget.classList.toggle('on', !!state.bookmarks[chKey]);
+    toast(state.bookmarks[chKey] ? 'Bookmarked' : 'Bookmark removed');
+  };
+  const trBtn = actions.querySelector('#trBtn');
+  if (trBtn) trBtn.onclick = () => pickTranslation(id => { state.settings.tr = id; save(); location.hash = `#/read/${id}/${bookId}/${ch}`; }, { bookId, current: trId });
+  actions.querySelector('#aaBtn').onclick = () => textSheet();
+
+  function textSheet() {
+    const s = state.settings;
+    const sh = sheet(`<h3>Reading settings</h3>
+      <div class="stack">
+        <div><div class="row"><b>Text size</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
+        <div><div class="row"><b>Line spacing</b><span class="spacer"></span><span id="ls">${s.leading}</span></div><input class="range" type="range" min="1.4" max="2.2" step="0.05" value="${s.leading}" id="lead"></div>
+        <div><b>Layout</b><div class="chips" style="margin-top:6px"><button class="chip ${s.layout !== 'line' ? 'active' : ''}" data-l="para">Paragraph</button><button class="chip ${s.layout === 'line' ? 'active' : ''}" data-l="line">Verse by verse</button></div></div>
+        <div><b>Theme</b><div class="chips" style="margin-top:6px">${['dark', 'light', 'sepia', 'auto'].map(t => `<button class="chip ${s.theme === t ? 'active' : ''}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
+        <label class="row"><b style="flex:1">Keep reading aloud into the next chapter</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
+      </div>`);
+    const q = x => sh.el.querySelector(x);
+    q('#font').oninput = e => { s.font = +e.target.value; q('#fs').textContent = s.font + 'px'; applySettings(); save(); };
+    q('#lead').oninput = e => { s.leading = +e.target.value; q('#ls').textContent = s.leading; applySettings(); save(); };
+    sh.el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { s.layout = b.dataset.l; save(); sh.close(); render(ctx); });
+    sh.el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { s.theme = b.dataset.t; save(); applySettings(); sh.el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b)); });
+    q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
+  }
+
+  function chapterSheet() {
+    const s = sheet(`<h3>${esc(name)}</h3><div class="ch-grid">${Array.from({ length: total }, (_, i) =>
+      `<a class="ch-btn row ${i + 1 === ch ? 'read' : ''}" style="justify-content:center" href="${isX ? `#/x/${bookId}/${i + 1}` : `#/read/${trId}/${bookId}/${i + 1}`}">${i + 1}</a>`).join('')}</div>
+      <a class="btn block" style="margin-top:16px" href="${isX ? '#/lost' : '#/read'}">All books</a>`);
+    s.el.querySelectorAll('a').forEach(a => a.addEventListener('click', () => s.close()));
+  }
+
+  // ---------- swipe between chapters ----------
+  let sx = null, sy = null;
+  const ts = e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; };
+  const te = e => {
+    if (sx == null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 90 && Math.abs(dy) < 50 && !window.getSelection()?.toString()) {
+      if (dx < 0 && next) location.hash = url(next);
+      if (dx > 0 && prev) location.hash = url(prev);
+    }
+  };
+  el.addEventListener('touchstart', ts, { passive: true });
+  el.addEventListener('touchend', te, { passive: true });
+
+  return () => { el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); closeSheet(); if (!sessionStorage.getItem('lamp.autoplay')) tts.stop(true); };
+}

@@ -1,0 +1,64 @@
+# Lamp — a Bible app
+
+> “Your word is a lamp to my feet and a light to my path.” — Psalm 119:105
+
+A free, installable Bible web app (PWA). No accounts, no ads, and it works offline.
+
+## Features
+
+- **Verse of the day:** 366 hand-picked verses, each with its context and a plain-English explanation, plus a reflection question. You can browse the archive, listen, save and share.
+- **Full Bible reader with 38 free translations:** BSB, KJV (with Apocrypha), NHEB, BBE, ASV, YLT, Darby, Douay-Rheims, CPDV, JPS Tanakh, Geneva 1599, Tyndale, Wycliffe and more, plus Hebrew/Greek originals and 12 other languages.
+  - Tap verses to highlight (5 colors), add notes, copy, share, or compare across translations
+  - Bookmarks, reading progress and "mark as read"
+  - Swipe between chapters
+  - Search, including references like `john 3:16` or `ps 23`
+  - Paragraph or verse-by-verse layout, text size, line spacing, dark/light/sepia themes
+- **Canons:** Protestant, Catholic, Orthodox, Jewish Tanakh order and Ethiopian
+  - The deuterocanon / Apocrypha: Tobit, Judith, Wisdom, Sirach, Baruch, 1–4 Maccabees, 1–2 Esdras, Prayer of Manasseh and more
+  - **Lost Books & Early Writings** (43 books): 1 & 2 Enoch, Jubilees, Jasher, the Testaments of the Twelve Patriarchs, Life of Adam and Eve, Psalms and Odes of Solomon, the Didache, 1 Clement, Shepherd of Hermas, Epistle of Barnabas, and others
+- **Read-aloud:** free, built into the browser (Web Speech API). It highlights each verse as it reads, can continue into the next chapter, and lets you pick a voice and speed.
+- **Story mode:** 36 key moments from Creation to New Creation, told in plain English. Each has a key verse, a takeaway and a quick quiz to "collect" it.
+- **Trivia:** 194 questions in 8 categories, with Daily Challenge (2× XP), Quick Play, Lightning Round and Scholar Mode. Includes XP, 21 levels, and bronze/silver/gold medals.
+- **45 achievements** for reading, study, habits, stories, trivia and exploring.
+- **Worship:**
+  - Live Christian radio (88.3 The Wind KWND, LF Radio, K-LOVE, Air1 and more, plus browse by genre) that keeps playing while you read, with lock-screen controls
+  - Artist cards (Forrest Frank, Hulvey, Jon Keith, gio., Sam Rivera, Tori Kelly, Alex Jean, Caleb Gordon and more)
+  - Paste any Spotify / YouTube / Apple Music / SoundCloud link to play it in-app
+- **Move to another device:** a transfer code holds all your data, with no server needed. Optional 6-letter short codes run through a free Cloudflare Worker (see `sync-worker/`).
+
+## Run locally
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+No build step: it's plain HTML/CSS/JS modules.
+
+## Deploy
+
+**GitHub Pages:** pushing to `main` runs `.github/workflows/pages.yml`. In the repo go to **Settings → Pages → Source: GitHub Actions** (one time).
+
+**Cloudflare Pages (optional):** Connect the repo, set the build command to *(none)* and the output directory to `/`.
+
+## Customizing
+
+- `js/config.js`: app name and the optional sync endpoint
+- `assets/theme/theme.css`: override colors, fonts and images (for UI/HUD asset packs)
+- `data/music.json`: artists and radio stations
+- `tools/daily_src*.py`, `tools/trivia_src.py`, `data/stories.json`: content. Run `python3 tools/build_content.py` after editing; it validates every Bible reference.
+
+## Rebuilding Bible data
+
+```bash
+git clone --depth 1 https://github.com/scrollmapper/bible_databases /tmp/sbd
+git clone --depth 1 https://github.com/scrollmapper/bible_databases_deuterocanonical /tmp/dc
+python3 tools/build_data.py /tmp/sbd/formats/json /tmp/dc
+```
+
+## Licensing notes
+
+- Bible texts are public domain (BSB is public domain as of 2023). The Bíblia Livre is CC BY.
+- Lost books use public-domain translations (mostly R. H. Charles and others, early 1900s), via scrollmapper.
+- Music plays through official embeds (Spotify, YouTube, Apple Music, SoundCloud) and the stations' own public streams, listed via [Radio Browser](https://www.radio-browser.info). The app does not host any music.
+- Daily explanations, stories and trivia are original to this project.

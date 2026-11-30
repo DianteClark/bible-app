@@ -1,0 +1,36 @@
+// Offline support: app shell is pre-cached; Bible data is cached as you read.
+const VERSION = 'lamp-v1';
+const SHELL = [
+  './', 'index.html', 'css/app.css', 'assets/theme/theme.css', 'manifest.webmanifest',
+  'js/app.js', 'js/ui.js', 'js/store.js', 'js/bible.js', 'js/tts.js', 'js/sync.js', 'js/config.js', 'js/achievements.js',
+  'js/views/home.js', 'js/views/library.js', 'js/views/reader.js', 'js/views/search.js', 'js/views/stories.js',
+  'js/views/trivia.js', 'js/views/worship.js', 'js/views/me.js',
+  'data/translations.json', 'data/books.json', 'data/extra.json', 'data/daily.json', 'data/stories.json', 'data/trivia.json', 'data/music.json',
+  'assets/icons/icon.svg', 'assets/icons/icon-192.png',
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== 'lamp-data').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // Bible text never changes: cache-first, kept across app updates.
+  if (url.pathname.includes('/data/bible/') || url.pathname.includes('/data/extra/')) {
+    e.respondWith(caches.open('lamp-data').then(async c => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      const res = await fetch(e.request);
+      if (res.ok) c.put(e.request, res.clone());
+      return res;
+    }));
+    return;
+  }
+  // App shell: network-first so updates arrive, cache fallback offline.
+  e.respondWith(fetch(e.request).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
+    return res;
+  }).catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
+});

@@ -1,0 +1,95 @@
+// Lamp — app shell & router
+import { $, $$, toast } from './ui.js';
+import { state, save, markActive, onChange } from './store.js';
+import * as bible from './bible.js';
+import * as tts from './tts.js';
+import { evaluate, setContext } from './achievements.js';
+import { CONFIG } from './config.js';
+import * as music from './views/worship.js';
+
+const routes = [
+  [/^\/?$/, () => import('./views/home.js'), 'home'],
+  [/^\/read$/, () => import('./views/library.js'), 'read'],
+  [/^\/read\/([^/]+)\/([^/]+)\/(\d+)$/, () => import('./views/reader.js'), 'read'],
+  [/^\/x\/([^/]+)\/(\d+)$/, () => import('./views/reader.js'), 'read', 'extra'],
+  [/^\/book\/([^/]+)$/, () => import('./views/library.js'), 'read', 'book'],
+  [/^\/xbook\/([^/]+)$/, () => import('./views/library.js'), 'read', 'xbook'],
+  [/^\/lost$/, () => import('./views/library.js'), 'read', 'lost'],
+  [/^\/search$/, () => import('./views/search.js'), 'read'],
+  [/^\/stories$/, () => import('./views/stories.js'), 'stories'],
+  [/^\/story\/([^/]+)$/, () => import('./views/stories.js'), 'stories', 'story'],
+  [/^\/trivia$/, () => import('./views/trivia.js'), 'trivia'],
+  [/^\/trivia\/play$/, () => import('./views/trivia.js'), 'trivia', 'play'],
+  [/^\/worship$/, () => import('./views/worship.js'), 'worship'],
+  [/^\/me$/, () => import('./views/me.js'), 'me'],
+  [/^\/me\/(highlights|notes|bookmarks|achievements|settings|sync)$/, () => import('./views/me.js'), 'me', 'sub'],
+  [/^\/daily$/, () => import('./views/home.js'), 'home', 'archive'],
+];
+
+let cleanup = null, navDepth = 0;
+const view = $('#view');
+
+export function applySettings() {
+  const s = state.settings;
+  const theme = s.theme === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : s.theme;
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.setProperty('--reader-size', s.font + 'px');
+  document.documentElement.style.setProperty('--reader-leading', s.leading);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  meta && (meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#12141c');
+}
+
+function setTitle(t, onClick) {
+  const el = $('#topTitle');
+  el.innerHTML = '';
+  if (onClick) { const b = document.createElement('button'); b.textContent = t + ' ▾'; b.onclick = onClick; el.appendChild(b); }
+  else el.textContent = t;
+  document.title = t === CONFIG.APP_NAME ? `${CONFIG.APP_NAME} — Bible` : `${t} · ${CONFIG.APP_NAME}`;
+}
+function setActions(html) { $('#topActions').innerHTML = html || ''; return $('#topActions'); }
+
+async function route() {
+  const hash = location.hash.slice(1) || '/';
+  const [path, qs] = hash.split('?');
+  const query = Object.fromEntries(new URLSearchParams(qs || ''));
+  let match = null, entry = null;
+  for (const r of routes) { const m = path.match(r[0]); if (m) { match = m; entry = r; break; } }
+  if (!entry) { location.hash = '#/'; return; }
+  const [, loader, tab, mode] = entry;
+  $$('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
+  const isRoot = ['/', '/read', '/stories', '/trivia', '/worship', '/me'].includes(path);
+  $('#backBtn').hidden = isRoot;
+  try { cleanup && cleanup(); } catch { }
+  cleanup = null;
+  setActions('');
+  const mod = await loader();
+  view.innerHTML = '';
+  view.className = 'fade-in';
+  void view.offsetWidth;
+  const ctx = { params: match.slice(1), query, mode, el: view, setTitle, setActions, path };
+  try { cleanup = await mod.render(ctx); }
+  catch (e) { console.error(e); view.innerHTML = `<div class="empty"><div class="big">⚠️</div>Something went wrong loading this page.<br><span class="small muted">${e.message}</span></div>`; }
+  if (!query.v) window.scrollTo(0, 0);
+}
+
+async function boot() {
+  applySettings();
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', applySettings);
+  tts.wire();
+  music.wireMini();
+  $('#backBtn').onclick = () => { if (navDepth > 0) history.back(); else location.hash = '#/'; };
+  window.addEventListener('hashchange', () => { navDepth++; route(); });
+  await bible.init();
+  try {
+    const [stories, trivia] = await Promise.all([fetch('data/stories.json').then(r => r.json()), fetch('data/trivia.json').then(r => r.json())]);
+    setContext({ storyTotal: stories.stories.length, catTotal: trivia.categories.length });
+  } catch { }
+  markActive();
+  onChange(() => evaluate());
+  evaluate(true);
+  await route();
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch(() => { });
+  }
+}
+boot();

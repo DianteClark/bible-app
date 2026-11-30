@@ -1,0 +1,114 @@
+// Bible data access: translations, books, chapters, references, canons.
+import { getJSON } from './ui.js';
+import { state } from './store.js';
+
+let _trs = null, _books = null, _extra = null;
+export async function init() {
+  [_trs, _books, _extra] = await Promise.all([
+    getJSON('data/translations.json'), getJSON('data/books.json'), getJSON('data/extra.json'),
+  ]);
+}
+export const translations = () => _trs;
+export const books = () => _books;
+export const extras = () => _extra;
+export const tr = id => _trs.find(t => t.id === id) || _trs[0];
+export const book = id => _books.find(b => b.id === id);
+export const extra = id => _extra.find(b => b.id === id);
+export const bookName = id => book(id)?.name || id;
+
+/** Pick the best translation that actually contains a book. */
+export function trFor(bookId, preferred = state.settings.tr) {
+  const p = tr(preferred);
+  if (p && p.books[bookId]) return p.id;
+  for (const id of ['BSB', 'KJV', 'DRC', 'CPDV', 'SYN', 'SV1917', 'WYC']) if (tr(id)?.books[bookId]) return id;
+  return _trs.find(t => t.books[bookId])?.id || 'BSB';
+}
+
+export async function chapter(trId, bookId, ch) {
+  const data = await getJSON(`data/bible/${trId}/${bookId}.json`);
+  return data[ch - 1] || [];
+}
+export async function bookData(trId, bookId) {
+  return getJSON(`data/bible/${trId}/${bookId}.json`);
+}
+export async function extraChapter(slug, ch) {
+  const data = await getJSON(`data/extra/${slug}.json`);
+  return data[ch - 1] || [];
+}
+
+/** Parse "JHN.3.16" / "JHN.3.16-18" / "PSA.23" into an object. */
+export function parseRef(ref) {
+  const [b, c, v] = ref.split('.');
+  let v1 = null, v2 = null;
+  if (v) { const [a, z] = v.split('-'); v1 = +a; v2 = z ? +z : +a; }
+  return { book: b, ch: +c, v1, v2 };
+}
+export function refLabel(ref) {
+  const r = typeof ref === 'string' ? parseRef(ref) : ref;
+  const name = bookName(r.book);
+  if (!r.v1) return `${name} ${r.ch}`;
+  return `${name} ${r.ch}:${r.v1}${r.v2 && r.v2 !== r.v1 ? '–' + r.v2 : ''}`;
+}
+/** Fetch the verse text for a reference in a translation (falls back if missing). */
+export async function passage(ref, trId = state.settings.tr) {
+  const r = typeof ref === 'string' ? parseRef(ref) : ref;
+  const use = trFor(r.book, trId);
+  const verses = await chapter(use, r.book, r.ch);
+  const from = r.v1 || 1, to = r.v2 || verses.length;
+  const out = [];
+  for (let v = from; v <= to; v++) if (verses[v - 1]) out.push({ v, text: verses[v - 1] });
+  return { tr: use, verses: out };
+}
+
+export function readerUrl(ref, trId) {
+  const r = typeof ref === 'string' ? parseRef(ref) : ref;
+  return `#/read/${trId || trFor(r.book)}/${r.book}/${r.ch}${r.v1 ? '?v=' + r.v1 : ''}`;
+}
+
+export const SECTIONS = {
+  law: 'The Law', history: 'History', poetry: 'Poetry & Wisdom', major: 'Major Prophets', minor: 'Minor Prophets',
+  gospels: 'Gospels', acts: 'Church History', paul: "Paul's Letters", general: 'General Letters', prophecy: 'Prophecy',
+  deutero: 'Deuterocanon / Apocrypha', orthodox: 'Orthodox & Other Traditions',
+};
+const OT = ['law', 'history', 'poetry', 'major', 'minor'];
+const NT = ['gospels', 'acts', 'paul', 'general', 'prophecy'];
+const CATHOLIC = ['TOB', 'JDT', 'ESG', 'WIS', 'SIR', 'BAR', 'LJE', 'S3Y', 'SUS', 'BEL', '1MA', '2MA'];
+const ORTHODOX_EXTRA = ['1ES', '2ES', 'MAN', 'PS2', '3MA', '4MA'];
+export const TANAKH = [
+  ['Torah — The Law', ['GEN', 'EXO', 'LEV', 'NUM', 'DEU']],
+  ["Nevi'im — The Prophets", ['JOS', 'JDG', '1SA', '2SA', '1KI', '2KI', 'ISA', 'JER', 'EZK', 'HOS', 'JOL', 'AMO', 'OBA', 'JON', 'MIC', 'NAM', 'HAB', 'ZEP', 'HAG', 'ZEC', 'MAL']],
+  ['Ketuvim — The Writings', ['PSA', 'PRO', 'JOB', 'SNG', 'RUT', 'LAM', 'ECC', 'EST', 'DAN', 'EZR', 'NEH', '1CH', '2CH']],
+];
+export const CANONS = {
+  protestant: { name: 'Protestant', count: 66, note: 'The 66 books used by most Protestant churches: 39 Old Testament, 27 New Testament.' },
+  catholic: { name: 'Catholic', count: 73, note: 'Adds 7 deuterocanonical books (Tobit, Judith, Wisdom, Sirach, Baruch, 1–2 Maccabees) plus longer Esther and Daniel. Best read in the Douay-Rheims or CPDV.' },
+  orthodox: { name: 'Orthodox', count: 79, note: 'Eastern Orthodox Bibles also include 1 Esdras, the Prayer of Manasseh, Psalm 151 and 3 Maccabees (with 4 Maccabees in an appendix). Best read in the KJV (Apocrypha) or Russian Synodal.' },
+  jewish: { name: 'Jewish (Tanakh)', count: 24, note: 'The Hebrew Bible: the same text as the Protestant Old Testament, arranged as Torah, Prophets and Writings (counted as 24 books). Try the JPS 1917 or the Hebrew WLC.' },
+  ethiopian: { name: 'Ethiopian', count: 81, note: 'The Ethiopian Orthodox Tewahedo Church has the largest canon, including 1 Enoch and Jubilees. Find them under Lost Books.' },
+};
+/** Returns [{ title, ids }] groups to show in the library for the chosen canon. */
+export function canonGroups(canon) {
+  if (canon === 'jewish') return TANAKH.map(([title, ids]) => ({ title, ids }));
+  const groups = [];
+  const add = (secs) => secs.forEach(s => groups.push({ title: SECTIONS[s], ids: _books.filter(b => b.section === s).map(b => b.id) }));
+  add(OT);
+  if (canon !== 'protestant') groups.push({ title: SECTIONS.deutero, ids: CATHOLIC.filter(id => book(id)) });
+  if (canon === 'orthodox' || canon === 'ethiopian') groups.push({ title: SECTIONS.orthodox, ids: ORTHODOX_EXTRA.filter(id => book(id)) });
+  add(NT);
+  return groups;
+}
+export const PROTESTANT_IDS = () => _books.filter(b => [...OT, ...NT].includes(b.section)).map(b => b.id);
+export function nextChapter(bookId, ch, trId) {
+  const t = tr(trId), n = t.books[bookId] || book(bookId).chapters;
+  if (ch < n) return { book: bookId, ch: ch + 1 };
+  const order = _books.map(b => b.id).filter(id => t.books[id]);
+  const i = order.indexOf(bookId);
+  return i >= 0 && i + 1 < order.length ? { book: order[i + 1], ch: 1 } : null;
+}
+export function prevChapter(bookId, ch, trId) {
+  if (ch > 1) return { book: bookId, ch: ch - 1 };
+  const t = tr(trId);
+  const order = _books.map(b => b.id).filter(id => t.books[id]);
+  const i = order.indexOf(bookId);
+  return i > 0 ? { book: order[i - 1], ch: t.books[order[i - 1]] } : null;
+}

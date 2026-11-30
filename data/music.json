@@ -1,0 +1,197 @@
+{
+ "artists": [
+  {
+   "name": "Forrest Frank",
+   "style": "Christian alt-pop · \"GOOD DAY\", \"YOUR WAY'S BETTER\"",
+   "color": "#f3c969",
+   "apple": "1436657314",
+   "spotify": ""
+  },
+  {
+   "name": "Hulvey",
+   "style": "Christian hip-hop · Reach Records",
+   "color": "#8fd3ff",
+   "apple": "1438377315",
+   "spotify": "3zSrc5vUlUxyDdS0KrxFJO"
+  },
+  {
+   "name": "Jon Keith",
+   "style": "Christian hip-hop · San Diego",
+   "color": "#ff9b7a",
+   "apple": "1139914139",
+   "spotify": "0PUc1lwaZpPJaMr0v4Gdvo"
+  },
+  {
+   "name": "gio.",
+   "style": "Christian pop / hip-hop · \"JERICHO WALLS\"",
+   "color": "#b9a2ff",
+   "apple": "1494814251",
+   "spotify": ""
+  },
+  {
+   "name": "Sam Rivera",
+   "style": "Christian pop / R&B · \"Know Him\"",
+   "color": "#7fe0b0",
+   "apple": "",
+   "spotify": ""
+  },
+  {
+   "name": "Tori Kelly",
+   "style": "Gospel-pop · \"MIRACLE WORKER\" w/ Forrest Frank",
+   "color": "#ffb3cf",
+   "apple": "437581991",
+   "spotify": ""
+  },
+  {
+   "name": "Alex Jean",
+   "style": "Christian hip-hop · \"kingdom music\"",
+   "color": "#ffd27f",
+   "apple": "",
+   "spotify": ""
+  },
+  {
+   "name": "Caleb Gordon",
+   "style": "Christian hip-hop · \"GOD IS GOOD\"",
+   "color": "#9fe7ff",
+   "apple": "1463063783",
+   "spotify": ""
+  },
+  {
+   "name": "Dell Mac",
+   "style": "Christian alt-R&B · often with gio.",
+   "color": "#d0b3ff",
+   "apple": "",
+   "spotify": ""
+  },
+  {
+   "name": "Josiah Queen",
+   "style": "Christian folk-pop",
+   "color": "#ffc48a",
+   "apple": "",
+   "spotify": ""
+  },
+  {
+   "name": "Brandon Lake",
+   "style": "Worship",
+   "color": "#ffa58a",
+   "apple": "",
+   "spotify": ""
+  },
+  {
+   "name": "Lecrae",
+   "style": "Christian hip-hop pioneer",
+   "color": "#a8e6a1",
+   "apple": "",
+   "spotify": ""
+  }
+ ],
+ "stations": [
+  {
+   "id": "kwnd",
+   "name": "88.3 The Wind",
+   "call": "KWND-FM",
+   "where": "Springfield, MO",
+   "style": "Christian hits · positive & encouraging",
+   "search": [
+    "KWND",
+    "The Wind 88.3",
+    "88.3 The Wind",
+    "The Wind"
+   ],
+   "home": "https://thewind.radio",
+   "pinned": true,
+   "match": "kwnd|thewind|88\\.3"
+  },
+  {
+   "id": "lfradio",
+   "name": "LF Radio",
+   "call": "KWND HD3",
+   "where": "Online",
+   "style": "Christian hip-hop",
+   "search": [
+    "LF Radio",
+    "LFRadio"
+   ],
+   "home": "https://lfradio.com",
+   "match": "lf ?radio"
+  },
+  {
+   "id": "klove",
+   "name": "K-LOVE",
+   "call": "",
+   "where": "Nationwide",
+   "style": "Positive, encouraging Christian hits",
+   "search": [
+    "K-LOVE",
+    "KLOVE"
+   ],
+   "home": "https://www.klove.com",
+   "match": "k-?love"
+  },
+  {
+   "id": "air1",
+   "name": "Air1",
+   "call": "",
+   "where": "Nationwide",
+   "style": "Worship",
+   "search": [
+    "Air1",
+    "Air 1"
+   ],
+   "home": "https://www.air1.com",
+   "match": "air ?1"
+  },
+  {
+   "id": "joy",
+   "name": "JOY FM",
+   "call": "",
+   "where": "Florida / online",
+   "style": "Christian hits",
+   "search": [
+    "JOY FM",
+    "Joy FM Florida"
+   ],
+   "home": "https://thejoyfm.com",
+   "match": "joy"
+  },
+  {
+   "id": "wayfm",
+   "name": "WAY-FM",
+   "call": "",
+   "where": "Nationwide",
+   "style": "Christian hits for families",
+   "search": [
+    "WAY-FM",
+    "WAYFM"
+   ],
+   "home": "https://www.wayfm.com",
+   "match": "way"
+  }
+ ],
+ "genres": [
+  {
+   "tag": "christian",
+   "label": "Christian"
+  },
+  {
+   "tag": "christian hip hop",
+   "label": "Christian hip-hop"
+  },
+  {
+   "tag": "worship",
+   "label": "Worship"
+  },
+  {
+   "tag": "gospel",
+   "label": "Gospel"
+  },
+  {
+   "tag": "christian rock",
+   "label": "Christian rock"
+  },
+  {
+   "tag": "contemporary christian",
+   "label": "CCM"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+/* ==========================================================
+   Theme override layer for UI/HUD asset packs.
+   Anything here wins over css/app.css. Examples:
+
+   :root { --gold: #7fd4ff; --hero-image: url('../img/hero.png'); }
+   .tabbar a[data-tab="home"] .ti { content: url('../img/tab-home.png'); }
+
+   Put images in assets/img/ and reference them from here.
+   ========================================================== */

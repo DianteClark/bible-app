@@ -1,0 +1,92 @@
+import { esc, sheet, closeSheet } from '../ui.js';
+import { state, save } from '../store.js';
+import * as bible from '../bible.js';
+import { explore } from '../achievements.js';
+
+const GROUPS = { modern: 'Modern English', classic: 'Classic English', literal: 'Word-for-word', catholic: 'Catholic', jewish: 'Jewish', historic: 'Historic English', original: 'Original languages', world: 'Other languages' };
+
+export function pickTranslation(onPick, { bookId, current } = {}) {
+  const trs = bible.translations();
+  const cur = current || state.settings.tr;
+  let out = '<h3>Choose a translation</h3><p class="small muted" style="margin-top:-6px">All are public domain or free to share. ' + trs.length + ' available.</p>';
+  for (const g of Object.keys(GROUPS)) {
+    const items = trs.filter(t => t.group === g);
+    if (!items.length) continue;
+    out += `<div class="book-group"><h3>${GROUPS[g]}</h3></div><div class="list">` + items.map(t => {
+      const has = !bookId || t.books[bookId];
+      return `<button class="list-item" data-tr="${t.id}" ${has ? '' : 'disabled style="opacity:.4"'}>
+        <div class="li-main"><div class="li-title">${esc(t.name)} ${t.id === cur ? '<span class="badge-new">CURRENT</span>' : ''}</div>
+        <div class="li-sub">${esc(t.short)} · ${esc(t.langName)} · ${esc(t.note)}${has ? '' : ' (not in this book)'}</div></div></button>`;
+    }).join('') + '</div>';
+  }
+  const s = sheet(out);
+  s.el.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { s.close(); onPick(b.dataset.tr); });
+}
+
+function bookProgress(id, n) {
+  let c = 0; for (let i = 1; i <= n; i++) if (state.read[`${id}.${i}`]) c++;
+  return c / n;
+}
+
+export async function render(ctx) {
+  const { el, setTitle, setActions, mode, params } = ctx;
+  const t = bible.tr(state.settings.tr);
+
+  if (mode === 'book') {
+    const b = bible.book(params[0]);
+    const trId = bible.trFor(b.id);
+    const n = bible.tr(trId).books[b.id];
+    setTitle(b.name);
+    el.innerHTML = `<p class="muted small" style="margin:0 2px 14px">${esc(bible.SECTIONS[b.section])} · ${n} chapters · ${esc(bible.tr(trId).short)}</p>
+      <div class="ch-grid">${Array.from({ length: n }, (_, i) => `<a class="ch-btn row ${state.read[`${b.id}.${i + 1}`] ? 'read' : ''}" style="justify-content:center" href="#/read/${trId}/${b.id}/${i + 1}">${i + 1}</a>`).join('')}</div>`;
+    return;
+  }
+  if (mode === 'xbook') {
+    const x = bible.extra(params[0]);
+    setTitle(x.name);
+    el.innerHTML = `<div class="canon-note">${esc(x.blurb)}</div>
+      <div class="section ch-grid">${Array.from({ length: x.chapters }, (_, i) => `<a class="ch-btn row ${state.read[`x:${x.id}.${i + 1}`] ? 'read' : ''}" style="justify-content:center" href="#/x/${x.id}/${i + 1}">${i + 1}</a>`).join('')}</div>`;
+    return;
+  }
+  if (mode === 'lost') {
+    setTitle('Lost Books & Early Writings');
+    const all = bible.extras();
+    const sec = (title, coll, intro) => `<div class="section"><div class="section-head"><h2>${title}</h2></div><p class="small muted" style="margin:-4px 2px 10px">${intro}</p><div class="list">` +
+      all.filter(x => x.collection === coll).map(x => `<a class="list-item" href="#/xbook/${x.id}"><div class="li-main"><div class="li-title">${esc(x.name)}</div><div class="li-sub">${esc(x.blurb)}</div></div><span class="chev">›</span></a>`).join('') + '</div></div>';
+    el.innerHTML = `<div class="canon-note">These writings are <b>not part of the Bible</b> for most churches, but they were widely read by ancient Jews and early Christians, and some are scripture in the Ethiopian church. They're here so you can explore them for yourself. All are public-domain translations, mostly from the early 1900s.</div>` +
+      sec('Pseudepigrapha', 'pseud', 'Jewish writings from roughly 300 BC–AD 100, many written in the names of ancient heroes.') +
+      sec('Testaments of the Twelve Patriarchs', 'twelve', 'Deathbed speeches attributed to the twelve sons of Jacob.') +
+      sec('Early Church Writings', 'church', 'Written by Christians in the first two centuries. Some were read aloud in churches alongside scripture.');
+    return;
+  }
+
+  // ----- default: library -----
+  setTitle('Bible');
+  const act = setActions(`<a class="icon-btn" href="#/search" aria-label="Search">⌕</a>`);
+  const canon = state.settings.canon || 'protestant';
+  const groups = bible.canonGroups(canon);
+  const trId = state.settings.tr;
+  el.innerHTML = `
+    <div class="row" style="margin-bottom:12px">
+      <button class="tr-pill" id="trPick">📖 ${esc(t.short)} ▾</button>
+      <span class="small muted" style="flex:1">${esc(t.name)}</span>
+    </div>
+    <div class="chips" id="canons">${Object.entries(bible.CANONS).map(([k, c]) => `<button class="chip ${k === canon ? 'active' : ''}" data-canon="${k}">${c.name}</button>`).join('')}</div>
+    <div class="canon-note">${esc(bible.CANONS[canon].note)}</div>
+    ${groups.map(g => `<div class="book-group"><h3>${esc(g.title)}</h3><div class="book-grid">${g.ids.map(id => {
+      const b = bible.book(id); if (!b) return '';
+      const use = bible.trFor(id, trId);
+      const n = bible.tr(use).books[id] || b.chapters;
+      const p = bookProgress(id, n);
+      return `<a class="book-btn ${bible.tr(trId).books[id] ? '' : ''}" href="#/book/${id}">${esc(b.name)}<small>${n} ch${use !== trId ? ' · ' + esc(bible.tr(use).short) : ''}</small>${p ? `<span class="bp" style="width:${p * 100}%"></span>` : ''}</a>`;
+    }).join('')}</div></div>`).join('')}
+    <div class="section">
+      <a class="collection-card" href="#/lost">
+        <div class="eyebrow">Beyond the canon</div>
+        <div class="cc-title">🗝️ Lost Books & Early Writings</div>
+        <div class="small muted">1 Enoch, Jubilees, Jasher, the Testaments of the Twelve Patriarchs, the Didache, Shepherd of Hermas and more (${bible.extras().length} books).</div>
+      </a>
+    </div>`;
+  el.querySelector('#trPick').onclick = () => pickTranslation(id => { state.settings.tr = id; explore().trs[id] = 1; save(); render(ctx); });
+  el.querySelectorAll('[data-canon]').forEach(b => b.onclick = () => { state.settings.canon = b.dataset.canon; save(); render(ctx); });
+}

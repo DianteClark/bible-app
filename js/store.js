@@ -1,0 +1,119 @@
+// Local-first state. Everything lives in localStorage under one key,
+// so it can be exported/imported as a transfer code.
+import { todayKey } from './ui.js';
+
+const KEY = 'lamp.v1';
+const listeners = new Set();
+
+const DEFAULT = () => ({
+  v: 1,
+  name: '',
+  created: Date.now(),
+  settings: {
+    tr: 'BSB', theme: 'dark', font: 19, leading: 1.75, layout: 'para',
+    rate: 1, voice: '', canon: 'protestant', autoNext: true, sounds: true,
+  },
+  highlights: {},   // key "TR?:BOOK.C.V" -> { c: color, t }
+  notes: {},        // same key -> { text, t }
+  bookmarks: {},    // "BOOK.C" -> t
+  read: {},         // "BOOK.C" -> t  (chapters finished)
+  last: null,       // { tr, book, ch, x? }
+  days: [],         // active day keys (for streaks)
+  daily: {},        // dayKey -> true (daily verse opened)
+  stories: {},      // id -> t (finished)
+  trivia: { xp: 0, answered: 0, correct: 0, games: 0, perfect: 0, best: {}, medals: {}, daily: {}, lightning: 0, streakBest: 0 },
+  ach: {},          // achievement id -> t
+  music: { saved: [] },
+  listenSecs: 0,
+});
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return DEFAULT();
+    return merge(DEFAULT(), JSON.parse(raw));
+  } catch { return DEFAULT(); }
+}
+function merge(base, over) {
+  for (const k in over) {
+    if (over[k] && typeof over[k] === 'object' && !Array.isArray(over[k]) && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) merge(base[k], over[k]);
+    else base[k] = over[k];
+  }
+  return base;
+}
+
+export const state = load();
+let saveTimer = null;
+export function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('save failed', e); }
+  }, 120);
+  listeners.forEach(fn => { try { fn(state); } catch (e) { console.error(e); } });
+}
+export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+
+export function replaceState(next) {
+  const fresh = merge(DEFAULT(), next);
+  for (const k of Object.keys(state)) delete state[k];
+  Object.assign(state, fresh);
+  localStorage.setItem(KEY, JSON.stringify(state));
+  save();
+}
+/** Merge an imported state into the current one (union of highlights, progress, etc). */
+export function mergeState(inc) {
+  const s = state;
+  const newer = (a, b) => (!a || (b && (b.t || 0) > (a.t || 0))) ? b : a;
+  for (const k in inc.highlights || {}) s.highlights[k] = newer(s.highlights[k], inc.highlights[k]);
+  for (const k in inc.notes || {}) s.notes[k] = newer(s.notes[k], inc.notes[k]);
+  Object.assign(s.bookmarks, inc.bookmarks || {});
+  Object.assign(s.read, inc.read || {});
+  Object.assign(s.daily, inc.daily || {});
+  Object.assign(s.stories, inc.stories || {});
+  for (const k in inc.ach || {}) s.ach[k] = Math.min(s.ach[k] || Infinity, inc.ach[k]);
+  s.days = [...new Set([...(s.days || []), ...(inc.days || [])])].sort().slice(-800);
+  const t = s.trivia, it = inc.trivia || {};
+  for (const k of ['xp', 'answered', 'correct', 'games', 'perfect', 'lightning', 'streakBest']) t[k] = Math.max(t[k] || 0, it[k] || 0);
+  for (const k in it.best || {}) t.best[k] = Math.max(t.best[k] || 0, it.best[k]);
+  const rank = { bronze: 1, silver: 2, gold: 3 };
+  for (const k in it.medals || {}) if ((rank[it.medals[k]] || 0) > (rank[t.medals[k]] || 0)) t.medals[k] = it.medals[k];
+  Object.assign(t.daily, it.daily || {});
+  const urls = new Set(s.music.saved.map(m => m.url));
+  for (const m of inc.music?.saved || []) if (!urls.has(m.url)) s.music.saved.push(m);
+  if (!s.name && inc.name) s.name = inc.name;
+  s.listenSecs = Math.max(s.listenSecs || 0, inc.listenSecs || 0);
+  if (inc.last && !s.last) s.last = inc.last;
+  save();
+}
+
+export function markActive() {
+  const k = todayKey();
+  if (!state.days.includes(k)) { state.days.push(k); state.days = state.days.slice(-800); save(); }
+}
+export function streak() {
+  const set = new Set(state.days);
+  let n = 0; const d = new Date();
+  if (!set.has(todayKey(d))) d.setDate(d.getDate() - 1); // streak still alive until end of today
+  while (set.has(todayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+export function bestStreak() {
+  const days = [...state.days].sort();
+  let best = 0, cur = 0, prev = null;
+  for (const k of days) {
+    const d = new Date(k + 'T12:00:00');
+    cur = prev && (d - prev) / 86400000 < 1.5 ? cur + 1 : 1;
+    best = Math.max(best, cur); prev = d;
+  }
+  return best;
+}
+
+export function vkey(book, ch, v, x) { return (x ? 'x:' : '') + `${book}.${ch}.${v}`; }
+
+export const LEVELS = [0, 50, 120, 220, 350, 520, 740, 1000, 1300, 1650, 2050, 2500, 3000, 3600, 4300, 5100, 6000, 7000, 8200, 9500, 11000];
+export const TITLES = ['Seeker', 'Listener', 'Learner', 'Disciple', 'Student', 'Reader', 'Scholar', 'Teacher', 'Elder', 'Scribe', 'Sage', 'Prophet', 'Apostle', 'Shepherd', 'Psalmist', 'Overseer', 'Evangelist', 'Pillar', 'Light', 'Crown', 'Faithful'];
+export function level(xp = state.trivia.xp) {
+  let l = 0; while (l + 1 < LEVELS.length && xp >= LEVELS[l + 1]) l++;
+  const cur = LEVELS[l], next = LEVELS[l + 1] ?? cur + 2000;
+  return { level: l + 1, title: TITLES[l] || 'Faithful', into: xp - cur, need: next - cur, pct: Math.min(100, (xp - cur) / (next - cur) * 100) };
+}
