@@ -20,7 +20,7 @@ export async function render(ctx) {
     </div>
     ${data.eras.map(era => `<div class="era"><h3>${esc(era.title)}</h3>${data.stories.filter(s => s.era === era.id).map(s => `
       <a class="story-card ${state.stories[s.id] ? 'done' : ''}" href="#/story/${s.id}">
-        <div class="sc-art">${s.art}</div>
+        <div class="sc-art"><img src="assets/scenes/${s.id}-t.webp" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${s.art}'))"></div>
         <div style="flex:1;min-width:0"><div class="sc-title">${esc(s.title)}</div><div class="sc-sub">${esc(s.subtitle)}</div></div>
         <span>${state.stories[s.id] ? '✅' : '<span class="chev">›</span>'}</span>
       </a>`).join('')}</div>`).join('')}`;
@@ -40,8 +40,8 @@ async function story(ctx, data) {
   const act = setActions(`<button class="icon-btn" id="listen" aria-label="Listen">🔊</button>`);
 
   el.innerHTML = `
+    <figure class="scene"><img src="assets/scenes/${s.id}.webp" alt="Illustration: ${esc(s.title)}" onerror="this.parentNode.remove()"></figure>
     <div class="story-hero">
-      <div class="sh-art">${s.art}</div>
       <div class="eyebrow" style="margin-top:12px">${esc(era?.title || '')} · Story ${i + 1} of ${data.stories.length}</div>
       <h2>${esc(s.title)}</h2>
       <div class="muted">${esc(s.subtitle)}</div>

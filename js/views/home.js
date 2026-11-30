@@ -79,7 +79,7 @@ export async function render(ctx) {
         <div class="t-emoji">📖</div><div class="t-title">Continue</div>
         <div class="t-sub">${esc(last.x ? (bible.extra(last.x)?.name || '') : bible.bookName(last.book))} ${last.ch}</div></a>`
       : `<a class="tile" href="#/read/${state.settings.tr}/JHN/1"><div class="t-emoji">📖</div><div class="t-title">Start reading</div><div class="t-sub">Try the Gospel of John</div></a>`}
-      ${nextStory ? `<a class="tile" href="#/story/${nextStory.id}"><div class="t-emoji">${nextStory.art}</div><div class="t-title">Story mode</div><div class="t-sub">${esc(nextStory.title)}</div></a>` : ''}
+      ${nextStory ? `<a class="tile tile-scene" href="#/story/${nextStory.id}" style="background-image:linear-gradient(180deg,rgba(10,12,20,.15),rgba(10,12,20,.75)),url('assets/scenes/${nextStory.id}-t.webp')"><div class="t-emoji">${nextStory.art}</div><div class="t-title">Story mode</div><div class="t-sub">${esc(nextStory.title)}</div></a>` : ''}
       <a class="tile" href="#/trivia/play?mode=daily"><div class="t-emoji">${dailyDone != null ? '✅' : '🎯'}</div><div class="t-title">Daily Challenge</div><div class="t-sub">${dailyDone != null ? `Done · ${dailyDone}/5` : '5 questions · 2× XP'}</div></a>
       <a class="tile" href="#/worship"><div class="t-emoji">🎧</div><div class="t-title">Worship</div><div class="t-sub">Music while you read</div></a>
     </div>
