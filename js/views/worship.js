@@ -79,6 +79,39 @@ export function playStream(url, st) {
   }
   $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾';
 }
+/** Play a narrated Bible chapter in the mini player. */
+export function playChapter(url, title, { onEnded } = {}) {
+  stopAll();
+  $('#miniTitle').innerHTML = `🎙️ ${esc(title)}`;
+  $('#miniFrame').innerHTML = `<div style="padding:4px 14px 12px">
+    <input type="range" class="range" id="abSeek" min="0" max="100" value="0" style="width:100%">
+    <div class="row" style="gap:6px"><button class="btn sm" id="abBack">↺ 15</button><button class="btn sm primary" id="abPP">⏸</button><button class="btn sm" id="abFwd">15 ↻</button><button class="btn sm" id="abRate">1×</button><span class="spacer"></span><span class="small muted" id="abTime">…</span></div>
+    <div class="tiny muted" style="margin-top:4px">World English Bible · read by Winfred Henson (public domain) · ebible.org</div></div>`;
+  audio = new Audio(url);
+  audio.preload = 'auto';
+  const fmt = x => isFinite(x) ? `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}` : '–';
+  const pp = $('#abPP'), seek = $('#abSeek');
+  audio.play().catch(() => { pp.textContent = '▶'; });
+  audio.onplaying = () => { pp.textContent = '⏸'; $('#miniPlayer').classList.add('playing'); };
+  audio.onpause = () => { pp.textContent = '▶'; $('#miniPlayer').classList.remove('playing'); };
+  audio.ontimeupdate = () => { if (!audio) return; seek.value = audio.duration ? audio.currentTime / audio.duration * 100 : 0; $('#abTime').textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; };
+  audio.onerror = () => { $('#abTime').textContent = 'Audio unavailable right now'; };
+  audio.onended = () => { $('#miniPlayer').classList.remove('playing'); onEnded && onEnded(); };
+  seek.oninput = () => { if (audio?.duration) audio.currentTime = seek.value / 100 * audio.duration; };
+  pp.onclick = () => audio.paused ? audio.play() : audio.pause();
+  $('#abBack').onclick = () => audio.currentTime = Math.max(0, audio.currentTime - 15);
+  $('#abFwd').onclick = () => audio.currentTime += 15;
+  const rates = [1, 1.25, 1.5, 1.75, 0.75];
+  $('#abRate').onclick = e => { const r = rates[(rates.indexOf(audio.playbackRate) + 1) % rates.length]; audio.playbackRate = r; e.target.textContent = r + '×'; };
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title, artist: 'World English Bible', album: 'Lamp Audio Bible', artwork: [{ src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    navigator.mediaSession.setActionHandler('play', () => audio && audio.play());
+    navigator.mediaSession.setActionHandler('pause', () => audio && audio.pause());
+    navigator.mediaSession.setActionHandler('seekbackward', () => audio && (audio.currentTime -= 15));
+    navigator.mediaSession.setActionHandler('seekforward', () => audio && (audio.currentTime += 15));
+  }
+  $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾';
+}
 function stopAll() {
   if (audio) { audio.pause(); audio.src = ''; audio = null; }
   $('#miniFrame').innerHTML = '';

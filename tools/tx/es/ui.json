@@ -432,5 +432,14 @@
 "pr.c.friends": "Amigos",
 "pr.c.church": "Iglesia",
 "pr.c.world": "Mundo",
-"pr.c.thanks": "Gratitud"
+"pr.c.thanks": "Gratitud",
+"au.none": "Todavía no hay narración para este capítulo",
+"au.how": "¿Cómo quieres escuchar?",
+"au.human": "Narrador real",
+"au.humansub": "Una voz humana leyendo la World English Bible (en inglés)",
+"au.tts": "Voz de lectura",
+"au.ttssub": "Lee la traducción que elegiste, en cualquier idioma, versículo por versículo",
+"au.remember": "Recordar mi elección",
+"au.pref": "Cuando toco escuchar",
+"au.ask": "Preguntarme"
 }

@@ -1,4 +1,4 @@
-import { esc, verseHtml, plain, sheet, closeSheet, toast, copy, share } from '../ui.js';
+import { esc, verseHtml, plain, sheet, closeSheet, toast, copy, share, getJSON } from '../ui.js';
 import { state, save, vkey, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -190,10 +190,36 @@ export async function render(ctx) {
       onStop: () => vEls().forEach(n => n.classList.remove('speaking')),
     });
   }
-  if (sessionStorage.getItem('lamp.autoplay')) { sessionStorage.removeItem('lamp.autoplay'); setTimeout(() => listen(), 400); }
+  // ---------- narrated audio (World English Bible, public domain) ----------
+  async function narrate() {
+    const audio = await getJSON('data/audio.json').catch(() => ({}));
+    const urlA = audio[bookId]?.[ch - 1];
+    if (!urlA) { toast(t('au.none', 'No narration for this chapter yet')); return listen(); }
+    tts.stop(true);
+    const m = await import('./worship.js');
+    m.playChapter(urlA, `${name} ${ch}`, { onEnded: () => { markRead(true); if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', 'human'); location.hash = url(next); } } });
+  }
+  const hasNarration = !isX && bible.PROTESTANT_IDS().includes(bookId) && !(bookId === 'PSA' && ch > 150);
+  function listenChoice() {
+    const pref = state.settings.listenMode;
+    if (!hasNarration || pref === 'tts') return listen();
+    if (pref === 'human') return narrate();
+    const s = sheet(`<h3>🎧 ${t('au.how', 'How would you like to listen?')}</h3>
+      <div class="list card">
+        <button class="list-item" data-m="human" style="width:100%;text-align:left"><span style="font-size:26px">🎙️</span><div class="li-main"><div class="li-title">${t('au.human', 'Real narrator')}</div><div class="li-sub">${t('au.humansub', 'A human voice reading the World English Bible (English)')}</div></div></button>
+        <button class="list-item" data-m="tts" style="width:100%;text-align:left"><span style="font-size:26px">🔊</span><div class="li-main"><div class="li-title">${t('au.tts', 'Read-aloud voice')}</div><div class="li-sub">${t('au.ttssub', 'Reads your chosen translation, in any language, verse by verse')}</div></div></button>
+      </div>
+      <label class="row" style="margin-top:12px"><input type="checkbox" id="remember"> <span class="small">${t('au.remember', 'Remember my choice')}</span></label>`);
+    s.el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+      if (s.el.querySelector('#remember').checked) { state.settings.listenMode = b.dataset.m; save(); }
+      s.close(); b.dataset.m === 'human' ? narrate() : listen();
+    });
+  }
+  const auto = sessionStorage.getItem('lamp.autoplay');
+  if (auto) { sessionStorage.removeItem('lamp.autoplay'); setTimeout(() => auto === 'human' && hasNarration ? narrate() : listen(), 400); }
 
   // ---------- top actions ----------
-  actions.querySelector('#playBtn').onclick = () => { if (tts.isPlaying()) tts.stop(); else listen(); };
+  actions.querySelector('#playBtn').onclick = () => { if (tts.isPlaying()) tts.stop(); else listenChoice(); };
   actions.querySelector('#bmBtn').onclick = (e) => {
     if (state.bookmarks[chKey]) delete state.bookmarks[chKey]; else state.bookmarks[chKey] = Date.now();
     save(); e.currentTarget.textContent = state.bookmarks[chKey] ? '★' : '☆'; e.currentTarget.classList.toggle('on', !!state.bookmarks[chKey]);

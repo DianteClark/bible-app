@@ -140,6 +140,7 @@ const SUB = {
       <div class="card stack">
         <div><b>${tx('m.deftr', 'Default translation')}</b><select class="input" id="tr" style="margin-top:6px">${bible.translations().map(x => `<option value="${x.id}" ${x.id === s.tr ? 'selected' : ''}>${esc(x.name)} (${esc(x.langName)})</option>`).join('')}</select></div>
         <div class="row"><div style="flex:1"><b>📥 ${tx('off.title', 'Read offline')}</b><div class="small muted" id="offInfo">${state.offline?.[s.tr] ? '✓ ' + tx('off.have', 'Downloaded on this device') : tx('off.sub', 'Download this translation so it works with no signal')}</div></div><button class="btn sm" id="offBtn">${state.offline?.[s.tr] ? '↻' : '⬇ ' + tx('off.dl', 'Download')}</button></div>
+        <div><b>🎧 ${tx('au.pref', 'When I tap listen')}</b><div class="chips" style="margin-top:6px">${[['', tx('au.ask', 'Ask me')], ['human', '🎙️ ' + tx('au.human', 'Real narrator')], ['tts', '🔊 ' + tx('au.tts', 'Read-aloud voice')]].map(([k, l]) => `<button class="chip ${(s.listenMode || '') === k ? 'active' : ''}" data-lm="${k}">${l}</button>`).join('')}</div></div>
         <div><b>${tx('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>
         <div><div class="row"><b>${tx('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
       </div>
@@ -165,6 +166,7 @@ const SUB = {
       </div>
       <p class="small muted center" style="margin-top:22px">Bible texts are public domain (BSB, KJV, WEB-family, and others) or freely licensed. Lost books are public-domain translations. Radio by Radio Browser.</p>`;
     const q = x => el.querySelector(x);
+    el.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { s.listenMode = b.dataset.lm; save(); el.querySelectorAll('[data-lm]').forEach(x => x.classList.toggle('active', x === b)); });
     q('#offBtn').onclick = async () => {
       const b = q('#offBtn'), info = q('#offInfo'); b.disabled = true;
       const ids = Object.keys(t.books), c = await caches.open('lamp-data');
