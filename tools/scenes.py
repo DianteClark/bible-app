@@ -166,12 +166,14 @@ class Scene:
         a = load(f'{ANI}/{name}.png')
         if tint: a = gradient_map(a, tint, keep_dark=True)
         self.paste(a, x, y, h=h, anchor='center', flip=flip)
-    def person(self, x, y, kind='m', pose='idle', robe='brown', h=130, flip=False, alpha=1.0):
+    def person(self, x, y, kind='m', pose='idle', robe='brown', h=130, flip=False, alpha=1.0, tone=None):
         names = {'m': ('Male person', 'malePerson'), 'f': ('Female person', 'femalePerson'),
                  'a': ('Male adventurer', 'maleAdventurer'), 'b': ('Female adventurer', 'femaleAdventurer')}
         folder, base = names[kind]
         p = load(f'{TOON}/{folder}/PNG/Poses HD/character_{base}_{pose}.png')
         if robe: p = robe_recolor(p, robe)
+        tone = tone or getattr(self, 'tone', None) or ['levant', 'levant2', 'levant3'][int(x * 7 + y * 3) % 3]
+        p = skin_recolor(p, kind, tone)
         self.paste(p, x, y, h=h * 256 / 230, flip=flip, alpha=alpha)
     def particle(self, name, x, y, size, color, alpha=1.0, rot=0):
         p = load(f'{PART}/{name}.png')
@@ -403,7 +405,8 @@ class Scene:
         for i in range(n):
             x = x0 + (x1 - x0) * (i + r.uniform(.2, .8)) / n
             kind = r.choice('mfab'); pose = 'back' if back else r.choice(poses)
-            self.person(x, y + r.uniform(-6, 6), kind, pose, r.choice(robes), h=h * r.uniform(.9, 1.05), flip=r.random() < .5, alpha=alpha)
+            tone = r.choice(self.crowd_tones) if getattr(self, 'crowd_tones', None) else None
+            self.person(x, y + r.uniform(-6, 6), kind, pose, r.choice(robes), h=h * r.uniform(.9, 1.05), flip=r.random() < .5, alpha=alpha, tone=tone)
 
     def vignette(self, strength=110):
         L = Image.new('L', self.im.size, 0); d = ImageDraw.Draw(L)
@@ -424,6 +427,34 @@ class Scene:
 ROBES = {'brown': (25, .45, .45), 'cream': (40, .25, .85), 'blue': (215, .45, .55), 'red': (5, .6, .55), 'green': (110, .35, .45),
          'purple': (275, .4, .45), 'white': (40, .06, .93), 'gold': (43, .7, .8), 'gray': (210, .08, .55), 'black': (230, .2, .2),
          'rainbow': None}
+
+# Skin tones of the ancient Near East and Mediterranean (base mid-tone of the face).
+TONES = {'levant': (172, 112, 72), 'levant2': (150, 96, 62), 'levant3': (190, 130, 88), 'egypt': (140, 88, 56),
+         'cush': (92, 58, 38), 'persia': (178, 120, 80), 'greek': (200, 148, 108), 'roman': (206, 156, 116)}
+_skin_cache = {}
+def skin_recolor(img, kind, tone):
+    """Shift the sprite's skin to a region-appropriate tone (keeping its shading) and give
+    light-skinned sprites dark hair, as most people of the ancient Near East had."""
+    key = (id(img), kind, tone)
+    tr, tg, tb = TONES.get(tone, TONES['levant'])
+    th, ts, tv = colorsys.rgb_to_hsv(tr / 255, tg / 255, tb / 255)
+    img = img.copy(); px = img.load()
+    light = kind in ('a', 'b')
+    base_v = .99 if light else .75
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b, a = px[x, y]
+            if a == 0: continue
+            h, sat, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255); hd = h * 360
+            if light and 18 <= hd <= 42 and .12 <= sat <= .45 and v > .8:          # light skin
+                nv = max(0, min(1, tv * v / base_v)); nr, ng, nb = colorsys.hsv_to_rgb(th, ts, nv)
+            elif light and 8 <= hd <= 30 and sat > .45 and .6 <= v <= .9:         # auburn hair -> dark brown/black
+                nr, ng, nb = colorsys.hsv_to_rgb(25 / 360, .45, .16 + .18 * (v - .6) / .3)
+            elif not light and 12 <= hd <= 26 and .44 <= sat <= .62 and .6 <= v <= .82:  # brown skin
+                nv = max(0, min(1, tv * v / base_v)); nr, ng, nb = colorsys.hsv_to_rgb(th, ts, nv)
+            else: continue
+            px[x, y] = (int(nr * 255), int(ng * 255), int(nb * 255), a)
+    return img
 
 def robe_recolor(img, robe):
     """Recolor clothing (saturated greens, blues and purples) into a robe color, keeping shading."""
@@ -544,7 +575,7 @@ def jacob():
     s.background('pdesert', tint=('#0b1029', '#2c3a66'), transparent_sky=True)
     s.d.rounded_rectangle(s.P(430, 548, 478, 574), radius=10 * S, fill=hexc('#7d7a73'))
     s.person(500, 588, 'a', 'idle', 'brown', h=110) if False else None
-    p = robe_recolor(load(f'{TOON}/Male adventurer/PNG/Poses HD/character_maleAdventurer_idle.png'), 'brown')
+    p = skin_recolor(robe_recolor(load(f'{TOON}/Male adventurer/PNG/Poses HD/character_maleAdventurer_idle.png'), 'brown'), 'a', 'levant')
     s.paste(p, 520, 560, h=95, anchor='center', rot=90)
     s.save('jacob')
 
@@ -809,6 +840,7 @@ def resurrection():
 
 def pentecost():
     s = Scene(None, sky=('#2b2548', '#6c4d88'))
+    s.crowd_tones = ['levant', 'levant2', 'egypt', 'cush', 'persia', 'greek', 'roman', 'levant3']
     s.d.rectangle(s.P(0, 260, W, H), fill=hexc('#c8a87a'))
     s.d.rectangle(s.P(0, 240, W, 270), fill=hexc('#8a6c45'))
     s.rays(600, -100, '#fff0c0', 10, 900, 35, (55, 125), 4)
@@ -832,6 +864,7 @@ def paul():
 
 def journeys():
     s = Scene(None, sky=('#3a7ec9', '#c6e6ff'))
+    s.crowd_tones = ['levant', 'levant2', 'egypt', 'cush', 'persia', 'greek', 'roman', 'levant3']
     s.sun(1020, 130, 110); s.cloud(260, 120, 300, 4)
     s.sprite('castleSmall', 120, 400, h=150); s.sprite('treePalm', 230, 400, h=150)
     s.water(380, '#2b6cb3', '#7fb6ef', 10, 5)
@@ -842,6 +875,7 @@ def journeys():
 
 def newcreation():
     s = Scene(None, sky=('#ffcf8a', '#fff6e0'))
+    s.crowd_tones = ['levant', 'levant2', 'egypt', 'cush', 'persia', 'greek', 'roman', 'levant3']
     s.rays(600, 300, '#fffbe6', 24, 1000, 35, (0, 360), 3)
     s.city(600, 380, 560, 210)
     s.background('grass', transparent_sky=True)
