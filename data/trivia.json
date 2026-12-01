@@ -2951,6 +2951,1461 @@
 "c": 1,
 "ref": "REV.22.20",
 "why": "The Bible's final prayer."
+},
+{
+"id": "q194",
+"cat": "ot",
+"d": 1,
+"q": "What did God put in the sky as a sign after the flood?",
+"a": [
+"A star",
+"A rainbow",
+"A cloud",
+"The moon"
+],
+"c": 1,
+"ref": "GEN.9.13",
+"why": "The rainbow is the sign of God’s covenant."
+},
+{
+"id": "q195",
+"cat": "ot",
+"d": 1,
+"q": "Who was swallowed by a great fish?",
+"a": [
+"Jonah",
+"Peter",
+"Elijah",
+"Noah"
+],
+"c": 0,
+"ref": "JON.1.17",
+"why": "Jonah spent three days and nights inside the fish."
+},
+{
+"id": "q196",
+"cat": "ot",
+"d": 2,
+"q": "What did God provide for Elijah by the brook Kerith?",
+"a": [
+"Manna",
+"Ravens bringing food",
+"A widow",
+"Fish"
+],
+"c": 1,
+"ref": "1KI.17.6",
+"why": "Ravens brought him bread and meat morning and evening."
+},
+{
+"id": "q197",
+"cat": "ot",
+"d": 2,
+"q": "What did Moses’ staff turn into before Pharaoh?",
+"a": [
+"A tree",
+"A snake",
+"A sword",
+"Gold"
+],
+"c": 1,
+"ref": "EXO.7.10",
+"why": "Aaron’s staff became a snake and swallowed the magicians’ snakes."
+},
+{
+"id": "q198",
+"cat": "ot",
+"d": 2,
+"q": "Which prophet saw a valley of dry bones come to life?",
+"a": [
+"Isaiah",
+"Ezekiel",
+"Amos",
+"Jeremiah"
+],
+"c": 1,
+"ref": "EZK.37.4",
+"why": "God showed Ezekiel He can bring His people back to life."
+},
+{
+"id": "q199",
+"cat": "ot",
+"d": 3,
+"q": "Which king found the lost Book of the Law in the temple?",
+"a": [
+"Hezekiah",
+"David",
+"Josiah",
+"Ahab"
+],
+"c": 2,
+"ref": "2KI.22.8",
+"why": "Josiah’s workers found it while repairing the temple."
+},
+{
+"id": "q200",
+"cat": "ot",
+"d": 2,
+"q": "What did the Israelites eat in the wilderness each morning?",
+"a": [
+"Bread from Egypt",
+"Manna",
+"Fish",
+"Dates"
+],
+"c": 1,
+"ref": "EXO.16.15",
+"why": "Manna means “What is it?”"
+},
+{
+"id": "q201",
+"cat": "ot",
+"d": 3,
+"q": "How did God speak to Elijah on Mount Horeb?",
+"a": [
+"In an earthquake",
+"In a fire",
+"In a gentle whisper",
+"In a wind"
+],
+"c": 2,
+"ref": "1KI.19.12",
+"why": "God wasn’t in the wind, earthquake or fire, but in a whisper."
+},
+{
+"id": "q202",
+"cat": "ot",
+"d": 1,
+"q": "What did Adam and Eve eat that God told them not to?",
+"a": [
+"Fruit from the forbidden tree",
+"Bread",
+"Fish",
+"Honey"
+],
+"c": 0,
+"ref": "GEN.3.6",
+"why": "They ate from the tree of the knowledge of good and evil."
+},
+{
+"id": "q203",
+"cat": "ot",
+"d": 3,
+"q": "Which prophet married Gomer as a picture of God’s faithful love?",
+"a": [
+"Hosea",
+"Joel",
+"Micah",
+"Nahum"
+],
+"c": 0,
+"ref": "HOS.1.3",
+"why": "Hosea’s marriage pictured God’s love for unfaithful Israel."
+},
+{
+"id": "q204",
+"cat": "ot",
+"d": 2,
+"q": "What healed Naaman of leprosy?",
+"a": [
+"A potion",
+"Washing seven times in the Jordan",
+"Prayer at the temple",
+"Elisha touching him"
+],
+"c": 1,
+"ref": "2KI.5.14",
+"why": "His skin became like a young child’s."
+},
+{
+"id": "q205",
+"cat": "ot",
+"d": 3,
+"q": "How many years did Jacob work to marry Rachel?",
+"a": [
+"7",
+"10",
+"14",
+"20"
+],
+"c": 2,
+"ref": "GEN.29.30",
+"why": "Seven years, then seven more after Laban tricked him."
+},
+{
+"id": "q206",
+"cat": "nt",
+"d": 1,
+"q": "Who wrote most of the letters in the New Testament?",
+"a": [
+"Peter",
+"Paul",
+"John",
+"James"
+],
+"c": 1,
+"ref": "ROM.1.1",
+"why": "Paul wrote 13 letters."
+},
+{
+"id": "q207",
+"cat": "nt",
+"d": 2,
+"q": "Who was baptized by Philip on a desert road?",
+"a": [
+"A Roman soldier",
+"An Ethiopian official",
+"A Pharisee",
+"A fisherman"
+],
+"c": 1,
+"ref": "ACT.8.38",
+"why": "The treasurer of Ethiopia’s queen."
+},
+{
+"id": "q208",
+"cat": "nt",
+"d": 2,
+"q": "Who opened the door when Peter escaped from prison?",
+"a": [
+"Rhoda",
+"Mary",
+"Lydia",
+"Priscilla"
+],
+"c": 0,
+"ref": "ACT.12.13",
+"why": "She was so excited she forgot to open it at first."
+},
+{
+"id": "q209",
+"cat": "nt",
+"d": 3,
+"q": "Which church in Revelation was called lukewarm?",
+"a": [
+"Ephesus",
+"Smyrna",
+"Laodicea",
+"Sardis"
+],
+"c": 2,
+"ref": "REV.3.16",
+"why": "Neither hot nor cold."
+},
+{
+"id": "q210",
+"cat": "nt",
+"d": 1,
+"q": "What came down on the disciples at Pentecost?",
+"a": [
+"Rain",
+"The Holy Spirit",
+"Manna",
+"Angels"
+],
+"c": 1,
+"ref": "ACT.2.4",
+"why": "They were filled with the Holy Spirit."
+},
+{
+"id": "q211",
+"cat": "nt",
+"d": 2,
+"q": "Whom did Peter raise from the dead in Joppa?",
+"a": [
+"Lazarus",
+"Tabitha",
+"Eutychus",
+"Jairus’ daughter"
+],
+"c": 1,
+"ref": "ACT.9.40",
+"why": "Tabitha, also called Dorcas."
+},
+{
+"id": "q212",
+"cat": "nt",
+"d": 3,
+"q": "Which young man fell from a window during Paul’s long sermon?",
+"a": [
+"Timothy",
+"Eutychus",
+"Titus",
+"Mark"
+],
+"c": 1,
+"ref": "ACT.20.9",
+"why": "Paul went down and he was alive."
+},
+{
+"id": "q213",
+"cat": "nt",
+"d": 2,
+"q": "What is the “love chapter” of the Bible?",
+"a": [
+"Romans 8",
+"1 Corinthians 13",
+"John 3",
+"Psalm 23"
+],
+"c": 1,
+"ref": "1CO.13.4",
+"why": "“Love is patient, love is kind…”"
+},
+{
+"id": "q214",
+"cat": "nt",
+"d": 3,
+"q": "On what island was Paul shipwrecked?",
+"a": [
+"Crete",
+"Cyprus",
+"Malta",
+"Patmos"
+],
+"c": 2,
+"ref": "ACT.28.1",
+"why": "All 276 aboard survived."
+},
+{
+"id": "q215",
+"cat": "nt",
+"d": 2,
+"q": "Who were the first missionaries sent out from Antioch?",
+"a": [
+"Peter and John",
+"Paul and Barnabas",
+"Silas and Timothy",
+"Luke and Mark"
+],
+"c": 1,
+"ref": "ACT.13.2",
+"why": "The Spirit said, “Set apart Barnabas and Saul.”"
+},
+{
+"id": "q216",
+"cat": "nt",
+"d": 1,
+"q": "What is the last book of the Bible?",
+"a": [
+"Jude",
+"Acts",
+"Revelation",
+"Malachi"
+],
+"c": 2,
+"ref": "REV.22.21",
+"why": "Revelation ends with “Come, Lord Jesus.”"
+},
+{
+"id": "q217",
+"cat": "nt",
+"d": 3,
+"q": "Who was the first Gentile household to receive the Holy Spirit?",
+"a": [
+"Lydia’s",
+"Cornelius’",
+"The jailer’s",
+"Crispus’"
+],
+"c": 1,
+"ref": "ACT.10.44",
+"why": "A Roman centurion in Caesarea."
+},
+{
+"id": "q218",
+"cat": "nt",
+"d": 2,
+"q": "Which fruit of the Spirit comes first in Galatians 5?",
+"a": [
+"Joy",
+"Peace",
+"Love",
+"Faithfulness"
+],
+"c": 2,
+"ref": "GAL.5.22",
+"why": "Love, joy, peace, patience…"
+},
+{
+"id": "q219",
+"cat": "jesus",
+"d": 1,
+"q": "Where did Jesus turn water into wine?",
+"a": [
+"Cana",
+"Nazareth",
+"Bethany",
+"Jericho"
+],
+"c": 0,
+"ref": "JHN.2.11",
+"why": "His first sign, at a wedding."
+},
+{
+"id": "q220",
+"cat": "jesus",
+"d": 1,
+"q": "What did Jesus ride into Jerusalem on Palm Sunday?",
+"a": [
+"A horse",
+"A donkey",
+"A camel",
+"A chariot"
+],
+"c": 1,
+"ref": "MAT.21.7",
+"why": "Fulfilling Zechariah 9:9."
+},
+{
+"id": "q221",
+"cat": "jesus",
+"d": 2,
+"q": "How old was Jesus when He stayed behind at the temple?",
+"a": [
+"10",
+"12",
+"13",
+"15"
+],
+"c": 1,
+"ref": "LUK.2.42",
+"why": "His parents found Him among the teachers."
+},
+{
+"id": "q222",
+"cat": "jesus",
+"d": 2,
+"q": "Who climbed a tree to see Jesus?",
+"a": [
+"Nicodemus",
+"Zacchaeus",
+"Bartimaeus",
+"Matthew"
+],
+"c": 1,
+"ref": "LUK.19.4",
+"why": "He was short, and the crowd was large."
+},
+{
+"id": "q223",
+"cat": "jesus",
+"d": 2,
+"q": "In the parable, who helped the man beaten by robbers?",
+"a": [
+"A priest",
+"A Levite",
+"A Samaritan",
+"A king"
+],
+"c": 2,
+"ref": "LUK.10.33",
+"why": "The one who showed mercy was the true neighbor."
+},
+{
+"id": "q224",
+"cat": "jesus",
+"d": 3,
+"q": "How many lepers did Jesus heal when only one came back to thank Him?",
+"a": [
+"3",
+"7",
+"10",
+"12"
+],
+"c": 2,
+"ref": "LUK.17.17",
+"why": "“Were not all ten cleansed?”"
+},
+{
+"id": "q225",
+"cat": "jesus",
+"d": 1,
+"q": "What did Jesus do for His disciples’ feet at the Last Supper?",
+"a": [
+"Anointed them",
+"Washed them",
+"Painted them",
+"Nothing"
+],
+"c": 1,
+"ref": "JHN.13.5",
+"why": "A lesson in humble service."
+},
+{
+"id": "q226",
+"cat": "jesus",
+"d": 3,
+"q": "Which disciple walked on water with Jesus?",
+"a": [
+"John",
+"Andrew",
+"Peter",
+"James"
+],
+"c": 2,
+"ref": "MAT.14.29",
+"why": "Until he looked at the wind and began to sink."
+},
+{
+"id": "q227",
+"cat": "jesus",
+"d": 2,
+"q": "What did Jesus say to calm the storm?",
+"a": [
+"Be still",
+"Go away",
+"Help me",
+"Stop raining"
+],
+"c": 0,
+"ref": "MRK.4.39",
+"why": "“Quiet! Be still!” and the wind died down."
+},
+{
+"id": "q228",
+"cat": "jesus",
+"d": 3,
+"q": "Where did Jesus ascend into heaven from?",
+"a": [
+"Mount Sinai",
+"The Mount of Olives",
+"Mount Carmel",
+"Golgotha"
+],
+"c": 1,
+"ref": "ACT.1.12",
+"why": "Near Bethany, outside Jerusalem."
+},
+{
+"id": "q229",
+"cat": "jesus",
+"d": 1,
+"q": "Who was the mother of Jesus?",
+"a": [
+"Elizabeth",
+"Martha",
+"Mary",
+"Anna"
+],
+"c": 2,
+"ref": "LUK.1.31",
+"why": "The angel Gabriel visited her in Nazareth."
+},
+{
+"id": "q230",
+"cat": "jesus",
+"d": 3,
+"q": "What did Jesus write on the ground when a woman was brought to Him?",
+"a": [
+"Her name",
+"The Ten Commandments",
+"The Bible doesn’t say",
+"A prayer"
+],
+"c": 2,
+"ref": "JHN.8.6",
+"why": "Then He said, “Let anyone without sin cast the first stone.”"
+},
+{
+"id": "q231",
+"cat": "people",
+"d": 1,
+"q": "Who was the strongest man in the Bible?",
+"a": [
+"David",
+"Samson",
+"Goliath",
+"Saul"
+],
+"c": 1,
+"ref": "JDG.16.30",
+"why": "His strength was tied to his Nazirite vow."
+},
+{
+"id": "q232",
+"cat": "people",
+"d": 2,
+"q": "Who heard God call his name at night as a boy?",
+"a": [
+"David",
+"Samuel",
+"Joseph",
+"Daniel"
+],
+"c": 1,
+"ref": "1SA.3.10",
+"why": "“Speak, for your servant is listening.”"
+},
+{
+"id": "q233",
+"cat": "people",
+"d": 2,
+"q": "Who was Jacob’s twin brother?",
+"a": [
+"Laban",
+"Esau",
+"Ishmael",
+"Reuben"
+],
+"c": 1,
+"ref": "GEN.25.26",
+"why": "Jacob was born holding Esau’s heel."
+},
+{
+"id": "q234",
+"cat": "people",
+"d": 3,
+"q": "Who was the left-handed judge of Israel?",
+"a": [
+"Ehud",
+"Gideon",
+"Jephthah",
+"Othniel"
+],
+"c": 0,
+"ref": "JDG.3.15",
+"why": "He defeated King Eglon of Moab."
+},
+{
+"id": "q235",
+"cat": "people",
+"d": 2,
+"q": "Who was the mother of Samuel?",
+"a": [
+"Hannah",
+"Sarah",
+"Rachel",
+"Ruth"
+],
+"c": 0,
+"ref": "1SA.1.20",
+"why": "She prayed for a son and gave him to the Lord."
+},
+{
+"id": "q236",
+"cat": "people",
+"d": 3,
+"q": "Who was the tentmaking couple who worked with Paul?",
+"a": [
+"Ananias and Sapphira",
+"Priscilla and Aquila",
+"Zechariah and Elizabeth",
+"Joseph and Mary"
+],
+"c": 1,
+"ref": "ACT.18.3",
+"why": "They also taught Apollos."
+},
+{
+"id": "q237",
+"cat": "people",
+"d": 1,
+"q": "Who betrayed Jesus?",
+"a": [
+"Peter",
+"Thomas",
+"Judas Iscariot",
+"John"
+],
+"c": 2,
+"ref": "MAT.26.49",
+"why": "He betrayed Him with a kiss."
+},
+{
+"id": "q238",
+"cat": "people",
+"d": 2,
+"q": "Who was the queen who risked her life to save the Jews?",
+"a": [
+"Jezebel",
+"Vashti",
+"Esther",
+"Sheba"
+],
+"c": 2,
+"ref": "EST.4.16",
+"why": "“If I perish, I perish.”"
+},
+{
+"id": "q239",
+"cat": "people",
+"d": 3,
+"q": "Who was the first king of the northern kingdom of Israel?",
+"a": [
+"Rehoboam",
+"Jeroboam",
+"Omri",
+"Ahab"
+],
+"c": 1,
+"ref": "1KI.12.20",
+"why": "The kingdom split after Solomon died."
+},
+{
+"id": "q240",
+"cat": "people",
+"d": 2,
+"q": "Who was the tax collector who became an apostle and Gospel writer?",
+"a": [
+"Luke",
+"Matthew",
+"Mark",
+"Zacchaeus"
+],
+"c": 1,
+"ref": "MAT.9.9",
+"why": "Also called Levi."
+},
+{
+"id": "q241",
+"cat": "people",
+"d": 3,
+"q": "Who was Timothy’s grandmother?",
+"a": [
+"Lois",
+"Eunice",
+"Lydia",
+"Phoebe"
+],
+"c": 0,
+"ref": "2TI.1.5",
+"why": "Paul praised her sincere faith."
+},
+{
+"id": "q242",
+"cat": "people",
+"d": 1,
+"q": "Who led the Israelites out of Egypt?",
+"a": [
+"Joshua",
+"Aaron",
+"Moses",
+"Abraham"
+],
+"c": 2,
+"ref": "EXO.12.51",
+"why": "God sent Moses to Pharaoh."
+},
+{
+"id": "q243",
+"cat": "places",
+"d": 1,
+"q": "In what town was Jesus born?",
+"a": [
+"Nazareth",
+"Bethlehem",
+"Jerusalem",
+"Cana"
+],
+"c": 1,
+"ref": "MIC.5.2",
+"why": "As Micah prophesied."
+},
+{
+"id": "q244",
+"cat": "places",
+"d": 2,
+"q": "Where did Moses receive the Ten Commandments?",
+"a": [
+"Mount Carmel",
+"Mount Sinai",
+"Mount Zion",
+"Mount Nebo"
+],
+"c": 1,
+"ref": "EXO.19.20",
+"why": "Also called Horeb."
+},
+{
+"id": "q245",
+"cat": "places",
+"d": 2,
+"q": "In which river was Naaman healed?",
+"a": [
+"Nile",
+"Euphrates",
+"Jordan",
+"Tigris"
+],
+"c": 2,
+"ref": "2KI.5.14",
+"why": "He had wanted the rivers of Damascus instead."
+},
+{
+"id": "q246",
+"cat": "places",
+"d": 3,
+"q": "Where was the tabernacle set up after Israel entered the land?",
+"a": [
+"Bethel",
+"Shiloh",
+"Hebron",
+"Gibeon"
+],
+"c": 1,
+"ref": "JOS.18.1",
+"why": "It stayed there through the time of Eli and Samuel."
+},
+{
+"id": "q247",
+"cat": "places",
+"d": 2,
+"q": "In what city was Zacchaeus a tax collector?",
+"a": [
+"Capernaum",
+"Jericho",
+"Bethany",
+"Joppa"
+],
+"c": 1,
+"ref": "LUK.19.1",
+"why": "Jesus was passing through Jericho."
+},
+{
+"id": "q248",
+"cat": "places",
+"d": 3,
+"q": "Where were believers first called “Christians”?",
+"a": [
+"Jerusalem",
+"Rome",
+"Antioch",
+"Ephesus"
+],
+"c": 2,
+"ref": "ACT.11.26",
+"why": "Barnabas and Saul taught there a year."
+},
+{
+"id": "q249",
+"cat": "places",
+"d": 1,
+"q": "In what garden did Jesus pray before His arrest?",
+"a": [
+"Eden",
+"Gethsemane",
+"Babylon",
+"Sharon"
+],
+"c": 1,
+"ref": "MAT.26.36",
+"why": "On the Mount of Olives."
+},
+{
+"id": "q250",
+"cat": "places",
+"d": 3,
+"q": "Where did Philip meet the Ethiopian official?",
+"a": [
+"On the road to Gaza",
+"In the temple",
+"In Samaria",
+"In Caesarea"
+],
+"c": 0,
+"ref": "ACT.8.26",
+"why": "A desert road from Jerusalem."
+},
+{
+"id": "q251",
+"cat": "places",
+"d": 2,
+"q": "Where did David defeat Goliath?",
+"a": [
+"Valley of Elah",
+"Mount Gilboa",
+"Jericho",
+"Hebron"
+],
+"c": 0,
+"ref": "1SA.17.2",
+"why": "Israel camped there facing the Philistines."
+},
+{
+"id": "q252",
+"cat": "places",
+"d": 3,
+"q": "Which city did Jonah run toward instead of Nineveh?",
+"a": [
+"Joppa",
+"Tarshish",
+"Babylon",
+"Tyre"
+],
+"c": 1,
+"ref": "JON.1.3",
+"why": "He boarded a ship at Joppa bound for Tarshish."
+},
+{
+"id": "q253",
+"cat": "places",
+"d": 1,
+"q": "In which city was the temple of Solomon built?",
+"a": [
+"Bethlehem",
+"Jerusalem",
+"Samaria",
+"Shiloh"
+],
+"c": 1,
+"ref": "1KI.6.1",
+"why": "On Mount Moriah."
+},
+{
+"id": "q254",
+"cat": "places",
+"d": 2,
+"q": "In what land did Job live?",
+"a": [
+"Ur",
+"Uz",
+"Moab",
+"Edom"
+],
+"c": 1,
+"ref": "JOB.1.1",
+"why": "“There was a man in the land of Uz…”"
+},
+{
+"id": "q255",
+"cat": "numbers",
+"d": 1,
+"q": "How many disciples did Jesus choose?",
+"a": [
+"7",
+"10",
+"12",
+"70"
+],
+"c": 2,
+"ref": "MRK.3.14",
+"why": "He called them apostles."
+},
+{
+"id": "q256",
+"cat": "numbers",
+"d": 2,
+"q": "How many times did Naaman dip in the Jordan?",
+"a": [
+"3",
+"5",
+"7",
+"10"
+],
+"c": 2,
+"ref": "2KI.5.14",
+"why": "Seven times, as Elisha said."
+},
+{
+"id": "q257",
+"cat": "numbers",
+"d": 2,
+"q": "How many men were in Gideon’s final army?",
+"a": [
+"300",
+"3,000",
+"10,000",
+"32,000"
+],
+"c": 0,
+"ref": "JDG.7.7",
+"why": "God said, “With the 300 I will save you.”"
+},
+{
+"id": "q258",
+"cat": "numbers",
+"d": 3,
+"q": "How many days did it take to rebuild Jerusalem’s wall under Nehemiah?",
+"a": [
+"7",
+"40",
+"52",
+"120"
+],
+"c": 2,
+"ref": "NEH.6.15",
+"why": "Even their enemies saw God had helped."
+},
+{
+"id": "q259",
+"cat": "numbers",
+"d": 1,
+"q": "How many days was Lazarus in the tomb?",
+"a": [
+"1",
+"3",
+"4",
+"7"
+],
+"c": 2,
+"ref": "JHN.11.17",
+"why": "Four days, so no one could doubt he was dead."
+},
+{
+"id": "q260",
+"cat": "numbers",
+"d": 3,
+"q": "How many people were saved on the ark?",
+"a": [
+"2",
+"7",
+"8",
+"12"
+],
+"c": 2,
+"ref": "1PE.3.20",
+"why": "Noah, his wife, three sons and their wives."
+},
+{
+"id": "q261",
+"cat": "numbers",
+"d": 2,
+"q": "How many lepers did Jesus heal at once in Luke 17?",
+"a": [
+"5",
+"7",
+"10",
+"12"
+],
+"c": 2,
+"ref": "LUK.17.12",
+"why": "Only one returned to give thanks."
+},
+{
+"id": "q262",
+"cat": "numbers",
+"d": 3,
+"q": "How many years did David reign as king?",
+"a": [
+"20",
+"33",
+"40",
+"50"
+],
+"c": 2,
+"ref": "1KI.2.11",
+"why": "7 years in Hebron and 33 in Jerusalem."
+},
+{
+"id": "q263",
+"cat": "numbers",
+"d": 1,
+"q": "How many books are in the Old Testament (Protestant)?",
+"a": [
+"27",
+"39",
+"46",
+"66"
+],
+"c": 1,
+"ref": "GEN.1.1",
+"why": "Genesis to Malachi."
+},
+{
+"id": "q264",
+"cat": "numbers",
+"d": 2,
+"q": "How many fish did the boy have in his lunch?",
+"a": [
+"1",
+"2",
+"5",
+"7"
+],
+"c": 1,
+"ref": "JHN.6.9",
+"why": "Five loaves and two fish."
+},
+{
+"id": "q265",
+"cat": "numbers",
+"d": 3,
+"q": "How many people believed after Peter’s Pentecost sermon?",
+"a": [
+"120",
+"500",
+"3,000",
+"5,000"
+],
+"c": 2,
+"ref": "ACT.2.41",
+"why": "About three thousand were added that day."
+},
+{
+"id": "q266",
+"cat": "numbers",
+"d": 2,
+"q": "How many times did Joshua’s army march around Jericho on the 7th day?",
+"a": [
+"1",
+"3",
+"7",
+"12"
+],
+"c": 2,
+"ref": "JOS.6.15",
+"why": "Then they shouted and the walls fell."
+},
+{
+"id": "q267",
+"cat": "quotes",
+"d": 1,
+"q": "Who said, “Speak, for your servant is listening”?",
+"a": [
+"Samuel",
+"Moses",
+"David",
+"Isaiah"
+],
+"c": 0,
+"ref": "1SA.3.10",
+"why": "Young Samuel answering God."
+},
+{
+"id": "q268",
+"cat": "quotes",
+"d": 2,
+"q": "Who said, “The Lord gave and the Lord has taken away”?",
+"a": [
+"David",
+"Job",
+"Solomon",
+"Elijah"
+],
+"c": 1,
+"ref": "JOB.1.21",
+"why": "After losing everything."
+},
+{
+"id": "q269",
+"cat": "quotes",
+"d": 2,
+"q": "Who said, “Go and do likewise” after the parable of the Good Samaritan?",
+"a": [
+"Paul",
+"Peter",
+"Jesus",
+"John"
+],
+"c": 2,
+"ref": "LUK.10.37",
+"why": "Love your neighbor in action."
+},
+{
+"id": "q270",
+"cat": "quotes",
+"d": 3,
+"q": "Who said, “Today salvation has come to this house”?",
+"a": [
+"Jesus, to Zacchaeus",
+"Peter, to Cornelius",
+"Paul, to the jailer",
+"Philip, to the Ethiopian"
+],
+"c": 0,
+"ref": "LUK.19.9",
+"why": "At Zacchaeus’ house in Jericho."
+},
+{
+"id": "q271",
+"cat": "quotes",
+"d": 2,
+"q": "Who said, “Do whatever He tells you”?",
+"a": [
+"Martha",
+"Mary, mother of Jesus",
+"Elizabeth",
+"Peter"
+],
+"c": 1,
+"ref": "JHN.2.5",
+"why": "At the wedding in Cana."
+},
+{
+"id": "q272",
+"cat": "quotes",
+"d": 3,
+"q": "Who said, “Didn’t you know I had to be in my Father’s house?”",
+"a": [
+"Samuel",
+"Jesus as a boy",
+"John the Baptist",
+"Timothy"
+],
+"c": 1,
+"ref": "LUK.2.49",
+"why": "Twelve-year-old Jesus in the temple."
+},
+{
+"id": "q273",
+"cat": "quotes",
+"d": 1,
+"q": "Who said, “Let there be light”?",
+"a": [
+"Moses",
+"God",
+"Adam",
+"Noah"
+],
+"c": 1,
+"ref": "GEN.1.3",
+"why": "The first words of creation."
+},
+{
+"id": "q274",
+"cat": "quotes",
+"d": 2,
+"q": "Who said, “Hosanna to the Son of David”?",
+"a": [
+"The crowd on Palm Sunday",
+"The Pharisees",
+"Pilate",
+"The disciples at sea"
+],
+"c": 0,
+"ref": "MAT.21.9",
+"why": "As Jesus rode into Jerusalem."
+},
+{
+"id": "q275",
+"cat": "quotes",
+"d": 3,
+"q": "Who said, “Now I know there is no God in all the world except in Israel”?",
+"a": [
+"Nebuchadnezzar",
+"Naaman",
+"Cyrus",
+"Rahab"
+],
+"c": 1,
+"ref": "2KI.5.15",
+"why": "After he was healed."
+},
+{
+"id": "q276",
+"cat": "quotes",
+"d": 2,
+"q": "Who said, “I know that my Redeemer lives”?",
+"a": [
+"David",
+"Job",
+"Isaiah",
+"Paul"
+],
+"c": 1,
+"ref": "JOB.19.25",
+"why": "Spoken in the middle of suffering."
+},
+{
+"id": "q277",
+"cat": "quotes",
+"d": 3,
+"q": "Who asked, “How can I understand unless someone explains it to me?”",
+"a": [
+"Nicodemus",
+"The Ethiopian official",
+"Cornelius",
+"Thomas"
+],
+"c": 1,
+"ref": "ACT.8.31",
+"why": "While reading Isaiah in his chariot."
+},
+{
+"id": "q278",
+"cat": "quotes",
+"d": 1,
+"q": "Who said, “Love your neighbor as yourself”?",
+"a": [
+"Only Paul",
+"Jesus (quoting Leviticus)",
+"Only Moses",
+"David"
+],
+"c": 1,
+"ref": "MAT.22.39",
+"why": "The second greatest commandment."
+},
+{
+"id": "q279",
+"cat": "books",
+"d": 1,
+"q": "Which book tells the story of Samson?",
+"a": [
+"Joshua",
+"Judges",
+"Ruth",
+"1 Samuel"
+],
+"c": 1,
+"ref": "JDG.13.24",
+"why": "Judges 13–16."
+},
+{
+"id": "q280",
+"cat": "books",
+"d": 2,
+"q": "Which book is about a man who lost everything and kept his faith?",
+"a": [
+"Ecclesiastes",
+"Job",
+"Lamentations",
+"Ruth"
+],
+"c": 1,
+"ref": "JOB.1.1",
+"why": "One of the oldest stories in the Bible."
+},
+{
+"id": "q281",
+"cat": "books",
+"d": 2,
+"q": "In which Gospel is the parable of the Good Samaritan?",
+"a": [
+"Matthew",
+"Mark",
+"Luke",
+"John"
+],
+"c": 2,
+"ref": "LUK.10.30",
+"why": "Only Luke records it."
+},
+{
+"id": "q282",
+"cat": "books",
+"d": 3,
+"q": "Which book records Peter’s escape from prison?",
+"a": [
+"Acts",
+"Galatians",
+"1 Peter",
+"Hebrews"
+],
+"c": 0,
+"ref": "ACT.12.7",
+"why": "Acts 12."
+},
+{
+"id": "q283",
+"cat": "books",
+"d": 1,
+"q": "Which is the first Gospel in the New Testament?",
+"a": [
+"Mark",
+"Luke",
+"John",
+"Matthew"
+],
+"c": 3,
+"ref": "MAT.1.1",
+"why": "Matthew, Mark, Luke, John."
+},
+{
+"id": "q284",
+"cat": "books",
+"d": 3,
+"q": "Which short letter asks a master to welcome back a runaway slave?",
+"a": [
+"Titus",
+"Philemon",
+"Jude",
+"3 John"
+],
+"c": 1,
+"ref": "PHM.1.16",
+"why": "Paul writes about Onesimus."
+},
+{
+"id": "q285",
+"cat": "books",
+"d": 2,
+"q": "Which book contains the story of Naaman?",
+"a": [
+"1 Kings",
+"2 Kings",
+"2 Chronicles",
+"Daniel"
+],
+"c": 1,
+"ref": "2KI.5.1",
+"why": "2 Kings 5."
+},
+{
+"id": "q286",
+"cat": "books",
+"d": 3,
+"q": "Which prophet’s book has the “valley of dry bones”?",
+"a": [
+"Isaiah",
+"Jeremiah",
+"Ezekiel",
+"Daniel"
+],
+"c": 2,
+"ref": "EZK.37.1",
+"why": "Ezekiel 37."
+},
+{
+"id": "q287",
+"cat": "books",
+"d": 1,
+"q": "Which book is a collection of 150 songs and prayers?",
+"a": [
+"Proverbs",
+"Psalms",
+"Lamentations",
+"Song of Songs"
+],
+"c": 1,
+"ref": "PSA.150.6",
+"why": "The prayer book of Israel."
+},
+{
+"id": "q288",
+"cat": "books",
+"d": 2,
+"q": "Which book tells of the early church and Paul’s journeys?",
+"a": [
+"Romans",
+"Acts",
+"Hebrews",
+"Revelation"
+],
+"c": 1,
+"ref": "ACT.1.8",
+"why": "Written by Luke."
+},
+{
+"id": "q289",
+"cat": "books",
+"d": 3,
+"q": "Which book tells of Nehemiah rebuilding the walls?",
+"a": [
+"Ezra",
+"Nehemiah",
+"Esther",
+"Haggai"
+],
+"c": 1,
+"ref": "NEH.6.15",
+"why": "Nehemiah 1–6."
+},
+{
+"id": "q290",
+"cat": "books",
+"d": 2,
+"q": "Which is the shortest book of the New Testament by verses?",
+"a": [
+"Jude",
+"2 John",
+"3 John",
+"Philemon"
+],
+"c": 1,
+"ref": "2JN.1.1",
+"why": "2 John has 13 verses."
 }
 ]
 }
