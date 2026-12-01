@@ -120,6 +120,17 @@ export function canonGroups(canon) {
   add(NT);
   return groups;
 }
+// Where the extra books sit in Catholic / Orthodox Bibles: inserted right after the listed book.
+const AFTER_CATHOLIC = { NEH: ['TOB', 'JDT'], EST: ['ESG', '1MA', '2MA'], SNG: ['WIS', 'SIR'], LAM: ['BAR', 'LJE'], DAN: ['S3Y', 'SUS', 'BEL'] };
+const AFTER_ORTHODOX = { '2CH': ['MAN', '1ES'], PSA: ['PS2'], '2MA': ['3MA', '4MA'], MAL: ['2ES'] };
+/** The books in the order they appear in a printed Bible of this tradition, as Old/New Testament lists. */
+export function canonOrder(canon) {
+  if (canon === 'jewish') return [{ title: canonName('jewish'), ids: TANAKH.flatMap(([, ids]) => ids) }];
+  const extra = canon === 'protestant' ? {} : canon === 'catholic' ? AFTER_CATHOLIC : { ...AFTER_CATHOLIC, ...AFTER_ORTHODOX, EST: ['ESG', '1MA', '2MA'] };
+  const ot = [];
+  for (const b of _books.filter(b => OT.includes(b.section))) { ot.push(b.id); for (const id of extra[b.id] || []) if (book(id)) ot.push(id); }
+  return [{ title: t('x.ot', 'Old Testament'), ids: ot }, { title: t('x.nt', 'New Testament'), ids: _books.filter(b => NT.includes(b.section)).map(b => b.id) }];
+}
 export const PROTESTANT_IDS = () => _books.filter(b => [...OT, ...NT].includes(b.section)).map(b => b.id);
 export function nextChapter(bookId, ch, trId) {
   const t = tr(trId), n = t.books[bookId] || book(bookId).chapters;

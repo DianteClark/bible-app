@@ -752,3 +752,12 @@ ul.facts { margin: 8px 0 12px; padding-left: 20px; } ul.facts li { margin: 4px 0
 html[dir="rtl"] [translate="no"] { unicode-bidi: plaintext; }
 html[dir="rtl"] ul.facts { padding-left: 0; padding-right: 20px; }
 html[dir="rtl"] .chev, html[dir="rtl"] .conn-arrow { display: inline-block; transform: scaleX(-1); }
+
+/* Library: category / Bible-order switch */
+.seg { display: inline-flex; margin: 14px 0 2px; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+.seg button { border: 0; background: none; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.seg button.on { background: var(--accent); color: var(--accent-ink, #1d1606); }
+.book-grid.numbered .book-btn { padding-left: 38px; }
+.book-num { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); min-width: 20px; font-size: 12px; font-weight: 700; color: var(--text-3); text-align: center; font-variant-numeric: tabular-nums; }
+html[dir="rtl"] .book-grid.numbered .book-btn { padding-left: 14px; padding-right: 38px; }
+html[dir="rtl"] .book-num { left: auto; right: 10px; }

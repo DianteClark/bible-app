@@ -93,7 +93,8 @@ export async function render(ctx) {
   setTitle(tx('tab.bible'));
   setActions(`<a class="icon-btn" href="#/search" aria-label="${tx('search')}">⌕</a>`);
   const canon = state.settings.canon || 'protestant';
-  const groups = bible.canonGroups(canon);
+  const byOrder = state.settings.bookOrder === 'bible';
+  const groups = byOrder ? bible.canonOrder(canon) : bible.canonGroups(canon);
   const trId = state.settings.tr;
   el.innerHTML = `
     <div class="row" style="margin-bottom:12px">
@@ -111,12 +112,13 @@ export async function render(ctx) {
     </div>
     <div class="chips" id="canons">${Object.entries(bible.CANONS).map(([k, c]) => `<button class="chip ${k === canon ? 'active' : ''}" data-canon="${k}">${esc(bible.canonName(k))}</button>`).join('')}</div>
     <div class="canon-note">${esc(bible.canonNote(canon))}</div>
-    ${groups.map(g => `<div class="book-group"><h3>${esc(g.title)}</h3><div class="book-grid">${g.ids.map(id => {
+    <div class="seg" id="order" role="group"><button class="${byOrder ? '' : 'on'}" data-order="cat">${tx('lib.bycat', 'By category')}</button><button class="${byOrder ? 'on' : ''}" data-order="bible">${tx('m.bibleorder', 'Bible order')}</button></div>
+    ${groups.map(g => `<div class="book-group"><h3>${esc(g.title)}</h3><div class="book-grid ${byOrder ? 'numbered' : ''}">${g.ids.map((id, i) => {
       const b = bible.book(id); if (!b) return '';
       const use = bible.trFor(id, trId);
       const n = bible.tr(use).books[id] || b.chapters;
       const p = bookProgress(id, n);
-      return `<a class="book-btn ${bible.tr(trId).books[id] ? '' : ''}" href="#/book/${id}">${esc(b.name)}<small>${n} ch${use !== trId ? ' · ' + esc(bible.tr(use).short) : ''}</small>${p ? `<span class="bp" style="width:${p * 100}%"></span>` : ''}</a>`;
+      return `<a class="book-btn" href="#/book/${id}">${byOrder ? `<span class="book-num">${i + 1}</span>` : ''}${esc(b.name)}<small>${n} ${tx('chs', 'ch.')}${use !== trId ? ' · ' + esc(bible.tr(use).short) : ''}</small>${p ? `<span class="bp" style="width:${p * 100}%"></span>` : ''}</a>`;
     }).join('')}</div></div>`).join('')}
     ${canon === 'ethiopian' ? `<div class="book-group"><h3>${tx('lib.ethiopian', 'Ethiopian canon: Enoch & Jubilees')}</h3><div class="book-grid">
       <a class="book-btn" href="#/xbook/1-enoch">${esc(bible.extra('1-enoch')?.name || '1 Enoch')}<small>108 ${tx('chs', 'ch.')} · ${tx('lib.lostshort', 'Lost Books')}</small></a>
@@ -130,4 +132,5 @@ export async function render(ctx) {
     </div>`;
   el.querySelector('#trPick').onclick = () => pickTranslation(id => { state.settings.tr = id; explore().trs[id] = 1; save(); render(ctx); });
   el.querySelectorAll('[data-canon]').forEach(b => b.onclick = () => { state.settings.canon = b.dataset.canon; save(); render(ctx); });
+  el.querySelectorAll('[data-order]').forEach(b => b.onclick = () => { state.settings.bookOrder = b.dataset.order; save(); render(ctx); });
 }

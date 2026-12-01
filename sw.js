@@ -1,5 +1,5 @@
 // Offline support: app shell is pre-cached; Bible data is cached as you read.
-const VERSION = 'lamp-v45';
+const VERSION = 'lamp-v46';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'assets/theme/theme.css', 'manifest.webmanifest',
   'js/app.js', 'js/ui.js', 'js/store.js', 'js/bible.js', 'js/tts.js', 'js/sync.js', 'js/config.js', 'js/achievements.js', 'js/sfx.js', 'assets/kenney/ui/frame_gold.png', 'assets/kenney/ui/panel_brown_corners_a.png', 'assets/kenney/ui/minimap_ring_brown_detail.png', 'assets/kenney/ui/banner_classic_curtain.png',
