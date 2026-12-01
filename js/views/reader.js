@@ -203,7 +203,9 @@ export async function render(ctx) {
     tts.stop(true);
     const m = await import('./worship.js');
     sessionStorage.setItem('lamp.narrator', n.id);
-    m.playChapter(a.src, `${name} ${ch}`, { start: a.start, credit: `${n.name} · ${n.reader} · ${n.credit}`, onEnded: () => { markRead(true); if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', 'human'); location.hash = url(next); } } });
+    const match = n.tr && n.tr !== trId && bible.tr(n.tr)?.books[bookId] ? { short: bible.tr(n.tr).short, url: `#/read/${n.tr}/${bookId}/${ch}` } : null;
+    if (match && state.settings.matchText) { sessionStorage.setItem('lamp.keepaudio', '1'); location.hash = match.url; }
+    m.playChapter(a.src, `${name} ${ch}`, { start: a.start, readAlong: state.settings.matchText ? null : match, credit: `${n.name} · ${n.reader} · ${n.credit}`, onEnded: () => { markRead(true); if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', 'human'); location.hash = match && state.settings.matchText ? `#/read/${n.tr}/${next.book || bookId}/${next.ch}` : url(next); } } });
   }
   async function listenChoice() {
     const pref = state.settings.listenMode;

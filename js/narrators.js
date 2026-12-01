@@ -26,7 +26,7 @@ export function choose(book, ch, { includeTts = true } = {}) {
     let done = false;
     const s = sheet(`<h3>🎧 ${t('au.how', 'How would you like to listen?')}</h3>
       <div class="list card nar-list">
-        ${ns.map(n => `<button class="list-item nar" data-id="${n.id}"><span class="nar-ic">🎙️</span><div class="li-main"><div class="li-title">${esc(n.name)}</div><div class="li-sub">${langLabel(n.lang)} · ${esc(n.reader)}${n.note ? ' · ' + esc(n.note) : ''}</div></div>${n.id === state.settings.narrator ? '<span>★</span>' : ''}</button>`).join('')}
+        ${ns.map(n => `<button class="list-item nar" data-id="${n.id}"><span class="nar-ic">🎙️</span><div class="li-main"><div class="li-title">${esc(n.name)}</div><div class="li-sub">${langLabel(n.lang)} · ${esc(n.reader)}${n.note ? ' · ' + esc(n.note) : ''}</div>${n.tr ? `<div class="li-sub">📖 ${t('au.text', 'Text')}: ${esc(n.tr)}${n.tr === state.settings.tr ? ' ✓' : ''}</div>` : ''}</div>${n.id === state.settings.narrator ? '<span>★</span>' : ''}</button>`).join('')}
         ${includeTts ? `<button class="list-item nar" data-id="tts"><span class="nar-ic">🔊</span><div class="li-main"><div class="li-title">${t('au.tts', 'Read-aloud voice')}</div><div class="li-sub">${t('au.ttssub', 'Reads your chosen translation, in any language, verse by verse')}</div></div></button>` : ''}
       </div>
       ${ns.length ? '' : `<p class="small muted">${t('au.none', 'No narration for this chapter yet')}</p>`}

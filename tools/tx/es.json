@@ -5210,6 +5210,9 @@
 "w.tapplay": "Toca reproducir para empezar",
 "w.play": "Reproducir",
 "w.unavail": "La transmisión no está disponible ahora",
-"w.nowplaying": "Sonando ahora"
+"w.nowplaying": "Sonando ahora",
+"au.readalong": "Leer junto en",
+"au.text": "Texto",
+"au.match": "Cuando suena un narrador, cambiar el texto a la traducción que lee"
 }
 }

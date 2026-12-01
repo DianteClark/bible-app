@@ -158,15 +158,17 @@ export function playStream(url, st) {
 }
 function showMini() { $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾'; document.body.classList.add('has-mini'); }
 /** Play a narrated Bible chapter in the mini player. */
-export function playChapter(url, title, { onEnded, start = 0, credit = '' } = {}) {
+export function playChapter(url, title, { onEnded, start = 0, credit = '', readAlong = null } = {}) {
   stopAll();
   $('#miniTitle').innerHTML = `🎙️ ${esc(title)}`;
   $('#miniFrame').innerHTML = `<div style="padding:4px 14px 12px">
     <input type="range" class="range" id="abSeek" min="0" max="100" value="0" style="width:100%">
     <div class="row" style="gap:6px"><button class="btn sm" id="abBack">↺ 15</button><button class="btn sm primary" id="abPP">⏸</button><button class="btn sm" id="abFwd">15 ↻</button><button class="btn sm" id="abRate">1×</button><span class="spacer"></span><span class="small muted" id="abTime">…</span></div>
+    ${readAlong ? `<a class="btn sm block" id="abRead" style="margin-top:8px" href="${esc(readAlong.url)}">📖 ${t('au.readalong', 'Read along in')} ${esc(readAlong.short)}</a>` : ''}
     <div class="tiny muted" style="margin-top:4px">${esc(credit)}${start ? ' · ' + 'starts near this chapter' : ''}</div></div>`;
   audio = new Audio(url);
   audio.preload = 'auto';
+  $('#abRead')?.addEventListener('click', () => { sessionStorage.setItem('lamp.keepaudio', '1'); setTimeout(() => $('#abRead')?.remove(), 50); });
   if (start) audio.addEventListener('loadedmetadata', () => { if (isFinite(audio.duration)) audio.currentTime = Math.max(0, start * audio.duration - 4); }, { once: true });
   const fmt = x => isFinite(x) ? `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}` : '–';
   const pp = $('#abPP'), seek = $('#abSeek');

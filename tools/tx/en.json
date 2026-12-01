@@ -4674,6 +4674,7 @@
 "ui": {
 "key": "English default",
 "au.how": "How would you like to listen?",
+"au.text": "Text",
 "au.tts": "Read-aloud voice",
 "au.ttssub": "Reads your chosen translation, in any language, verse by verse",
 "au.none": "No narration for this chapter yet",
@@ -4796,6 +4797,7 @@
 "au.human": "Real narrator",
 "au.narrator": "Favorite narrator",
 "au.change": "Change",
+"au.match": "When a narrator plays, switch the text to the translation they read",
 "r.theme": "Theme",
 "r.size": "Text size",
 "m.voice": "Read-aloud voice",
@@ -4911,6 +4913,7 @@
 "w.tapplay": "Tap play to start",
 "w.play": "Play",
 "w.unavail": "Stream unavailable right now",
+"au.readalong": "Read along in",
 "w.recent": "Recently played",
 "w.featured": "Featured stations",
 "w.info": "Tap ♡ to save a station. Radio keeps playing while you read.",
