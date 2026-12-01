@@ -38,7 +38,7 @@ export async function render({ el, setTitle, params }) {
   if (L) {
     const box = el.querySelector('#map'); box.innerHTML = '';
     map = L.map(box, { zoomControl: true, attributionControl: false, scrollWheelZoom: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12 }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
     const pts = j.stops.map(s => [s.lat, s.lng]);
     L.polyline(pts, { color: j.color, weight: 4, opacity: .85, dashArray: '8 8' }).addTo(map);
     markers = j.stops.map((s, i) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', html: `<div class="map-pin" style="--c:${j.color}">${i + 1}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }) })
@@ -50,7 +50,7 @@ export async function render({ el, setTitle, params }) {
     const s = j.stops[cur];
     el.querySelector('#stopName').textContent = `${cur + 1}. ${s.name}`;
     el.querySelectorAll('.map-stop').forEach(c => c.classList.toggle('sel', +c.dataset.i === cur));
-    if (map && fly) { map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 7), { duration: .8 }); markers[cur].openPopup(); }
+    if (map && fly) { map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), j.id === 'passion' ? 15 : 7), { duration: .8 }); markers[cur].openPopup(); }
   };
   el.querySelector('#prev').onclick = () => go(cur - 1);
   el.querySelector('#next').onclick = () => go(cur + 1);

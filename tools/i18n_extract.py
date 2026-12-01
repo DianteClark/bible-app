@@ -14,7 +14,7 @@ FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calen
 # keys whose string values are translatable
 TX = {'title', 'subtitle', 'text', 'takeaway', 'q', 'a', 'why', 'context', 'meaning', 'reflect', 'summary', 'about', 'intro',
       'note', 'name', 'role', 'jesus', 'when', 'modern', 'season', 'label', 'simple', 'big', 'ask', 'tagline', 'who', 'k', 'v',
-      'range', 'blurb', 'chapters_label', 'kind', 'sub'}
+      'range', 'blurb', 'chapters_label', 'kind', 'sub', 'facts', 'lesson'}
 SKIP_FILE_KEYS = {('calendar', 'name'), ('enoch', 'name')}   # Hebrew month names, angel names stay as-is
 
 def walk(obj, path, fname, out):

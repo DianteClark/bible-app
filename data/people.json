@@ -1,45 +1,1598 @@
 {
-  "intro": "Who's who in the Bible: quick profiles of the people you'll meet most.",
-  "people": [
-    { "name": "Adam & Eve", "emoji": "🍎", "role": "The first people", "about": "Made in God's image and placed in Eden. Their disobedience brought sin and death into the world.", "ref": "GEN.2.7", "story": "creation" },
-    { "name": "Noah", "emoji": "🚢", "role": "Builder of the ark", "about": "A righteous man in a violent world who obeyed God and saved his family and the animals from the flood.", "ref": "GEN.6.9", "story": "flood" },
-    { "name": "Abraham", "emoji": "⭐", "role": "Father of faith", "about": "Left home at God's call. Through him God promised to bless all nations. Jews, Christians and Muslims all honor him.", "ref": "GEN.12.1-3", "story": "abraham" },
-    { "name": "Sarah", "emoji": "😂", "role": "Mother of nations", "about": "Abraham's wife, who laughed at God's promise and then gave birth to Isaac at 90.", "ref": "GEN.21.6", "story": "abraham" },
-    { "name": "Isaac", "emoji": "🐏", "role": "The promised son", "about": "Born when his parents were very old. Nearly sacrificed, he became father of Jacob and Esau.", "ref": "GEN.22.2", "story": "isaac" },
-    { "name": "Jacob (Israel)", "emoji": "🪜", "role": "Father of the 12 tribes", "about": "A schemer who wrestled with God and was renamed Israel. His twelve sons became the twelve tribes.", "ref": "GEN.32.28", "story": "jacob" },
-    { "name": "Joseph", "emoji": "🧥", "role": "Dreamer, Egypt's governor", "about": "Sold by his brothers, he rose to power in Egypt, saved many from famine and forgave his family.", "ref": "GEN.50.20", "story": "joseph" },
-    { "name": "Moses", "emoji": "🔥", "role": "Lawgiver and deliverer", "about": "Led Israel out of slavery in Egypt, received the law at Sinai and guided the people for 40 years.", "ref": "EXO.3.10", "story": "moses" },
-    { "name": "Miriam", "emoji": "🥁", "role": "Prophet and worship leader", "about": "Moses' sister who watched over baby Moses and led Israel in song after the Red Sea.", "ref": "EXO.15.20-21", "story": "redsea" },
-    { "name": "Joshua", "emoji": "🎺", "role": "Conqueror of Canaan", "about": "Moses' successor who led Israel into the Promised Land. \"As for me and my house, we will serve the LORD.\"", "ref": "JOS.1.9", "story": "jericho" },
-    { "name": "Rahab", "emoji": "🧵", "role": "Woman of courageous faith", "about": "Hid Israel's spies in Jericho, was saved by a scarlet cord and became an ancestor of Jesus.", "ref": "JOS.2.11", "story": "jericho" },
-    { "name": "Deborah", "emoji": "🌴", "role": "Judge and prophet", "about": "Led Israel to victory over the Canaanite general Sisera and sang a famous victory song.", "ref": "JDG.4.4" },
-    { "name": "Gideon", "emoji": "🏺", "role": "Reluctant warrior", "about": "Won a huge victory with just 300 men, jars and torches.", "ref": "JDG.7.20", "story": "gideon" },
-    { "name": "Samson", "emoji": "💪", "role": "Strongman judge", "about": "Given great strength by God, but undone by his weakness for Delilah. He defeated the Philistines in his death.", "ref": "JDG.16.28-30" },
-    { "name": "Ruth", "emoji": "🌾", "role": "Loyal outsider", "about": "A Moabite widow who stayed with Naomi and became the great-grandmother of King David.", "ref": "RUT.1.16", "story": "ruth" },
-    { "name": "Samuel", "emoji": "👂", "role": "Prophet and kingmaker", "about": "Heard God's voice as a boy, judged Israel and anointed both Saul and David.", "ref": "1SA.3.10" },
-    { "name": "David", "emoji": "🪨", "role": "Shepherd, king and psalm-writer", "about": "Killed Goliath, became Israel's greatest king, and wrote many psalms. Called a man after God's own heart.", "ref": "1SA.13.14", "story": "david" },
-    { "name": "Solomon", "emoji": "🏛️", "role": "The wise king", "about": "David's son who built the temple and wrote much of Proverbs, but drifted from God in old age.", "ref": "1KI.3.12", "story": "solomon" },
-    { "name": "Elijah", "emoji": "⚡", "role": "Fiery prophet", "about": "Defeated the prophets of Baal on Mount Carmel and was taken to heaven in a whirlwind.", "ref": "1KI.18.36-38", "story": "elijah" },
-    { "name": "Elisha", "emoji": "🧥", "role": "Elijah's successor", "about": "Received a double portion of Elijah's spirit and performed many miracles of compassion.", "ref": "2KI.2.9" },
-    { "name": "Isaiah", "emoji": "📜", "role": "The \"evangelist\" prophet", "about": "Saw God's throne and wrote more about the coming Messiah than any other prophet.", "ref": "ISA.6.8" },
-    { "name": "Jeremiah", "emoji": "😢", "role": "The weeping prophet", "about": "Warned Judah for 40 years before Babylon destroyed Jerusalem, and promised a new covenant.", "ref": "JER.1.5" },
-    { "name": "Jonah", "emoji": "🐋", "role": "Runaway prophet", "about": "Swallowed by a great fish, he preached to Nineveh and was upset when God showed mercy.", "ref": "JON.4.2", "story": "jonah" },
-    { "name": "Daniel", "emoji": "🦁", "role": "Faithful exile", "about": "Served kings in Babylon and Persia, survived the lions' den and saw visions of the future.", "ref": "DAN.6.22", "story": "daniel" },
-    { "name": "Esther", "emoji": "👑", "role": "Brave queen", "about": "A Jewish queen of Persia who risked her life to save her people.", "ref": "EST.4.14", "story": "esther" },
-    { "name": "Nehemiah", "emoji": "🧱", "role": "Builder and governor", "about": "Left the Persian court to rebuild Jerusalem's walls in 52 days.", "ref": "NEH.2.5", "story": "nehemiah" },
-    { "name": "Mary", "emoji": "💙", "role": "Mother of Jesus", "about": "A young woman from Nazareth who said yes to God's plan: \"I am the Lord's servant.\"", "ref": "LUK.1.38", "story": "birth" },
-    { "name": "Joseph of Nazareth", "emoji": "🪚", "role": "Jesus' earthly father", "about": "A carpenter who trusted God's message in a dream and protected Mary and Jesus.", "ref": "MAT.1.24" },
-    { "name": "John the Baptist", "emoji": "🌊", "role": "Forerunner", "about": "Prepared the way for Jesus, baptized Him in the Jordan and pointed to Him as the Lamb of God.", "ref": "JHN.1.29", "story": "baptism" },
-    { "name": "Jesus", "emoji": "✝️", "role": "Messiah, Son of God", "about": "The center of the whole Bible. He taught, healed, died for sins and rose again on the third day.", "ref": "JHN.14.6", "story": "cross" },
-    { "name": "Peter", "emoji": "🎣", "role": "Fisherman, leading apostle", "about": "Impulsive and passionate. He denied Jesus three times, was restored, and preached at Pentecost.", "ref": "MAT.16.16", "story": "pentecost" },
-    { "name": "John the Apostle", "emoji": "💌", "role": "The beloved disciple", "about": "Wrote a Gospel, three letters and Revelation. His big theme: love.", "ref": "1JN.4.8", "story": "newcreation" },
-    { "name": "Mary Magdalene", "emoji": "🌅", "role": "First witness of the resurrection", "about": "Freed by Jesus, she followed Him to the cross and was the first to see Him risen.", "ref": "JHN.20.16", "story": "resurrection" },
-    { "name": "Martha & Mary of Bethany", "emoji": "🏡", "role": "Jesus' close friends", "about": "Sisters of Lazarus. Martha served; Mary sat at Jesus' feet.", "ref": "LUK.10.41-42", "story": "lazarus" },
-    { "name": "Thomas", "emoji": "🤔", "role": "The honest doubter", "about": "Wouldn't believe until he saw, then made one of the Bible's greatest confessions: \"My Lord and my God!\"", "ref": "JHN.20.28" },
-    { "name": "Judas Iscariot", "emoji": "🪙", "role": "The betrayer", "about": "One of the twelve, who betrayed Jesus for 30 pieces of silver.", "ref": "MAT.26.14-16" },
-    { "name": "Paul", "emoji": "✉️", "role": "Apostle to the nations", "about": "Once a persecutor, he met Jesus and planted churches across the Roman Empire, writing 13 letters.", "ref": "ACT.9.15", "story": "paul" },
-    { "name": "Barnabas", "emoji": "🤝", "role": "Son of encouragement", "about": "Vouched for Paul when others were afraid and joined him on his first missionary journey.", "ref": "ACT.4.36" },
-    { "name": "Timothy", "emoji": "📖", "role": "Young pastor", "about": "Paul's protégé, raised in faith by his mother and grandmother. Two New Testament letters are written to him.", "ref": "2TI.1.5" },
-    { "name": "Lydia", "emoji": "🟣", "role": "First convert in Europe", "about": "A businesswoman who sold purple cloth and opened her home to the church in Philippi.", "ref": "ACT.16.14-15" }
-  ]
+"intro": "Who's who in the Bible: quick profiles of the people you'll meet most.",
+"people": [
+{
+"name": "Adam & Eve",
+"emoji": "🍎",
+"role": "The first people",
+"about": "Made in God's image and placed in Eden. Their disobedience brought sin and death into the world.",
+"ref": "GEN.2.7",
+"story": "creation",
+"facts": [
+"Adam was formed from dust; Eve from his side.",
+"They named the animals and tended the garden.",
+"Their sons included Cain, Abel and Seth."
+],
+"lesson": "Doubting God’s goodness is where sin begins, but God never stops seeking us.",
+"t": "ot"
+},
+{
+"name": "Noah",
+"emoji": "🚢",
+"role": "Builder of the ark",
+"about": "A righteous man in a violent world who obeyed God and saved his family and the animals from the flood.",
+"ref": "GEN.6.9",
+"story": "flood",
+"facts": [
+"Built an ark about 450 feet long.",
+"Was 600 years old when the flood came.",
+"God’s rainbow covenant was made with him."
+],
+"lesson": "Faithful obedience can look foolish to others and still be exactly right.",
+"t": "ot"
+},
+{
+"name": "Abraham",
+"emoji": "⭐",
+"role": "Father of faith",
+"about": "Left home at God's call. Through him God promised to bless all nations. Jews, Christians and Muslims all honor him.",
+"ref": "GEN.12.1-3",
+"story": "abraham",
+"facts": [
+"Left Ur and Haran at God’s call at age 75.",
+"Called “friend of God” (James 2:23).",
+"Father of Isaac and Ishmael."
+],
+"lesson": "Faith means trusting God’s promise before you see it.",
+"t": "ot"
+},
+{
+"name": "Sarah",
+"emoji": "😂",
+"role": "Mother of nations",
+"about": "Abraham's wife, who laughed at God's promise and then gave birth to Isaac at 90.",
+"ref": "GEN.21.6",
+"story": "abraham",
+"facts": [
+"Originally named Sarai.",
+"Laughed at the promise, then laughed for joy.",
+"Gave birth to Isaac at 90."
+],
+"lesson": "Nothing is too hard for the Lord.",
+"t": "ot"
+},
+{
+"name": "Isaac",
+"emoji": "🐏",
+"role": "The promised son",
+"about": "Born when his parents were very old. Nearly sacrificed, he became father of Jacob and Esau.",
+"ref": "GEN.22.2",
+"story": "isaac",
+"facts": [
+"His name means “he laughs.”",
+"Married Rebekah, found at a well.",
+"Father of the twins Esau and Jacob."
+],
+"lesson": "Quiet faithfulness still carries God’s promise forward.",
+"t": "ot"
+},
+{
+"name": "Jacob (Israel)",
+"emoji": "🪜",
+"role": "Father of the 12 tribes",
+"about": "A schemer who wrestled with God and was renamed Israel. His twelve sons became the twelve tribes.",
+"ref": "GEN.32.28",
+"story": "jacob",
+"facts": [
+"Grabbed his twin Esau’s heel at birth.",
+"Worked 14 years to marry Rachel.",
+"His 12 sons became the 12 tribes."
+],
+"lesson": "God’s grace pursues even schemers and remakes them.",
+"t": "ot"
+},
+{
+"name": "Joseph",
+"emoji": "🧥",
+"role": "Dreamer, Egypt's governor",
+"about": "Sold by his brothers, he rose to power in Egypt, saved many from famine and forgave his family.",
+"ref": "GEN.50.20",
+"story": "joseph",
+"facts": [
+"Sold into slavery at 17.",
+"Interpreted dreams for Pharaoh.",
+"Became second-in-command of Egypt."
+],
+"lesson": "What others mean for evil, God can use for good.",
+"t": "ot"
+},
+{
+"name": "Moses",
+"emoji": "🔥",
+"role": "Lawgiver and deliverer",
+"about": "Led Israel out of slavery in Egypt, received the law at Sinai and guided the people for 40 years.",
+"ref": "EXO.3.10",
+"story": "moses",
+"facts": [
+"Raised in Pharaoh’s palace.",
+"Spoke with God “face to face, as a friend.”",
+"Wrote the first five books of the Bible, by tradition."
+],
+"lesson": "God goes with the people He calls, even reluctant ones.",
+"t": "ot"
+},
+{
+"name": "Miriam",
+"emoji": "🥁",
+"role": "Prophet and worship leader",
+"about": "Moses' sister who watched over baby Moses and led Israel in song after the Red Sea.",
+"ref": "EXO.15.20-21",
+"story": "redsea",
+"facts": [
+"Watched over baby Moses in the Nile.",
+"Led Israel’s women in song at the Red Sea.",
+"Called a prophet in Exodus 15."
+],
+"lesson": "Worship is a fitting response to rescue.",
+"t": "ot"
+},
+{
+"name": "Joshua",
+"emoji": "🎺",
+"role": "Conqueror of Canaan",
+"about": "Moses' successor who led Israel into the Promised Land. \"As for me and my house, we will serve the LORD.\"",
+"ref": "JOS.1.9",
+"story": "jericho",
+"facts": [
+"Moses’ assistant since his youth.",
+"One of two spies who trusted God.",
+"Led the crossing of the Jordan."
+],
+"lesson": "Be strong and courageous, because God is with you.",
+"t": "ot"
+},
+{
+"name": "Rahab",
+"emoji": "🧵",
+"role": "Woman of courageous faith",
+"about": "Hid Israel's spies in Jericho, was saved by a scarlet cord and became an ancestor of Jesus.",
+"ref": "JOS.2.11",
+"story": "jericho",
+"facts": [
+"Lived in Jericho’s wall.",
+"Hid Israel’s spies on her roof.",
+"An ancestor of King David and Jesus."
+],
+"lesson": "God welcomes outsiders who turn to Him.",
+"t": "ot"
+},
+{
+"name": "Deborah",
+"emoji": "🌴",
+"role": "Judge and prophet",
+"about": "Led Israel to victory over the Canaanite general Sisera and sang a famous victory song.",
+"ref": "JDG.4.4",
+"facts": [
+"Judged Israel under a palm tree.",
+"Led the victory over Sisera.",
+"Sang one of the oldest songs in the Bible."
+],
+"lesson": "God raises up leaders where others won’t step forward.",
+"t": "ot"
+},
+{
+"name": "Gideon",
+"emoji": "🏺",
+"role": "Reluctant warrior",
+"about": "Won a huge victory with just 300 men, jars and torches.",
+"ref": "JDG.7.20",
+"story": "gideon",
+"facts": [
+"Was threshing wheat in hiding when called.",
+"Asked for signs with a fleece.",
+"Won with only 300 men."
+],
+"lesson": "God’s strength shows best in our weakness.",
+"t": "ot"
+},
+{
+"name": "Samson",
+"emoji": "💪",
+"role": "Strongman judge",
+"about": "Given great strength by God, but undone by his weakness for Delilah. He defeated the Philistines in his death.",
+"ref": "JDG.16.28-30",
+"facts": [
+"A Nazirite from birth.",
+"Killed a lion with his bare hands.",
+"Brought down a Philistine temple at his death."
+],
+"lesson": "Gifts without self-control lead to ruin, yet God still hears a final prayer.",
+"t": "ot"
+},
+{
+"name": "Ruth",
+"emoji": "🌾",
+"role": "Loyal outsider",
+"about": "A Moabite widow who stayed with Naomi and became the great-grandmother of King David.",
+"ref": "RUT.1.16",
+"story": "ruth",
+"facts": [
+"A Moabite widow.",
+"Gleaned grain in Boaz’s field.",
+"Great-grandmother of King David."
+],
+"lesson": "Loyal love reflects God’s own faithful love.",
+"t": "ot"
+},
+{
+"name": "Samuel",
+"emoji": "👂",
+"role": "Prophet and kingmaker",
+"about": "Heard God's voice as a boy, judged Israel and anointed both Saul and David.",
+"ref": "1SA.3.10",
+"facts": [
+"Answered God: “Speak, for your servant is listening.”",
+"Israel’s last judge.",
+"Anointed both Saul and David."
+],
+"lesson": "Listening to God is where faithful service begins.",
+"t": "ot"
+},
+{
+"name": "David",
+"emoji": "🪨",
+"role": "Shepherd, king and psalm-writer",
+"about": "Killed Goliath, became Israel's greatest king, and wrote many psalms. Called a man after God's own heart.",
+"ref": "1SA.13.14",
+"story": "david",
+"facts": [
+"Shepherd, musician and warrior.",
+"Wrote about half of the Psalms.",
+"Called “a man after God’s own heart.”"
+],
+"lesson": "Real repentance brings real restoration.",
+"t": "ot"
+},
+{
+"name": "Solomon",
+"emoji": "🏛️",
+"role": "The wise king",
+"about": "David's son who built the temple and wrote much of Proverbs, but drifted from God in old age.",
+"ref": "1KI.3.12",
+"story": "solomon",
+"facts": [
+"Asked God for wisdom.",
+"Built the first temple.",
+"Wrote many Proverbs."
+],
+"lesson": "Wisdom must be followed, not just possessed.",
+"t": "ot"
+},
+{
+"name": "Elijah",
+"emoji": "⚡",
+"role": "Fiery prophet",
+"about": "Defeated the prophets of Baal on Mount Carmel and was taken to heaven in a whirlwind.",
+"ref": "1KI.18.36-38",
+"story": "elijah",
+"facts": [
+"Fed by ravens during a drought.",
+"Called down fire on Mount Carmel.",
+"Taken to heaven in a whirlwind."
+],
+"lesson": "God meets burned-out servants with rest and a whisper.",
+"t": "ot"
+},
+{
+"name": "Elisha",
+"emoji": "🧥",
+"role": "Elijah's successor",
+"about": "Received a double portion of Elijah's spirit and performed many miracles of compassion.",
+"ref": "2KI.2.9",
+"facts": [
+"Asked for a double portion of Elijah’s spirit.",
+"Healed Naaman of leprosy.",
+"Saw hills full of fiery chariots."
+],
+"lesson": "There are more with us than against us.",
+"t": "ot"
+},
+{
+"name": "Isaiah",
+"emoji": "📜",
+"role": "The \"evangelist\" prophet",
+"about": "Saw God's throne and wrote more about the coming Messiah than any other prophet.",
+"ref": "ISA.6.8",
+"facts": [
+"Saw the Lord “high and lifted up.”",
+"Prophesied the virgin birth and the suffering servant.",
+"His book has 66 chapters."
+],
+"lesson": "Say “Here am I, send me.”",
+"t": "ot"
+},
+{
+"name": "Jeremiah",
+"emoji": "😢",
+"role": "The weeping prophet",
+"about": "Warned Judah for 40 years before Babylon destroyed Jerusalem, and promised a new covenant.",
+"ref": "JER.1.5",
+"facts": [
+"Called as a young man.",
+"Known as the weeping prophet.",
+"Promised a new covenant."
+],
+"lesson": "God’s plans hold even when life falls apart.",
+"t": "ot"
+},
+{
+"name": "Jonah",
+"emoji": "🐋",
+"role": "Runaway prophet",
+"about": "Swallowed by a great fish, he preached to Nineveh and was upset when God showed mercy.",
+"ref": "JON.4.2",
+"story": "jonah",
+"facts": [
+"Ran toward Tarshish.",
+"Three days inside a great fish.",
+"Preached to Nineveh, which repented."
+],
+"lesson": "God’s mercy reaches even our enemies.",
+"t": "ot"
+},
+{
+"name": "Daniel",
+"emoji": "🦁",
+"role": "Faithful exile",
+"about": "Served kings in Babylon and Persia, survived the lions' den and saw visions of the future.",
+"ref": "DAN.6.22",
+"story": "daniel",
+"facts": [
+"Taken to Babylon as a teen.",
+"Interpreted dreams and the writing on the wall.",
+"Survived the lions’ den."
+],
+"lesson": "Daily faithfulness builds courage for hard days.",
+"t": "ot"
+},
+{
+"name": "Esther",
+"emoji": "👑",
+"role": "Brave queen",
+"about": "A Jewish queen of Persia who risked her life to save her people.",
+"ref": "EST.4.14",
+"story": "esther",
+"facts": [
+"An orphan raised by Mordecai.",
+"Became queen of Persia.",
+"Risked her life to save her people."
+],
+"lesson": "You may be where you are “for such a time as this.”",
+"t": "ot"
+},
+{
+"name": "Nehemiah",
+"emoji": "🧱",
+"role": "Builder and governor",
+"about": "Left the Persian court to rebuild Jerusalem's walls in 52 days.",
+"ref": "NEH.2.5",
+"story": "nehemiah",
+"facts": [
+"Cupbearer to the Persian king.",
+"Rebuilt Jerusalem’s walls in 52 days.",
+"Prayed short, urgent prayers."
+],
+"lesson": "Prayer and hard work go together.",
+"t": "ot"
+},
+{
+"name": "Mary",
+"emoji": "💙",
+"role": "Mother of Jesus",
+"about": "A young woman from Nazareth who said yes to God's plan: \"I am the Lord's servant.\"",
+"ref": "LUK.1.38",
+"story": "birth",
+"facts": [
+"A young woman from Nazareth.",
+"Said “I am the Lord’s servant.”",
+"Was at the cross and in the upper room."
+],
+"lesson": "Surrender to God’s plan even before you understand it.",
+"t": "nt"
+},
+{
+"name": "Joseph of Nazareth",
+"emoji": "🪚",
+"role": "Jesus' earthly father",
+"about": "A carpenter who trusted God's message in a dream and protected Mary and Jesus.",
+"ref": "MAT.1.24",
+"facts": [
+"A carpenter descended from David.",
+"Obeyed God’s messages in dreams.",
+"Protected Jesus by fleeing to Egypt."
+],
+"lesson": "Quiet obedience protects what God is doing.",
+"t": "nt"
+},
+{
+"name": "John the Baptist",
+"emoji": "🌊",
+"role": "Forerunner",
+"about": "Prepared the way for Jesus, baptized Him in the Jordan and pointed to Him as the Lamb of God.",
+"ref": "JHN.1.29",
+"story": "baptism",
+"facts": [
+"Born to elderly Zechariah and Elizabeth.",
+"Wore camel’s hair and ate locusts.",
+"Baptized Jesus in the Jordan."
+],
+"lesson": "He must increase; I must decrease.",
+"t": "nt"
+},
+{
+"name": "Jesus",
+"emoji": "✝️",
+"role": "Messiah, Son of God",
+"about": "The center of the whole Bible. He taught, healed, died for sins and rose again on the third day.",
+"ref": "JHN.14.6",
+"story": "cross",
+"facts": [
+"Born in Bethlehem, raised in Nazareth.",
+"Taught, healed and called 12 disciples.",
+"Died on the cross and rose on the third day."
+],
+"lesson": "He is the way, the truth and the life.",
+"t": "nt"
+},
+{
+"name": "Peter",
+"emoji": "🎣",
+"role": "Fisherman, leading apostle",
+"about": "Impulsive and passionate. He denied Jesus three times, was restored, and preached at Pentecost.",
+"ref": "MAT.16.16",
+"story": "pentecost",
+"facts": [
+"A fisherman named Simon.",
+"Walked on water, briefly.",
+"Preached at Pentecost; 3,000 believed."
+],
+"lesson": "Failure isn’t final with Jesus.",
+"t": "nt"
+},
+{
+"name": "John the Apostle",
+"emoji": "💌",
+"role": "The beloved disciple",
+"about": "Wrote a Gospel, three letters and Revelation. His big theme: love.",
+"ref": "1JN.4.8",
+"story": "newcreation",
+"facts": [
+"A son of Zebedee, with his brother James.",
+"Called “the disciple Jesus loved.”",
+"Wrote a Gospel, three letters and Revelation."
+],
+"lesson": "God is love, and love is shown in action.",
+"t": "nt"
+},
+{
+"name": "Mary Magdalene",
+"emoji": "🌅",
+"role": "First witness of the resurrection",
+"about": "Freed by Jesus, she followed Him to the cross and was the first to see Him risen.",
+"ref": "JHN.20.16",
+"story": "resurrection",
+"facts": [
+"Jesus freed her from seven demons.",
+"Supported Jesus’ ministry.",
+"First to see the risen Jesus."
+],
+"lesson": "Jesus knows your name.",
+"t": "nt"
+},
+{
+"name": "Martha & Mary of Bethany",
+"emoji": "🏡",
+"role": "Jesus' close friends",
+"about": "Sisters of Lazarus. Martha served; Mary sat at Jesus' feet.",
+"ref": "LUK.10.41-42",
+"story": "lazarus",
+"facts": [
+"Sisters of Lazarus.",
+"Martha served; Mary sat at Jesus’ feet.",
+"Mary anointed Jesus with perfume."
+],
+"lesson": "Only one thing is needed: being with Jesus.",
+"t": "nt"
+},
+{
+"name": "Thomas",
+"emoji": "🤔",
+"role": "The honest doubter",
+"about": "Wouldn't believe until he saw, then made one of the Bible's greatest confessions: \"My Lord and my God!\"",
+"ref": "JHN.20.28",
+"facts": [
+"Also called Didymus, the twin.",
+"Doubted until he saw the wounds.",
+"Tradition says he preached in India."
+],
+"lesson": "Honest questions can lead to deep faith.",
+"t": "nt"
+},
+{
+"name": "Judas Iscariot",
+"emoji": "🪙",
+"role": "The betrayer",
+"about": "One of the twelve, who betrayed Jesus for 30 pieces of silver.",
+"ref": "MAT.26.14-16",
+"facts": [
+"Kept the disciples’ money bag.",
+"Betrayed Jesus for 30 silver coins.",
+"Was replaced by Matthias."
+],
+"lesson": "Being near Jesus isn’t the same as following Him.",
+"t": "nt"
+},
+{
+"name": "Paul",
+"emoji": "✉️",
+"role": "Apostle to the nations",
+"about": "Once a persecutor, he met Jesus and planted churches across the Roman Empire, writing 13 letters.",
+"ref": "ACT.9.15",
+"story": "paul",
+"facts": [
+"Born in Tarsus, a Roman citizen.",
+"Met Jesus on the road to Damascus.",
+"Wrote 13 New Testament letters."
+],
+"lesson": "No one is beyond the reach of grace.",
+"t": "nt"
+},
+{
+"name": "Barnabas",
+"emoji": "🤝",
+"role": "Son of encouragement",
+"about": "Vouched for Paul when others were afraid and joined him on his first missionary journey.",
+"ref": "ACT.4.36",
+"facts": [
+"His name means “son of encouragement.”",
+"Vouched for Paul in Jerusalem.",
+"Gave John Mark a second chance."
+],
+"lesson": "Encouragers change history.",
+"t": "nt"
+},
+{
+"name": "Timothy",
+"emoji": "📖",
+"role": "Young pastor",
+"about": "Paul's protégé, raised in faith by his mother and grandmother. Two New Testament letters are written to him.",
+"ref": "2TI.1.5",
+"facts": [
+"Taught the faith by his mother and grandmother.",
+"Paul’s “true son in the faith.”",
+"Led the church in Ephesus."
+],
+"lesson": "Don’t let anyone look down on you for being young.",
+"t": "nt"
+},
+{
+"name": "Lydia",
+"emoji": "🟣",
+"role": "First convert in Europe",
+"about": "A businesswoman who sold purple cloth and opened her home to the church in Philippi.",
+"ref": "ACT.16.14-15",
+"facts": [
+"A seller of purple cloth.",
+"First recorded convert in Europe.",
+"Opened her home to Paul."
+],
+"lesson": "Open hearts often lead to open homes.",
+"t": "nt"
+},
+{
+"name": "Cain & Abel",
+"emoji": "🌾",
+"role": "The first brothers",
+"about": "Abel’s offering pleased God; jealous Cain killed him and became a wanderer.",
+"ref": "GEN.4.8",
+"story": "fall",
+"facts": [
+"Cain farmed; Abel kept sheep.",
+"God warned Cain that sin was crouching at the door.",
+"God still put a protective mark on Cain."
+],
+"lesson": "Anger mastered becomes worship; anger ignored becomes destruction.",
+"t": "ot"
+},
+{
+"name": "Enoch",
+"emoji": "🚶",
+"role": "Walked with God",
+"about": "Enoch walked with God for 300 years, and then he was gone, because God took him.",
+"ref": "GEN.5.24",
+"story": "",
+"facts": [
+"Father of Methuselah.",
+"One of two people taken without dying.",
+"Jude quotes a prophecy of his."
+],
+"lesson": "A life can be described simply as walking with God.",
+"t": "ot"
+},
+{
+"name": "Methuselah",
+"emoji": "⏳",
+"role": "Oldest man",
+"about": "Lived 969 years, the longest life recorded in the Bible.",
+"ref": "GEN.5.27",
+"story": "",
+"facts": [
+"Son of Enoch.",
+"Grandfather of Noah.",
+"Died in the year of the flood, by most counts."
+],
+"lesson": "Even the longest life ends; what matters is walking with God.",
+"t": "ot"
+},
+{
+"name": "Lot",
+"emoji": "🧂",
+"role": "Abraham’s nephew",
+"about": "Chose the well-watered land near Sodom and barely escaped when it was destroyed.",
+"ref": "GEN.19.16",
+"story": "abraham",
+"facts": [
+"Rescued by Abraham from kings.",
+"Angels led him out of Sodom.",
+"His wife looked back and became salt."
+],
+"lesson": "Choices that look good can pull us toward danger.",
+"t": "ot"
+},
+{
+"name": "Hagar",
+"emoji": "👁️",
+"role": "The God who sees",
+"about": "Sarah’s Egyptian servant. In the desert she met God and named Him “the God who sees me.”",
+"ref": "GEN.16.13",
+"story": "",
+"facts": [
+"Mother of Ishmael.",
+"Met the angel of the Lord twice.",
+"God promised her son would become a nation."
+],
+"lesson": "When you feel unseen, God sees you.",
+"t": "ot"
+},
+{
+"name": "Ishmael",
+"emoji": "🏹",
+"role": "Abraham’s first son",
+"about": "Son of Abraham and Hagar; God blessed him and made him a great nation.",
+"ref": "GEN.21.18",
+"story": "",
+"facts": [
+"His name means “God hears.”",
+"Grew up in the wilderness as an archer.",
+"Father of twelve princes."
+],
+"lesson": "God hears the cry of the outsider.",
+"t": "ot"
+},
+{
+"name": "Rebekah",
+"emoji": "🏺",
+"role": "Wife of Isaac",
+"about": "Showed kindness at a well by watering ten camels, and became Isaac’s wife.",
+"ref": "GEN.24.18",
+"story": "isaac",
+"facts": [
+"Mother of Esau and Jacob.",
+"Helped Jacob deceive Isaac.",
+"Left home in faith to marry Isaac."
+],
+"lesson": "Small kindnesses can be the start of God’s big plans.",
+"t": "ot"
+},
+{
+"name": "Esau",
+"emoji": "🏹",
+"role": "Jacob’s twin",
+"about": "A hunter who traded his birthright for stew, but later forgave his brother.",
+"ref": "GEN.33.4",
+"story": "jacob",
+"facts": [
+"Born first, red and hairy.",
+"Ancestor of the Edomites.",
+"Ran to embrace Jacob after 20 years."
+],
+"lesson": "Forgiveness can heal even old family wounds.",
+"t": "ot"
+},
+{
+"name": "Rachel",
+"emoji": "💧",
+"role": "Jacob’s beloved",
+"about": "Jacob worked 14 years to marry her. She was the mother of Joseph and Benjamin.",
+"ref": "GEN.29.18",
+"story": "jacob",
+"facts": [
+"Met Jacob at a well.",
+"Waited years for children.",
+"Died giving birth to Benjamin near Bethlehem."
+],
+"lesson": "Love waits and works.",
+"t": "ot"
+},
+{
+"name": "Leah",
+"emoji": "💐",
+"role": "Jacob’s first wife",
+"about": "Unloved at first, she was seen by God and became mother of Judah, the line of kings.",
+"ref": "GEN.29.35",
+"story": "",
+"facts": [
+"Older sister of Rachel.",
+"Mother of six of the twelve tribes.",
+"Said at Judah’s birth: “This time I will praise the Lord.”"
+],
+"lesson": "God sees the overlooked and works through them.",
+"t": "ot"
+},
+{
+"name": "Judah",
+"emoji": "🦁",
+"role": "Tribe of kings",
+"about": "The son who offered his own life for Benjamin; kings and Jesus came from his line.",
+"ref": "GEN.44.33",
+"story": "joseph",
+"facts": [
+"Suggested selling Joseph.",
+"Later changed and protected Benjamin.",
+"Jesus is called the Lion of the tribe of Judah."
+],
+"lesson": "People can truly change.",
+"t": "ot"
+},
+{
+"name": "Benjamin",
+"emoji": "🐺",
+"role": "Youngest son of Jacob",
+"about": "Rachel’s second son, dearly loved by his father; Paul came from his tribe.",
+"ref": "GEN.35.18",
+"story": "joseph",
+"facts": [
+"His mother named him “son of my sorrow.”",
+"Joseph tested his brothers through him.",
+"Saul and Paul were Benjamites."
+],
+"lesson": "God’s love has no favorites, even when families do.",
+"t": "ot"
+},
+{
+"name": "Aaron",
+"emoji": "🪔",
+"role": "First high priest",
+"about": "Moses’ older brother and spokesman, and Israel’s first high priest.",
+"ref": "EXO.28.1",
+"story": "moses",
+"facts": [
+"Spoke for Moses before Pharaoh.",
+"Made the golden calf under pressure.",
+"His staff budded with almonds."
+],
+"lesson": "God uses flawed people to serve in holy places.",
+"t": "ot"
+},
+{
+"name": "Pharaoh of the Exodus",
+"emoji": "👑",
+"role": "The hard-hearted king",
+"about": "Refused to let Israel go until ten plagues struck Egypt.",
+"ref": "EXO.5.2",
+"story": "passover",
+"facts": [
+"Asked “Who is the LORD?”",
+"Hardened his heart again and again.",
+"Lost his army in the Red Sea."
+],
+"lesson": "Pride resists God to its own ruin.",
+"t": "ot"
+},
+{
+"name": "Jethro",
+"emoji": "⛺",
+"role": "Moses’ father-in-law",
+"about": "A priest of Midian who gave Moses wise advice to share leadership.",
+"ref": "EXO.18.17",
+"story": "",
+"facts": [
+"Also called Reuel.",
+"Father of Zipporah.",
+"Praised God for rescuing Israel."
+],
+"lesson": "Good leaders accept advice and share the load.",
+"t": "ot"
+},
+{
+"name": "Caleb",
+"emoji": "⛰️",
+"role": "Wholehearted spy",
+"about": "Trusted God when 10 spies didn’t, and at 85 asked for a mountain.",
+"ref": "JOS.14.12",
+"story": "jericho",
+"facts": [
+"Followed the LORD “wholeheartedly.”",
+"Entered the land after 40 years.",
+"Conquered Hebron."
+],
+"lesson": "Faith doesn’t retire.",
+"t": "ot"
+},
+{
+"name": "Balaam",
+"emoji": "🫏",
+"role": "The prophet and the donkey",
+"about": "Hired to curse Israel, he could only bless; his donkey spoke to him.",
+"ref": "NUM.22.28",
+"story": "",
+"facts": [
+"From Pethor by the Euphrates.",
+"Blessed Israel three times.",
+"Prophesied a star from Jacob."
+],
+"lesson": "God’s purposes can’t be bought.",
+"t": "ot"
+},
+{
+"name": "Jael",
+"emoji": "⛺",
+"role": "Courageous woman",
+"about": "Defeated the enemy general Sisera in her tent.",
+"ref": "JDG.4.21",
+"story": "",
+"facts": [
+"Wife of Heber the Kenite.",
+"Praised in Deborah’s song.",
+"Fulfilled Deborah’s prophecy."
+],
+"lesson": "God uses unexpected people to deliver His people.",
+"t": "ot"
+},
+{
+"name": "Hannah",
+"emoji": "🙏",
+"role": "Mother of Samuel",
+"about": "Prayed so deeply for a son that the priest thought she was drunk. God answered.",
+"ref": "1SA.1.27",
+"story": "",
+"facts": [
+"Gave Samuel to serve the Lord.",
+"Her song echoes in Mary’s Magnificat.",
+"Had five more children."
+],
+"lesson": "Pour out your heart to God.",
+"t": "ot"
+},
+{
+"name": "Eli",
+"emoji": "🕯️",
+"role": "Priest at Shiloh",
+"about": "Raised young Samuel, but failed to restrain his own sons.",
+"ref": "1SA.3.9",
+"story": "",
+"facts": [
+"Told Samuel how to answer God.",
+"Judged Israel 40 years.",
+"Died hearing the ark was captured."
+],
+"lesson": "Faithfulness at home matters as much as in ministry.",
+"t": "ot"
+},
+{
+"name": "Saul",
+"emoji": "🗡️",
+"role": "Israel’s first king",
+"about": "Tall and promising, Saul disobeyed God and grew jealous of David.",
+"ref": "1SA.15.22",
+"story": "david",
+"facts": [
+"From the tribe of Benjamin.",
+"Was calmed by David’s music.",
+"Died on Mount Gilboa."
+],
+"lesson": "Obedience is better than sacrifice.",
+"t": "ot"
+},
+{
+"name": "Jonathan",
+"emoji": "🤝",
+"role": "David’s best friend",
+"about": "King Saul’s son who loved David as himself and protected him.",
+"ref": "1SA.18.3",
+"story": "david",
+"facts": [
+"Gave David his robe and sword.",
+"Warned David with arrows.",
+"Died in battle with Saul."
+],
+"lesson": "True friendship isn’t jealous.",
+"t": "ot"
+},
+{
+"name": "Goliath",
+"emoji": "🛡️",
+"role": "The giant of Gath",
+"about": "A Philistine champion over nine feet tall, defeated by a shepherd boy’s sling.",
+"ref": "1SA.17.4",
+"story": "david",
+"facts": [
+"Taunted Israel for 40 days.",
+"Wore bronze armor of about 125 pounds.",
+"Fell to one stone."
+],
+"lesson": "The battle belongs to the Lord.",
+"t": "ot"
+},
+{
+"name": "Abigail",
+"emoji": "🥖",
+"role": "Wise peacemaker",
+"about": "Stopped David from taking revenge with a wise, humble plea.",
+"ref": "1SA.25.32",
+"story": "",
+"facts": [
+"Wife of foolish Nabal.",
+"Brought food to David’s men.",
+"Later married David."
+],
+"lesson": "Wise words can prevent great harm.",
+"t": "ot"
+},
+{
+"name": "Bathsheba",
+"emoji": "🕊️",
+"role": "Mother of Solomon",
+"about": "Wronged by King David; later mother of Solomon and part of Jesus’ family line.",
+"ref": "2SA.12.24",
+"story": "",
+"facts": [
+"Wife of Uriah the Hittite.",
+"Named in Matthew’s genealogy.",
+"Helped secure Solomon’s throne."
+],
+"lesson": "God brings redemption out of deep wrongs.",
+"t": "ot"
+},
+{
+"name": "Nathan",
+"emoji": "📜",
+"role": "The prophet who confronted",
+"about": "Told David a parable, then said, “You are the man!”",
+"ref": "2SA.12.7",
+"story": "",
+"facts": [
+"Advised David about building the temple.",
+"Named Solomon “loved by the Lord.”",
+"Helped make Solomon king."
+],
+"lesson": "Love tells the truth.",
+"t": "ot"
+},
+{
+"name": "Absalom",
+"emoji": "💇",
+"role": "Rebel son",
+"about": "David’s handsome son who led a rebellion and died caught in a tree.",
+"ref": "2SA.18.33",
+"story": "",
+"facts": [
+"Stole the hearts of Israel.",
+"Was famous for his hair.",
+"David wept: “O Absalom, my son!”"
+],
+"lesson": "Bitterness left unresolved can tear a family apart.",
+"t": "ot"
+},
+{
+"name": "Queen of Sheba",
+"emoji": "💎",
+"role": "Royal visitor",
+"about": "Traveled far to test Solomon’s wisdom and praised his God.",
+"ref": "1KI.10.1",
+"story": "solomon",
+"facts": [
+"Brought gold, spices and jewels.",
+"Jesus mentions her in Matthew 12.",
+"Ethiopian tradition connects her to their kings."
+],
+"lesson": "Seek wisdom wherever God offers it.",
+"t": "ot"
+},
+{
+"name": "Ahab & Jezebel",
+"emoji": "👑",
+"role": "Wicked king and queen",
+"about": "Led Israel into Baal worship and opposed Elijah.",
+"ref": "1KI.18.17",
+"story": "elijah",
+"facts": [
+"Ahab took Naboth’s vineyard.",
+"Jezebel threatened Elijah’s life.",
+"Both met the end Elijah foretold."
+],
+"lesson": "Power without God corrupts.",
+"t": "ot"
+},
+{
+"name": "Naaman",
+"emoji": "🛁",
+"role": "Healed commander",
+"about": "An Aramean general healed of leprosy by washing seven times in the Jordan.",
+"ref": "2KI.5.14",
+"story": "",
+"facts": [
+"A servant girl told him about Elisha.",
+"Was angry at the simple command at first.",
+"Jesus mentions him in Luke 4."
+],
+"lesson": "God’s ways are often simpler and humbler than ours.",
+"t": "ot"
+},
+{
+"name": "Hezekiah",
+"emoji": "⏳",
+"role": "Praying king",
+"about": "A faithful king of Judah who prayed and was healed, and saw Jerusalem saved from Assyria.",
+"ref": "2KI.20.5",
+"story": "",
+"facts": [
+"Destroyed the bronze serpent idol.",
+"Built a water tunnel still visible today.",
+"God added 15 years to his life."
+],
+"lesson": "Bring your crisis to God in prayer.",
+"t": "ot"
+},
+{
+"name": "Josiah",
+"emoji": "📖",
+"role": "Boy king who rediscovered Scripture",
+"about": "Became king at 8; when the lost Book of the Law was found, he led a great revival.",
+"ref": "2KI.23.25",
+"story": "",
+"facts": [
+"Tore his clothes at God’s word.",
+"Celebrated a great Passover.",
+"No king like him turned so fully to God."
+],
+"lesson": "God’s Word changes hearts and nations.",
+"t": "ot"
+},
+{
+"name": "Ezra",
+"emoji": "📜",
+"role": "Scribe and teacher",
+"about": "Led exiles home and taught God’s law to the people.",
+"ref": "EZR.7.10",
+"story": "nehemiah",
+"facts": [
+"A priest and skilled scribe.",
+"Read the law from morning to noon.",
+"Set his heart to study, do and teach."
+],
+"lesson": "Study the Word, live it, then teach it.",
+"t": "ot"
+},
+{
+"name": "Mordecai",
+"emoji": "🐎",
+"role": "Esther’s cousin",
+"about": "Raised Esther, refused to bow to Haman, and urged her to act.",
+"ref": "EST.4.14",
+"story": "esther",
+"facts": [
+"Uncovered a plot against the king.",
+"Was paraded through the city in honor.",
+"Became second to the king."
+],
+"lesson": "Faithfulness is noticed in God’s timing.",
+"t": "ot"
+},
+{
+"name": "Job",
+"emoji": "🌪️",
+"role": "Faithful in suffering",
+"about": "Lost everything but refused to curse God, and met Him in a whirlwind.",
+"ref": "JOB.19.25",
+"story": "",
+"facts": [
+"From the land of Uz.",
+"“I know that my Redeemer lives.”",
+"God restored him double."
+],
+"lesson": "You can bring honest questions to God.",
+"t": "ot"
+},
+{
+"name": "Ezekiel",
+"emoji": "🦴",
+"role": "Prophet of visions",
+"about": "A priest in exile who saw God’s glory and a valley of dry bones come to life.",
+"ref": "EZK.37.4",
+"story": "",
+"facts": [
+"Saw wheels within wheels.",
+"Acted out his prophecies.",
+"Promised God would give a new heart."
+],
+"lesson": "God can bring dead things back to life.",
+"t": "ot"
+},
+{
+"name": "Shadrach, Meshach & Abednego",
+"emoji": "🔥",
+"role": "Faithful in the fire",
+"about": "Three young exiles who refused to bow to a golden statue.",
+"ref": "DAN.3.17",
+"story": "furnace",
+"facts": [
+"Their Hebrew names: Hananiah, Mishael, Azariah.",
+"The furnace was heated seven times hotter.",
+"A fourth man walked with them."
+],
+"lesson": "Trust God even if He doesn’t rescue the way you hope.",
+"t": "ot"
+},
+{
+"name": "Nebuchadnezzar",
+"emoji": "🦁",
+"role": "King of Babylon",
+"about": "Conquered Jerusalem; after seven years of madness, he praised the Most High.",
+"ref": "DAN.4.37",
+"story": "furnace",
+"facts": [
+"Built the Hanging Gardens, by tradition.",
+"Dreamed of a great statue.",
+"Lived like an animal until he humbled himself."
+],
+"lesson": "Pride falls; humility is lifted up.",
+"t": "ot"
+},
+{
+"name": "Hosea",
+"emoji": "💍",
+"role": "Prophet of faithful love",
+"about": "Married an unfaithful wife as a picture of God’s love for Israel.",
+"ref": "HOS.3.1",
+"story": "",
+"facts": [
+"Wife named Gomer.",
+"Bought her back from slavery.",
+"Prophesied in Israel before its fall."
+],
+"lesson": "God’s love pursues us even when we wander.",
+"t": "ot"
+},
+{
+"name": "Zechariah & Elizabeth",
+"emoji": "👶",
+"role": "Parents of John",
+"about": "An elderly priest and his wife who received a son in their old age.",
+"ref": "LUK.1.13",
+"story": "birth",
+"facts": [
+"Zechariah was struck mute for doubting.",
+"Elizabeth was Mary’s relative.",
+"Zechariah sang the Benedictus."
+],
+"lesson": "It’s never too late for God to answer.",
+"t": "nt"
+},
+{
+"name": "Simeon & Anna",
+"emoji": "🕊️",
+"role": "Waiting in the temple",
+"about": "Two elderly saints who recognized baby Jesus as the Savior.",
+"ref": "LUK.2.30",
+"story": "birth",
+"facts": [
+"Simeon was promised he would see the Messiah.",
+"Anna was a prophet in her 80s.",
+"Both gave thanks to God."
+],
+"lesson": "Waiting on God is never wasted.",
+"t": "nt"
+},
+{
+"name": "The Wise Men",
+"emoji": "⭐",
+"role": "Visitors from the East",
+"about": "Followed a star to worship the child Jesus with gold, frankincense and myrrh.",
+"ref": "MAT.2.11",
+"story": "birth",
+"facts": [
+"The Bible doesn’t say there were three.",
+"Probably came from Persia or Babylon.",
+"Warned in a dream to avoid Herod."
+],
+"lesson": "Seekers who look for Jesus find Him.",
+"t": "nt"
+},
+{
+"name": "Herod the Great",
+"emoji": "🏰",
+"role": "Jealous king",
+"about": "Ordered the killing of Bethlehem’s baby boys to stop a rival king.",
+"ref": "MAT.2.16",
+"story": "",
+"facts": [
+"Rebuilt the temple on a grand scale.",
+"Built fortresses like Masada.",
+"Died soon after Jesus was born."
+],
+"lesson": "Fear of losing control can make people cruel.",
+"t": "nt"
+},
+{
+"name": "Andrew",
+"emoji": "🎣",
+"role": "The one who brings others",
+"about": "Peter’s brother, who brought him to Jesus.",
+"ref": "JHN.1.41",
+"story": "",
+"facts": [
+"First a follower of John the Baptist.",
+"Found the boy with loaves and fish.",
+"Brought Greeks to meet Jesus."
+],
+"lesson": "Bring people to Jesus.",
+"t": "nt"
+},
+{
+"name": "James son of Zebedee",
+"emoji": "⚡",
+"role": "Son of Thunder",
+"about": "Fisherman, one of Jesus’ closest three, and the first apostle martyred.",
+"ref": "ACT.12.2",
+"story": "",
+"facts": [
+"Brother of John.",
+"Saw the Transfiguration.",
+"Killed by Herod Agrippa."
+],
+"lesson": "Following Jesus is worth everything.",
+"t": "nt"
+},
+{
+"name": "Matthew",
+"emoji": "💰",
+"role": "Tax collector turned apostle",
+"about": "Left his tax booth to follow Jesus and wrote the first Gospel.",
+"ref": "MAT.9.9",
+"story": "",
+"facts": [
+"Also called Levi.",
+"Threw a banquet for Jesus and sinners.",
+"His Gospel quotes many prophecies."
+],
+"lesson": "No one is too far gone to be called.",
+"t": "nt"
+},
+{
+"name": "Nathanael",
+"emoji": "🌳",
+"role": "No deceit in him",
+"about": "Doubted anything good could come from Nazareth, then declared Jesus the Son of God.",
+"ref": "JHN.1.49",
+"story": "",
+"facts": [
+"Probably the same as Bartholomew.",
+"Jesus saw him under a fig tree.",
+"From Cana in Galilee."
+],
+"lesson": "“Come and see” beats any argument.",
+"t": "nt"
+},
+{
+"name": "Nicodemus",
+"emoji": "🌙",
+"role": "The night visitor",
+"about": "A Pharisee who came to Jesus at night and later helped bury Him.",
+"ref": "JHN.3.3",
+"story": "",
+"facts": [
+"A member of the ruling council.",
+"Heard “You must be born again.”",
+"Brought 75 pounds of spices for Jesus’ burial."
+],
+"lesson": "Honest seeking leads to courageous faith.",
+"t": "nt"
+},
+{
+"name": "The Woman at the Well",
+"emoji": "💧",
+"role": "Samaritan witness",
+"about": "Met Jesus at Jacob’s well and brought her whole town to Him.",
+"ref": "JHN.4.29",
+"story": "",
+"facts": [
+"Had five husbands.",
+"Jesus offered her living water.",
+"Many Samaritans believed through her."
+],
+"lesson": "Your story can lead others to Jesus.",
+"t": "nt"
+},
+{
+"name": "Zacchaeus",
+"emoji": "🌳",
+"role": "The short tax collector",
+"about": "Climbed a tree to see Jesus and gave half his wealth to the poor.",
+"ref": "LUK.19.8",
+"story": "",
+"facts": [
+"Chief tax collector in Jericho.",
+"Repaid four times what he cheated.",
+"Jesus said: “Today salvation has come.”"
+],
+"lesson": "Meeting Jesus changes how we use money.",
+"t": "nt"
+},
+{
+"name": "Lazarus",
+"emoji": "⚰️",
+"role": "Raised from the dead",
+"about": "Jesus’ friend who was in the tomb four days before Jesus called him out.",
+"ref": "JHN.11.43",
+"story": "lazarus",
+"facts": [
+"Brother of Martha and Mary.",
+"Lived in Bethany.",
+"Religious leaders plotted to kill him too."
+],
+"lesson": "Jesus has power over death.",
+"t": "nt"
+},
+{
+"name": "Bartimaeus",
+"emoji": "👁️",
+"role": "Blind beggar",
+"about": "Shouted for mercy until Jesus healed his sight.",
+"ref": "MRK.10.52",
+"story": "",
+"facts": [
+"Sat by the road outside Jericho.",
+"Threw off his cloak and came.",
+"Followed Jesus on the road."
+],
+"lesson": "Keep calling out to Jesus.",
+"t": "nt"
+},
+{
+"name": "Pontius Pilate",
+"emoji": "⚖️",
+"role": "Roman governor",
+"about": "Found Jesus innocent but handed Him over to be crucified.",
+"ref": "JHN.18.38",
+"story": "cross",
+"facts": [
+"Governor of Judea AD 26–36.",
+"Asked “What is truth?”",
+"Washed his hands before the crowd."
+],
+"lesson": "Avoiding a decision about Jesus is still a decision.",
+"t": "nt"
+},
+{
+"name": "Barabbas",
+"emoji": "⛓️",
+"role": "The freed prisoner",
+"about": "A rebel and murderer released in Jesus’ place.",
+"ref": "MAT.27.26",
+"story": "cross",
+"facts": [
+"The crowd chose him over Jesus.",
+"His name means “son of the father.”",
+"A picture of substitution."
+],
+"lesson": "Jesus took the place we deserved.",
+"t": "nt"
+},
+{
+"name": "Joseph of Arimathea",
+"emoji": "🪨",
+"role": "Secret disciple",
+"about": "A council member who asked Pilate for Jesus’ body and laid Him in his own tomb.",
+"ref": "LUK.23.53",
+"story": "resurrection",
+"facts": [
+"Rich and respected.",
+"Did not agree with the council’s decision.",
+"Fulfilled Isaiah 53:9."
+],
+"lesson": "Courage sometimes means stepping out of hiding.",
+"t": "nt"
+},
+{
+"name": "Stephen",
+"emoji": "🪨",
+"role": "First Christian martyr",
+"about": "Full of grace and power, he forgave the men stoning him.",
+"ref": "ACT.7.60",
+"story": "paul",
+"facts": [
+"One of the first seven deacons.",
+"Saw heaven open.",
+"Saul watched his death."
+],
+"lesson": "Forgive even when it costs everything.",
+"t": "nt"
+},
+{
+"name": "Philip the Evangelist",
+"emoji": "🛤️",
+"role": "Messenger on the road",
+"about": "Preached in Samaria and explained Isaiah to an Ethiopian official.",
+"ref": "ACT.8.35",
+"story": "",
+"facts": [
+"One of the seven deacons.",
+"Had four daughters who prophesied.",
+"Lived in Caesarea."
+],
+"lesson": "Be ready to share the good news anywhere.",
+"t": "nt"
+},
+{
+"name": "The Ethiopian Official",
+"emoji": "📜",
+"role": "Treasurer of Ethiopia",
+"about": "Read Isaiah in his chariot, believed, and was baptized.",
+"ref": "ACT.8.37",
+"story": "",
+"facts": [
+"Served Queen Candace.",
+"Had worshiped in Jerusalem.",
+"Went home rejoicing."
+],
+"lesson": "The gospel is for every nation.",
+"t": "nt"
+},
+{
+"name": "Cornelius",
+"emoji": "🪖",
+"role": "Roman centurion",
+"about": "A God-fearing Gentile whose household received the Holy Spirit.",
+"ref": "ACT.10.44",
+"story": "",
+"facts": [
+"Stationed in Caesarea.",
+"Known for prayer and generosity.",
+"Peter’s vision prepared the way."
+],
+"lesson": "God shows no favoritism.",
+"t": "nt"
+},
+{
+"name": "Silas",
+"emoji": "🎶",
+"role": "Paul’s partner",
+"about": "Traveled with Paul and sang hymns with him in the Philippian jail.",
+"ref": "ACT.16.25",
+"story": "journeys",
+"facts": [
+"Also called Silvanus.",
+"A Roman citizen.",
+"Helped write letters to the Thessalonians."
+],
+"lesson": "Praise in prison shakes foundations.",
+"t": "nt"
+},
+{
+"name": "Priscilla & Aquila",
+"emoji": "⛺",
+"role": "Tentmaker couple",
+"about": "Worked with Paul and taught Apollos the way of God more accurately.",
+"ref": "ACT.18.26",
+"story": "",
+"facts": [
+"Expelled from Rome under Claudius.",
+"Hosted a church in their home.",
+"Risked their lives for Paul."
+],
+"lesson": "Ordinary couples can do extraordinary ministry.",
+"t": "nt"
+},
+{
+"name": "Apollos",
+"emoji": "🗣️",
+"role": "Eloquent teacher",
+"about": "A gifted speaker from Alexandria who was mentored by Priscilla and Aquila.",
+"ref": "ACT.18.24",
+"story": "",
+"facts": [
+"Knew the Scriptures well.",
+"Watered what Paul planted.",
+"Paul urged unity around him."
+],
+"lesson": "Teachable people become great teachers.",
+"t": "nt"
+},
+{
+"name": "Luke",
+"emoji": "🩺",
+"role": "The beloved doctor",
+"about": "A physician who traveled with Paul and wrote Luke and Acts.",
+"ref": "COL.4.14",
+"story": "",
+"facts": [
+"Probably a Gentile.",
+"Stayed with Paul to the end.",
+"Researched carefully from eyewitnesses."
+],
+"lesson": "Careful work can serve God for centuries.",
+"t": "nt"
+},
+{
+"name": "John Mark",
+"emoji": "✍️",
+"role": "Second-chance writer",
+"about": "Left Paul’s first journey, but later became “useful” and wrote Mark’s Gospel.",
+"ref": "2TI.4.11",
+"story": "",
+"facts": [
+"Cousin of Barnabas.",
+"Possibly the young man who fled at Jesus’ arrest.",
+"Worked with Peter in Rome."
+],
+"lesson": "A failure can become a fresh start.",
+"t": "nt"
+},
+{
+"name": "Onesimus",
+"emoji": "⛓️",
+"role": "Runaway turned brother",
+"about": "A runaway slave who met Christ through Paul and was sent back as a brother.",
+"ref": "PHM.1.16",
+"story": "",
+"facts": [
+"From Colossae.",
+"His name means “useful.”",
+"Subject of Paul’s letter to Philemon."
+],
+"lesson": "The gospel turns strangers into family.",
+"t": "nt"
+},
+{
+"name": "Tabitha (Dorcas)",
+"emoji": "🧵",
+"role": "Woman of good works",
+"about": "Known for making clothes for widows; Peter raised her from the dead.",
+"ref": "ACT.9.40",
+"story": "",
+"facts": [
+"Lived in Joppa.",
+"Her name means “gazelle.”",
+"Many believed after she was raised."
+],
+"lesson": "Simple acts of kindness leave a deep mark.",
+"t": "nt"
+},
+{
+"name": "Phoebe",
+"emoji": "📨",
+"role": "Trusted servant",
+"about": "A leader in the church at Cenchreae who likely carried Paul’s letter to Rome.",
+"ref": "ROM.16.1",
+"story": "",
+"facts": [
+"Called a deacon or servant.",
+"Paul called her a helper of many.",
+"Trusted with Romans itself."
+],
+"lesson": "Faithful service carries God’s Word far.",
+"t": "nt"
+}
+]
 }

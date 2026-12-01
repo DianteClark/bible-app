@@ -12,7 +12,7 @@ const SECTIONS = [
   { id: 'enoch', icon: '📕', title: 'The Book of Enoch', sub: 'Watchers, archangels, the Son of Man and how it connects to the Bible', color: '#c2255c' },
   { id: 'jesus', icon: '✝️', title: 'Jesus: Sayings, Parables & Miracles', sub: '"I am" statements, 22 parables and 20 miracles', color: '#e8590c' },
   { id: 'names', icon: '✨', title: 'Names of God', sub: 'Elohim, El Shaddai, Jehovah Jireh and more', color: '#2f9e44' },
-  { id: 'people', icon: '👥', title: "Who's Who", sub: '40 people you meet in the Bible', color: '#1971c2' },
+  { id: 'people', icon: '👥', title: "Who's Who", sub: '100+ people you meet in the Bible', color: '#1971c2' },
 ];
 
 function seen(id) { const e = exploreStats(); e.sections ||= {}; if (!e.sections[id]) { e.sections[id] = Date.now(); save(); } }
@@ -188,14 +188,20 @@ const VIEWS = {
   async people({ el, setTitle }) {
     setTitle(t('x.people', "Who's Who"));
     const d = await content('people');
-    el.innerHTML = `<input class="input" id="pq" placeholder="${t('search')}…" style="margin-bottom:12px"><div class="people-grid" id="pg"></div>`;
+    let tf = 'all';
+    el.innerHTML = `<input class="input" id="pq" placeholder="${t('search')}…" style="margin-bottom:10px">
+      <div class="chips" id="pt">${[['all', t('x.all', 'All') + ' ' + d.people.length], ['ot', t('x.ot', 'Old Testament')], ['nt', t('x.nt', 'New Testament')]].map(([k, l]) => `<button class="chip ${k === 'all' ? 'active' : ''}" data-tf="${k}">${l}</button>`).join('')}</div>
+      <div class="people-grid" id="pg"></div>`;
+    el.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { tf = b.dataset.tf; el.querySelectorAll('[data-tf]').forEach(x => x.classList.toggle('active', x === b)); draw(el.querySelector('#pq').value.trim().toLowerCase()); });
     const draw = q => {
-      el.querySelector('#pg').innerHTML = d.people.filter(p => !q || (p.name + p.role + p.about).toLowerCase().includes(q)).map(p => `
+      el.querySelector('#pg').innerHTML = d.people.filter(p => (tf === 'all' || p.t === tf) && (!q || (p.name + p.role + p.about).toLowerCase().includes(q))).map(p => `
         <button class="person-card pop" data-n="${esc(p.name)}"><span class="pc-emoji">${p.emoji}</span><span class="pc-name">${esc(p.name)}</span><span class="pc-role">${esc(p.role)}</span></button>`).join('');
       el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
         const p = d.people.find(x => x.name === b.dataset.n);
         const s = sheet(`<div style="font-size:48px">${p.emoji}</div><h3>${esc(p.name)}</h3><div class="eyebrow">${esc(p.role)}</div><p>${esc(p.about)}</p>
-          <div class="row wrap">${refLink(p.ref)}${p.story ? `<a class="chip story-chip" href="#/story/${p.story}">🧭 ${t('x.story', 'Story')}</a>` : ''}</div>`);
+          ${p.facts ? `<ul class="facts">${p.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+          ${p.lesson ? `<div class="reflect">💡 ${esc(p.lesson)}</div>` : ''}
+          <div class="row wrap" style="margin-top:12px">${refLink(p.ref)}${p.story ? `<a class="chip story-chip" href="#/story/${p.story}">🧭 ${t('x.story', 'Story')}</a>` : ''}</div>`);
         s.el.querySelectorAll('a').forEach(a => a.addEventListener('click', () => s.close()));
       });
     };

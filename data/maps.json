@@ -756,6 +756,718 @@
 "note": "The walls are rebuilt in 52 days."
 }
 ]
+},
+{
+"id": "jacob",
+"icon": "🪜",
+"color": "#7950f2",
+"title": "Jacob’s Journeys",
+"sub": "Running away, wrestling with God, and coming home, about 1900 BC",
+"stops": [
+{
+"name": "Beersheba",
+"lat": 31.245,
+"lng": 34.791,
+"ref": "GEN.28.10",
+"note": "Jacob flees from Esau."
+},
+{
+"name": "Bethel",
+"lat": 31.93,
+"lng": 35.22,
+"ref": "GEN.28.12",
+"note": "A stairway to heaven in a dream."
+},
+{
+"name": "Haran",
+"lat": 36.865,
+"lng": 39.031,
+"ref": "GEN.29.20",
+"note": "Jacob works 14 years for Rachel."
+},
+{
+"name": "Peniel",
+"lat": 32.18,
+"lng": 35.68,
+"ref": "GEN.32.30",
+"note": "Jacob wrestles with God and becomes Israel."
+},
+{
+"name": "Succoth (Jordan)",
+"lat": 32.19,
+"lng": 35.63,
+"ref": "GEN.33.17",
+"note": "Jacob builds shelters for his flocks."
+},
+{
+"name": "Shechem",
+"lat": 32.213,
+"lng": 35.281,
+"ref": "GEN.33.18",
+"note": "Jacob sets up an altar: “God, the God of Israel.”"
+},
+{
+"name": "Bethlehem",
+"lat": 31.705,
+"lng": 35.2,
+"ref": "GEN.35.19",
+"note": "Rachel dies giving birth to Benjamin."
+},
+{
+"name": "Hebron",
+"lat": 31.532,
+"lng": 35.099,
+"ref": "GEN.35.27",
+"note": "Jacob returns to his father Isaac."
+}
+]
+},
+{
+"id": "joseph",
+"icon": "🧥",
+"color": "#e67700",
+"title": "Joseph: Pit to Palace",
+"sub": "Sold as a slave, raised up to save many lives",
+"stops": [
+{
+"name": "Hebron",
+"lat": 31.532,
+"lng": 35.099,
+"ref": "GEN.37.14",
+"note": "Jacob sends Joseph to check on his brothers."
+},
+{
+"name": "Shechem",
+"lat": 32.213,
+"lng": 35.281,
+"ref": "GEN.37.14",
+"note": "Joseph searches for his brothers."
+},
+{
+"name": "Dothan",
+"lat": 32.41,
+"lng": 35.24,
+"ref": "GEN.37.28",
+"note": "His brothers sell him to traders."
+},
+{
+"name": "Egypt",
+"lat": 29.85,
+"lng": 31.25,
+"ref": "GEN.41.41",
+"note": "Joseph rules Egypt under Pharaoh."
+}
+]
+},
+{
+"id": "ruth",
+"icon": "🌾",
+"color": "#d9480f",
+"title": "Ruth & Naomi",
+"sub": "From Moab to Bethlehem, about 1100 BC",
+"stops": [
+{
+"name": "Bethlehem",
+"lat": 31.705,
+"lng": 35.2,
+"ref": "RUT.1.1",
+"note": "A famine drives Naomi’s family away."
+},
+{
+"name": "Moab",
+"lat": 31.5,
+"lng": 35.78,
+"ref": "RUT.1.16",
+"note": "Ruth: “Where you go I will go.”"
+},
+{
+"name": "Bethlehem",
+"lat": 31.705,
+"lng": 35.2,
+"ref": "RUT.4.13",
+"note": "Ruth marries Boaz; their great-grandson is David."
+}
+]
+},
+{
+"id": "conquest",
+"icon": "⚔️",
+"color": "#c92a2a",
+"title": "Joshua’s Conquest",
+"sub": "Israel enters the Promised Land, about 1406 BC",
+"stops": [
+{
+"name": "Mount Nebo",
+"lat": 31.768,
+"lng": 35.725,
+"ref": "DEU.34.9",
+"note": "Joshua takes over from Moses."
+},
+{
+"name": "Jericho",
+"lat": 31.871,
+"lng": 35.444,
+"ref": "JOS.6.20",
+"note": "The walls fall."
+},
+{
+"name": "Gilgal",
+"lat": 31.85,
+"lng": 35.5,
+"ref": "JOS.5.9",
+"note": "Israel’s first camp in the land."
+},
+{
+"name": "Ai",
+"lat": 31.92,
+"lng": 35.26,
+"ref": "JOS.8.28",
+"note": "A defeat, then victory."
+},
+{
+"name": "Gibeon",
+"lat": 31.85,
+"lng": 35.18,
+"ref": "JOS.10.12",
+"note": "The sun stands still."
+},
+{
+"name": "Hazor",
+"lat": 33.02,
+"lng": 35.57,
+"ref": "JOS.11.10",
+"note": "The great northern city falls."
+},
+{
+"name": "Shiloh",
+"lat": 32.055,
+"lng": 35.29,
+"ref": "JOS.18.1",
+"note": "The tabernacle is set up."
+},
+{
+"name": "Shechem",
+"lat": 32.213,
+"lng": 35.281,
+"ref": "JOS.24.15",
+"note": "“As for me and my house…”"
+}
+]
+},
+{
+"id": "ark",
+"icon": "📦",
+"color": "#5f3dc4",
+"title": "Journey of the Ark",
+"sub": "The ark of the covenant is captured and comes home, about 1050–1000 BC",
+"stops": [
+{
+"name": "Shiloh",
+"lat": 32.055,
+"lng": 35.29,
+"ref": "1SA.4.4",
+"note": "The ark is carried into battle."
+},
+{
+"name": "Aphek",
+"lat": 32.1,
+"lng": 34.93,
+"ref": "1SA.4.11",
+"note": "The Philistines capture the ark."
+},
+{
+"name": "Ashdod",
+"lat": 31.8,
+"lng": 34.65,
+"ref": "1SA.5.3",
+"note": "Dagon falls on his face before it."
+},
+{
+"name": "Gath",
+"lat": 31.7,
+"lng": 34.85,
+"ref": "1SA.5.9",
+"note": "A plague breaks out."
+},
+{
+"name": "Ekron",
+"lat": 31.78,
+"lng": 34.85,
+"ref": "1SA.5.10",
+"note": "The people cry out to send it back."
+},
+{
+"name": "Beth Shemesh",
+"lat": 31.75,
+"lng": 34.98,
+"ref": "1SA.6.13",
+"note": "The ark returns on a cart pulled by cows."
+},
+{
+"name": "Kiriath Jearim",
+"lat": 31.8,
+"lng": 35.1,
+"ref": "1SA.7.1",
+"note": "The ark rests here 20 years."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "2SA.6.15",
+"note": "David dances as the ark enters the city."
+}
+]
+},
+{
+"id": "elisha",
+"icon": "🧥",
+"color": "#0b7285",
+"title": "Elisha’s Miracles",
+"sub": "The prophet who asked for a double portion, about 850 BC",
+"stops": [
+{
+"name": "Jericho",
+"lat": 31.871,
+"lng": 35.444,
+"ref": "2KI.2.21",
+"note": "Elisha heals the bad water."
+},
+{
+"name": "Bethel",
+"lat": 31.93,
+"lng": 35.22,
+"ref": "2KI.2.23",
+"note": "On the road to Bethel."
+},
+{
+"name": "Shunem",
+"lat": 32.61,
+"lng": 35.33,
+"ref": "2KI.4.35",
+"note": "He raises the Shunammite’s son."
+},
+{
+"name": "Gilgal",
+"lat": 31.85,
+"lng": 35.5,
+"ref": "2KI.4.41",
+"note": "Poisoned stew is made safe."
+},
+{
+"name": "Samaria",
+"lat": 32.28,
+"lng": 35.2,
+"ref": "2KI.6.24",
+"note": "Elisha in the besieged capital."
+},
+{
+"name": "Dothan (Elisha)",
+"lat": 32.41,
+"lng": 35.24,
+"ref": "2KI.6.17",
+"note": "Hills full of horses and chariots of fire."
+},
+{
+"name": "Damascus",
+"lat": 33.51,
+"lng": 36.29,
+"ref": "2KI.8.7",
+"note": "Elisha visits the king of Aram."
+}
+]
+},
+{
+"id": "nehemiah",
+"icon": "🧱",
+"color": "#868e96",
+"title": "Nehemiah Rebuilds",
+"sub": "From the Persian palace to Jerusalem’s walls, 445 BC",
+"stops": [
+{
+"name": "Susa",
+"lat": 32.19,
+"lng": 48.26,
+"ref": "NEH.1.4",
+"note": "Nehemiah weeps and prays for Jerusalem."
+},
+{
+"name": "Babylon",
+"lat": 32.536,
+"lng": 44.421,
+"ref": "NEH.2.9",
+"note": "The king sends letters and an escort."
+},
+{
+"name": "Damascus",
+"lat": 33.51,
+"lng": 36.29,
+"ref": "NEH.2.9",
+"note": "Through the province Beyond the River."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "NEH.6.15",
+"note": "The wall is finished in 52 days."
+}
+]
+},
+{
+"id": "passion",
+"icon": "✝️",
+"color": "#a61e4d",
+"title": "Jesus’ Final Week",
+"sub": "Palm Sunday to the empty tomb, Jerusalem, about AD 30",
+"stops": [
+{
+"name": "Bethany",
+"lat": 31.771,
+"lng": 35.262,
+"ref": "JHN.12.1",
+"note": "Mary anoints Jesus at Bethany."
+},
+{
+"name": "Bethphage",
+"lat": 31.785,
+"lng": 35.255,
+"ref": "MAT.21.1",
+"note": "Jesus sends for a donkey."
+},
+{
+"name": "Temple",
+"lat": 31.7781,
+"lng": 35.2354,
+"ref": "MAT.21.12",
+"note": "Jesus clears the temple."
+},
+{
+"name": "Upper Room",
+"lat": 31.7717,
+"lng": 35.229,
+"ref": "LUK.22.19",
+"note": "The Last Supper."
+},
+{
+"name": "Gethsemane",
+"lat": 31.7795,
+"lng": 35.2397,
+"ref": "MAT.26.39",
+"note": "“Not my will, but yours.”"
+},
+{
+"name": "Caiaphas' house",
+"lat": 31.771,
+"lng": 35.2305,
+"ref": "MAT.26.57",
+"note": "Trial before the high priest; Peter denies Jesus."
+},
+{
+"name": "Antonia Fortress",
+"lat": 31.78,
+"lng": 35.234,
+"ref": "JHN.19.13",
+"note": "Pilate sentences Jesus."
+},
+{
+"name": "Golgotha",
+"lat": 31.7784,
+"lng": 35.2296,
+"ref": "JHN.19.17",
+"note": "The cross."
+},
+{
+"name": "Garden Tomb",
+"lat": 31.7838,
+"lng": 35.23,
+"ref": "JHN.20.1",
+"note": "The stone is rolled away."
+},
+{
+"name": "Emmaus",
+"lat": 31.84,
+"lng": 35.0,
+"ref": "LUK.24.31",
+"note": "The risen Jesus breaks bread."
+},
+{
+"name": "Mount of Olives",
+"lat": 31.778,
+"lng": 35.244,
+"ref": "ACT.1.9",
+"note": "Jesus ascends to heaven."
+}
+]
+},
+{
+"id": "philip",
+"icon": "🛤️",
+"color": "#2b8a3e",
+"title": "Philip & Peter Spread the Word",
+"sub": "The gospel goes beyond Jerusalem (Acts 8–10)",
+"stops": [
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "ACT.8.1",
+"note": "Persecution scatters the believers."
+},
+{
+"name": "Samaria",
+"lat": 32.28,
+"lng": 35.2,
+"ref": "ACT.8.5",
+"note": "Philip preaches; the city is full of joy."
+},
+{
+"name": "Gaza",
+"lat": 31.5,
+"lng": 34.47,
+"ref": "ACT.8.26",
+"note": "Philip meets the Ethiopian official."
+},
+{
+"name": "Azotus",
+"lat": 31.8,
+"lng": 34.65,
+"ref": "ACT.8.40",
+"note": "Philip preaches along the coast."
+},
+{
+"name": "Lydda",
+"lat": 31.95,
+"lng": 34.89,
+"ref": "ACT.9.34",
+"note": "Peter heals Aeneas."
+},
+{
+"name": "Joppa",
+"lat": 32.054,
+"lng": 34.752,
+"ref": "ACT.9.40",
+"note": "Peter raises Tabitha; a vision on the roof."
+},
+{
+"name": "Caesarea",
+"lat": 32.5,
+"lng": 34.89,
+"ref": "ACT.10.44",
+"note": "The Spirit falls on Cornelius’ Gentile household."
+}
+]
+},
+{
+"id": "saul",
+"icon": "⚡",
+"color": "#e8590c",
+"title": "Saul Becomes Paul",
+"sub": "From persecutor to apostle (Acts 9; Galatians 1)",
+"stops": [
+{
+"name": "Tarsus",
+"lat": 36.92,
+"lng": 34.89,
+"ref": "ACT.22.3",
+"note": "Saul is born here."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "ACT.8.3",
+"note": "Saul persecutes the church."
+},
+{
+"name": "Damascus",
+"lat": 33.51,
+"lng": 36.29,
+"ref": "ACT.9.4",
+"note": "“Saul, Saul, why do you persecute me?”"
+},
+{
+"name": "Arabia",
+"lat": 30.5,
+"lng": 37.5,
+"ref": "GAL.1.17",
+"note": "Paul spends time in Arabia."
+},
+{
+"name": "Jerusalem",
+"lat": 31.778,
+"lng": 35.235,
+"ref": "ACT.9.27",
+"note": "Barnabas vouches for him."
+},
+{
+"name": "Tarsus",
+"lat": 36.92,
+"lng": 34.89,
+"ref": "ACT.9.30",
+"note": "Back home for some years."
+},
+{
+"name": "Antioch",
+"lat": 36.202,
+"lng": 36.16,
+"ref": "ACT.11.26",
+"note": "Barnabas brings Paul to teach."
+}
+]
+},
+{
+"id": "churches",
+"icon": "🕯️",
+"color": "#1864ab",
+"title": "The Seven Churches",
+"sub": "Jesus’ letters in Revelation 2–3, about AD 95",
+"stops": [
+{
+"name": "Patmos",
+"lat": 37.31,
+"lng": 26.55,
+"ref": "REV.1.9",
+"note": "John receives the Revelation."
+},
+{
+"name": "Ephesus",
+"lat": 37.94,
+"lng": 27.341,
+"ref": "REV.2.4",
+"note": "“You have left your first love.”"
+},
+{
+"name": "Smyrna",
+"lat": 38.42,
+"lng": 27.14,
+"ref": "REV.2.10",
+"note": "“Be faithful unto death.”"
+},
+{
+"name": "Pergamum",
+"lat": 39.12,
+"lng": 27.18,
+"ref": "REV.2.13",
+"note": "“Where Satan’s throne is.”"
+},
+{
+"name": "Thyatira",
+"lat": 38.92,
+"lng": 27.84,
+"ref": "REV.2.19",
+"note": "Love, faith and service."
+},
+{
+"name": "Sardis",
+"lat": 38.49,
+"lng": 28.04,
+"ref": "REV.3.2",
+"note": "“Wake up!”"
+},
+{
+"name": "Philadelphia",
+"lat": 38.35,
+"lng": 28.52,
+"ref": "REV.3.8",
+"note": "“An open door.”"
+},
+{
+"name": "Laodicea",
+"lat": 37.84,
+"lng": 29.11,
+"ref": "REV.3.16",
+"note": "Lukewarm."
+}
+]
+},
+{
+"id": "noah-lot",
+"icon": "🌈",
+"color": "#1c7ed6",
+"title": "Noah & Lot",
+"sub": "The flood and the cities of the plain",
+"stops": [
+{
+"name": "Mount Ararat",
+"lat": 39.7,
+"lng": 44.3,
+"ref": "GEN.8.4",
+"note": "The ark comes to rest."
+},
+{
+"name": "Haran",
+"lat": 36.865,
+"lng": 39.031,
+"ref": "GEN.11.31",
+"note": "Terah’s family settles, including Lot."
+},
+{
+"name": "Bethel",
+"lat": 31.93,
+"lng": 35.22,
+"ref": "GEN.13.11",
+"note": "Lot chooses the Jordan valley."
+},
+{
+"name": "Sodom (traditional)",
+"lat": 31.1,
+"lng": 35.4,
+"ref": "GEN.19.24",
+"note": "Fire falls on Sodom."
+},
+{
+"name": "Zoar",
+"lat": 31.05,
+"lng": 35.5,
+"ref": "GEN.19.22",
+"note": "Lot escapes to Zoar."
+}
+]
+},
+{
+"id": "samuel",
+"icon": "👑",
+"color": "#ae3ec9",
+"title": "Samuel & Saul",
+"sub": "The last judge and the first king, about 1050 BC",
+"stops": [
+{
+"name": "Ramah",
+"lat": 31.85,
+"lng": 35.23,
+"ref": "1SA.1.19",
+"note": "Samuel is born to Hannah."
+},
+{
+"name": "Shiloh",
+"lat": 32.055,
+"lng": 35.29,
+"ref": "1SA.3.10",
+"note": "“Speak, for your servant is listening.”"
+},
+{
+"name": "Mizpah",
+"lat": 31.88,
+"lng": 35.22,
+"ref": "1SA.10.24",
+"note": "Saul is chosen king."
+},
+{
+"name": "Gilgal",
+"lat": 31.85,
+"lng": 35.5,
+"ref": "1SA.11.15",
+"note": "Saul is crowned."
+},
+{
+"name": "Bethlehem",
+"lat": 31.705,
+"lng": 35.2,
+"ref": "1SA.16.13",
+"note": "Samuel anoints David."
+}
+]
 }
 ]
 }
