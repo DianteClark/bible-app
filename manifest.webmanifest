@@ -1,7 +1,7 @@
 {
   "name": "Lamp — Bible",
   "short_name": "Lamp",
-  "description": "Daily verses in plain English, 38 free Bible translations, story mode, trivia and worship radio.",
+  "description": "Daily verses in plain English, 248 free Bible translations in 143 languages, story mode, trivia and worship radio.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -2,14 +2,14 @@
 
 > “Your word is a lamp to my feet and a light to my path.” — Psalm 119:105
 
-**🔗 Live app: https://dianteclark.github.io/bible-app/**
+**🔗 Live app: https://bible-app.dlwc.workers.dev** (mirror: https://dianteclark.github.io/bible-app/)
 
 A free, installable Bible web app (PWA). No accounts, no ads, and it works offline.
 
 ## Features
 
 - **Verse of the day:** 366 hand-picked verses, each with its context and a plain-English explanation, plus a reflection question. You can browse the archive, listen, save and share.
-- **Full Bible reader with 38 free translations:** BSB, KJV (with Apocrypha), NHEB, BBE, ASV, YLT, Darby, Douay-Rheims, CPDV, JPS Tanakh, Geneva 1599, Tyndale, Wycliffe and more, plus Hebrew/Greek originals and 12 other languages.
+- **Full Bible reader with 248 free translations in 143 languages:** BSB, KJV (with Apocrypha), NHEB, BBE, ASV, YLT, Darby, Douay-Rheims, CPDV, JPS Tanakh, Geneva 1599, Tyndale, Wycliffe and more, plus Hebrew/Greek originals and full Bibles from eBible.org in 143 languages. Interface fully translated into English, Spanish, Portuguese, French and German.
   - Tap verses to highlight (5 colors), add notes, copy, share, or compare across translations
   - Bookmarks, reading progress and "mark as read"
   - Swipe between chapters
