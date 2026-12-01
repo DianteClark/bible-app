@@ -4,7 +4,11 @@ import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import { t, content, contentLang, lang } from '../i18n.js';
-import { crisisHtml } from '../crisis.js';
+import { crisisHtml, crisisLink } from '../crisis.js';
+
+// Topics heavy enough to show the full crisis box; most others get a small link to #/help.
+const CRISIS_FULL = ['hopeless', 'addiction', 'lonely', 'grief', 'worth', 'burnout', 'guilt', 'divorce', 'pain'];
+const NO_LINK = ['thankful', 'newfaith', 'decisions', 'work', 'school', 'parenting', 'money', 'waiting'];
 
 const prayedDays = () => (state.prayed ||= {});
 /** Today's prayer index (the 31 prayers rotate through the year). */
@@ -81,6 +85,7 @@ export async function render(ctx) {
     </section>
     <div class="section" id="help"><div class="section-head"><h2>🤲 ${t('hp.title', 'When you’re struggling')}</h2></div>
       <p class="small muted" style="margin:-4px 2px 10px">${t('hp.sub', 'Scripture and a prayer for hard days, and for good ones too.')}</p>
+      <a class="btn crisis-now block" href="#/help">📞 ${t('hp.now', 'Need help now?')}</a>
       <div class="topic-grid">${data.topics.map(tp => `<a class="topic pop" href="#/pray/${tp.id}"><span class="tp-ic">${tp.icon}</span><span>${esc(tp.title)}</span></a>`).join('')}</div>
     </div>
     ${lookBack()}
@@ -102,7 +107,7 @@ async function topic({ el, setTitle }, data, id) {
       <div class="tp-big">${tp.icon}</div>
       <p class="pray-intro" data-tx lang="${contentLang()}">${esc(tp.intro)}</p>
     </section>
-    ${tp.help ? crisisHtml() : ''}
+    ${tp.help || CRISIS_FULL.includes(tp.id) ? crisisHtml() : ''}
     <div class="section"><div class="section-head"><h2>📖 ${t('hp.verses', 'Scriptures for this')}</h2></div><div class="stack" id="verses"><div class="spinner"></div></div></div>
     <section class="section card pray-hero">
       <div class="eyebrow">🙏 ${t('hp.prayer', 'A prayer')}</div>
@@ -110,7 +115,8 @@ async function topic({ el, setTitle }, data, id) {
       ${actionRow({ add: true })}
     </section>
     <div class="section"><div class="section-head"><h2>${t('hp.more', 'Other topics')}</h2></div>
-      <div class="chips">${data.topics.filter(x => x.id !== id).map(x => `<a class="chip" href="#/pray/${x.id}">${x.icon} ${esc(x.title)}</a>`).join('')}</div></div>`;
+      <div class="chips">${data.topics.filter(x => x.id !== id).map(x => `<a class="chip" href="#/pray/${x.id}">${x.icon} ${esc(x.title)}</a>`).join('')}</div></div>
+    ${tp.help || CRISIS_FULL.includes(tp.id) || NO_LINK.includes(tp.id) ? '' : crisisLink()}`;
   prayerActions(el.querySelectorAll('.pray-hero')[1], { text: tp.prayer, title: tp.title, addTo: tp.title });
   const blocks = await Promise.all(tp.refs.map(verseBlock));
   const box = el.querySelector('#verses'); if (box) box.innerHTML = blocks.join('');

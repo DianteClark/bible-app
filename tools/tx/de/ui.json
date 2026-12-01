@@ -804,5 +804,14 @@
 "hy.psalmsub": "Das Liederbuch der Bibel. Lies heute einen laut als deinen Lobpreis.",
 "hy.note": "Die Titel stehen auf Englisch, der Sprache, in der diese Lieder gesungen wurden. Aufnahmen öffnen sich in YouTube, Spotify oder Apple Music.",
 "hy.scripture": "Die Bibelstelle dahinter",
-"hy.listen": "Aufnahme finden"
+"hy.listen": "Aufnahme finden",
+"hp.now": "Brauchst du jetzt Hilfe?",
+"hp.nowsub": "Kostenlose, vertrauliche Krisentelefone, die du jederzeit erreichen kannst.",
+"hp.country": "Nicht dein Land?",
+"hp.other": "Ein anderes Land",
+"hp.danger": "Bist du gerade in Gefahr?",
+"hp.dangersub": "Wenn du oder jemand anderes in akuter Gefahr ist, ruf jetzt den Notruf an.",
+"hp.trust": "Sprich mit jemandem, dem du vertraust",
+"hp.trustsub": "Mit einem Freund, jemandem aus der Familie, einem Pastor oder einer Ärztin. Du musst das nicht allein tragen, und es ist mutig, dich zu melden.",
+"hp.melink": "Kostenlose Krisentelefone, jederzeit erreichbar"
 }

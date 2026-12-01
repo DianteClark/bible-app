@@ -804,5 +804,14 @@
 "hy.psalmsub": "Le recueil de chants de la Bible. Lisez-en un à voix haute comme louange aujourd’hui.",
 "hy.note": "Les titres des cantiques sont en anglais, la langue dans laquelle ils étaient chantés. Les enregistrements s’ouvrent dans YouTube, Spotify ou Apple Music.",
 "hy.scripture": "L’Écriture derrière le cantique",
-"hy.listen": "Trouver un enregistrement"
+"hy.listen": "Trouver un enregistrement",
+"hp.now": "Besoin d’aide maintenant ?",
+"hp.nowsub": "Des lignes d’écoute gratuites et confidentielles, joignables à toute heure.",
+"hp.country": "Ce n’est pas votre pays ?",
+"hp.other": "Un autre pays",
+"hp.danger": "En danger en ce moment ?",
+"hp.dangersub": "Si vous ou quelqu’un d’autre êtes en danger immédiat, appelez dès maintenant le numéro d’urgence local.",
+"hp.trust": "Parlez-en à quelqu’un de confiance",
+"hp.trustsub": "Un ami, un proche, un pasteur ou un médecin. Vous n’avez pas à porter cela seul, et demander de l’aide est un acte courageux.",
+"hp.melink": "Lignes d’écoute gratuites, à toute heure"
 }

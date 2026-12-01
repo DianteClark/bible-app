@@ -36,6 +36,7 @@ const routes = [
   [/^\/quiet$/, () => import('./views/quiet.js'), 'home'],
   [/^\/memory$/, () => import('./views/memory.js'), 'home'],
   [/^\/memory\/(practice)$/, () => import('./views/memory.js'), 'home'],
+  [/^\/help$/, () => import('./views/help.js'), 'home'],
   [/^\/dict$/, () => import('./views/dict.js'), 'explore'],
   [/^\/maps$/, () => import('./views/maps.js'), 'explore'],
   [/^\/maps\/(\w+)$/, () => import('./views/maps.js'), 'explore'],

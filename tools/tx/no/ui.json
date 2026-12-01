@@ -804,5 +804,14 @@
 "hy.psalmsub": "Bibelens egen sangbok. Les en høyt som lovsangen din i dag.",
 "hy.note": "Titlene vises på engelsk, språket de ble sunget på. Innspillinger åpnes i YouTube, Spotify eller Apple Music.",
 "hy.scripture": "Skriftstedet bak",
-"hy.listen": "Finn en innspilling"
+"hy.listen": "Finn en innspilling",
+"hp.now": "Trenger du hjelp nå?",
+"hp.nowsub": "Gratis, fortrolige krisetelefoner du kan nå når som helst.",
+"hp.country": "Ikke ditt land?",
+"hp.other": "Et annet land",
+"hp.danger": "I fare akkurat nå?",
+"hp.dangersub": "Hvis du eller noen andre er i akutt fare, ring nødnummeret nå.",
+"hp.trust": "Fortell det til noen du stoler på",
+"hp.trustsub": "En venn, et familiemedlem, en prest eller en lege. Du trenger ikke bære dette alene, og det er modig å be om hjelp.",
+"hp.melink": "Gratis krisetelefoner, døgnet rundt"
 }

@@ -804,5 +804,14 @@
 "hy.psalmsub": "A Biblia saját énekeskönyve. Olvass fel ma egyet hangosan dicséretként.",
 "hy.note": "Az énekek címe angolul szerepel, azon a nyelven, amelyen énekelték őket. A felvételek a YouTube-on, a Spotifyon vagy az Apple Musicban nyílnak meg.",
 "hy.scripture": "Az ige az ének mögött",
-"hy.listen": "Felvétel keresése"
+"hy.listen": "Felvétel keresése",
+"hp.now": "Most van szükséged segítségre?",
+"hp.nowsub": "Ingyenes, bizalmas krízisvonalak, amelyeket bármikor elérhetsz.",
+"hp.country": "Nem a te országod?",
+"hp.other": "Másik ország",
+"hp.danger": "Most veszélyben vagy?",
+"hp.dangersub": "Ha te vagy valaki más közvetlen veszélyben van, hívd most a helyi segélyhívó számot.",
+"hp.trust": "Mondd el valakinek, akiben megbízol",
+"hp.trustsub": "Egy barátnak, családtagnak, lelkésznek vagy orvosnak. Nem kell egyedül hordoznod, és bátor dolog segítséget kérni.",
+"hp.melink": "Ingyenes krízisvonalak, bármikor"
 }

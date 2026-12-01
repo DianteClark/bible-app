@@ -804,5 +804,14 @@
 "hy.psalmsub": "圣经自己的诗歌本。今天朗读一篇作为你的敬拜。",
 "hy.note": "圣诗标题以英文显示，这是它们当初被传唱的语言。录音会在 YouTube、Spotify 或 Apple Music 中打开。",
 "hy.scripture": "这首诗背后的经文",
-"hy.listen": "查找录音"
+"hy.listen": "查找录音",
+"hp.now": "现在需要帮助吗？",
+"hp.nowsub": "免费、保密的危机热线，随时都能联系。",
+"hp.country": "不是你所在的国家？",
+"hp.other": "其他国家",
+"hp.danger": "现在有危险吗？",
+"hp.dangersub": "如果你或其他人正面临紧急危险，请立即拨打当地的紧急电话。",
+"hp.trust": "告诉一个你信任的人",
+"hp.trustsub": "朋友、家人、牧师或医生。你不必独自承担，寻求帮助是勇敢的事。",
+"hp.melink": "免费危机热线，随时可拨"
 }

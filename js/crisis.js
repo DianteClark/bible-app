@@ -2,7 +2,8 @@
 // language region (e.g. es-MX) or, failing that, its time zone. Unknown → a link to
 // findahelpline.com, which covers every country.
 import { esc } from './ui.js';
-import { t } from './i18n.js';
+import { t, lang } from './i18n.js';
+import { state, save } from './store.js';
 
 // National 24/7 (or national) suicide & crisis lines. Checked Dec 2026.
 const LINES = {
@@ -28,10 +29,27 @@ const TZ = {
   'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU', 'Australia/Adelaide': 'AU', 'Pacific/Auckland': 'NZ', 'Africa/Johannesburg': 'ZA', 'Asia/Singapore': 'SG', 'Africa/Nairobi': 'KE',
 };
 export function country() {
+  const pick = state.settings?.crisisCC; if (pick === 'XX') return ''; if (pick && LINES[pick]) return pick;
   for (const l of navigator.languages || [navigator.language]) { const m = /-([A-Z]{2})\b/i.exec(l || ''); if (m) return m[1].toUpperCase(); }
   try { return TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || ''; } catch { return ''; }
 }
 const tel = n => n.replace(/[^\d*+]/g, '');
+
+const ccName = cc => { try { return new Intl.DisplayNames([lang(), 'en'], { type: 'region' }).of(cc); } catch { return cc; } };
+
+/** A small link to the full help page, for topics that don't show the whole box. */
+export const crisisLink = () => `<a class="card list-item section crisis-link" href="#/help"><span style="font-size:24px">📞</span><div class="li-main"><div class="li-title">${t('hp.now', 'Need help now?')}</div><div class="li-sub">${t('hp.nowsub', 'Free, confidential crisis lines you can reach any time.')}</div></div><span class="chev">›</span></a>`;
+
+/** Country picker for the help page, in case the device guessed wrong. */
+export function pickerHtml(cc = country()) {
+  const opts = Object.keys(LINES).map(k => [k, ccName(k)]).sort((a, b) => a[1].localeCompare(b[1]));
+  return `<label class="small muted crisis-pick">${t('hp.country', 'Not your country?')}
+    <select class="input" id="crisisCC"><option value="">${t('hp.other', 'Another country')}</option>${opts.map(([k, n]) => `<option value="${k}" ${k === cc ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+}
+export function wirePicker(root, rerender) {
+  const sel = root.querySelector('#crisisCC'); if (!sel) return;
+  sel.onchange = () => { state.settings.crisisCC = sel.value || 'XX'; save(); rerender(); };
+}
 
 /** The crisis box shown on the hardest topics. */
 export function crisisHtml(cc = country()) {

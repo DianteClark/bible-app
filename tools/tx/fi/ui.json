@@ -804,5 +804,14 @@
 "hy.psalmsub": "Raamatun oma laulukirja. Lue tänään yksi ääneen ylistykseksesi.",
 "hy.note": "Virsien nimet näytetään englanniksi, sillä kielellä niitä laulettiin. Tallenteet avautuvat YouTubessa, Spotifyssa tai Apple Musicissa.",
 "hy.scripture": "Raamatunkohta virren takana",
-"hy.listen": "Etsi tallenne"
+"hy.listen": "Etsi tallenne",
+"hp.now": "Tarvitsetko apua nyt?",
+"hp.nowsub": "Maksuttomia ja luottamuksellisia kriisipuhelimia, joihin saat yhteyden milloin tahansa.",
+"hp.country": "Eikö tämä ole maasi?",
+"hp.other": "Muu maa",
+"hp.danger": "Oletko vaarassa juuri nyt?",
+"hp.dangersub": "Jos sinä tai joku muu on välittömässä vaarassa, soita heti hätänumeroon.",
+"hp.trust": "Kerro jollekulle, johon luotat",
+"hp.trustsub": "Ystävälle, perheenjäsenelle, pastorille tai lääkärille. Sinun ei tarvitse kantaa tätä yksin, ja avun pyytäminen on rohkeaa.",
+"hp.melink": "Maksuttomat kriisipuhelimet, aina auki"
 }

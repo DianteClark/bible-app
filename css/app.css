@@ -973,3 +973,6 @@ html[dir="rtl"] .book-num { left: auto; right: 10px; }
 .kg-clues li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 17px; line-height: 1.35; }
 .kg-clues li::before { content: '🔎 '; }
 .kg-fact { margin-top: 16px; }
+.crisis-now { margin: 0 0 12px; border-color: color-mix(in srgb, #f59f00 55%, var(--line)); background: color-mix(in srgb, #ffd43b 18%, var(--card)); font-weight: 600; }
+.crisis-pick { display: grid; gap: 6px; margin: 12px 2px 0; }
+.crisis-link { margin-top: 18px; }
