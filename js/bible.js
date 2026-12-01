@@ -146,3 +146,14 @@ export function prevChapter(bookId, ch, trId) {
   const i = order.indexOf(bookId);
   return i > 0 ? { book: order[i - 1], ch: t.books[order[i - 1]] } : null;
 }
+
+// Cross-references (OpenBible.info, CC BY), one small file per book, top-voted first.
+const _xr = {};
+export async function xrefs(bookId, ch, vs) {
+  _xr[bookId] ||= fetch(`data/xref/${bookId}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const m = await _xr[bookId];
+  const lists = vs.map(v => m[`${ch}.${v}`] || []);
+  const out = [];
+  for (let i = 0; i < 8; i++) for (const l of lists) if (l[i] && !out.includes(l[i])) out.push(l[i]);
+  return out;
+}

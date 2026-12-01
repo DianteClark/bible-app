@@ -7,6 +7,7 @@ import { explore } from '../achievements.js';
 import { applySettings } from '../app.js';
 import { t } from '../i18n.js';
 import { spots, spotSheet } from '../spots.js';
+import * as Sleep from '../sleep.js';
 
 const COLORS = ['yellow', 'green', 'blue', 'pink', 'purple'];
 const COMPARE = ['BSB', 'KJV', 'NHEB', 'BBE', 'ASV', 'YLT', 'DRC', 'JPS', 'GNV'];
@@ -124,7 +125,7 @@ export async function render(ctx) {
         <button data-a="copy"><span>📋</span>${t('r.copy', 'Copy')}</button>
         <button data-a="share"><span>↗</span>${t('share')}</button>
         <button data-a="listen"><span>🔊</span>${t('listen')}</button>
-        ${isX ? '' : `<button data-a="compare"><span>⚖️</span>${t('r.compare', 'Compare')}</button>`}
+        ${isX ? '' : `<button data-a="compare"><span>⚖️</span>${t('r.compare', 'Compare')}</button><button data-a="xref"><span>🔗</span>${t('r.xref', 'Related')}</button>`}
         <button data-a="image"><span>🖼️</span>${t('r.image', 'Image')}</button>
         <button data-a="memorize"><span>🧠</span>${t('r.memorize', 'Memorize')}</button>
         ${isX ? '' : `<button data-a="words"><span>🔍</span>${t('r.words', 'Word study')}</button>`}
@@ -143,6 +144,7 @@ export async function render(ctx) {
     s.el.querySelector('[data-a="listen"]').onclick = () => { const v = Math.min(...sel); s.close(); listen(v); };
     s.el.querySelector('[data-a="note"]').onclick = () => noteSheet();
     const cmp = s.el.querySelector('[data-a="compare"]'); if (cmp) cmp.onclick = () => compareSheet();
+    const xr = s.el.querySelector('[data-a="xref"]'); if (xr) xr.onclick = () => xrefSheet();
     s.el.querySelector('[data-a="image"]').onclick = () => { const txt = selText(), ref = selRef(); s.close(); import('../verseimg.js').then(m => m.open(txt, ref + (isX ? '' : ' ' + bible.tr(trId).short))); };
     s.el.querySelector('[data-a="memorize"]').onclick = () => { const vs = [...sel].sort((a, b) => a - b); const txt = selText(), ref = selRef(); s.close(); import('./memory.js').then(m => m.add({ key: keyOf(vs[0]) + (vs.length > 1 ? '-' + vs[vs.length - 1] : ''), ref, text: txt, tr: isX ? '' : trId, url: location.hash })); };
     const wd = s.el.querySelector('[data-a="words"]'); if (wd) wd.onclick = () => { const v = Math.min(...sel); s.close(); import('../wordstudy.js').then(m => m.open(bookId, ch, v)); };
@@ -176,6 +178,21 @@ export async function render(ctx) {
     const box = s.el.querySelector('#cmp'); if (box) box.innerHTML = parts.join('') + `<p class="small muted">${t('r.cmpnote', "Verse numbers can differ slightly between Catholic, Jewish and Protestant editions (especially in Psalms).")}</p>`;
   }
 
+  async function xrefSheet() {
+    const vs = [...sel].sort((a, b) => a - b);
+    const s = sheet(`<h3>🔗 ${t('r.xref', 'Related')} · ${esc(selRef())}</h3><div id="xr"><div class="spinner"></div></div>`, { onClose: clearSel });
+    const refs = [...new Set((await bible.xrefs(bookId, ch, vs)).slice(0, 12))];
+    const items = await Promise.all(refs.map(async r => {
+      try { const { tr, verses: vv } = await bible.passage(r, trId); const txt = vv.map(v => v.text).join(' ');
+        return `<a class="xref" href="${bible.readerUrl(r, tr)}"><b>${esc(bible.refLabel(r))}</b><span>${verseHtml(txt.length > 260 ? txt.slice(0, 260) + '…' : txt)}</span></a>`; }
+      catch { return ''; }
+    }));
+    const box = s.el.querySelector('#xr'); if (!box) return;
+    box.innerHTML = refs.length ? items.join('') + `<p class="tiny muted" style="margin-top:10px">${t('r.xrefsrc', 'Cross-references from OpenBible.info (CC BY), ranked by readers’ votes.')}</p>`
+      : `<p class="muted">${t('r.noxref', 'No cross-references for this verse yet.')}</p>`;
+    box.querySelectorAll('a').forEach(a => a.addEventListener('click', () => s.close()));
+  }
+
   // ---------- read aloud ----------
   let userScrollT = 0, autoScrolling = 0;
   const markUser = () => { if (Date.now() - autoScrolling > 900) userScrollT = Date.now(); };
@@ -192,6 +209,7 @@ export async function render(ctx) {
       onEnd: () => {
         vEls().forEach(n => n.classList.remove('speaking'));
         markRead(true);
+        if (Sleep.atChapterEnd()) return;
         if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', '1'); location.hash = url(next); }
       },
       onStop: () => vEls().forEach(n => n.classList.remove('speaking')),
@@ -209,7 +227,7 @@ export async function render(ctx) {
     sessionStorage.setItem('lamp.narrator', n.id);
     const match = n.tr && n.tr !== trId && bible.tr(n.tr)?.books[bookId] ? { short: bible.tr(n.tr).short, url: `#/read/${n.tr}/${bookId}/${ch}` } : null;
     if (match && state.settings.matchText) { sessionStorage.setItem('lamp.keepaudio', '1'); location.hash = match.url; }
-    m.playChapter(a.src, `${name} ${ch}`, { start: a.start, readAlong: state.settings.matchText ? null : match, credit: `${n.name} · ${n.reader} · ${n.credit}`, onEnded: () => { markRead(true); if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', 'human'); location.hash = match && state.settings.matchText ? `#/read/${n.tr}/${next.book || bookId}/${next.ch}` : url(next); } } });
+    m.playChapter(a.src, `${name} ${ch}`, { start: a.start, readAlong: state.settings.matchText ? null : match, credit: `${n.name} · ${n.reader} · ${n.credit}`, onEnded: () => { markRead(true); if (Sleep.atChapterEnd()) return; if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', 'human'); location.hash = match && state.settings.matchText ? `#/read/${n.tr}/${next.book || bookId}/${next.ch}` : url(next); } } });
   }
   async function listenChoice() {
     const pref = state.settings.listenMode;

@@ -54,6 +54,10 @@ export function applySettings() {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.setProperty('--reader-size', s.font + 'px');
   document.documentElement.style.setProperty('--reader-leading', s.leading);
+  // Accessibility: whole-app text scale, easier-to-read fonts, less motion.
+  document.body.style.zoom = s.uiScale && s.uiScale !== 1 ? s.uiScale : '';
+  document.documentElement.dataset.font = s.uiFont || '';
+  document.documentElement.classList.toggle('reduce-motion', !!s.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches);
   const meta = document.querySelector('meta[name="theme-color"]');
   meta && (meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#12141c');
 }
@@ -104,6 +108,7 @@ async function boot() {
   applySettings();
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', applySettings);
   tts.wire();
+  import('./sleep.js').then(S => S.wire());
   music.wireMini();
   const top = document.createElement('button'); top.id = 'toTop'; top.setAttribute('aria-label', t('a.top', "Back to top")); top.textContent = '↑';
   top.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' }); document.body.appendChild(top);

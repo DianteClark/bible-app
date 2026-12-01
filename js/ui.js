@@ -50,6 +50,7 @@ export function sheet(inner, { onClose } = {}) {
 export function closeSheet() { openSheet && openSheet.close(); }
 
 export function confetti(n = 80) {
+  if (document.documentElement.classList.contains('reduce-motion')) return;
   const wrap = document.createElement('div'); wrap.className = 'confetti';
   const colors = ['#e3b55b', '#f3d28e', '#6eaaff', '#ff78aa', '#6ed696', '#aa82ff'];
   for (let i = 0; i < n; i++) {

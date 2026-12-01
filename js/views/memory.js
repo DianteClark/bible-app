@@ -1,5 +1,5 @@
 // Memory verse trainer with spaced repetition (Leitner boxes).
-import { esc, plain, toast, confetti, shuffle } from '../ui.js';
+import { esc, plain, toast, confetti, shuffle, todayKey } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import { t } from '../i18n.js';
@@ -92,6 +92,7 @@ function practice(ctx) {
         const r = +b.dataset.r;
         c.box = r === 0 ? Math.max(0, c.box - 2) : Math.min(GAPS.length - 1, c.box + r);
         c.due = Date.now() + GAPS[c.box] * DAY - 36e5;
+        (state.memDays ||= {})[todayKey()] = 1;
         if (r) right++;
         if (c.box >= 6 && !c.mastered) { c.mastered = Date.now(); toast('🏆 ' + t('mv.masteredT', 'Verse mastered!')); }
         save(); i++; next();

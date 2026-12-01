@@ -93,6 +93,8 @@ export function mergeState(inc) {
   s.listenSecs = Math.max(s.listenSecs || 0, inc.listenSecs || 0);
   if (inc.last && !s.last) s.last = inc.last;
   s.prayed = { ...(inc.prayed || {}), ...(s.prayed || {}) }; // days the daily prayer was prayed
+  s.prayDays = { ...(inc.prayDays || {}), ...(s.prayDays || {}) };
+  s.memDays = { ...(inc.memDays || {}), ...(s.memDays || {}) };
   // Memory verses: keep whichever copy of a card is further along.
   s.memory ||= {};
   for (const k in inc.memory || {}) { const a = s.memory[k], b = inc.memory[k]; if (!a || (b.box || 0) > (a.box || 0) || ((b.box || 0) === (a.box || 0) && (b.due || 0) > (a.due || 0))) s.memory[k] = b; }
@@ -117,6 +119,8 @@ export function mergeState(inc) {
     k.verses = { ...(inc.kids.verses || {}), ...(k.verses || {}) };
     k.stars = Math.max(k.stars || 0, inc.kids.stars || 0);
   }
+  if (!s.uid && inc.uid) s.uid = inc.uid;
+  if (inc.groups) s.groups = { ...inc.groups, ...(s.groups || {}) };
   // Reading spots: union by id.
   if (inc.spots?.length) { s.spots ||= []; const ids = new Set(s.spots.map(p => p.id)); for (const p of inc.spots) if (!ids.has(p.id)) s.spots.push(p); }
   // Explore progress counters.

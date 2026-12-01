@@ -1,7 +1,7 @@
 // Offline support: app shell is pre-cached; Bible data is cached as you read.
-const VERSION = 'lamp-v48';
+const VERSION = 'lamp-v49';
 const SHELL = [
-  './', 'index.html', 'css/app.css', 'assets/theme/theme.css', 'manifest.webmanifest',
+  './', 'index.html', 'css/app.css', 'css/fonts.css', 'js/crisis.js', 'js/rhythm.js', 'js/sleep.js', 'js/groups.js', 'assets/theme/theme.css', 'manifest.webmanifest',
   'js/app.js', 'js/ui.js', 'js/store.js', 'js/bible.js', 'js/tts.js', 'js/sync.js', 'js/config.js', 'js/achievements.js', 'js/sfx.js', 'assets/kenney/ui/frame_gold.png', 'assets/kenney/ui/panel_brown_corners_a.png', 'assets/kenney/ui/minimap_ring_brown_detail.png', 'assets/kenney/ui/banner_classic_curtain.png',
   'js/views/home.js', 'js/views/library.js', 'js/views/reader.js', 'js/views/search.js', 'js/views/stories.js',
   'js/views/trivia.js', 'js/views/worship.js', 'js/views/me.js', 'js/views/explore.js', 'js/views/kids.js', 'js/i18n.js', 'js/spots.js', 'js/views/plans.js', 'js/views/prayer.js', 'js/views/pray.js', 'data/prayers.json', 'js/views/memory.js', 'js/views/maps.js', 'js/verseimg.js', 'js/wordstudy.js', 'js/remind.js',
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   // Bible text never changes: cache-first, kept across app updates.
-  if (url.pathname.includes('/data/bible/') || url.pathname.includes('/data/extra/') || url.pathname.includes('/data/words/') || url.pathname.includes('/data/lex/') || url.pathname.includes('/data/conc/') || url.pathname.includes('/data/audio/')) {
+  if (url.pathname.includes('/data/bible/') || url.pathname.includes('/data/extra/') || url.pathname.includes('/data/words/') || url.pathname.includes('/data/lex/') || url.pathname.includes('/data/conc/') || url.pathname.includes('/data/xref/') || url.pathname.includes('/assets/fonts/') || url.pathname.includes('/data/audio/')) {
     e.respondWith(caches.open('lamp-data').then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;

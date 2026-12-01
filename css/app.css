@@ -778,3 +778,44 @@ html[dir="rtl"] .book-num { left: auto; right: 10px; }
 .topic .tp-ic { font-size: 22px; }
 .crisis { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 10%, var(--card)); font-size: 14px; line-height: 1.5; }
 .pray-all summary { cursor: pointer; }
+
+/* ---------- accessibility ---------- */
+:root[data-font="hyper"] { --font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif; --font-scripture: 'Atkinson Hyperlegible', system-ui, sans-serif; --font-display: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+:root[data-font="dyslexic"] { --font-ui: 'OpenDyslexic', system-ui, sans-serif; --font-scripture: 'OpenDyslexic', system-ui, sans-serif; --font-display: 'OpenDyslexic', system-ui, sans-serif; }
+:root[data-font="dyslexic"] .reader { letter-spacing: .01em; word-spacing: .08em; }
+:root.reduce-motion *, :root.reduce-motion *::before, :root.reduce-motion *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- crisis help ---------- */
+.crisis .crisis-call { margin: 2px 6px 0 0; }
+/* ---------- answered-prayer look back ---------- */
+.lookback { display: block; color: inherit; text-decoration: none; background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 16%, var(--card)), var(--card)); }
+.lookback .lb-text { margin: 8px 0 4px; font-family: var(--font-scripture); font-size: 17px; }
+.lookback .lb-note { margin: 0 0 6px; font-style: italic; }
+/* ---------- cross-references ---------- */
+.xref { display: flex; flex-direction: column; gap: 3px; padding: 10px 2px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.xref b { color: var(--accent); font-size: 14px; }
+.xref span { font-family: var(--font-scripture); font-size: 15px; line-height: 1.5; }
+/* ---------- rhythm calendar ---------- */
+.rhythm-card { display: block; color: inherit; text-decoration: none; }
+.rhythm-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+.rw-day, .rc-day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 12px; background: var(--card-2); min-height: 52px; }
+.rw-day small { color: var(--text-2); font-size: 11px; }
+.rw-day.on, .rc-day.on { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
+.rw-day.today, .rc-day.today { box-shadow: inset 0 0 0 2px var(--accent); }
+.rc-day.future { opacity: .45; }
+.rc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
+.rc-wk { text-align: center; font-size: 11px; color: var(--text-2); }
+.rc-day { min-height: 44px; padding: 4px 0; }
+.rc-day b { font-size: 13px; font-weight: 600; }
+.rd { display: flex; gap: 2px; height: 6px; }
+.rd i, .rc-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; }
+.rd-r { background: #4c8dff; } .rd-p { background: #f2a93b; } .rd-m { background: #2fb383; }
+.rc-legend { display: flex; justify-content: center; gap: 14px; margin-top: 8px; }
+/* ---------- sleep timer ---------- */
+.sleep-btn.on { color: var(--accent); font-weight: 700; white-space: nowrap; width: auto; padding: 0 8px; }
+/* ---------- reading together ---------- */
+.group-card .gm-row { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.group-card .gm-row .pbar { display: block; }
+.gm-notes { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.gm-note { background: var(--card-2); border-radius: 12px; padding: 8px 12px; font-size: 14px; }

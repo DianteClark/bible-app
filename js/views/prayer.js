@@ -1,5 +1,5 @@
 // Prayer journal: keep requests, mark them answered, look back on God's faithfulness.
-import { esc, sheet, toast, confetti } from '../ui.js';
+import { esc, sheet, toast, confetti, todayKey } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import { t, lang } from '../i18n.js';
 
@@ -39,7 +39,7 @@ export async function render({ el, setTitle, setActions, query }) {
   el.querySelector('#add').onclick = () => edit();
   el.querySelectorAll('[data-id]').forEach(card => {
     const p = ps.find(x => x.id === card.dataset.id);
-    card.querySelector('[data-a="pray"]')?.addEventListener('click', () => { p.count = (p.count || 0) + 1; p.last = Date.now(); markActive(); save(); toast('🕯️ ' + t('pr.amen', 'Amen')); rerender(); });
+    card.querySelector('[data-a="pray"]')?.addEventListener('click', () => { p.count = (p.count || 0) + 1; p.last = Date.now(); (state.prayDays ||= {})[todayKey()] = 1; markActive(); save(); toast('🕯️ ' + t('pr.amen', 'Amen')); rerender(); });
     card.querySelector('[data-a="ans"]')?.addEventListener('click', () => answer(p));
     card.querySelector('[data-a="edit"]').addEventListener('click', () => edit(p));
   });

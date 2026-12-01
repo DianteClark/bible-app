@@ -1,5 +1,5 @@
 import { t as tx } from '../i18n.js';
-import { esc, verseHtml, toast, sheet, copy, share } from '../ui.js';
+import { esc, plain as plainText, toast, sheet, copy, share } from '../ui.js';
 import { state, save, streak, bestStreak, level, mergeState, replaceState } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -8,6 +8,7 @@ import { ACHIEVEMENTS, unlockedCount, explore, evaluate, achName, achDesc } from
 import { applySettings } from '../app.js';
 import { pickLanguage, langInfo } from '../i18n.js';
 import { spots, spotUrl, spotRef } from '../spots.js';
+import { weekStrip, mountMonth } from '../rhythm.js';
 
 export async function render(ctx) {
   const { el, setTitle, params, mode } = ctx;
@@ -29,6 +30,7 @@ export async function render(ctx) {
       <div class="stat"><b>${Object.keys(state.read).length}</b><span>${tx('chs', 'chapters')}</span></div>
       <div class="stat"><b>${unlockedCount()}/${ACHIEVEMENTS.length}</b><span>${tx('m.ach', 'Achievements')}</span></div>
     </div>
+    <a class="card section rhythm-card" href="#/me/progress"><div class="row"><b style="flex:1">🌿 ${tx('rh.title', 'Your rhythm')}</b><span class="chev">›</span></div>${weekStrip()}</a>
     <div class="section list">
       <a class="list-item" href="#/me/progress"><span>📊</span><div class="li-main"><div class="li-title">${esc(tx('progress'))}</div><div class="li-sub">${(Object.keys(state.read).filter(k => !k.startsWith('x:')).length / 1189 * 100).toFixed(1)}% · 📍 ${spots().length}</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/plans"><span>📅</span><div class="li-main"><div class="li-title">${tx('pl.title', 'Reading Plans')}</div><div class="li-sub">${Object.keys(state.plans || {}).length}</div></div><span class="chev">›</span></a>
@@ -77,7 +79,7 @@ const SUB = {
     const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
     const row = b => { const [c, n] = count(b.id); return `<a class="prog-row" href="#/book/${b.id}"><span>${esc(b.name)}</span><span class="progress"><i style="width:${c / n * 100}%"></i></span><span class="small muted">${c}/${n}</span></a>`; };
     const sp = spots();
-    el.innerHTML = `
+    el.innerHTML = `<div id="rhythm"></div>
       <div class="prog-big"><div class="eyebrow">${tx('q.all', "Whole Bible")}</div><b>${pct(oc + nc, on + nn)}%</b><div class="progress" style="margin:8px auto 0;max-width:320px"><i style="width:${pct(oc + nc, on + nn)}%"></i></div><div class="small muted" style="margin-top:6px">${tx('p.of', "{a} of {b} chapters").replace('{a}', oc + nc).replace('{b}', on + nn)}</div></div>
       <div class="section grid-2"><div class="stat"><b>${pct(oc, on)}%</b><span>${tx('x.ot', 'Old Testament')} · ${oc}/${on}</span></div><div class="stat"><b>${pct(nc, nn)}%</b><span>${tx('x.nt', 'New Testament')} · ${nc}/${nn}</span></div></div>
       ${state.last ? `<div class="section"><a class="continue-card" href="${state.last.x ? `#/x/${state.last.x}/${state.last.ch}${state.last.v ? '?v=' + state.last.v : ''}` : `#/read/${state.last.tr}/${state.last.book}/${state.last.ch}${state.last.v ? '?v=' + state.last.v : ''}`}"><span class="cc-icon">📖</span><span style="flex:1"><span class="eyebrow">${esc(tx('continueAt'))}</span><br><b>${esc(state.last.x ? bible.extra(state.last.x)?.name : bible.bookName(state.last.book))} ${state.last.ch}${state.last.v ? ':' + state.last.v : ''}</b></span><span class="chev">›</span></a></div>` : ''}
@@ -86,33 +88,56 @@ const SUB = {
           : `<div class="spot-empty">📍 ${tx('sp.emptyme', "While reading, tap 📍 in the top bar to save a spot. You can keep as many as you like, e.g. one for a devotional, one for a study and one for Enoch.")}</div>`}</div>
       <div class="section"><div class="section-head"><h2>${tx('x.ot', 'Old Testament')}</h2></div><div class="list">${books.filter(b => OT.includes(b.section)).map(row).join('')}</div></div>
       <div class="section"><div class="section-head"><h2>${tx('x.nt', 'New Testament')}</h2></div><div class="list">${books.filter(b => NT.includes(b.section)).map(row).join('')}</div></div>`;
+    mountMonth(el.querySelector('#rhythm'));
     el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sp.splice(+b.dataset.del, 1); save(); SUB.progress({ el, setTitle }); });
   },
   async highlights({ el, setTitle }) {
     setTitle(tx('m.hl', 'Highlights'));
     const colors = ['all', 'yellow', 'green', 'blue', 'pink', 'purple'];
-    let filter = 'all', sort = 'recent';
-    const draw = async () => {
+    let filter = 'all', sort = 'recent', q = '';
+    const texts = {};
+    const all = Object.keys(state.highlights);
+    el.innerHTML = all.length ? `<input class="input" type="search" id="q" placeholder="${tx('m.searchhl', 'Search your highlights and notes')}" aria-label="${tx('m.searchhl', 'Search your highlights and notes')}">
+      <div class="chips" id="flt" style="margin-top:10px"></div><div class="list" id="hl"><div class="spinner"></div></div>`
+      : `<div class="empty"><div class="big">🖍️</div>${tx('m.hlempty', "Tap any verse while reading to highlight it.")}</div>`;
+    if (!all.length) return;
+    await Promise.all(all.slice(0, 600).map(async k => { texts[k] = plainText(await verseText(refFromKey(k))); }));
+    const match = k => { if (!q) return true; const r = refFromKey(k); return (label(r) + ' ' + (texts[k] || '') + ' ' + (state.notes[k]?.text || '')).toLowerCase().includes(q); };
+    const shown = () => {
       const ord = BOOK_ORDER();
-      let keys = Object.keys(state.highlights).filter(k => filter === 'all' || state.highlights[k].c === filter);
-      keys.sort(sort === 'recent' ? (a, b) => state.highlights[b].t - state.highlights[a].t : (a, b) => { const x = refFromKey(a), y = refFromKey(b); return (ord[x.b] ?? 999) - (ord[y.b] ?? 999) || x.c - y.c || x.v - y.v; });
-      el.innerHTML = `<div class="chips">${colors.map(c => `<button class="chip ${c === filter ? 'active' : ''}" data-c="${c}">${c === 'all' ? tx('x.all', 'All') : `<span class="swatch sw-${c}" style="width:14px;height:14px;border:0"></span>`}</button>`).join('')}
-        <button class="chip" id="sort">${sort === 'recent' ? tx('m.newest', "Newest first") : tx('m.bibleorder', "Bible order")}</button></div>
-        <div class="list" id="hl">${keys.length ? '<div class="spinner"></div>' : ''}</div>${keys.length ? '' : `<div class="empty"><div class="big">🖍️</div>${tx('m.hlempty', "Tap any verse while reading to highlight it.")}</div>`}`;
+      const keys = all.filter(k => state.highlights[k] && (filter === 'all' || state.highlights[k].c === filter) && match(k));
+      return keys.sort(sort === 'recent' ? (a, b) => state.highlights[b].t - state.highlights[a].t : (a, b) => { const x = refFromKey(a), y = refFromKey(b); return (ord[x.b] ?? 999) - (ord[y.b] ?? 999) || x.c - y.c || x.v - y.v; });
+    };
+    const draw = () => {
+      const keys = shown();
+      el.querySelector('#flt').innerHTML = `${colors.map(c => `<button class="chip ${c === filter ? 'active' : ''}" data-c="${c}" aria-label="${c === 'all' ? tx('x.all', 'All') : tx('th.' + c, c)}">${c === 'all' ? tx('x.all', 'All') : `<span class="swatch sw-${c}" style="width:14px;height:14px;border:0"></span>`}</button>`).join('')}
+        <button class="chip" id="sort">${sort === 'recent' ? tx('m.newest', "Newest first") : tx('m.bibleorder', "Bible order")}</button><button class="chip" id="exp">↗ ${tx('m.exporthl', 'Export')}</button>`;
       el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { filter = b.dataset.c; draw(); });
       el.querySelector('#sort').onclick = () => { sort = sort === 'recent' ? 'bible' : 'recent'; draw(); };
-      const items = await Promise.all(keys.slice(0, 300).map(async k => { const r = refFromKey(k); return `<a class="hl-item" href="${link(r)}"><div class="hl-ref">${esc(label(r))}</div><div class="hl-text" style="background:var(--hl-${state.highlights[k].c})">${verseHtml(await verseText(r))}</div>${state.notes[k] ? `<div class="hl-note">📝 ${esc(state.notes[k].text)}</div>` : ''}</a>`; }));
-      const box = el.querySelector('#hl'); if (box && keys.length) box.innerHTML = items.join('');
+      el.querySelector('#exp').onclick = () => share({ title: tx('m.myhl', 'My Bible highlights'), text: keys.map(k => `${label(refFromKey(k))}\n“${texts[k] || ''}”${state.notes[k] ? '\n📝 ' + state.notes[k].text : ''}`).join('\n\n') });
+      el.querySelector('#hl').innerHTML = keys.length ? keys.slice(0, 300).map(k => { const r = refFromKey(k); return `<a class="hl-item" href="${link(r)}"><div class="hl-ref">${esc(label(r))}</div><div class="hl-text" style="background:var(--hl-${state.highlights[k].c})">${esc(texts[k] || '')}</div>${state.notes[k] ? `<div class="hl-note">📝 ${esc(state.notes[k].text)}</div>` : ''}</a>`; }).join('')
+        : `<div class="empty">${tx('m.nomatch', 'Nothing matches that search.')}</div>`;
     };
+    el.querySelector('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
     draw();
   },
   async notes({ el, setTitle }) {
     setTitle(tx('m.notes', 'Notes'));
     const keys = Object.keys(state.notes).sort((a, b) => state.notes[b].t - state.notes[a].t);
     if (!keys.length) { el.innerHTML = `<div class="empty"><div class="big">📝</div>${tx('m.noteempty', "Tap a verse while reading and choose “Note”.")}</div>`; return; }
-    el.innerHTML = `<div class="row" style="margin-bottom:10px"><span class="spacer"></span><button class="btn sm" id="exp">${tx('m.export', "Export notes")}</button></div><div class="list">${keys.map(k => { const r = refFromKey(k), n = state.notes[k];
-      return `<a class="hl-item" href="${link(r)}"><div class="hl-ref">${esc(n.ref || label(r))} · <span class="muted">${new Date(n.t).toLocaleDateString()}</span></div><div class="hl-note" style="color:var(--text);font-size:15px">${esc(n.text)}</div></a>`; }).join('')}</div>`;
-    el.querySelector('#exp').onclick = () => share({ title: tx('m.mynotes', "My Bible notes"), text: keys.map(k => `${state.notes[k].ref || label(refFromKey(k))}\n${state.notes[k].text}`).join('\n\n') });
+    const ref = k => state.notes[k].ref || label(refFromKey(k));
+    el.innerHTML = `<input class="input" type="search" id="q" placeholder="${tx('m.searchnotes', 'Search your notes')}" aria-label="${tx('m.searchnotes', 'Search your notes')}">
+      <div class="row" style="margin:10px 0"><span class="spacer"></span><button class="btn sm" id="exp">${tx('m.export', "Export notes")}</button></div><div class="list" id="nl"></div>`;
+    let shown = keys;
+    const draw = q => {
+      shown = keys.filter(k => !q || (ref(k) + ' ' + state.notes[k].text).toLowerCase().includes(q));
+      el.querySelector('#nl').innerHTML = shown.length ? shown.map(k => { const r = refFromKey(k), n = state.notes[k];
+        return `<a class="hl-item" href="${link(r)}"><div class="hl-ref">${esc(ref(k))} · <span class="muted">${new Date(n.t).toLocaleDateString()}</span></div><div class="hl-note" style="color:var(--text);font-size:15px">${esc(n.text)}</div></a>`; }).join('')
+        : `<div class="empty">${tx('m.nomatch', 'Nothing matches that search.')}</div>`;
+    };
+    el.querySelector('#q').oninput = e => draw(e.target.value.trim().toLowerCase());
+    el.querySelector('#exp').onclick = () => share({ title: tx('m.mynotes', "My Bible notes"), text: shown.map(k => `${ref(k)}\n${state.notes[k].text}`).join('\n\n') });
+    draw('');
   },
   async bookmarks({ el, setTitle }) {
     setTitle(tx('m.bm', 'Bookmarks'));
@@ -144,6 +169,13 @@ const SUB = {
         <label class="row"><b style="flex:1">📖 ${tx('au.match', 'When a narrator plays, switch the text to the translation they read')}</b><span class="toggle"><input type="checkbox" id="matchText" ${s.matchText ? 'checked' : ''}><span></span></span></label>
         <div><b>${tx('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${tx('th.' + x, x[0].toUpperCase() + x.slice(1))}</button>`).join('')}</div></div>
         <div><div class="row"><b>${tx('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
+      </div>
+      <div class="section card stack" id="a11y">
+        <b>♿ ${tx('a11y.title', 'Accessibility')}</b>
+        <div><b class="small">${tx('a11y.scale', 'App text size')}</b><div class="chips" style="margin-top:6px">${[[1, '100%'], [1.12, '112%'], [1.25, '125%'], [1.4, '140%']].map(([v, l]) => `<button class="chip ${(s.uiScale || 1) === v ? 'active' : ''}" data-sc="${v}">${l}</button>`).join('')}</div></div>
+        <div><b class="small">${tx('a11y.font', 'Font')}</b><div class="chips" style="margin-top:6px;flex-wrap:wrap">${[['', tx('a11y.fdefault', 'Default')], ['hyper', 'Atkinson Hyperlegible'], ['dyslexic', 'OpenDyslexic']].map(([v, l]) => `<button class="chip ${(s.uiFont || '') === v ? 'active' : ''}" data-ft="${v}" ${v ? `style="font-family:'${v === 'hyper' ? 'Atkinson Hyperlegible' : 'OpenDyslexic'}'"` : ''}>${l}</button>`).join('')}</div>
+          <p class="small muted" style="margin:6px 0 0">${tx('a11y.fontsub', 'Easier-to-read letter shapes for low vision or dyslexia.')}</p></div>
+        <label class="row"><b style="flex:1">${tx('a11y.motion', 'Reduce motion and animations')}</b><span class="toggle"><input type="checkbox" id="reduceMotion" ${s.reduceMotion ? 'checked' : ''}><span></span></span></label>
       </div>
       <div class="section card stack">
         <b>${tx('m.voice', 'Read-aloud voice')}</b>
@@ -196,6 +228,9 @@ const SUB = {
       info.textContent = '✓ ' + tx('off.have', 'Downloaded on this device'); b.disabled = false; b.textContent = '↻';
       toast('📥 ' + t.short + ' ' + tx('off.ready', 'is ready offline'));
     };
+    el.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { s.uiScale = +b.dataset.sc; save(); applySettings(); el.querySelectorAll('[data-sc]').forEach(x => x.classList.toggle('active', x === b)); });
+    el.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => { s.uiFont = b.dataset.ft; save(); applySettings(); el.querySelectorAll('[data-ft]').forEach(x => x.classList.toggle('active', x === b)); });
+    q('#reduceMotion').onchange = e => { s.reduceMotion = e.target.checked; save(); applySettings(); };
     q('#tr').onchange = e => { s.tr = e.target.value; explore().trs[s.tr] = 1; save(); toast(tx('set.trupdated', "Translation updated")); SUB.settings(ctx); };
     el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { s.theme = b.dataset.t; save(); applySettings(); el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b)); });
     q('#font').oninput = e => { s.font = +e.target.value; q('#fs').textContent = s.font + 'px'; applySettings(); save(); };

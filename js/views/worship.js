@@ -163,7 +163,7 @@ export function playChapter(url, title, { onEnded, start = 0, credit = '', readA
   $('#miniTitle').innerHTML = `🎙️ ${esc(title)}`;
   $('#miniFrame').innerHTML = `<div style="padding:4px 14px 12px">
     <input type="range" class="range" id="abSeek" min="0" max="100" value="0" style="width:100%">
-    <div class="row" style="gap:6px"><button class="btn sm" id="abBack">↺ 15</button><button class="btn sm primary" id="abPP">⏸</button><button class="btn sm" id="abFwd">15 ↻</button><button class="btn sm" id="abRate">1×</button><span class="spacer"></span><span class="small muted" id="abTime">…</span></div>
+    <div class="row" style="gap:6px"><button class="btn sm" id="abBack">↺ 15</button><button class="btn sm primary" id="abPP">⏸</button><button class="btn sm" id="abFwd">15 ↻</button><button class="btn sm" id="abRate">1×</button><button class="btn sm sleep-btn" id="abSleep" aria-label="${t('sl.title', 'Sleep timer')}">🌙</button><span class="spacer"></span><span class="small muted" id="abTime">…</span></div>
     ${readAlong ? `<a class="btn sm block" id="abRead" style="margin-top:8px" href="${esc(readAlong.url)}">📖 ${t('au.readalong', 'Read along in')} ${esc(readAlong.short)}</a>` : ''}
     <div class="tiny muted" style="margin-top:4px">${esc(credit)}${start ? ' · ' + 'starts near this chapter' : ''}</div></div>`;
   audio = new Audio(url);
@@ -182,6 +182,7 @@ export function playChapter(url, title, { onEnded, start = 0, credit = '', readA
   pp.onclick = () => audio.paused ? audio.play() : audio.pause();
   $('#abBack').onclick = () => audio.currentTime = Math.max(0, audio.currentTime - 15);
   $('#abFwd').onclick = () => audio.currentTime += 15;
+  import('../sleep.js').then(S => S.bind($('#abSleep')));
   const rates = [1, 1.25, 1.5, 1.75, 0.75];
   $('#abRate').onclick = e => { const r = rates[(rates.indexOf(audio.playbackRate) + 1) % rates.length]; audio.playbackRate = r; e.target.textContent = r + '×'; };
   if ('mediaSession' in navigator) {
@@ -193,6 +194,8 @@ export function playChapter(url, title, { onEnded, start = 0, credit = '', readA
   }
   showMini();
 }
+/** Sleep timer ran out: stop whatever is playing in the mini player. */
+export function sleepStop() { if (audio || $('#miniFrame').innerHTML) { stopAll(); $('#miniPlayer').hidden = true; document.body.classList.remove('has-mini'); document.dispatchEvent(new CustomEvent('lamp:nowplaying', { detail: {} })); } }
 function stopAll() {
   stopMeta(); currentStation = null;
   if (audio) { audio.pause(); audio.src = ''; audio = null; }

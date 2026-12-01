@@ -1,8 +1,9 @@
 // Reading plans: generated from the book list, progress saved per plan.
-import { esc, toast, confetti, todayKey } from '../ui.js';
+import { esc, toast, confetti, todayKey, sheet, share } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import { t } from '../i18n.js';
+import * as G from '../groups.js';
 const dayLbl = n => { const d = t('pl.day', 'Day'); return d.includes('{n}') ? d.replace('{n}', n) : `${d} ${n}`; };
 
 const range = (book, a, b) => Array.from({ length: b - a + 1 }, (_, i) => `${book}.${a + i}`);
@@ -60,8 +61,9 @@ export async function render(ctx) {
     }).join('')}</div>`;
 }
 
-function planView({ el, setTitle }, p) {
+function planView({ el, setTitle, query }, p) {
   if (!p) { location.hash = '#/plans'; return; }
+  if (query?.join && /^[A-Z0-9]{6}$/.test(query.join)) { joinFlow(p, query.join); return; }
   setTitle(pTitle(p));
   const s = store(), days = p.build();
   let first = true;
@@ -82,6 +84,7 @@ function planView({ el, setTitle }, p) {
     el.innerHTML = `<div class="card plan-hero" style="--c:${p.color}">
         <div class="row"><span class="plan-icon">${p.icon}</span><div style="flex:1"><b>${done} / ${days.length} ${t('pl.days', 'days')}</b><div class="small muted">${pr.finished ? '🎉 ' + t('pl.finished', 'Finished') : behind > 1 ? `${behind - 1} ${t('pl.behind', 'day(s) behind: no worries, just keep going')}` : t('pl.ontrack', "You're on track")}</div></div></div>
         <div class="pbar"><i style="width:${(done / days.length * 100).toFixed(1)}%"></i></div></div>
+      ${G.enabled() ? '<div id="together" class="section"></div>' : ''}
       <div class="plan-days">${days.map((d, i) => `
         <div class="card plan-day ${pr.done[i] ? 'done' : ''} ${i === next ? 'next' : ''}" id="d${i}">
           <button class="check" data-day="${i}" aria-label="done">${pr.done[i] ? '✓' : ''}</button>
@@ -90,7 +93,8 @@ function planView({ el, setTitle }, p) {
         </div>`).join('')}</div>
       <button class="btn block ghost" id="reset" style="margin-top:18px">${t('pl.reset', 'Restart or leave this plan')}</button>`;
     el.querySelectorAll('[data-day]').forEach(b => b.onclick = () => toggle(+b.dataset.day));
-    el.querySelector('#reset').onclick = () => { if (confirm(t('pl.confirm', 'Remove your progress in this plan?'))) { delete s[p.id]; save(); draw(); } };
+    el.querySelector('#reset').onclick = () => { if (confirm(t('pl.confirm', 'Remove your progress in this plan?'))) { delete s[p.id]; G.leave(p.id); save(); draw(); } };
+    if (G.enabled()) together(el.querySelector('#together'), p, days.length);
     if (first && next > 1) setTimeout(() => el.querySelector('#d' + Math.max(0, next - 1))?.scrollIntoView({ block: 'start' }), 120);
     first = false;
   };
@@ -98,6 +102,7 @@ function planView({ el, setTitle }, p) {
     const pr = s[p.id];
     if (pr.done[i]) delete pr.done[i]; else { pr.done[i] = Date.now(); markActive(); }
     if (Object.keys(pr.done).length === days.length && !pr.finished) { pr.finished = Date.now(); confetti(140); toast('🎉 ' + t('pl.complete', 'Plan complete!')); }
+    G.push(p.id, Object.keys(pr.done).length);
     const y = scrollY; save(); draw(); scrollTo(0, y);
   };
   draw();
@@ -114,5 +119,67 @@ export function onChapterRead() {
       if (d.every(r => { const { book, ch } = bible.parseRef(r); return (state.read[`${book}.${ch}`] || 0) >= startT; })) pr.done[i] = Date.now();
     });
     if (Object.keys(pr.done).length === p.days && !pr.finished) { pr.finished = Date.now(); confetti(140); }
+    G.push(p.id, Object.keys(pr.done).length);
   }
+}
+
+// ---------- reading together ----------
+function askName() {
+  if (state.name) return Promise.resolve(true);
+  return new Promise(res => {
+    let ok = false;
+    const s = sheet(`<h3>${t('gr.name', 'What should your friends call you?')}</h3><input class="input" id="nm" maxlength="30" placeholder="${t('m.nameph', 'What should we call you?')}"><button class="btn primary block" style="margin-top:12px" id="ok">${t('save')}</button>`, { onClose: () => res(ok) });
+    const inp = s.el.querySelector('#nm'); setTimeout(() => inp.focus(), 300);
+    s.el.querySelector('#ok').onclick = () => { const v = inp.value.trim(); if (!v) return; state.name = v; save(); ok = true; s.close(); };
+  });
+}
+async function joinFlow(p, code) {
+  const s = store();
+  if (!(await askName())) { location.replace('#/plans/' + p.id); return; }
+  if (!s[p.id]) { s[p.id] = { start: todayKey(), done: {} }; save(); }
+  try { await G.join(p.id, code, Object.keys(s[p.id].done).length); toast('👥 ' + t('gr.joined', 'You joined the group!')); }
+  catch (e) { toast(e.message); }
+  location.replace('#/plans/' + p.id);
+}
+async function invite(p) {
+  const code = G.codeFor(p.id);
+  share({ title: pTitle(p), text: t('gr.invitemsg', 'Read “{plan}” with me in the Lamp Bible app:').replace('{plan}', pTitle(p)), url: G.inviteUrl(p.id, code) });
+}
+async function together(box, p, total) {
+  if (!box) return;
+  const s = store(), mine = () => Object.keys(s[p.id]?.done || {}).length;
+  const head = `<div class="section-head"><h2>👥 ${t('gr.title', 'Read together')}</h2></div>`;
+  if (!G.codeFor(p.id)) {
+    box.innerHTML = `${head}<div class="card"><p class="small" style="margin-top:0">${t('gr.pitch', 'Invite friends or family to read this plan with you. You’ll see each other’s progress and can cheer each other on.')}</p>
+      <button class="btn primary block" id="mk">✉️ ${t('gr.invite', 'Invite friends')}</button></div>`;
+    box.querySelector('#mk').onclick = async e => {
+      if (!(await askName())) return;
+      e.target.disabled = true;
+      try { await G.create(p.id, mine()); await invite(p); together(box, p, total); }
+      catch (err) { toast(err.message); e.target.disabled = false; }
+    };
+    return;
+  }
+  box.innerHTML = `${head}<div class="card"><div class="spinner"></div></div>`;
+  let g;
+  try { g = await G.load(p.id); } catch (e) { box.innerHTML = `${head}<div class="card small muted">${esc(e.message)}</div>`; if (e.gone) together(box, p, total); return; }
+  if (!box.isConnected) return;
+  const id = G.myId();
+  const members = Object.entries(g.members).sort((a, b) => b[1].d - a[1].d);
+  const ago = ts => { const d = Math.round((Date.now() - ts) / 864e5); return d < 1 ? t('gr.today', 'today') : t('gr.daysago', '{n}d ago').replace('{n}', d); };
+  box.innerHTML = `${head}<div class="card group-card">
+    <div class="list">${members.map(([mid, m]) => `<div class="gm-row"><b>${esc(m.n)}${mid === id ? ` <span class="muted small">(${t('gr.you', 'you')})</span>` : ''}</b>
+      <span class="pbar"><i style="width:${Math.min(100, m.d / total * 100).toFixed(1)}%"></i></span><span class="small muted">${m.d}/${total} · ${ago(m.t)}</span></div>`).join('')}</div>
+    <div class="gm-notes">${g.notes.slice(-6).reverse().map(n => `<div class="gm-note"><b>${esc(n.n)}</b> ${esc(n.text)} <span class="tiny muted">${ago(n.t)}</span></div>`).join('') || `<p class="small muted">${t('gr.nonotes', 'No messages yet. Send the first encouragement!')}</p>`}</div>
+    <div class="row" style="gap:8px"><input class="input" id="msg" maxlength="280" placeholder="${t('gr.say', 'Say something encouraging…')}" aria-label="${t('gr.say', 'Say something encouraging…')}"><button class="btn primary" id="send" aria-label="${t('gr.send', 'Send')}">➤</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" id="inv">✉️ ${t('gr.more', 'Invite more')}</button><span class="spacer"></span><button class="btn sm ghost" id="leave">${t('gr.leave', 'Leave group')}</button></div></div>`;
+  const msg = box.querySelector('#msg');
+  box.querySelector('#send').onclick = async () => {
+    const text = msg.value.trim(); if (!text) return;
+    try { await G.note(p.id, text); together(box, p, total); } catch (e) { toast(e.message); }
+  };
+  msg.onkeydown = e => { if (e.key === 'Enter') box.querySelector('#send').click(); };
+  box.querySelector('#inv').onclick = () => invite(p);
+  box.querySelector('#leave').onclick = async () => { if (!confirm(t('gr.leaveq', 'Leave this reading group? Your own progress stays.'))) return; await G.leave(p.id); together(box, p, total); };
+  if (g.members[id]?.d !== mine()) G.push(p.id, mine());
 }

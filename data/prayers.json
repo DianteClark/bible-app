@@ -466,6 +466,90 @@
     "JAS.1.17"
    ],
    "prayer": "God, thank You! Thank You for (name the good things). Every good gift comes from You. Help me enjoy these blessings, share them generously and remember Your goodness in every season. Amen."
+  },
+  {
+   "id": "infertility",
+   "icon": "🌱",
+   "title": "Infertility & longing for a child",
+   "intro": "The ache of wanting a child can be quiet, lonely and deep. Sarah, Rachel and Hannah all poured out this longing to God. He sees every tear and every month of waiting, and He holds your story with tenderness.",
+   "refs": [
+    "1SA.1.10-11",
+    "PSA.56.8",
+    "GEN.21.1-2",
+    "PSA.113.9",
+    "ROM.15.13"
+   ],
+   "prayer": "Lord, You know how much I long for (name it). Some days the waiting feels unbearable. Hold my heart and my marriage close to You. Give me hope without fear, comfort when others share their joy, and peace in trusting You with the story You are writing. Amen."
+  },
+  {
+   "id": "divorce",
+   "icon": "💔",
+   "title": "Divorce & separation",
+   "intro": "The end of a marriage can feel like a death and a defeat at the same time. God does not turn away from you in it. He stays close to the brokenhearted, and He can heal and rebuild what has been torn down.",
+   "refs": [
+    "PSA.34.18",
+    "ISA.54.4-5",
+    "PSA.147.3",
+    "ISA.43.18-19",
+    "2CO.4.8-9"
+   ],
+   "prayer": "God, my heart is broken and my life feels upside down. I bring You my hurt, my anger and my fear about (name it). Heal what is wounded, protect my children and those I love, give me wisdom for every decision, and show me that my life is not over in Your hands. Amen."
+  },
+  {
+   "id": "pain",
+   "icon": "🩹",
+   "title": "Chronic pain & illness",
+   "intro": "Living with pain that doesn't go away is exhausting in body and spirit. Paul begged God to take away his thorn and heard, “My grace is enough for you.” You can be honest about the hard days and still find God's strength in them.",
+   "refs": [
+    "2CO.12.9-10",
+    "2CO.4.16-18",
+    "ISA.40.29",
+    "PSA.73.26",
+    "ROM.8.18"
+   ],
+   "prayer": "Lord, my body hurts, and some days I'm tired of fighting. You know what I carry: (name it). Please bring relief and healing. Give me grace for today, wisdom for my doctors, and people who understand. When my strength fails, be the strength of my heart. Amen."
+  },
+  {
+   "id": "school",
+   "icon": "📚",
+   "title": "School & exam stress",
+   "intro": "Tests, grades and deadlines can make it feel like your whole future rides on this moment. It doesn't. God cares about your work and your heart. Study faithfully, rest well, and remember your worth isn't a score.",
+   "refs": [
+    "PHP.4.13",
+    "PRO.2.6",
+    "COL.3.23",
+    "ISA.41.13",
+    "PSA.121.1-2"
+   ],
+   "prayer": "Lord, I'm stressed about (name it). Help me focus, remember what I've studied and do my best. Calm my nerves and keep me from comparing myself to others. Whatever the results, remind me that I am loved and that my future is safe with You. Amen."
+  },
+  {
+   "id": "caregiving",
+   "icon": "🧓",
+   "title": "Caring for aging parents",
+   "intro": "Caring for a parent as they age is love made visible, and it can be lonely and draining. God honors this care. Ask for help, take moments to rest, and let Him carry you while you carry them.",
+   "refs": [
+    "EXO.20.12",
+    "ISA.46.4",
+    "GAL.6.9",
+    "PSA.71.9",
+    "1TI.5.4"
+   ],
+   "prayer": "Father, I bring You my parent (name) and all the care they need. Give me patience, wisdom and tenderness, and strength for the days that are long. Comfort them in their fears and losses. Help me also to care for myself, and send others to share the load. Amen."
+  },
+  {
+   "id": "newfaith",
+   "icon": "🌅",
+   "title": "New to following Jesus",
+   "intro": "If you've just started following Jesus, welcome! You don't have to have it all figured out. Start simple: talk to God, read a little of the Gospels each day, and find a church or a friend to grow with. He finishes what He starts.",
+   "refs": [
+    "2CO.5.17",
+    "JHN.10.27-28",
+    "PHP.1.6",
+    "1PE.2.2",
+    "MAT.11.29"
+   ],
+   "prayer": "Jesus, thank You for loving me and making me new. I'm still learning who You are. Teach me to hear Your voice, to read Your word and to pray. Lead me to people who will help me grow, and keep me close to You every day. Amen."
   }
  ]
 }

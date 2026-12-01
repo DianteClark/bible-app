@@ -3,12 +3,14 @@ import { esc, verseHtml, toast, share, confetti, todayKey, dayOfYear } from '../
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
-import { t, content, contentLang } from '../i18n.js';
+import { t, content, contentLang, lang } from '../i18n.js';
+import { crisisHtml } from '../crisis.js';
 
 const prayedDays = () => (state.prayed ||= {});
 /** Today's prayer index (the 31 prayers rotate through the year). */
 export const todayIndex = (list, d = new Date()) => (dayOfYear(d) - 1) % list.length;
-export const prayers = () => content('prayers');
+/** Prayers content, with "Thankful & joyful" kept as the last topic. */
+export const prayers = () => content('prayers').then(d => ({ ...d, topics: [...d.topics.filter(x => x.id !== 'thankful'), ...d.topics.filter(x => x.id === 'thankful')] }));
 
 /** Small card for the home screen. */
 export async function prayerCard() {
@@ -48,6 +50,17 @@ const actionRow = (opts = {}) => `<div class="row pray-actions">
   ${opts.add ? `<button class="btn sm" data-a="add">＋ ${t('hp.add', 'Add to my prayer list')}</button>` : ''}
   <button class="btn sm ghost" data-a="share" aria-label="${t('share')}">↗</button></div>`;
 
+/** "Remember when…": one answered prayer from the journal, a different one each day. */
+function lookBack() {
+  const ans = (state.prayers || []).filter(p => p.ans).sort((a, b) => a.ans - b.ans);
+  if (!ans.length) return '';
+  const p = ans[dayOfYear() % ans.length];
+  const when = new Date(p.ans).toLocaleDateString(lang(), { month: 'long', day: 'numeric', year: 'numeric' });
+  return `<a class="card section lookback pop" href="#/prayer?tab=answered"><div class="eyebrow">✨ ${t('lb.title', 'Remember when God answered')}</div>
+    <p class="lb-text">${esc(p.text)}</p>${p.ansNote ? `<p class="lb-note">“${esc(p.ansNote)}”</p>` : ''}
+    <div class="small muted">${t('pr.answeredOn', 'Answered')} ${esc(when)} · ${t('lb.count', 'Answered prayers: {n}').replace('{n}', ans.length)} ›</div></a>`;
+}
+
 export async function render(ctx) {
   const { el, setTitle, params, query } = ctx;
   const data = await prayers();
@@ -70,6 +83,7 @@ export async function render(ctx) {
       <p class="small muted" style="margin:-4px 2px 10px">${t('hp.sub', 'Scripture and a prayer for hard days, and for good ones too.')}</p>
       <div class="topic-grid">${data.topics.map(tp => `<a class="topic pop" href="#/pray/${tp.id}"><span class="tp-ic">${tp.icon}</span><span>${esc(tp.title)}</span></a>`).join('')}</div>
     </div>
+    ${lookBack()}
     <a class="card list-item section" href="#/prayer"><span style="font-size:26px">🕯️</span><div class="li-main"><div class="li-title">${t('hp.need', 'Need prayer for something else?')}</div><div class="li-sub">${t('hp.needsub', 'Write it in your prayer journal and keep praying.')}</div></div><span class="chev">›</span></a>
     <details class="section card pray-all"><summary><b>${t('dp.all', 'All daily prayers')}</b> <span class="muted small">(${data.daily.length})</span></summary>
       <div class="list" style="margin-top:8px">${data.daily.map((d, k) => `<a class="list-item" href="#/pray?d=${k}"><span class="muted small" style="min-width:22px">${k + 1}</span><div class="li-main"><div class="li-title">${esc(d.title)}</div><div class="li-sub">${esc(bible.refLabel(d.ref))}</div></div>${k === ti ? '<span class="badge-new">' + t('x.now', 'Now') + '</span>' : ''}</a>`).join('')}</div>
@@ -88,7 +102,7 @@ async function topic({ el, setTitle }, data, id) {
       <div class="tp-big">${tp.icon}</div>
       <p class="pray-intro" data-tx lang="${contentLang()}">${esc(tp.intro)}</p>
     </section>
-    ${tp.help ? `<div class="card crisis section">💛 ${esc(t('hp.crisis', 'If you might hurt yourself or are thinking about ending your life, please reach out right now. In the US, call or text 988. Elsewhere, find a free helpline at findahelpline.com, or call your local emergency number. You are not alone.')).replace('988', '<a href="tel:988"><b>988</b></a>').replace('findahelpline.com', '<a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a>')}</div>` : ''}
+    ${tp.help ? crisisHtml() : ''}
     <div class="section"><div class="section-head"><h2>📖 ${t('hp.verses', 'Scriptures for this')}</h2></div><div class="stack" id="verses"><div class="spinner"></div></div></div>
     <section class="section card pray-hero">
       <div class="eyebrow">🙏 ${t('hp.prayer', 'A prayer')}</div>
