@@ -8,6 +8,13 @@ export function esc(s = '') {
 }
 
 /** Render verse text: escape, then turn {supplied words} into italics. */
+/** Prepare verse text to sit inside our own “ ” quotes: inner double quotes become single ones, a stray closing quote is dropped, and a quote
+ *  left open at the end of the verse (it carries on into the next verse) is closed. */
+export function nest(text = '') {
+  let open = 0;
+  const out = String(text).replace(/[“”]/g, c => { if (c === '“') { open++; return '‘'; } if (open) { open--; return '’'; } return ''; });
+  return open > 0 ? out.replace(/\s+$/, '') + '’'.repeat(open) : out;
+}
 export function verseHtml(t = '') {
   return esc(t).replace(/\{([^{}]+)\}/g, '<i>$1</i>');
 }

@@ -1,8 +1,9 @@
 // Worship: live Christian radio, artist players, and paste-any-link player.
 // Music never streams from this app's server; it plays through official embeds
 // (Spotify, YouTube, Apple Music, SoundCloud) or the stations' own public streams.
-import { t } from '../i18n.js';
-import { $, esc, getJSON, toast, sheet } from '../ui.js';
+import { t, content, contentLang } from '../i18n.js';
+import * as bible from '../bible.js';
+import { $, esc, getJSON, toast, sheet, nest as nestTxt, plain } from '../ui.js';
 import { state, save } from '../store.js';
 import * as sfx from '../sfx.js';
 
@@ -235,11 +236,12 @@ export async function render(ctx) {
   const data = await getJSON('data/music.json');
   const tab = query.t || 'radio';
   el.innerHTML = `
-    <div class="chips">${[['radio', '📻 ' + t('radio')], ['artists', '🎤 ' + t('artists')], ['mine', '💾 ' + t('mymusic')]].map(([k, v]) => `<a class="chip ${tab === k ? 'active' : ''}" href="#/worship?t=${k}">${v}</a>`).join('')}</div>
+    <div class="chips" style="flex-wrap:wrap">${[['radio', '📻 ' + t('radio')], ['hymns', '🎼 ' + t('hy.tab', 'Hymns')], ['artists', '🎤 ' + t('artists')], ['mine', '💾 ' + t('mymusic')]].map(([k, v]) => `<a class="chip ${tab === k ? 'active' : ''}" href="#/worship?t=${k}">${v}</a>`).join('')}</div>
     <div id="wbody" class="section" style="margin-top:12px"></div>`;
   const body = el.querySelector('#wbody');
   if (tab === 'radio') { await radio(body, data); return () => body._cleanup && body._cleanup(); }
   if (tab === 'artists') return artists(body, data);
+  if (tab === 'hymns') return hymns(body, query);
   return mine(body);
 }
 
@@ -355,6 +357,66 @@ function artistSheet(a, refresh) {
   s.el.querySelector('#afav').onclick = e => { const m = favs(); if (m.favArtists[a.name]) delete m.favArtists[a.name]; else m.favArtists[a.name] = Date.now(); save(); e.target.textContent = isFav() ? '♥' : '♡'; e.target.classList.toggle('on', isFav()); refresh && refresh(); };
   const pin = s.el.querySelector('#pin');
   if (pin) pin.onclick = () => { playEmbed({ src: `https://open.spotify.com/embed/artist/${a.spotify}?theme=0`, h: 352 }, a.name); s.close(); };
+}
+
+// ---------- hymns ----------
+const TAG = {
+  advent: () => t('hy.advent', 'Advent'), christmas: () => t('hy.christmas', 'Christmas'), lent: () => t('hy.lent', 'Lent'),
+  easter: () => t('hy.easter', 'Easter'), kids: () => t('hy.kids', 'For kids'),
+};
+const inSeason = (h, now = new Date()) => {
+  const m = now.getMonth();
+  if (m === 11 || (m === 0 && now.getDate() <= 6)) return h.tags.includes('advent') || h.tags.includes('christmas');
+  return false;
+};
+async function hymns(body, query) {
+  const data = await content('worship');
+  const m = favs(); m.favHymns ||= {};
+  const { season } = await import('./plans.js');
+  const ss = season();
+  const seasonal = h => inSeason(h) || (ss === 'lent' && h.tags.includes('lent')) || (ss === 'holyweek' && (h.tags.includes('easter') || h.tags.includes('lent')));
+  const list = [...data.hymns].sort((a, b) => seasonal(b) - seasonal(a));
+  const pool = list.filter(seasonal).length ? list.filter(seasonal) : list;
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const today = pool[day % pool.length];
+  const f = query.f || 'all';
+  const tags = ['all', ...Object.keys(TAG).filter(k => data.hymns.some(h => h.tags.includes(k))), 'saved'];
+  const shown = list.filter(h => f === 'all' || (f === 'saved' ? m.favHymns[h.id] : h.tags.includes(f)));
+  const row = h => `<button class="list-item hymn-row" data-h="${h.id}"><span class="hy-icon">${h.tags.includes('kids') && f === 'kids' ? '🧸' : h.tags.includes('christmas') ? '⭐' : h.tags.includes('advent') ? '🕯️' : h.tags.includes('easter') ? '✝️' : '🎼'}</span>
+    <div class="li-main"><div class="li-title" lang="en">${esc(h.hymn)}${m.favHymns[h.id] ? ' <span class="hy-fav">♥</span>' : ''}</div><div class="li-sub">${esc(h.by)} · ${h.year}</div></div><span class="chev">›</span></button>`;
+  body.innerHTML = `
+    <p class="small muted" style="margin-top:0">${esc(data.intro)}</p>
+    <button class="card hymn-today pop" data-h="${today.id}">
+      <div class="eyebrow">🎼 ${t('hy.today', 'Hymn of the day')}</div>
+      <div class="hy-title" lang="en">${esc(today.hymn)}</div>
+      <p class="small" data-tx lang="${contentLang()}">${esc(today.about)}</p>
+      <span class="small muted">${esc(today.by)} · ${today.year} · ${esc(bible.refLabel(today.ref))}</span>
+    </button>
+    <div class="chips" style="margin:16px 0 10px">${tags.map(k => `<a class="chip ${f === k ? 'active' : ''}" href="#/worship?t=hymns&f=${k}">${k === 'all' ? t('x.all', 'All') : k === 'saved' ? '♥ ' + t('saved') : TAG[k]()}</a>`).join('')}</div>
+    ${shown.length ? `<div class="list">${shown.map(row).join('')}</div>` : `<div class="empty small">${t('hy.nosaved', 'Tap ♡ on a hymn to save it here.')}</div>`}
+    <div class="section-head" style="margin-top:24px"><h2>🙌 ${t('hy.psalms', 'Psalms of praise')}</h2></div>
+    <p class="small muted" style="margin-top:-4px">${t('hy.psalmsub', 'The Bible’s own songbook. Read one aloud as your worship today.')}</p>
+    <div class="list">${data.psalms.map(p => `<a class="list-item" href="${bible.readerUrl(p.ref)}"><span class="hy-icon">📖</span><div class="li-main"><div class="li-title">${esc(bible.refLabel(p.ref))}</div><div class="li-sub" data-tx lang="${contentLang()}">${esc(p.label)}</div></div><span class="chev">›</span></a>`).join('')}</div>
+    <p class="tiny muted" style="margin-top:14px">${t('hy.note', 'Hymn titles are shown in English, the language they were sung in. Recordings open in YouTube, Spotify or Apple Music.')}</p>`;
+  body.querySelectorAll('[data-h]').forEach(b => b.onclick = () => hymnSheet(data.hymns.find(h => h.id === b.dataset.h), () => hymns(body, query)));
+}
+function hymnSheet(h, refresh) {
+  const q = encodeURIComponent(`${h.hymn} hymn`);
+  const isFav = () => !!favs().favHymns?.[h.id];
+  const s = sheet(`<div class="row"><h3 style="flex:1" lang="en">${esc(h.hymn)}</h3><button class="heart ${isFav() ? 'on' : ''}" id="hfav" aria-label="${t('save')}">${isFav() ? '♥' : '♡'}</button></div>
+    <p class="muted small" style="margin-top:-6px">${esc(h.by)} · ${h.year}${h.tags.length ? ' · ' + h.tags.map(k => TAG[k]()).join(', ') : ''}</p>
+    <p data-tx lang="${contentLang()}">${esc(h.about)}</p>
+    <a class="card hy-verse" href="${bible.readerUrl(h.ref)}" id="hverse"><span class="eyebrow">📖 ${t('hy.scripture', 'The Scripture behind it')}</span><span id="hvt" class="small">${esc(bible.refLabel(h.ref))}</span></a>
+    <div class="section-head" style="margin-top:16px"><h2 style="font-size:17px">▶ ${t('hy.listen', 'Find a recording')}</h2></div>
+    <div class="link-row">
+      <a class="btn sm" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">YouTube ↗</a>
+      <a class="btn sm" target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify ↗</a>
+      <a class="btn sm" target="_blank" rel="noopener" href="https://music.apple.com/us/search?term=${q}">Apple Music ↗</a>
+    </div>
+    <p class="small muted" style="margin-top:12px">${t('w.tip', "Tip: copy a song or playlist link from any of these apps and paste it under “My music” to play it right here.")}</p>`);
+  s.el.querySelector('#hverse').onclick = () => s.close();
+  bible.passage(h.ref).then(p => { const el = s.el.querySelector('#hvt'); if (el) el.innerHTML = `“${esc(nestTxt(plain(p.verses.map(v => v.text).join(' '))))}” <b>${esc(bible.refLabel(h.ref))}</b>`; }).catch(() => { });
+  s.el.querySelector('#hfav').onclick = e => { const m = favs(); m.favHymns ||= {}; if (m.favHymns[h.id]) delete m.favHymns[h.id]; else m.favHymns[h.id] = Date.now(); save(); e.target.textContent = isFav() ? '♥' : '♡'; e.target.classList.toggle('on', isFav()); refresh && refresh(); };
 }
 
 function mine(body) {

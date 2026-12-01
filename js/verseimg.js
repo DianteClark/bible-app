@@ -1,5 +1,5 @@
 // Verse image maker: draws a shareable picture of a verse on a canvas.
-import { sheet, toast } from './ui.js';
+import { sheet, toast, nest } from './ui.js';
 import { t } from './i18n.js';
 import { CONFIG } from './config.js';
 
@@ -56,7 +56,7 @@ async function draw(cv, o) {
   let lines;
   for (; size > 26; size -= 2) {
     c.font = `${o.italic ? 'italic ' : ''}600 ${size}px ${o.font}`;
-    lines = wrap(c, `“${o.text}”`, maxW);
+    lines = wrap(c, `“${nest(o.text)}”`, maxW);
     if (lines.length * size * 1.35 < H * .62) break;
   }
   const lh = size * 1.35, blockH = lines.length * lh + size * 1.6;

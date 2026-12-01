@@ -41,7 +41,7 @@ const routes = [
   [/^\/maps\/(\w+)$/, () => import('./views/maps.js'), 'explore'],
   [/^\/word\/([HG]\d{4})$/, () => import('./wordstudy.js'), 'read'],
   [/^\/kids$/, () => import('./views/kids.js'), 'explore'],
-  [/^\/kids\/(stories|questions|verses|quiz)$/, () => import('./views/kids.js'), 'explore'],
+  [/^\/kids\/(stories|questions|verses|quiz|read|match|order|count|who)$/, () => import('./views/kids.js'), 'explore'],
   [/^\/kids\/(story)\/([\w-]+)$/, () => import('./views/kids.js'), 'explore'],
 ];
 
@@ -71,8 +71,22 @@ function setTitle(t, onClick) {
   if (onClick) { const b = document.createElement('button'); b.textContent = t + ' ▾'; b.onclick = onClick; el.appendChild(b); }
   else el.textContent = t;
   document.title = t === CONFIG.APP_NAME ? `${CONFIG.APP_NAME} — Bible` : `${t} · ${CONFIG.APP_NAME}`;
+  fitTitle();
 }
-function setActions(html) { $('#topActions').innerHTML = html || ''; return $('#topActions'); }
+function setActions(html) { $('#topActions').innerHTML = html || ''; fitTitle(); return $('#topActions'); }
+// Shrink a long title (down to 15px) before it gets cut off with "…", so "John 3" never loses its number.
+let fitQueued = false;
+function fitTitle() {
+  if (fitQueued) return; fitQueued = true;
+  requestAnimationFrame(() => {
+    fitQueued = false;
+    const el = $('#topTitle'); el.style.fontSize = ''; el.classList.remove('two-line');
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && size > 15) { size -= 1; el.style.fontSize = size + 'px'; }
+    if (el.scrollWidth > el.clientWidth + 1) { el.style.fontSize = ''; el.classList.add('two-line'); }
+  });
+}
+addEventListener('resize', fitTitle);
 
 let lastHash = location.hash || '#/';
 let routeSeq = 0;

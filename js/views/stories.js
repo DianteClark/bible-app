@@ -1,5 +1,5 @@
 import { t, content, contentLang } from '../i18n.js';
-import { esc, verseHtml, toast, confetti } from '../ui.js';
+import { esc, verseHtml, nest, toast, confetti } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -61,7 +61,7 @@ async function story(ctx, data) {
       ${s.scenes.map(sc => `<div class="story-scene"><h3 data-tx lang="${contentLang()}">${esc(sc.title)}</h3>${sc.text.split('\n').map(p => `<p data-tx lang="${contentLang()}">${esc(p)}</p>`).join('')}</div>`).join('')}
       <p data-tx lang="${contentLang()}" id="takeTx" hidden>${esc(s.takeaway)}</p>
     </div>
-    ${kv ? `<div class="section keyverse"><div class="eyebrow">${t('s.key', 'Key verse')}</div><div class="kv-text">“${verseHtml(kv.verses.map(v => v.text).join(' '))}”</div><a class="kbd-ref" href="${bible.readerUrl(s.keyverse, kv.tr)}">${esc(bible.refLabel(s.keyverse))} ›</a></div>` : ''}
+    ${kv ? `<div class="section keyverse"><div class="eyebrow">${t('s.key', 'Key verse')}</div><div class="kv-text">“${verseHtml(nest(kv.verses.map(v => v.text).join(' ')))}”</div><a class="kbd-ref" href="${bible.readerUrl(s.keyverse, kv.tr)}">${esc(bible.refLabel(s.keyverse))} ›</a></div>` : ''}
     <div class="section card parchment"><div class="eyebrow">${t('s.why', 'Why it matters')}</div><p style="margin:8px 0 0;line-height:1.6">${esc(s.takeaway)}</p></div>
     <div class="section"><div class="section-head"><h2>${t('s.read', 'Read it in the Bible')}</h2></div>
       <div class="row wrap">${s.refs.map(r => `<a class="chip" href="${bible.readerUrl(r)}">${esc(bible.refLabel(r))}</a>`).join('')}</div></div>

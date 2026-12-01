@@ -1,0 +1,258 @@
+{
+ "words": [
+  {
+   "id": "sheep",
+   "e": "🐑",
+   "label": "sheep",
+   "ref": "JHN.10.11"
+  },
+  {
+   "id": "lion",
+   "e": "🦁",
+   "label": "lion",
+   "ref": "DAN.6.22"
+  },
+  {
+   "id": "fish",
+   "e": "🐟",
+   "label": "fish",
+   "ref": "JHN.6.9"
+  },
+  {
+   "id": "boat",
+   "e": "⛵",
+   "label": "boat",
+   "ref": "MRK.4.37"
+  },
+  {
+   "id": "star",
+   "e": "⭐",
+   "label": "star",
+   "ref": "MAT.2.10"
+  },
+  {
+   "id": "sun",
+   "e": "☀️",
+   "label": "sun",
+   "ref": "GEN.1.16"
+  },
+  {
+   "id": "moon",
+   "e": "🌙",
+   "label": "moon",
+   "ref": "GEN.1.16"
+  },
+  {
+   "id": "tree",
+   "e": "🌳",
+   "label": "tree",
+   "ref": "PSA.1.3"
+  },
+  {
+   "id": "bread",
+   "e": "🍞",
+   "label": "bread",
+   "ref": "JHN.6.35"
+  },
+  {
+   "id": "dove",
+   "e": "🕊️",
+   "label": "dove",
+   "ref": "MAT.3.16"
+  },
+  {
+   "id": "crown",
+   "e": "👑",
+   "label": "crown",
+   "ref": "JAS.1.12"
+  },
+  {
+   "id": "heart",
+   "e": "❤️",
+   "label": "heart",
+   "ref": "PRO.3.5"
+  },
+  {
+   "id": "lamp",
+   "e": "🪔",
+   "label": "lamp",
+   "ref": "PSA.119.105"
+  },
+  {
+   "id": "water",
+   "e": "💧",
+   "label": "water",
+   "ref": "JHN.4.14"
+  },
+  {
+   "id": "rainbow",
+   "e": "🌈",
+   "label": "rainbow",
+   "ref": "GEN.9.13"
+  },
+  {
+   "id": "camel",
+   "e": "🐪",
+   "label": "camel",
+   "ref": "MAT.19.24"
+  },
+  {
+   "id": "king",
+   "e": "🤴",
+   "label": "king",
+   "ref": "PSA.24.10"
+  },
+  {
+   "id": "angel",
+   "e": "👼",
+   "label": "angel",
+   "ref": "LUK.2.10"
+  },
+  {
+   "id": "baby",
+   "e": "👶",
+   "label": "baby",
+   "ref": "LUK.2.12"
+  },
+  {
+   "id": "rock",
+   "e": "🪨",
+   "label": "rock",
+   "ref": "MAT.7.24"
+  },
+  {
+   "id": "snake",
+   "e": "🐍",
+   "label": "snake",
+   "ref": "GEN.3.1"
+  },
+  {
+   "id": "grapes",
+   "e": "🍇",
+   "label": "grapes",
+   "ref": "JHN.15.5"
+  },
+  {
+   "id": "honey",
+   "e": "🍯",
+   "label": "honey",
+   "ref": "PSA.119.103"
+  },
+  {
+   "id": "door",
+   "e": "🚪",
+   "label": "door",
+   "ref": "JHN.10.9"
+  },
+  {
+   "id": "rain",
+   "e": "🌧️",
+   "label": "rain",
+   "ref": "GEN.7.12"
+  },
+  {
+   "id": "flower",
+   "e": "🌸",
+   "label": "flower",
+   "ref": "MAT.6.28"
+  },
+  {
+   "id": "bear",
+   "e": "🐻",
+   "label": "bear",
+   "ref": "1SA.17.34"
+  },
+  {
+   "id": "key",
+   "e": "🔑",
+   "label": "key",
+   "ref": "MAT.16.19"
+  },
+  {
+   "id": "house",
+   "e": "🏠",
+   "label": "house",
+   "ref": "MAT.7.24"
+  },
+  {
+   "id": "mountain",
+   "e": "⛰️",
+   "label": "mountain",
+   "ref": "MAT.17.20"
+  },
+  {
+   "id": "cloud",
+   "e": "☁️",
+   "label": "cloud",
+   "ref": "EXO.13.21"
+  },
+  {
+   "id": "fire",
+   "e": "🔥",
+   "label": "fire",
+   "ref": "EXO.3.2"
+  }
+ ],
+ "numbers": [
+  {
+   "n": 1,
+   "e": "❤️",
+   "text": "There is one God, and He loves you!",
+   "ref": "DEU.6.4"
+  },
+  {
+   "n": 2,
+   "e": "🦒",
+   "text": "The animals came into Noah's ark two by two.",
+   "ref": "GEN.7.9"
+  },
+  {
+   "n": 3,
+   "e": "🌙",
+   "text": "Jonah was inside the big fish for three days and three nights.",
+   "ref": "JON.1.17"
+  },
+  {
+   "n": 4,
+   "e": "🧑",
+   "text": "Four friends lowered a man through a roof so Jesus could heal him.",
+   "ref": "MRK.2.3-4"
+  },
+  {
+   "n": 5,
+   "e": "🍞",
+   "text": "A boy shared five loaves of bread, and Jesus fed thousands of people.",
+   "ref": "JHN.6.9"
+  },
+  {
+   "n": 6,
+   "e": "☀️",
+   "text": "God made the whole world in six days.",
+   "ref": "EXO.20.11"
+  },
+  {
+   "n": 7,
+   "e": "😴",
+   "text": "On the seventh day, God rested.",
+   "ref": "GEN.2.2"
+  },
+  {
+   "n": 8,
+   "e": "🧑",
+   "text": "Eight people were kept safe inside Noah's ark.",
+   "ref": "1PE.3.20"
+  },
+  {
+   "n": 10,
+   "e": "📜",
+   "text": "God gave Moses ten commandments.",
+   "ref": "EXO.34.28"
+  },
+  {
+   "n": 12,
+   "e": "🧔",
+   "text": "Jesus chose twelve disciples to follow Him.",
+   "ref": "MRK.3.14"
+  }
+ ]
+}

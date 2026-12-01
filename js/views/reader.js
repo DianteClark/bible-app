@@ -1,4 +1,4 @@
-import { esc, verseHtml, plain, sheet, closeSheet, toast, copy, share } from '../ui.js';
+import { esc, verseHtml, nest, plain, sheet, closeSheet, toast, copy, share } from '../ui.js';
 import { state, save, vkey, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -144,8 +144,8 @@ export async function render(ctx) {
       }
       save(); s.close();
     });
-    s.el.querySelector('[data-a="copy"]').onclick = () => { copy(`“${selText()}” — ${selRef()}${isX ? '' : ' (' + bible.tr(trId).short + ')'}`); s.close(); };
-    s.el.querySelector('[data-a="share"]').onclick = () => { share({ title: selRef(), text: `“${selText()}” — ${selRef()}` }); s.close(); };
+    s.el.querySelector('[data-a="copy"]').onclick = () => { copy(`“${nest(selText())}” — ${selRef()}${isX ? '' : ' (' + bible.tr(trId).short + ')'}`); s.close(); };
+    s.el.querySelector('[data-a="share"]').onclick = () => { share({ title: selRef(), text: `“${nest(selText())}” — ${selRef()}` }); s.close(); };
     s.el.querySelector('[data-a="listen"]').onclick = () => { const v = Math.min(...sel); s.close(); listen(v); };
     s.el.querySelector('[data-a="note"]').onclick = () => noteSheet();
     const cmp = s.el.querySelector('[data-a="compare"]'); if (cmp) cmp.onclick = () => compareSheet();

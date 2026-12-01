@@ -26,6 +26,8 @@ A free, installable Bible web app (PWA). No accounts, no ads, and it works offli
   - Live Christian radio (88.3 The Wind KWND, LF Radio, K-LOVE, Air1 and more, plus browse by genre) that keeps playing while you read, with lock-screen controls
   - Artist cards (Forrest Frank, Hulvey, Jon Keith, gio., Sam Rivera, Tori Kelly, Alex Jean, Caleb Gordon and more)
   - Paste any Spotify / YouTube / Apple Music / SoundCloud link to play it in-app
+  - Hymns: 28 classic hymns and carols with the story and Scripture behind each, a seasonal hymn of the day, and Psalms of praise
+- **Kids Zone:** simple stories, a quiz, memory verses, big questions, and learning games: Learn to Read, Bible Match, Bible Numbers, Who Am I? and Story Order
 - **Move to another device:** a transfer code holds all your data, with no server needed. Optional 6-letter short codes run through a free Cloudflare Worker (see `sync-worker/`).
 
 ## Run locally

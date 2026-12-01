@@ -89,6 +89,7 @@ export function mergeState(inc) {
   Object.assign(t.daily, it.daily || {});
   const urls = new Set(s.music.saved.map(m => m.url));
   for (const m of inc.music?.saved || []) if (!urls.has(m.url)) s.music.saved.push(m);
+  for (const k of ['favStations', 'favArtists', 'favHymns']) if (inc.music?.[k]) s.music[k] = { ...inc.music[k], ...(s.music[k] || {}) };
   if (!s.name && inc.name) s.name = inc.name;
   s.listenSecs = Math.max(s.listenSecs || 0, inc.listenSecs || 0);
   if (inc.last && !s.last) s.last = inc.last;

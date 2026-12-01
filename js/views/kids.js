@@ -1,5 +1,5 @@
 // Kids Zone: simple stories, big questions, memory verses and an easy quiz.
-import { esc, verseHtml, shuffle, confetti, toast } from '../ui.js';
+import { esc, verseHtml, nest, shuffle, confetti, toast } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -21,6 +21,7 @@ export async function render(ctx) {
   else if (sub === 'verses') await verses(ctx, kids);
   else if (sub === 'quiz') quiz(ctx, stories);
   else if (sub === 'stories') storyList(ctx, kids, stories);
+  else if (['read', 'match', 'order', 'count', 'who'].includes(sub)) await (await import('./kidgames.js'))[sub](ctx);
   else hub(ctx, kids, stories);
   return cleanup;
 }
@@ -38,7 +39,16 @@ function hub({ el, setTitle }, kids, stories) {
       <a class="kid-tile pop" style="--c:#ff922b" href="#/kids/stories"><span>📚</span><b>${t('k.stories', 'Story Time')}</b><small>${Object.keys(k.stories).length}/${stories.stories.length}</small></a>
       <a class="kid-tile pop" style="--c:#4dabf7;animation-delay:60ms" href="#/kids/quiz"><span>🎯</span><b>${t('k.quiz', 'Quiz Game')}</b><small>${t('k.win', 'Win stars!')}</small></a>
       <a class="kid-tile pop" style="--c:#51cf66;animation-delay:120ms" href="#/kids/verses"><span>💡</span><b>${t('k.verses', 'Memory Verses')}</b><small>${Object.keys(k.verses).length}/${kids.verses.length}</small></a>
-      <a class="kid-tile pop" style="--c:#cc5de8;animation-delay:180ms" href="#/kids/questions"><span>❓</span><b>${t('k.questions', 'Big Questions')}</b><small>❓</small></a>
+      <a class="kid-tile pop" style="--c:#cc5de8;animation-delay:180ms" href="#/kids/questions"><span>❓</span><b>${t('k.questions', 'Big Questions')}</b><small>${kids.questions.length}</small></a>
+    </div>
+    <h3 class="kids-h">🎮 ${t('kg.games', 'Learning games')}</h3>
+    <div class="kids-grid kids-games">
+      <a class="kid-tile pop" style="--c:#20c997" href="#/kids/read"><span>🔤</span><b>${t('kg.read', 'Learn to Read')}</b><small>${t('kg.readsub', 'Bible words & pictures')}</small></a>
+      <a class="kid-tile pop" style="--c:#f06595;animation-delay:60ms" href="#/kids/match"><span>🃏</span><b>${t('kg.match', 'Bible Match')}</b><small>${t('kg.matchsub', 'Find the pairs')}</small></a>
+      <a class="kid-tile pop" style="--c:#7950f2;animation-delay:120ms" href="#/kids/count"><span>🔢</span><b>${t('kg.count', 'Bible Numbers')}</b><small>${t('kg.countsub', 'Count and learn')}</small></a>
+      <a class="kid-tile pop" style="--c:#1c7ed6;animation-delay:180ms" href="#/kids/who"><span>🕵️</span><b>${t('kg.who', 'Who Am I?')}</b><small>${t('kg.whosub', 'Guess the Bible hero')}</small></a>
+      <a class="kid-tile pop" style="--c:#fab005;animation-delay:240ms" href="#/kids/order"><span>🧩</span><b>${t('kg.order', 'Story Order')}</b><small>${t('kg.ordersub', 'Put the story back together')}</small></a>
+      <a class="kid-tile pop" style="--c:#e8590c;animation-delay:300ms" href="#/worship?t=hymns&f=kids"><span>🎵</span><b>${t('kg.songs', 'Sing Along')}</b><small>${t('kg.songssub', 'Songs for kids')}</small></a>
     </div>
     <p class="center small muted" style="margin-top:20px">${t('k.grownups', 'Grown-ups: everything in Kids Zone can be read aloud. Tap 🔊 on any page.')}</p>`;
 }
@@ -88,7 +98,7 @@ async function story({ el, setTitle, setActions, params }, kids, stories) {
 function questions({ el, setTitle }, kids) {
   setTitle(t('k.questions', 'Big Questions'));
   el.innerHTML = `<div class="stack">${kids.questions.map((q, i) => `
-    <details class="kid-q pop" style="animation-delay:${i * 30}ms"><summary>❓ ${esc(q.q)}</summary><p>${esc(q.a)}</p>
+    <details class="kid-q pop" style="animation-delay:${i * 30}ms"><summary><span>❓</span><span>${esc(q.q)}</span></summary><p>${esc(q.a)}</p>
       <div class="row"><a class="chip" href="${bible.readerUrl(q.ref)}">📖 ${esc(bible.refLabel(q.ref))}</a><button class="chip" data-say="${i}">🔊 ${t('listen')}</button></div></details>`).join('')}</div>`;
   el.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const q = kids.questions[+b.dataset.say]; tts.play([{ id: 1, text: q.q }, { id: 2, text: q.a }], { lang: contentLang(), label: 'Big Questions', kid: true }); });
 }
@@ -103,7 +113,7 @@ async function verses({ el, setTitle }, kids) {
     <div class="verse-cards">${kids.verses.map((v, i) => `
       <div class="flip pop ${k.verses[v.ref] ? 'learned' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 40}ms">
         <div class="flip-inner"><div class="flip-front"><div class="fc-ref">${esc(bible.refLabel(v.ref))}</div><div class="fc-simple">${esc(v.simple)}</div><div class="small">${t('k.tapflip', 'tap to flip')}</div></div>
-        <div class="flip-back"><div class="fc-verse">“${verseHtml(texts[i].verses.map(x => x.text).join(' '))}”</div>
+        <div class="flip-back"><div class="fc-verse">“${verseHtml(nest(texts[i].verses.map(x => x.text).join(' ')))}”</div>
           <div class="row" style="justify-content:center;margin-top:10px"><button class="chip" data-say="${i}">🔊</button><button class="chip ${k.verses[v.ref] ? 'active' : ''}" data-know="${i}">${k.verses[v.ref] ? '⭐ ' + t('k.learned', 'Learned') : t('k.know', 'I know it!')}</button></div></div></div>
       </div>`).join('')}</div>`;
   el.querySelectorAll('.flip').forEach(f => f.onclick = e => { if (e.target.closest('button')) return; f.classList.toggle('flipped'); sfx.play('tap'); });

@@ -1,5 +1,5 @@
 // Daily prayer and "When you're struggling": a prayer for every day, and scripture + prayer for hard seasons.
-import { esc, verseHtml, toast, share, confetti, todayKey, dayOfYear } from '../ui.js';
+import { esc, verseHtml, nest, toast, share, confetti, todayKey, dayOfYear } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -24,7 +24,7 @@ export async function prayerCard() {
 async function verseBlock(ref) {
   try {
     const { tr, verses } = await bible.passage(ref);
-    return `<a class="pray-verse" href="${bible.readerUrl(ref, tr)}"><span class="pv-text">“${verseHtml(verses.map(v => v.text).join(' '))}”</span><span class="pv-ref">${esc(bible.refLabel(ref))} ›</span></a>`;
+    return `<a class="pray-verse" href="${bible.readerUrl(ref, tr)}"><span class="pv-text">“${verseHtml(nest(verses.map(v => v.text).join(' ')))}”</span><span class="pv-ref">${esc(bible.refLabel(ref))} ›</span></a>`;
   } catch { return `<a class="pray-verse" href="${bible.readerUrl(ref)}"><span class="pv-ref">${esc(bible.refLabel(ref))} ›</span></a>`; }
 }
 

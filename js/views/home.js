@@ -1,4 +1,4 @@
-import { esc, verseHtml, plain, dayOfYear, todayKey, share, toast } from '../ui.js';
+import { esc, verseHtml, nest, plain, dayOfYear, todayKey, share, toast } from '../ui.js';
 import { state, save, streak, level, vkey } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -56,7 +56,7 @@ export async function render(ctx) {
 
     <section class="verse-hero">
       <div class="eyebrow">${t('votd')} · <span data-tx lang="${contentLang()}">${esc(item.title || '')}</span></div>
-      <div class="vh-text" translate="no">“${verseHtml(text)}”</div>
+      <div class="vh-text" translate="no">“${verseHtml(nest(text))}”</div>
       <div class="vh-ref">${esc(label)} <span class="muted small">· ${esc(bible.tr(tr).short)}</span></div>
       <div class="vh-actions">
         <button class="btn sm primary" id="listen">🔊 ${t('listen')}</button>
@@ -136,7 +136,7 @@ export async function render(ctx) {
   };
   el.querySelector('#img').onclick = () => import('../verseimg.js').then(m => m.open(plain(text), label + ' ' + bible.tr(tr).short));
   el.querySelector('#mem').onclick = () => import('./memory.js').then(m => m.add({ key: item.ref, ref: label, text: plain(text), tr, url: bible.readerUrl(item.ref, tr) }));
-  el.querySelector('#share').onclick = () => share({ title: label, text: `“${plain(text)}” — ${label}\n\n${item.meaning}`, url: location.origin + location.pathname });
+  el.querySelector('#share').onclick = () => share({ title: label, text: `“${nest(plain(text))}” — ${label}\n\n${item.meaning}`, url: location.origin + location.pathname });
 }
 
 async function archive({ el, setTitle }, list) {

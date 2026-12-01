@@ -34,12 +34,12 @@ export async function render(ctx) {
       <span><b>${t('kids')}</b><br><span class="small">${t('h.kidssub', 'Stories, quizzes & memory verses for little ones')}</span></span>
       <span class="chev">›</span>
     </a>
-    <a class="kids-banner pop" href="#/maps" style="--kb:#1971c2;background:linear-gradient(135deg,#d0ebff,#e3fafc)">
+    <a class="kids-banner pop" href="#/maps" style="background:linear-gradient(120deg,#1971c2,#1098ad);box-shadow:0 12px 26px -12px rgba(25,113,194,.7)">
       <span class="kb-emoji">🗺️</span>
       <span><b>${t('mp.title', 'Bible Maps')}</b><br><span class="small">${t('mp.banner', "Follow Abraham, the Exodus, Jesus and Paul's journeys")}</span></span>
       <span class="chev">›</span>
     </a>
-    <a class="kids-banner pop" href="#/dict" style="--kb:#5f3dc4;background:linear-gradient(135deg,#e5dbff,#f3f0ff)">
+    <a class="kids-banner pop" href="#/dict" style="background:linear-gradient(120deg,#5f3dc4,#ae3ec9);box-shadow:0 12px 26px -12px rgba(95,61,196,.7)">
       <span class="kb-emoji">📖</span>
       <span><b>${t('sb.dict', 'Bible Dictionary')}</b><br><span class="small">${t('sb.banner', 'Look up any person, place or idea in the Bible')}</span></span>
       <span class="chev">›</span>

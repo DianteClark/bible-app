@@ -49,6 +49,10 @@ function practice(ctx) {
   const all = Object.entries(deck());
   let queue = all.filter(([, c]) => due(c));
   if (!queue.length) queue = shuffle(all.slice()).slice(0, 5);
+  if (!queue.length) {
+    el.innerHTML = `<div class="empty"><div class="big">🧠</div><p>${t('mv.nothing', 'No verses to practice yet. Add one first, then come back here.')}</p><a class="btn primary" href="#/memory">${t('mv.back', 'Back to my verses')}</a></div>`;
+    return;
+  }
   let i = 0, right = 0;
   const next = () => {
     if (i >= queue.length) {

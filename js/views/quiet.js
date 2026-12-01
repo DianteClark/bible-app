@@ -1,6 +1,6 @@
 // Quiet Time: a guided five-minute devotional built from today's verse and today's prayer.
 // Be still → Read → Understand → Reflect → Pray → Done.
-import { esc, verseHtml, confetti, todayKey, dayOfYear } from '../ui.js';
+import { esc, verseHtml, nest, confetti, todayKey, dayOfYear } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -21,7 +21,7 @@ export async function render({ el, setTitle }) {
       <p>${t('qt.stilltext', 'Take a slow breath in, and out. God is here with you. Let the noise settle for a moment before you begin.')}</p>
       <p class="qt-quote">“${t('qt.psalm', 'Be still, and know that I am God.')}” <span class="muted small">${esc(bible.refLabel('PSA.46.10'))}</span></p>`,
     () => `<div class="qt-ic">📖</div><h2>${t('qt.read', 'Read')}</h2><div class="eyebrow" ${L}>${esc(item.title || '')}</div>
-      <div class="qt-verse" translate="no">“${verseHtml(vtext)}”</div><div class="small muted">${esc(label)} · ${esc(bible.tr(tr).short)}</div>
+      <div class="qt-verse" translate="no">“${verseHtml(nest(vtext))}”</div><div class="small muted">${esc(label)} · ${esc(bible.tr(tr).short)}</div>
       <p class="small muted">${t('qt.readslow', 'Read it slowly, maybe twice. Notice any word that stands out.')}</p>
       <button class="btn sm" id="listen">🔊 ${t('listen')}</button>`,
     () => `<div class="qt-ic">💡</div><h2>${t('qt.understand', 'Understand')}</h2>
@@ -31,7 +31,7 @@ export async function render({ el, setTitle }) {
     () => `<div class="qt-ic">🙏</div><h2>${t('qt.pray', 'Pray')}</h2><div class="eyebrow" ${L}>${esc(pr.title)}</div><p class="qt-prayer" ${L}>${esc(pr.text)}</p>
       <p class="small muted">${t('qt.prayown', 'Pray it slowly, then add your own words to God.')}</p>`,
     () => `<div class="qt-ic">✨</div><h2>${t('qt.done', 'Amen')}</h2><p>${t('qt.donetext', 'Thanks for spending this time with God. Carry today’s verse with you.')}</p>
-      <div class="qt-verse small" translate="no">“${verseHtml(vtext)}” <span class="muted">${esc(label)}</span></div>
+      <div class="qt-verse small" translate="no">“${verseHtml(nest(vtext))}” <span class="muted">${esc(label)}</span></div>
       <div class="grid-2" style="margin-top:12px"><a class="btn" href="${url}">📖 ${t('readch')}</a><a class="btn" href="#/journal">✍️ ${t('jr.title', 'Journal')}</a></div>
       <a class="btn primary block" style="margin-top:8px" href="#/">${t('qt.home', 'Back to Today')}</a>`,
   ];
