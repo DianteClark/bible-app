@@ -129,7 +129,9 @@ async function boot() {
   let ticking = false;
   addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { top.classList.toggle('show', scrollY > innerHeight * 1.5); ticking = false; }); }, { passive: true });
   $('#backBtn').onclick = () => { if (navDepth > 0) history.back(); else location.hash = '#/'; };
-  window.addEventListener('hashchange', () => { navDepth++; route(); });
+  let booted = false;
+  // Before the Bible index has loaded, the first route() below picks up the latest hash.
+  window.addEventListener('hashchange', () => { navDepth++; if (booted) route(); });
   applyStatic();
   if (!state.settings.lang) await pickLanguage({ first: true });
   await bible.init();
@@ -142,6 +144,7 @@ async function boot() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) markActive(); });
   onChange(() => evaluate());
   evaluate(true);
+  booted = true;
   await route();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(() => { });
