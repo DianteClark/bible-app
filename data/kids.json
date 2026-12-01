@@ -1,72 +1,684 @@
 {
-  "stories": {
-    "creation": { "text": ["A long, long time ago, there was nothing at all. Only God.", "God spoke, and things appeared! Light. Sky. Oceans. Trees. Sun, moon and stars. Fish, birds, puppies and elephants!", "Last of all, God made people. He made them special, to be His friends.", "God looked at everything and said, \"This is very good!\""], "ask": "What's your favorite thing God made?", "big": "God made everything, and He made YOU on purpose." },
-    "fall": { "text": ["Adam and Eve lived in a beautiful garden. God gave them only one rule: don't eat from one special tree.", "A sneaky snake said, \"Go ahead. God doesn't want what's best for you.\"", "They listened to the snake and broke God's rule. Suddenly they felt sad and scared, and they hid.", "But God came looking for them, and He promised that one day He would fix everything."], "ask": "When you do something wrong, what's the best thing to do?", "big": "Even when we mess up, God still comes looking for us." },
-    "flood": { "text": ["People had become very mean to each other. But Noah loved God.", "God told Noah to build a giant boat called an ark. Noah obeyed, even though everyone laughed!", "Two by two, the animals came. Then it rained and rained for 40 days.", "When the water dried up, God put a rainbow in the sky. It was His promise: \"I will never flood the whole earth again.\""], "ask": "What do you think about when you see a rainbow?", "big": "God always keeps His promises." },
-    "babel": { "text": ["Long ago, everyone spoke the same language.", "Some people said, \"Let's build a tower all the way to the sky so everyone will think we're amazing!\"", "They wanted to be bigger than God. So God mixed up their words.", "Nobody could understand each other! They stopped building and moved all over the world."], "ask": "Why is it better to make God look great instead of ourselves?", "big": "God is the greatest, not us, and that's good news." },
-    "abraham": { "text": ["God said to Abraham, \"Pack up and move! I'll show you where to go.\" And Abraham went.", "Abraham and Sarah wanted a baby, but they were very old.", "God took Abraham outside at night. \"Count the stars! Your family will be that big.\"", "Abraham trusted God. And when he was 100 years old, baby Isaac was born!"], "ask": "Can you think of something that's hard to wait for?", "big": "Nothing is too hard for God." },
-    "isaac": { "text": ["God asked Abraham to do something very hard: give up his son Isaac.", "Abraham didn't understand, but he trusted God anyway.", "On top of the mountain, God said, \"Stop! Don't hurt the boy!\"", "God gave a ram instead. Abraham called the place \"God Will Provide.\""], "ask": "What has God given you?", "big": "God provides what we need." },
-    "jacob": { "text": ["Jacob tricked his brother and had to run away from home.", "That night he slept outside with a rock for a pillow.", "He dreamed of a giant stairway to heaven with angels going up and down!", "God said, \"I am with you wherever you go.\" Even when Jacob messed up, God didn't leave him."], "ask": "Where do you go that God goes with you?", "big": "God is with you wherever you go." },
-    "joseph": { "text": ["Joseph's dad gave him a beautiful colorful coat. His brothers got jealous.", "They sold Joseph to be a slave in Egypt. How sad!", "But God was with Joseph. He helped the king understand his dreams, and Joseph became a leader in Egypt.", "Years later his brothers came, hungry. Joseph hugged them and forgave them."], "ask": "Is it hard to forgive someone? Why?", "big": "God can turn bad things into good things." },
-    "moses": { "text": ["God's people were slaves in Egypt, and they were sad.", "One day Moses saw a bush on fire, but it didn't burn up!", "God spoke from the bush: \"Moses, go tell Pharaoh to let my people go!\"", "Moses was scared, but God said, \"I will be with you.\""], "ask": "When you feel scared, what can you remember?", "big": "God hears people who are hurting." },
-    "passover": { "text": ["Pharaoh kept saying no, so God sent ten plagues: frogs, bugs, darkness and more!", "Before the last one, God told His people to put lamb's blood on their doors.", "That night, God passed over every house with blood on the door, and everyone inside was safe.", "Finally Pharaoh said, \"GO!\" God's people were free!"], "ask": "Who keeps us safe like the lamb kept Israel safe?", "big": "Jesus is like the Passover lamb. He keeps us safe." },
-    "redsea": { "text": ["God's people were walking away from Egypt when Pharaoh's army chased them.", "In front of them was the big Red Sea. They were stuck!", "Moses lifted his staff, and God split the sea in two with walls of water on each side.", "Everyone walked across on dry ground. Then they danced and sang!"], "ask": "What's something only God can do?", "big": "God makes a way when there is no way." },
-    "sinai": { "text": ["God's people camped by a big mountain.", "The mountain shook with thunder and smoke. God was there!", "God gave Moses ten rules on stone tablets to show His people how to love God and love each other.", "Rules like: Love God most. Don't lie. Don't steal. Honor your mom and dad."], "ask": "Which of God's rules helps you love others?", "big": "God's rules help us love Him and love others." },
-    "jericho": { "text": ["The city of Jericho had huge walls.", "God gave Joshua a funny plan: march around the city for seven days, then blow trumpets and SHOUT!", "On the seventh day, they shouted as loud as they could...", "...and the walls came tumbling down!"], "ask": "Can you do your loudest shout for God?", "big": "God's way works, even when it seems silly." },
-    "gideon": { "text": ["Gideon felt small and scared. But God called him a \"mighty warrior.\"", "God said, \"You have too many soldiers.\" He made Gideon's army smaller and smaller, down to just 300!", "At night they broke clay jars, held up torches, and blew trumpets.", "The enemy army got so confused they ran away!"], "ask": "Do you ever feel too small? What would God say to you?", "big": "God uses small people to do big things." },
-    "ruth": { "text": ["Naomi was sad. Her husband and sons had died.", "Her daughter-in-law Ruth said, \"I'll never leave you. Your God will be my God.\"", "Ruth worked hard picking up grain in a field. The kind owner, Boaz, gave her extra.", "Boaz married Ruth, and their great-grandson became King David!"], "ask": "How can you be kind to someone who is sad?", "big": "God loves loyal, kind hearts." },
-    "david": { "text": ["Goliath was a giant soldier, more than 9 feet tall! Everyone was afraid of him.", "But young David, a shepherd boy, said, \"God will help me!\"", "David picked up five smooth stones and his sling.", "Whoosh! One stone hit Goliath, and the giant fell down. God won the battle!"], "ask": "What feels like a giant to you?", "big": "God is bigger than any giant." },
-    "solomon": { "text": ["God told King Solomon, \"Ask for anything you want.\"", "Solomon didn't ask for toys or money. He asked for wisdom to be a good king.", "God was so happy that He gave him wisdom and lots more!", "Solomon built God a beautiful temple, and God's glory filled it like a cloud."], "ask": "If God said \"ask for anything,\" what would you ask?", "big": "Wisdom is a gift God loves to give." },
-    "elijah": { "text": ["People were praying to a fake god named Baal.", "Elijah said, \"Let's have a contest! The real God will send fire.\"", "Baal's prophets shouted all day. Nothing happened.", "Elijah prayed one simple prayer, and WHOOSH! Fire fell from heaven!"], "ask": "Why is it good that God is real and listens?", "big": "There's only one true God, and He hears us." },
-    "jonah": { "text": ["God told Jonah to go to the city of Nineveh. Jonah said no and got on a boat going the other way!", "A huge storm came. Jonah got thrown overboard, and GULP! A giant fish swallowed him.", "Inside the fish, Jonah prayed. After three days the fish spit him out on the beach.", "Jonah went to Nineveh, the people said sorry to God, and God forgave them."], "ask": "Is it hard to obey right away?", "big": "You can't run away from God's love." },
-    "furnace": { "text": ["The king made a giant gold statue and said, \"Everyone bow down to it!\"", "Shadrach, Meshach and Abednego said, \"No. We only worship God.\"", "The angry king threw them into a super-hot fire.", "But the king looked and saw FOUR people walking in the fire! God kept them safe, and they came out without even smelling like smoke."], "ask": "How can you be brave for God?", "big": "God is with us, even in the fire." },
-    "daniel": { "text": ["Daniel prayed to God three times every day.", "Some jealous men made a law: \"No praying to God!\"", "Daniel prayed anyway, so he was thrown into a den of hungry lions.", "In the morning, Daniel was fine! God sent an angel to shut the lions' mouths."], "ask": "When can you talk to God every day?", "big": "God takes care of those who trust Him." },
-    "esther": { "text": ["Esther was a Jewish girl who became queen.", "A bad man named Haman wanted to hurt all the Jewish people.", "Esther was scared, but she was brave. She went to the king and asked him to save her people.", "The king said yes! Esther's courage saved everyone."], "ask": "When do you need to be brave?", "big": "God puts you where you are for a reason." },
-    "nehemiah": { "text": ["Jerusalem's walls were all broken down.", "Nehemiah prayed and asked the king if he could go fix them.", "Everyone worked together, stacking stone after stone. Some bullies made fun of them, but they kept going.", "In just 52 days the wall was done!"], "ask": "What can you build or fix together with your family?", "big": "With God and teamwork, we can do hard things." },
-    "birth": { "text": ["An angel told Mary, \"You're going to have a baby, and He is God's Son!\"", "Mary and Joseph traveled to Bethlehem. There was no room anywhere, so Jesus was born where animals lived.", "Angels told shepherds the good news, and they ran to see the baby.", "Wise men followed a bright star to bring Him gifts. Jesus came to be with us!"], "ask": "What gift could you give Jesus?", "big": "Jesus came to be with us." },
-    "baptism": { "text": ["John baptized people in the Jordan River.", "One day Jesus came to be baptized too.", "When Jesus came up out of the water, the Holy Spirit came down like a dove.", "God's voice said, \"This is my Son. I love Him!\""], "ask": "How do you know God loves you?", "big": "God says \"I love you\" before we do anything." },
-    "sermon": { "text": ["Lots of people came to hear Jesus teach on a hill.", "He said, \"God blesses people who are kind, who make peace and who are sorry for wrong things.\"", "He taught them to pray: \"Our Father in heaven...\"", "He said, \"Don't worry. God feeds the birds, and He'll take care of you too!\""], "ask": "What are you worried about? Let's tell God.", "big": "God takes care of us, so we don't have to worry." },
-    "miracles": { "text": ["Thousands of hungry people were listening to Jesus.", "A boy shared his lunch: five little loaves and two fish.", "Jesus thanked God, and the food kept coming and coming! Everyone ate until they were full.", "Another night, Jesus walked on top of the water and calmed a big storm!"], "ask": "What can you share with someone?", "big": "When we give Jesus what we have, He does amazing things." },
-    "prodigal": { "text": ["A son told his dad, \"Give me my money now!\" Then he left home.", "He spent it all and ended up feeding pigs, hungry and alone.", "He decided to go home and say sorry.", "His dad saw him far away and RAN to hug him! Then they threw a big party."], "ask": "How does God feel when we come back to Him?", "big": "God runs to welcome us home." },
-    "lazarus": { "text": ["Jesus' friend Lazarus got very sick and died.", "His sisters Mary and Martha were so sad. Jesus cried with them.", "Then Jesus went to the tomb and called, \"Lazarus, come out!\"", "And Lazarus walked out, alive!"], "ask": "Did you know Jesus cares when you're sad?", "big": "Jesus is stronger than death." },
-    "lastsupper": { "text": ["Jesus ate a special dinner with His friends.", "He washed their dirty feet, like a servant!", "He broke bread and shared a cup and said, \"Remember me.\"", "Jesus knew He was going to die for them, and He loved them all the way."], "ask": "How can you serve someone like Jesus did?", "big": "Jesus showed love by serving." },
-    "cross": { "text": ["Some people didn't like Jesus, and they put Him on a cross.", "Even then Jesus prayed, \"Father, forgive them.\"", "Jesus took the punishment for all the wrong things we've done.", "He said, \"It is finished.\" His job of saving us was complete."], "ask": "Why did Jesus die for us?", "big": "Jesus loves you so much He gave His life for you." },
-    "resurrection": { "text": ["Jesus' body was put in a tomb with a big stone in front.", "Three days later, women came to the tomb. The stone was rolled away!", "An angel said, \"He's not here. He is RISEN!\"", "Jesus was alive! He visited His friends, and they were full of joy."], "ask": "What's the happiest news you've ever heard?", "big": "Jesus is alive!" },
-    "pentecost": { "text": ["After Jesus went back to heaven, His friends waited and prayed.", "Suddenly there was a sound like a big wind, and little flames appeared over their heads!", "God's Holy Spirit filled them, and they could speak in other languages.", "Peter told everyone about Jesus, and 3,000 people believed!"], "ask": "Who can you tell about Jesus?", "big": "God's Spirit helps us be brave." },
-    "paul": { "text": ["Saul was mean to people who loved Jesus.", "On the road to Damascus, a bright light flashed and Jesus spoke to him!", "Saul couldn't see for three days. Then a kind man named Ananias prayed for him and he could see again.", "Saul became Paul, and he told the whole world about Jesus!"], "ask": "Can God change anyone's heart?", "big": "No one is too far from Jesus." },
-    "journeys": { "text": ["Paul traveled by land and by sea to tell people about Jesus.", "Once he was put in jail, and he sang songs at midnight! Then an earthquake opened the doors.", "Another time his ship crashed in a storm, but everyone was safe.", "Nothing could stop the good news of Jesus!"], "ask": "Can you sing a song to God right now?", "big": "Nothing can stop God's good news." },
-    "newcreation": { "text": ["God showed John what heaven will be like.", "No more crying. No more owies. No more being sad.", "There's a beautiful city, a sparkly river and the tree of life.", "Best of all, God will live with His people forever!"], "ask": "What are you most excited about in heaven?", "big": "One day God will make everything new." }
+ "stories": {
+  "creation": {
+   "text": [
+    "A long, long time ago, there was nothing at all. Only God.",
+    "God spoke, and things appeared! Light. Sky. Oceans. Trees. Sun, moon and stars. Fish, birds, puppies and elephants!",
+    "Last of all, God made people. He made them special, to be His friends.",
+    "God looked at everything and said, \"This is very good!\""
+   ],
+   "ask": "What's your favorite thing God made?",
+   "big": "God made everything, and He made YOU on purpose."
   },
-  "questions": [
-    { "q": "Who made God?", "a": "Nobody! God has always been here. He never had a beginning and He'll never have an end. Everything else needed someone to make it, but God is the one who made everything.", "ref": "PSA.90.2" },
-    { "q": "Where is God?", "a": "God is everywhere at the same time! He's in heaven, and He's also right here with you, at home, at school, even in the dark.", "ref": "PSA.139.7-10" },
-    { "q": "Can God hear me when I pray quietly?", "a": "Yes! God hears your words, your whispers and even your thoughts. You never have to pray loudly or use fancy words.", "ref": "1JN.5.14" },
-    { "q": "Does God love me when I'm bad?", "a": "Yes! God's love doesn't stop when you mess up. He's sad when we do wrong, but He's always ready to forgive when we say sorry.", "ref": "ROM.5.8" },
-    { "q": "Who is Jesus?", "a": "Jesus is God's Son. He came to earth as a baby, grew up, helped people, died on a cross for our sins, and came back to life. He's alive today!", "ref": "JHN.3.16" },
-    { "q": "What is sin?", "a": "Sin is when we choose our way instead of God's way, like lying, being mean or not listening. Sin hurts us and others, but Jesus came to forgive it.", "ref": "1JN.1.9" },
-    { "q": "What is the Bible?", "a": "The Bible is God's book! It's actually 66 books written by about 40 people over 1,500 years, but it tells one big story: how God loves and rescues His people.", "ref": "2TI.3.16" },
-    { "q": "What is heaven like?", "a": "Heaven is where God lives. The Bible says there will be no more tears, no more being sick, and no more death. Best of all, we'll be with Jesus!", "ref": "REV.21.4" },
-    { "q": "Who is the Holy Spirit?", "a": "The Holy Spirit is God too. He lives inside people who follow Jesus. He helps us, comforts us and gives us courage to do what's right.", "ref": "JHN.14.26" },
-    { "q": "Are angels real?", "a": "Yes! Angels are God's messengers and helpers. They brought good news to Mary and the shepherds, and they worship God in heaven.", "ref": "LUK.2.13-14" },
-    { "q": "Why should I go to church?", "a": "Church isn't just a building. It's God's family! We go to learn about God, sing to Him and love each other, kind of like a big family dinner.", "ref": "HEB.10.24-25" },
-    { "q": "How do I become a friend of God?", "a": "Tell God you're sorry for the wrong things you've done, believe that Jesus died and came back to life for you, and ask Him to be your forever friend and leader.", "ref": "ROM.10.9" }
-  ],
-  "verses": [
-    { "ref": "GEN.1.1", "simple": "God made everything!" },
-    { "ref": "PSA.23.1", "simple": "God takes care of me like a shepherd takes care of sheep." },
-    { "ref": "PSA.56.3", "simple": "When I'm scared, I can trust God." },
-    { "ref": "PSA.118.24", "simple": "Today is a gift from God, so let's be happy!" },
-    { "ref": "PRO.3.5", "simple": "Trust God with all your heart." },
-    { "ref": "JOS.1.9", "simple": "Be brave! God is with you everywhere." },
-    { "ref": "JHN.3.16", "simple": "God loves the whole world so much that He gave us Jesus." },
-    { "ref": "1JN.4.19", "simple": "We love because God loved us first." },
-    { "ref": "EPH.4.32", "simple": "Be kind and forgive each other." },
-    { "ref": "PHP.4.13", "simple": "Jesus gives me strength." },
-    { "ref": "MAT.19.14", "simple": "Jesus loves kids! He wants them to come to Him." },
-    { "ref": "1PE.5.7", "simple": "Give your worries to God, because He cares about you." },
-    { "ref": "PSA.139.14", "simple": "God made me wonderfully!" },
-    { "ref": "EPH.6.1", "simple": "Listen to your mom and dad." },
-    { "ref": "JHN.14.6", "simple": "Jesus is the way to God." },
-    { "ref": "PSA.119.105", "simple": "God's Word is like a flashlight that shows me where to go." }
-  ]
+  "fall": {
+   "text": [
+    "Adam and Eve lived in a beautiful garden. God gave them only one rule: don't eat from one special tree.",
+    "A sneaky snake said, \"Go ahead. God doesn't want what's best for you.\"",
+    "They listened to the snake and broke God's rule. Suddenly they felt sad and scared, and they hid.",
+    "But God came looking for them, and He promised that one day He would fix everything."
+   ],
+   "ask": "When you do something wrong, what's the best thing to do?",
+   "big": "Even when we mess up, God still comes looking for us."
+  },
+  "flood": {
+   "text": [
+    "People had become very mean to each other. But Noah loved God.",
+    "God told Noah to build a giant boat called an ark. Noah obeyed, even though everyone laughed!",
+    "Two by two, the animals came. Then it rained and rained for 40 days.",
+    "When the water dried up, God put a rainbow in the sky. It was His promise: \"I will never flood the whole earth again.\""
+   ],
+   "ask": "What do you think about when you see a rainbow?",
+   "big": "God always keeps His promises."
+  },
+  "babel": {
+   "text": [
+    "Long ago, everyone spoke the same language.",
+    "Some people said, \"Let's build a tower all the way to the sky so everyone will think we're amazing!\"",
+    "They wanted to be bigger than God. So God mixed up their words.",
+    "Nobody could understand each other! They stopped building and moved all over the world."
+   ],
+   "ask": "Why is it better to make God look great instead of ourselves?",
+   "big": "God is the greatest, not us, and that's good news."
+  },
+  "abraham": {
+   "text": [
+    "God said to Abraham, \"Pack up and move! I'll show you where to go.\" And Abraham went.",
+    "Abraham and Sarah wanted a baby, but they were very old.",
+    "God took Abraham outside at night. \"Count the stars! Your family will be that big.\"",
+    "Abraham trusted God. And when he was 100 years old, baby Isaac was born!"
+   ],
+   "ask": "Can you think of something that's hard to wait for?",
+   "big": "Nothing is too hard for God."
+  },
+  "isaac": {
+   "text": [
+    "God asked Abraham to do something very hard: give up his son Isaac.",
+    "Abraham didn't understand, but he trusted God anyway.",
+    "On top of the mountain, God said, \"Stop! Don't hurt the boy!\"",
+    "God gave a ram instead. Abraham called the place \"God Will Provide.\""
+   ],
+   "ask": "What has God given you?",
+   "big": "God provides what we need."
+  },
+  "jacob": {
+   "text": [
+    "Jacob tricked his brother and had to run away from home.",
+    "That night he slept outside with a rock for a pillow.",
+    "He dreamed of a giant stairway to heaven with angels going up and down!",
+    "God said, \"I am with you wherever you go.\" Even when Jacob messed up, God didn't leave him."
+   ],
+   "ask": "Where do you go that God goes with you?",
+   "big": "God is with you wherever you go."
+  },
+  "joseph": {
+   "text": [
+    "Joseph's dad gave him a beautiful colorful coat. His brothers got jealous.",
+    "They sold Joseph to be a slave in Egypt. How sad!",
+    "But God was with Joseph. He helped the king understand his dreams, and Joseph became a leader in Egypt.",
+    "Years later his brothers came, hungry. Joseph hugged them and forgave them."
+   ],
+   "ask": "Is it hard to forgive someone? Why?",
+   "big": "God can turn bad things into good things."
+  },
+  "moses": {
+   "text": [
+    "God's people were slaves in Egypt, and they were sad.",
+    "One day Moses saw a bush on fire, but it didn't burn up!",
+    "God spoke from the bush: \"Moses, go tell Pharaoh to let my people go!\"",
+    "Moses was scared, but God said, \"I will be with you.\""
+   ],
+   "ask": "When you feel scared, what can you remember?",
+   "big": "God hears people who are hurting."
+  },
+  "passover": {
+   "text": [
+    "Pharaoh kept saying no, so God sent ten plagues: frogs, bugs, darkness and more!",
+    "Before the last one, God told His people to put lamb's blood on their doors.",
+    "That night, God passed over every house with blood on the door, and everyone inside was safe.",
+    "Finally Pharaoh said, \"GO!\" God's people were free!"
+   ],
+   "ask": "Who keeps us safe like the lamb kept Israel safe?",
+   "big": "Jesus is like the Passover lamb. He keeps us safe."
+  },
+  "redsea": {
+   "text": [
+    "God's people were walking away from Egypt when Pharaoh's army chased them.",
+    "In front of them was the big Red Sea. They were stuck!",
+    "Moses lifted his staff, and God split the sea in two with walls of water on each side.",
+    "Everyone walked across on dry ground. Then they danced and sang!"
+   ],
+   "ask": "What's something only God can do?",
+   "big": "God makes a way when there is no way."
+  },
+  "sinai": {
+   "text": [
+    "God's people camped by a big mountain.",
+    "The mountain shook with thunder and smoke. God was there!",
+    "God gave Moses ten rules on stone tablets to show His people how to love God and love each other.",
+    "Rules like: Love God most. Don't lie. Don't steal. Honor your mom and dad."
+   ],
+   "ask": "Which of God's rules helps you love others?",
+   "big": "God's rules help us love Him and love others."
+  },
+  "jericho": {
+   "text": [
+    "The city of Jericho had huge walls.",
+    "God gave Joshua a funny plan: march around the city for seven days, then blow trumpets and SHOUT!",
+    "On the seventh day, they shouted as loud as they could...",
+    "...and the walls came tumbling down!"
+   ],
+   "ask": "Can you do your loudest shout for God?",
+   "big": "God's way works, even when it seems silly."
+  },
+  "gideon": {
+   "text": [
+    "Gideon felt small and scared. But God called him a \"mighty warrior.\"",
+    "God said, \"You have too many soldiers.\" He made Gideon's army smaller and smaller, down to just 300!",
+    "At night they broke clay jars, held up torches, and blew trumpets.",
+    "The enemy army got so confused they ran away!"
+   ],
+   "ask": "Do you ever feel too small? What would God say to you?",
+   "big": "God uses small people to do big things."
+  },
+  "ruth": {
+   "text": [
+    "Naomi was sad. Her husband and sons had died.",
+    "Her daughter-in-law Ruth said, \"I'll never leave you. Your God will be my God.\"",
+    "Ruth worked hard picking up grain in a field. The kind owner, Boaz, gave her extra.",
+    "Boaz married Ruth, and their great-grandson became King David!"
+   ],
+   "ask": "How can you be kind to someone who is sad?",
+   "big": "God loves loyal, kind hearts."
+  },
+  "david": {
+   "text": [
+    "Goliath was a giant soldier, more than 9 feet tall! Everyone was afraid of him.",
+    "But young David, a shepherd boy, said, \"God will help me!\"",
+    "David picked up five smooth stones and his sling.",
+    "Whoosh! One stone hit Goliath, and the giant fell down. God won the battle!"
+   ],
+   "ask": "What feels like a giant to you?",
+   "big": "God is bigger than any giant."
+  },
+  "solomon": {
+   "text": [
+    "God told King Solomon, \"Ask for anything you want.\"",
+    "Solomon didn't ask for toys or money. He asked for wisdom to be a good king.",
+    "God was so happy that He gave him wisdom and lots more!",
+    "Solomon built God a beautiful temple, and God's glory filled it like a cloud."
+   ],
+   "ask": "If God said \"ask for anything,\" what would you ask?",
+   "big": "Wisdom is a gift God loves to give."
+  },
+  "elijah": {
+   "text": [
+    "People were praying to a fake god named Baal.",
+    "Elijah said, \"Let's have a contest! The real God will send fire.\"",
+    "Baal's prophets shouted all day. Nothing happened.",
+    "Elijah prayed one simple prayer, and WHOOSH! Fire fell from heaven!"
+   ],
+   "ask": "Why is it good that God is real and listens?",
+   "big": "There's only one true God, and He hears us."
+  },
+  "jonah": {
+   "text": [
+    "God told Jonah to go to the city of Nineveh. Jonah said no and got on a boat going the other way!",
+    "A huge storm came. Jonah got thrown overboard, and GULP! A giant fish swallowed him.",
+    "Inside the fish, Jonah prayed. After three days the fish spit him out on the beach.",
+    "Jonah went to Nineveh, the people said sorry to God, and God forgave them."
+   ],
+   "ask": "Is it hard to obey right away?",
+   "big": "You can't run away from God's love."
+  },
+  "furnace": {
+   "text": [
+    "The king made a giant gold statue and said, \"Everyone bow down to it!\"",
+    "Shadrach, Meshach and Abednego said, \"No. We only worship God.\"",
+    "The angry king threw them into a super-hot fire.",
+    "But the king looked and saw FOUR people walking in the fire! God kept them safe, and they came out without even smelling like smoke."
+   ],
+   "ask": "How can you be brave for God?",
+   "big": "God is with us, even in the fire."
+  },
+  "daniel": {
+   "text": [
+    "Daniel prayed to God three times every day.",
+    "Some jealous men made a law: \"No praying to God!\"",
+    "Daniel prayed anyway, so he was thrown into a den of hungry lions.",
+    "In the morning, Daniel was fine! God sent an angel to shut the lions' mouths."
+   ],
+   "ask": "When can you talk to God every day?",
+   "big": "God takes care of those who trust Him."
+  },
+  "esther": {
+   "text": [
+    "Esther was a Jewish girl who became queen.",
+    "A bad man named Haman wanted to hurt all the Jewish people.",
+    "Esther was scared, but she was brave. She went to the king and asked him to save her people.",
+    "The king said yes! Esther's courage saved everyone."
+   ],
+   "ask": "When do you need to be brave?",
+   "big": "God puts you where you are for a reason."
+  },
+  "nehemiah": {
+   "text": [
+    "Jerusalem's walls were all broken down.",
+    "Nehemiah prayed and asked the king if he could go fix them.",
+    "Everyone worked together, stacking stone after stone. Some bullies made fun of them, but they kept going.",
+    "In just 52 days the wall was done!"
+   ],
+   "ask": "What can you build or fix together with your family?",
+   "big": "With God and teamwork, we can do hard things."
+  },
+  "birth": {
+   "text": [
+    "An angel told Mary, \"You're going to have a baby, and He is God's Son!\"",
+    "Mary and Joseph traveled to Bethlehem. There was no room anywhere, so Jesus was born where animals lived.",
+    "Angels told shepherds the good news, and they ran to see the baby.",
+    "Wise men followed a bright star to bring Him gifts. Jesus came to be with us!"
+   ],
+   "ask": "What gift could you give Jesus?",
+   "big": "Jesus came to be with us."
+  },
+  "baptism": {
+   "text": [
+    "John baptized people in the Jordan River.",
+    "One day Jesus came to be baptized too.",
+    "When Jesus came up out of the water, the Holy Spirit came down like a dove.",
+    "God's voice said, \"This is my Son. I love Him!\""
+   ],
+   "ask": "How do you know God loves you?",
+   "big": "God says \"I love you\" before we do anything."
+  },
+  "sermon": {
+   "text": [
+    "Lots of people came to hear Jesus teach on a hill.",
+    "He said, \"God blesses people who are kind, who make peace and who are sorry for wrong things.\"",
+    "He taught them to pray: \"Our Father in heaven...\"",
+    "He said, \"Don't worry. God feeds the birds, and He'll take care of you too!\""
+   ],
+   "ask": "What are you worried about? Let's tell God.",
+   "big": "God takes care of us, so we don't have to worry."
+  },
+  "miracles": {
+   "text": [
+    "Thousands of hungry people were listening to Jesus.",
+    "A boy shared his lunch: five little loaves and two fish.",
+    "Jesus thanked God, and the food kept coming and coming! Everyone ate until they were full.",
+    "Another night, Jesus walked on top of the water and calmed a big storm!"
+   ],
+   "ask": "What can you share with someone?",
+   "big": "When we give Jesus what we have, He does amazing things."
+  },
+  "prodigal": {
+   "text": [
+    "A son told his dad, \"Give me my money now!\" Then he left home.",
+    "He spent it all and ended up feeding pigs, hungry and alone.",
+    "He decided to go home and say sorry.",
+    "His dad saw him far away and RAN to hug him! Then they threw a big party."
+   ],
+   "ask": "How does God feel when we come back to Him?",
+   "big": "God runs to welcome us home."
+  },
+  "lazarus": {
+   "text": [
+    "Jesus' friend Lazarus got very sick and died.",
+    "His sisters Mary and Martha were so sad. Jesus cried with them.",
+    "Then Jesus went to the tomb and called, \"Lazarus, come out!\"",
+    "And Lazarus walked out, alive!"
+   ],
+   "ask": "Did you know Jesus cares when you're sad?",
+   "big": "Jesus is stronger than death."
+  },
+  "lastsupper": {
+   "text": [
+    "Jesus ate a special dinner with His friends.",
+    "He washed their dirty feet, like a servant!",
+    "He broke bread and shared a cup and said, \"Remember me.\"",
+    "Jesus knew He was going to die for them, and He loved them all the way."
+   ],
+   "ask": "How can you serve someone like Jesus did?",
+   "big": "Jesus showed love by serving."
+  },
+  "cross": {
+   "text": [
+    "Some people didn't like Jesus, and they put Him on a cross.",
+    "Even then Jesus prayed, \"Father, forgive them.\"",
+    "Jesus took the punishment for all the wrong things we've done.",
+    "He said, \"It is finished.\" His job of saving us was complete."
+   ],
+   "ask": "Why did Jesus die for us?",
+   "big": "Jesus loves you so much He gave His life for you."
+  },
+  "resurrection": {
+   "text": [
+    "Jesus' body was put in a tomb with a big stone in front.",
+    "Three days later, women came to the tomb. The stone was rolled away!",
+    "An angel said, \"He's not here. He is RISEN!\"",
+    "Jesus was alive! He visited His friends, and they were full of joy."
+   ],
+   "ask": "What's the happiest news you've ever heard?",
+   "big": "Jesus is alive!"
+  },
+  "pentecost": {
+   "text": [
+    "After Jesus went back to heaven, His friends waited and prayed.",
+    "Suddenly there was a sound like a big wind, and little flames appeared over their heads!",
+    "God's Holy Spirit filled them, and they could speak in other languages.",
+    "Peter told everyone about Jesus, and 3,000 people believed!"
+   ],
+   "ask": "Who can you tell about Jesus?",
+   "big": "God's Spirit helps us be brave."
+  },
+  "paul": {
+   "text": [
+    "Saul was mean to people who loved Jesus.",
+    "On the road to Damascus, a bright light flashed and Jesus spoke to him!",
+    "Saul couldn't see for three days. Then a kind man named Ananias prayed for him and he could see again.",
+    "Saul became Paul, and he told the whole world about Jesus!"
+   ],
+   "ask": "Can God change anyone's heart?",
+   "big": "No one is too far from Jesus."
+  },
+  "journeys": {
+   "text": [
+    "Paul traveled by land and by sea to tell people about Jesus.",
+    "Once he was put in jail, and he sang songs at midnight! Then an earthquake opened the doors.",
+    "Another time his ship crashed in a storm, but everyone was safe.",
+    "Nothing could stop the good news of Jesus!"
+   ],
+   "ask": "Can you sing a song to God right now?",
+   "big": "Nothing can stop God's good news."
+  },
+  "newcreation": {
+   "text": [
+    "God showed John what heaven will be like.",
+    "No more crying. No more owies. No more being sad.",
+    "There's a beautiful city, a sparkly river and the tree of life.",
+    "Best of all, God will live with His people forever!"
+   ],
+   "ask": "What are you most excited about in heaven?",
+   "big": "One day God will make everything new."
+  },
+  "samson": {
+   "text": [
+    "God made Samson super strong. His long hair was a sign that he belonged to God.",
+    "But Samson didn't always make good choices. He told his secret to Delilah, and she had his hair cut off.",
+    "His strength was gone, and his enemies took him away. Samson was very sad.",
+    "Then Samson prayed, \"God, please remember me!\" And God gave him strength one more time."
+   ],
+   "ask": "Why is it important to make good choices?",
+   "big": "God hears us even after we've made mistakes."
+  },
+  "samuel": {
+   "text": [
+    "Hannah prayed and prayed for a baby. God answered, and she named him Samuel.",
+    "When Samuel was a little boy, he lived at God's house with Eli the priest.",
+    "One night he heard a voice: \"Samuel!\" He ran to Eli. \"Here I am!\" But Eli hadn't called him.",
+    "It was God! Samuel said, \"Speak, Lord, I'm listening.\" And God talked to him."
+   ],
+   "ask": "How can you listen to God today?",
+   "big": "God talks to kids too, and we can listen."
+  },
+  "naaman": {
+   "text": [
+    "Naaman was a big, important army captain, but he had a skin sickness no doctor could fix.",
+    "A little girl who worked at his house said, \"God's prophet Elisha can help you!\"",
+    "Elisha said, \"Go wash in the Jordan River seven times.\" Naaman was grumpy. That seemed too simple!",
+    "But he did it. Splash, splash… seven! His skin was clean and new, like a little child's."
+   ],
+   "ask": "The little girl was brave to speak up. When can you be brave and kind?",
+   "big": "Even kids can point people to God."
+  },
+  "job": {
+   "text": [
+    "Job loved God, and he had a big family, lots of animals and a happy life.",
+    "Then very sad things happened. Job lost almost everything, and he got sick too.",
+    "Job cried and asked God lots of questions. But he never stopped talking to God.",
+    "God answered Job and showed him how big and wise He is. Then God blessed Job with a happy life again."
+   ],
+   "ask": "Is it okay to tell God when you're sad?",
+   "big": "You can tell God anything, even when you're sad."
+  },
+  "temple12": {
+   "text": [
+    "When Jesus was 12, His family went to Jerusalem for a big holiday.",
+    "On the way home, Mary and Joseph couldn't find Him! They hurried back to look.",
+    "They found Jesus in the temple, listening to the teachers and asking great questions.",
+    "\"I had to be in my Father's house,\" Jesus said. Then He went home and obeyed His parents."
+   ],
+   "ask": "What question would you like to ask about God?",
+   "big": "Jesus loved learning about God, and He obeyed His parents."
+  },
+  "wedding": {
+   "text": [
+    "Jesus went to a wedding party with His mom and His friends.",
+    "Uh-oh! The party ran out of wine to drink. That was very embarrassing.",
+    "Jesus told the helpers, \"Fill those big jars with water.\" So they did, all the way to the top.",
+    "When they poured it out, the water had become the best wine ever! It was Jesus' first miracle."
+   ],
+   "ask": "What would you ask Jesus to help with?",
+   "big": "Jesus cares about everyday things, even parties!"
+  },
+  "samaritan": {
+   "text": [
+    "A man was walking on a road when robbers hurt him and left him lying there.",
+    "A priest walked by and didn't stop. Then a temple helper walked by and didn't stop either.",
+    "Then a Samaritan came. People thought Samaritans weren't nice, but he stopped to help!",
+    "He bandaged the man, took him to an inn and paid for everything. Jesus said, \"Go and do the same.\""
+   ],
+   "ask": "Who could you help this week?",
+   "big": "Being a good neighbor means helping anyone who needs it."
+  },
+  "zacchaeus": {
+   "text": [
+    "Zacchaeus was a short man who took too much money from people. Nobody liked him.",
+    "He wanted to see Jesus, but the crowd was too big. So he climbed up a tree!",
+    "Jesus stopped, looked up and said, \"Zacchaeus, come down! I'm coming to your house today.\"",
+    "Zacchaeus was so happy that he gave back all the money he took, and even more!"
+   ],
+   "ask": "How did meeting Jesus change Zacchaeus?",
+   "big": "Jesus loves people that nobody else wants to be friends with."
+  },
+  "palmsunday": {
+   "text": [
+    "Jesus rode into the city of Jerusalem on a little donkey.",
+    "Crowds of people came out to see Him. They waved palm branches and laid their coats on the road.",
+    "Everyone shouted, \"Hosanna! Hooray for the King!\"",
+    "Jesus is a King, but a gentle King. He came to bring peace, not to fight."
+   ],
+   "ask": "How can you praise Jesus today?",
+   "big": "Jesus is the King who brings peace."
+  },
+  "ascension": {
+   "text": [
+    "After Jesus came back to life, He spent 40 days with His friends.",
+    "He told them, \"Tell everyone about me, all over the world!\"",
+    "Then Jesus went up, up, up into the sky, until a cloud hid Him.",
+    "Two angels said, \"Jesus will come back one day!\" His friends went home full of joy."
+   ],
+   "ask": "Who can you tell about Jesus?",
+   "big": "Jesus is in heaven now, and He's coming back!"
+  },
+  "philip": {
+   "text": [
+    "An angel told Philip, \"Go to the desert road.\" Philip didn't know why, but he went.",
+    "A man from Ethiopia was riding by in a chariot, reading God's Word out loud.",
+    "\"Do you understand it?\" Philip asked. \"Not really. Can you help me?\" So Philip told him about Jesus.",
+    "The man believed and was baptized right there. He went home singing for joy!"
+   ],
+   "ask": "Who helps you understand the Bible?",
+   "big": "Good news about Jesus is for people everywhere."
+  },
+  "prison": {
+   "text": [
+    "A mean king put Peter in jail, with chains and soldiers all around him.",
+    "Peter's friends got together and prayed and prayed for him.",
+    "In the night, an angel came. The chains fell off, and the big iron gate opened all by itself!",
+    "Peter knocked on his friends' door. Rhoda was so excited, she forgot to open it!"
+   ],
+   "ask": "Who can you pray for today?",
+   "big": "God hears our prayers, and nothing is too hard for Him."
+  }
+ },
+ "questions": [
+  {
+   "q": "Who made God?",
+   "a": "Nobody! God has always been here. He never had a beginning and He'll never have an end. Everything else needed someone to make it, but God is the one who made everything.",
+   "ref": "PSA.90.2"
+  },
+  {
+   "q": "Where is God?",
+   "a": "God is everywhere at the same time! He's in heaven, and He's also right here with you, at home, at school, even in the dark.",
+   "ref": "PSA.139.7-10"
+  },
+  {
+   "q": "Can God hear me when I pray quietly?",
+   "a": "Yes! God hears your words, your whispers and even your thoughts. You never have to pray loudly or use fancy words.",
+   "ref": "1JN.5.14"
+  },
+  {
+   "q": "Does God love me when I'm bad?",
+   "a": "Yes! God's love doesn't stop when you mess up. He's sad when we do wrong, but He's always ready to forgive when we say sorry.",
+   "ref": "ROM.5.8"
+  },
+  {
+   "q": "Who is Jesus?",
+   "a": "Jesus is God's Son. He came to earth as a baby, grew up, helped people, died on a cross for our sins, and came back to life. He's alive today!",
+   "ref": "JHN.3.16"
+  },
+  {
+   "q": "What is sin?",
+   "a": "Sin is when we choose our way instead of God's way, like lying, being mean or not listening. Sin hurts us and others, but Jesus came to forgive it.",
+   "ref": "1JN.1.9"
+  },
+  {
+   "q": "What is the Bible?",
+   "a": "The Bible is God's book! It's actually 66 books written by about 40 people over 1,500 years, but it tells one big story: how God loves and rescues His people.",
+   "ref": "2TI.3.16"
+  },
+  {
+   "q": "What is heaven like?",
+   "a": "Heaven is where God lives. The Bible says there will be no more tears, no more being sick, and no more death. Best of all, we'll be with Jesus!",
+   "ref": "REV.21.4"
+  },
+  {
+   "q": "Who is the Holy Spirit?",
+   "a": "The Holy Spirit is God too. He lives inside people who follow Jesus. He helps us, comforts us and gives us courage to do what's right.",
+   "ref": "JHN.14.26"
+  },
+  {
+   "q": "Are angels real?",
+   "a": "Yes! Angels are God's messengers and helpers. They brought good news to Mary and the shepherds, and they worship God in heaven.",
+   "ref": "LUK.2.13-14"
+  },
+  {
+   "q": "Why should I go to church?",
+   "a": "Church isn't just a building. It's God's family! We go to learn about God, sing to Him and love each other, kind of like a big family dinner.",
+   "ref": "HEB.10.24-25"
+  },
+  {
+   "q": "How do I become a friend of God?",
+   "a": "Tell God you're sorry for the wrong things you've done, believe that Jesus died and came back to life for you, and ask Him to be your forever friend and leader.",
+   "ref": "ROM.10.9"
+  },
+  {
+   "q": "Does God ever sleep?",
+   "a": "Never! The Bible says God doesn't get tired or sleepy. He watches over you all day and all night, even while you're sleeping.",
+   "ref": "PSA.121.3-4"
+  },
+  {
+   "q": "Why can't I see God?",
+   "a": "God is a spirit, so He doesn't have a body like ours. But we can see what He made, and Jesus showed us exactly what God is like.",
+   "ref": "JHN.1.18"
+  },
+  {
+   "q": "Why did Jesus have to die?",
+   "a": "Sin broke our friendship with God. Jesus loved us so much that He took the punishment for our sin. Then He came back to life so we could be God's friends forever.",
+   "ref": "1PE.3.18"
+  },
+  {
+   "q": "Can I talk to God anytime?",
+   "a": "Yes! In the morning, at school, in the car or at bedtime. You can pray out loud or in your head. God always loves to hear from you.",
+   "ref": "1TH.5.17"
+  },
+  {
+   "q": "Does God know my name?",
+   "a": "He sure does! God knows your name, how many hairs are on your head, and everything about you. And He loves you.",
+   "ref": "ISA.43.1"
+  },
+  {
+   "q": "What happens when people die?",
+   "a": "It's sad when someone dies, and it's okay to cry. People who trust Jesus go to be with Him, and one day He will make everything new, with no more dying at all.",
+   "ref": "JHN.11.25"
+  },
+  {
+   "q": "Why did God make me?",
+   "a": "God made you because He wanted you! He made you to know Him, to love Him and to love other people. You're His special work of art.",
+   "ref": "EPH.2.10"
+  },
+  {
+   "q": "Is God bigger than my fears?",
+   "a": "Much bigger! God is stronger than anything that scares you. When you feel afraid, you can say, \"God, I trust you,\" and remember He is right there with you.",
+   "ref": "ISA.41.10"
+  }
+ ],
+ "verses": [
+  {
+   "ref": "GEN.1.1",
+   "simple": "God made everything!"
+  },
+  {
+   "ref": "PSA.23.1",
+   "simple": "God takes care of me like a shepherd takes care of sheep."
+  },
+  {
+   "ref": "PSA.56.3",
+   "simple": "When I'm scared, I can trust God."
+  },
+  {
+   "ref": "PSA.118.24",
+   "simple": "Today is a gift from God, so let's be happy!"
+  },
+  {
+   "ref": "PRO.3.5",
+   "simple": "Trust God with all your heart."
+  },
+  {
+   "ref": "JOS.1.9",
+   "simple": "Be brave! God is with you everywhere."
+  },
+  {
+   "ref": "JHN.3.16",
+   "simple": "God loves the whole world so much that He gave us Jesus."
+  },
+  {
+   "ref": "1JN.4.19",
+   "simple": "We love because God loved us first."
+  },
+  {
+   "ref": "EPH.4.32",
+   "simple": "Be kind and forgive each other."
+  },
+  {
+   "ref": "PHP.4.13",
+   "simple": "Jesus gives me strength."
+  },
+  {
+   "ref": "MAT.19.14",
+   "simple": "Jesus loves kids! He wants them to come to Him."
+  },
+  {
+   "ref": "1PE.5.7",
+   "simple": "Give your worries to God, because He cares about you."
+  },
+  {
+   "ref": "PSA.139.14",
+   "simple": "God made me wonderfully!"
+  },
+  {
+   "ref": "EPH.6.1",
+   "simple": "Listen to your mom and dad."
+  },
+  {
+   "ref": "JHN.14.6",
+   "simple": "Jesus is the way to God."
+  },
+  {
+   "ref": "PSA.119.105",
+   "simple": "God's Word is like a flashlight that shows me where to go."
+  },
+  {
+   "ref": "ISA.41.10",
+   "simple": "Don't be afraid. God is with me and will help me."
+  },
+  {
+   "ref": "MAT.5.16",
+   "simple": "Let your light shine so people see God's love."
+  },
+  {
+   "ref": "GAL.5.22-23",
+   "simple": "God helps me grow love, joy, peace and kindness."
+  },
+  {
+   "ref": "1TH.5.18",
+   "simple": "Say thank you to God for everything."
+  },
+  {
+   "ref": "PSA.4.8",
+   "simple": "I can sleep safe because God takes care of me."
+  },
+  {
+   "ref": "LUK.6.31",
+   "simple": "Treat others the way you want them to treat you."
+  },
+  {
+   "ref": "JHN.8.12",
+   "simple": "Jesus is the light of the world."
+  },
+  {
+   "ref": "HEB.13.8",
+   "simple": "Jesus is always the same. He never changes!"
+  }
+ ]
 }

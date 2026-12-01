@@ -87,7 +87,7 @@ const VIEWS = {
       <div class="timeline">${data.eras.map(era => `
         <div class="tl-era" id="era-${era.id}" style="--c:${era.color}">
           <div class="tl-era-head"><span class="tl-era-title">${esc(era.title)}</span><span class="small muted">${esc(era.range)}</span></div>
-          ${data.events.filter(ev => ev.era === era.id).map(ev => `
+          ${data.events.map((ev, i) => [ev, ev.ord ?? i]).filter(([ev]) => ev.era === era.id).sort((a, b) => a[1] - b[1]).map(([ev]) => `
             <div class="tl-event pop">
               <span class="tl-dot"></span>
               <div class="tl-when">${esc(ev.when)}</div>

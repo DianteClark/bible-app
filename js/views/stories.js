@@ -1,4 +1,4 @@
-import { t, translateButton, content } from '../i18n.js';
+import { t, translateButton, content, contentLang } from '../i18n.js';
 import { esc, verseHtml, getJSON, toast, confetti } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
@@ -59,8 +59,8 @@ async function story(ctx, data) {
     </div>
     <div class="story-body" id="sbody">
       <div class="row" style="justify-content:flex-end" id="stx"></div>
-      ${s.scenes.map(sc => `<div class="story-scene"><h3 data-tx lang="en">${esc(sc.title)}</h3>${sc.text.split('\n').map(p => `<p data-tx lang="en">${esc(p)}</p>`).join('')}</div>`).join('')}
-      <p data-tx lang="en" id="takeTx" hidden>${esc(s.takeaway)}</p>
+      ${s.scenes.map(sc => `<div class="story-scene"><h3 data-tx lang="${contentLang()}">${esc(sc.title)}</h3>${sc.text.split('\n').map(p => `<p data-tx lang="${contentLang()}">${esc(p)}</p>`).join('')}</div>`).join('')}
+      <p data-tx lang="${contentLang()}" id="takeTx" hidden>${esc(s.takeaway)}</p>
     </div>
     ${kv ? `<div class="section keyverse"><div class="eyebrow">${t('s.key', 'Key verse')}</div><div class="kv-text">“${verseHtml(kv.verses.map(v => v.text).join(' '))}”</div><a class="kbd-ref" href="${bible.readerUrl(s.keyverse, kv.tr)}">${esc(bible.refLabel(s.keyverse))} ›</a></div>` : ''}
     <div class="section card parchment"><div class="eyebrow">${t('s.why', 'Why it matters')}</div><p style="margin:8px 0 0;line-height:1.6">${esc(s.takeaway)}</p></div>
@@ -107,7 +107,7 @@ async function story(ctx, data) {
     el.querySelectorAll('#sbody [data-tx]:not([hidden])').forEach((n, k) => items.push({ id: 'p' + k, text: n.textContent, lang: n.getAttribute('lang') }));
     if (kv) items.push({ id: 'kv', lang: bible.tr(kv.tr).lang, text: t('s.key', 'Key verse') + '. ' + kv.verses.map(v => v.text).join(' ') + ' ' + bible.refLabel(s.keyverse) });
     items.push({ id: 'w', text: t('s.why', 'Why it matters') + '. ' + s.takeaway });
-    tts.play(items, { lang: 'en', label: s.title });
+    tts.play(items, { lang: contentLang(), label: s.title });
   };
   return () => tts.stop(true);
 }

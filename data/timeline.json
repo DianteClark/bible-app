@@ -1,73 +1,832 @@
 {
-  "note": "Dates before about 1000 BC are approximate and debated by scholars; these follow common traditional estimates. \"c.\" means \"around.\"",
-  "eras": [
-    { "id": "beginnings", "title": "Beginnings", "color": "#4dabf7", "range": "Before recorded history" },
-    { "id": "patriarchs", "title": "The Patriarchs", "color": "#f59f00", "range": "c. 2100–1800 BC" },
-    { "id": "egypt", "title": "Egypt & Exodus", "color": "#e8590c", "range": "c. 1800–1400 BC" },
-    { "id": "judges", "title": "Conquest & Judges", "color": "#40c057", "range": "c. 1400–1050 BC" },
-    { "id": "kingdom", "title": "United Kingdom", "color": "#7950f2", "range": "c. 1050–930 BC" },
-    { "id": "divided", "title": "Divided Kingdom", "color": "#e64980", "range": "930–586 BC" },
-    { "id": "exile", "title": "Exile & Return", "color": "#1098ad", "range": "586–400 BC" },
-    { "id": "between", "title": "Between the Testaments", "color": "#868e96", "range": "400–5 BC" },
-    { "id": "jesus", "title": "Life of Jesus", "color": "#f08c00", "range": "c. 5 BC–AD 30" },
-    { "id": "church", "title": "The Early Church", "color": "#d6336c", "range": "AD 30–100" }
-  ],
-  "events": [
-    { "era": "beginnings", "when": "The beginning", "title": "Creation", "text": "God creates the heavens and the earth, and makes humanity in His image.", "refs": ["GEN.1"], "story": "creation" },
-    { "era": "beginnings", "when": "Early history", "title": "The Fall", "text": "Adam and Eve disobey God and are sent out of Eden.", "refs": ["GEN.3"], "story": "fall" },
-    { "era": "beginnings", "when": "Early history", "title": "Enoch walks with God", "text": "Enoch, seventh from Adam, \"walked with God, and he was not, for God took him.\"", "refs": ["GEN.5.21-24"] },
-    { "era": "beginnings", "when": "Early history", "title": "The Flood", "text": "God saves Noah, his family and the animals in the ark.", "refs": ["GEN.7"], "story": "flood" },
-    { "era": "beginnings", "when": "Early history", "title": "Tower of Babel", "text": "Human pride is scattered and languages divide.", "refs": ["GEN.11.1-9"], "story": "babel" },
-    { "era": "patriarchs", "when": "c. 2090 BC", "title": "God calls Abraham", "text": "Abraham leaves Haran for Canaan with God's promise to bless all nations through him.", "refs": ["GEN.12.1-4"], "story": "abraham" },
-    { "era": "patriarchs", "when": "c. 2065 BC", "title": "Isaac is born", "text": "The promised son is born to Abraham (100) and Sarah (90).", "refs": ["GEN.21.1-7"] },
-    { "era": "patriarchs", "when": "c. 2050 BC", "title": "Abraham offers Isaac", "text": "On Mount Moriah God provides a ram instead.", "refs": ["GEN.22"], "story": "isaac" },
-    { "era": "patriarchs", "when": "c. 2005 BC", "title": "Jacob and Esau born", "text": "Twins who will become two nations.", "refs": ["GEN.25.19-26"] },
-    { "era": "patriarchs", "when": "c. 1930 BC", "title": "Jacob's ladder; renamed Israel", "text": "God meets Jacob at Bethel and later renames him Israel.", "refs": ["GEN.28.10-22", "GEN.32.28"], "story": "jacob" },
-    { "era": "patriarchs", "when": "c. 1900 BC", "title": "Joseph sold into Egypt", "text": "Joseph's brothers sell him; God raises him to power in Egypt.", "refs": ["GEN.37", "GEN.41"], "story": "joseph" },
-    { "era": "egypt", "when": "c. 1875 BC", "title": "Israel moves to Egypt", "text": "Jacob's family of about 70 settles in Goshen during the famine.", "refs": ["GEN.46.26-27"] },
-    { "era": "egypt", "when": "c. 1525 BC", "title": "Moses is born", "text": "Hidden in a basket and raised in Pharaoh's palace.", "refs": ["EXO.2.1-10"] },
-    { "era": "egypt", "when": "c. 1446 BC", "title": "The Exodus", "text": "Ten plagues, the first Passover, and the Red Sea crossing.", "refs": ["EXO.12", "EXO.14"], "story": "passover" },
-    { "era": "egypt", "when": "c. 1446 BC", "title": "The law at Mount Sinai", "text": "God gives the Ten Commandments and the tabernacle.", "refs": ["EXO.20"], "story": "sinai" },
-    { "era": "egypt", "when": "c. 1446–1406 BC", "title": "40 years in the wilderness", "text": "A generation wanders until it is ready to enter the Promised Land.", "refs": ["NUM.14.33-34"] },
-    { "era": "judges", "when": "c. 1406 BC", "title": "Jericho falls", "text": "Joshua leads Israel across the Jordan and into Canaan.", "refs": ["JOS.6"], "story": "jericho" },
-    { "era": "judges", "when": "c. 1375–1050 BC", "title": "The Judges", "text": "A cycle of sin, oppression and rescue through leaders like Deborah, Gideon and Samson.", "refs": ["JDG.2.16-19"], "story": "gideon" },
-    { "era": "judges", "when": "c. 1100 BC", "title": "Ruth and Boaz", "text": "A Moabite widow joins Israel and becomes David's great-grandmother.", "refs": ["RUT.4.13-17"], "story": "ruth" },
-    { "era": "judges", "when": "c. 1100 BC", "title": "Samuel the prophet", "text": "Hannah's son becomes Israel's last judge and anoints its first kings.", "refs": ["1SA.3"] },
-    { "era": "kingdom", "when": "c. 1050 BC", "title": "Saul becomes king", "text": "Israel asks for a king like the other nations.", "refs": ["1SA.10.1"] },
-    { "era": "kingdom", "when": "c. 1025 BC", "title": "David defeats Goliath", "text": "A shepherd boy trusts God against a giant.", "refs": ["1SA.17"], "story": "david" },
-    { "era": "kingdom", "when": "c. 1010 BC", "title": "David becomes king", "text": "David reigns 40 years and makes Jerusalem his capital.", "refs": ["2SA.5.4-7"] },
-    { "era": "kingdom", "when": "c. 966–959 BC", "title": "Solomon builds the temple", "text": "The first temple is built in Jerusalem and filled with God's glory.", "refs": ["1KI.6.1", "1KI.8.10-11"], "story": "solomon" },
-    { "era": "divided", "when": "c. 930 BC", "title": "The kingdom splits", "text": "Israel (north) and Judah (south) divide after Solomon's death.", "refs": ["1KI.12.16-20"] },
-    { "era": "divided", "when": "c. 860 BC", "title": "Elijah on Mount Carmel", "text": "Fire from heaven proves the LORD is God.", "refs": ["1KI.18"], "story": "elijah" },
-    { "era": "divided", "when": "c. 780 BC", "title": "Jonah preaches to Nineveh", "text": "A reluctant prophet and a repentant city.", "refs": ["JON.3"], "story": "jonah" },
-    { "era": "divided", "when": "c. 740–700 BC", "title": "Isaiah prophesies", "text": "Isaiah foretells Immanuel and the suffering servant.", "refs": ["ISA.6", "ISA.53"] },
-    { "era": "divided", "when": "722 BC", "title": "Assyria conquers Israel", "text": "The northern kingdom falls and its people are scattered.", "refs": ["2KI.17.6"] },
-    { "era": "divided", "when": "627–586 BC", "title": "Jeremiah, the weeping prophet", "text": "Jeremiah warns Judah and promises a new covenant.", "refs": ["JER.31.31-34"] },
-    { "era": "exile", "when": "605 BC", "title": "Daniel taken to Babylon", "text": "Young nobles are carried off to serve Nebuchadnezzar.", "refs": ["DAN.1.1-6"], "story": "furnace" },
-    { "era": "exile", "when": "586 BC", "title": "Jerusalem and the temple destroyed", "text": "Babylon burns the city; Judah goes into exile.", "refs": ["2KI.25.8-11"] },
-    { "era": "exile", "when": "539 BC", "title": "Persia conquers Babylon", "text": "Daniel survives the lions' den under Darius.", "refs": ["DAN.5.30-31", "DAN.6"], "story": "daniel" },
-    { "era": "exile", "when": "538 BC", "title": "Cyrus lets the Jews go home", "text": "The first exiles return to rebuild the temple.", "refs": ["EZR.1.1-4"] },
-    { "era": "exile", "when": "516 BC", "title": "Second temple completed", "text": "The rebuilt temple is dedicated with joy.", "refs": ["EZR.6.15-16"] },
-    { "era": "exile", "when": "c. 479 BC", "title": "Esther becomes queen", "text": "Esther saves her people in Persia.", "refs": ["EST.2.17"], "story": "esther" },
-    { "era": "exile", "when": "445 BC", "title": "Nehemiah rebuilds the walls", "text": "Jerusalem's walls are finished in 52 days.", "refs": ["NEH.6.15"], "story": "nehemiah" },
-    { "era": "exile", "when": "c. 430 BC", "title": "Malachi, the last OT prophet", "text": "He promises a messenger before the Lord comes.", "refs": ["MAL.3.1", "MAL.4.5"] },
-    { "era": "between", "when": "c. 300–100 BC", "title": "Books like 1 Enoch and Jubilees written", "text": "Many Jewish writings now in the Lost Books section come from this period.", "refs": [] },
-    { "era": "between", "when": "c. 250 BC", "title": "The Septuagint", "text": "The Hebrew Scriptures are translated into Greek in Alexandria.", "refs": [] },
-    { "era": "between", "when": "167–164 BC", "title": "The Maccabean revolt", "text": "Judas Maccabeus retakes and rededicates the temple, which is remembered at Hanukkah.", "refs": ["1MA.4.52-59", "JHN.10.22"] },
-    { "era": "between", "when": "63 BC", "title": "Rome takes Jerusalem", "text": "Judea comes under Roman rule.", "refs": [] },
-    { "era": "jesus", "when": "c. 6–4 BC", "title": "Jesus is born in Bethlehem", "text": "Born to Mary during the reign of Herod the Great.", "refs": ["LUK.2.1-7"], "story": "birth" },
-    { "era": "jesus", "when": "c. AD 8", "title": "Jesus at the temple, age 12", "text": "He amazes the teachers with His understanding.", "refs": ["LUK.2.41-52"] },
-    { "era": "jesus", "when": "c. AD 26–27", "title": "Baptism and temptation", "text": "Jesus begins His public ministry around age 30.", "refs": ["LUK.3.21-23"], "story": "baptism" },
-    { "era": "jesus", "when": "c. AD 27–30", "title": "Teaching and miracles", "text": "The Sermon on the Mount, parables, healings and the feeding of the 5,000.", "refs": ["MAT.5.1-2", "JHN.6.1-14"], "story": "sermon" },
-    { "era": "jesus", "when": "c. AD 30 (or 33)", "title": "The cross", "text": "Jesus is crucified at Passover under Pontius Pilate.", "refs": ["LUK.23.33"], "story": "cross" },
-    { "era": "jesus", "when": "Three days later", "title": "The resurrection", "text": "The tomb is empty. Jesus appears to many over 40 days.", "refs": ["LUK.24.1-8", "ACT.1.3"], "story": "resurrection" },
-    { "era": "church", "when": "c. AD 30", "title": "Pentecost", "text": "The Holy Spirit comes and 3,000 believe in one day.", "refs": ["ACT.2"], "story": "pentecost" },
-    { "era": "church", "when": "c. AD 34", "title": "Saul meets Jesus", "text": "The persecutor becomes Paul the apostle.", "refs": ["ACT.9"], "story": "paul" },
-    { "era": "church", "when": "c. AD 46–57", "title": "Paul's missionary journeys", "text": "Churches are planted across the Roman world; Paul writes most of his letters.", "refs": ["ACT.13.1-3"], "story": "journeys" },
-    { "era": "church", "when": "c. AD 49", "title": "The Jerusalem Council", "text": "Gentile believers don't need to become Jewish to follow Jesus.", "refs": ["ACT.15.19-20"] },
-    { "era": "church", "when": "c. AD 60–62", "title": "Paul in Rome", "text": "Under house arrest, Paul preaches \"without hindrance.\"", "refs": ["ACT.28.30-31"] },
-    { "era": "church", "when": "c. AD 64–67", "title": "Peter and Paul martyred", "text": "According to early church tradition, both die in Rome under Nero.", "refs": ["2TI.4.6-8"] },
-    { "era": "church", "when": "AD 70", "title": "Rome destroys the temple", "text": "Jerusalem falls, as Jesus had warned.", "refs": ["LUK.21.5-6"] },
-    { "era": "church", "when": "c. AD 95", "title": "John writes Revelation", "text": "On Patmos, John sees the risen Jesus and the new creation.", "refs": ["REV.1.9"], "story": "newcreation" }
-  ]
+ "note": "Dates before about 1000 BC are approximate and debated by scholars; these follow common traditional estimates. \"c.\" means \"around.\"",
+ "eras": [
+  {
+   "id": "beginnings",
+   "title": "Beginnings",
+   "color": "#4dabf7",
+   "range": "Before recorded history"
+  },
+  {
+   "id": "patriarchs",
+   "title": "The Patriarchs",
+   "color": "#f59f00",
+   "range": "c. 2100–1800 BC"
+  },
+  {
+   "id": "egypt",
+   "title": "Egypt & Exodus",
+   "color": "#e8590c",
+   "range": "c. 1800–1400 BC"
+  },
+  {
+   "id": "judges",
+   "title": "Conquest & Judges",
+   "color": "#40c057",
+   "range": "c. 1400–1050 BC"
+  },
+  {
+   "id": "kingdom",
+   "title": "United Kingdom",
+   "color": "#7950f2",
+   "range": "c. 1050–930 BC"
+  },
+  {
+   "id": "divided",
+   "title": "Divided Kingdom",
+   "color": "#e64980",
+   "range": "930–586 BC"
+  },
+  {
+   "id": "exile",
+   "title": "Exile & Return",
+   "color": "#1098ad",
+   "range": "586–400 BC"
+  },
+  {
+   "id": "between",
+   "title": "Between the Testaments",
+   "color": "#868e96",
+   "range": "400–5 BC"
+  },
+  {
+   "id": "jesus",
+   "title": "Life of Jesus",
+   "color": "#f08c00",
+   "range": "c. 5 BC–AD 30"
+  },
+  {
+   "id": "church",
+   "title": "The Early Church",
+   "color": "#d6336c",
+   "range": "AD 30–100"
+  }
+ ],
+ "events": [
+  {
+   "era": "beginnings",
+   "when": "The beginning",
+   "title": "Creation",
+   "text": "God creates the heavens and the earth, and makes humanity in His image.",
+   "refs": [
+    "GEN.1"
+   ],
+   "story": "creation"
+  },
+  {
+   "era": "beginnings",
+   "when": "Early history",
+   "title": "The Fall",
+   "text": "Adam and Eve disobey God and are sent out of Eden.",
+   "refs": [
+    "GEN.3"
+   ],
+   "story": "fall"
+  },
+  {
+   "era": "beginnings",
+   "when": "Early history",
+   "title": "Enoch walks with God",
+   "text": "Enoch, seventh from Adam, \"walked with God, and he was not, for God took him.\"",
+   "refs": [
+    "GEN.5.21-24"
+   ]
+  },
+  {
+   "era": "beginnings",
+   "when": "Early history",
+   "title": "The Flood",
+   "text": "God saves Noah, his family and the animals in the ark.",
+   "refs": [
+    "GEN.7"
+   ],
+   "story": "flood"
+  },
+  {
+   "era": "beginnings",
+   "when": "Early history",
+   "title": "Tower of Babel",
+   "text": "Human pride is scattered and languages divide.",
+   "refs": [
+    "GEN.11.1-9"
+   ],
+   "story": "babel"
+  },
+  {
+   "era": "patriarchs",
+   "when": "c. 2090 BC",
+   "title": "God calls Abraham",
+   "text": "Abraham leaves Haran for Canaan with God's promise to bless all nations through him.",
+   "refs": [
+    "GEN.12.1-4"
+   ],
+   "story": "abraham"
+  },
+  {
+   "era": "patriarchs",
+   "when": "c. 2065 BC",
+   "title": "Isaac is born",
+   "text": "The promised son is born to Abraham (100) and Sarah (90).",
+   "refs": [
+    "GEN.21.1-7"
+   ]
+  },
+  {
+   "era": "patriarchs",
+   "when": "c. 2050 BC",
+   "title": "Abraham offers Isaac",
+   "text": "On Mount Moriah God provides a ram instead.",
+   "refs": [
+    "GEN.22"
+   ],
+   "story": "isaac"
+  },
+  {
+   "era": "patriarchs",
+   "when": "c. 2005 BC",
+   "title": "Jacob and Esau born",
+   "text": "Twins who will become two nations.",
+   "refs": [
+    "GEN.25.19-26"
+   ]
+  },
+  {
+   "era": "patriarchs",
+   "when": "c. 1930 BC",
+   "title": "Jacob's ladder; renamed Israel",
+   "text": "God meets Jacob at Bethel and later renames him Israel.",
+   "refs": [
+    "GEN.28.10-22",
+    "GEN.32.28"
+   ],
+   "story": "jacob"
+  },
+  {
+   "era": "patriarchs",
+   "when": "c. 1900 BC",
+   "title": "Joseph sold into Egypt",
+   "text": "Joseph's brothers sell him; God raises him to power in Egypt.",
+   "refs": [
+    "GEN.37",
+    "GEN.41"
+   ],
+   "story": "joseph"
+  },
+  {
+   "era": "egypt",
+   "when": "c. 1875 BC",
+   "title": "Israel moves to Egypt",
+   "text": "Jacob's family of about 70 settles in Goshen during the famine.",
+   "refs": [
+    "GEN.46.26-27"
+   ]
+  },
+  {
+   "era": "egypt",
+   "when": "c. 1525 BC",
+   "title": "Moses is born",
+   "text": "Hidden in a basket and raised in Pharaoh's palace.",
+   "refs": [
+    "EXO.2.1-10"
+   ]
+  },
+  {
+   "era": "egypt",
+   "when": "c. 1446 BC",
+   "title": "The Exodus",
+   "text": "Ten plagues, the first Passover, and the Red Sea crossing.",
+   "refs": [
+    "EXO.12",
+    "EXO.14"
+   ],
+   "story": "passover"
+  },
+  {
+   "era": "egypt",
+   "when": "c. 1446 BC",
+   "title": "The law at Mount Sinai",
+   "text": "God gives the Ten Commandments and the tabernacle.",
+   "refs": [
+    "EXO.20"
+   ],
+   "story": "sinai"
+  },
+  {
+   "era": "egypt",
+   "when": "c. 1446–1406 BC",
+   "title": "40 years in the wilderness",
+   "text": "A generation wanders until it is ready to enter the Promised Land.",
+   "refs": [
+    "NUM.14.33-34"
+   ]
+  },
+  {
+   "era": "judges",
+   "when": "c. 1406 BC",
+   "title": "Jericho falls",
+   "text": "Joshua leads Israel across the Jordan and into Canaan.",
+   "refs": [
+    "JOS.6"
+   ],
+   "story": "jericho"
+  },
+  {
+   "era": "judges",
+   "when": "c. 1375–1050 BC",
+   "title": "The Judges",
+   "text": "A cycle of sin, oppression and rescue through leaders like Deborah, Gideon and Samson.",
+   "refs": [
+    "JDG.2.16-19"
+   ],
+   "story": "gideon"
+  },
+  {
+   "era": "judges",
+   "when": "c. 1100 BC",
+   "title": "Ruth and Boaz",
+   "text": "A Moabite widow joins Israel and becomes David's great-grandmother.",
+   "refs": [
+    "RUT.4.13-17"
+   ],
+   "story": "ruth"
+  },
+  {
+   "era": "judges",
+   "when": "c. 1100 BC",
+   "title": "Samuel the prophet",
+   "text": "Hannah's son becomes Israel's last judge and anoints its first kings.",
+   "refs": [
+    "1SA.3"
+   ]
+  },
+  {
+   "era": "kingdom",
+   "when": "c. 1050 BC",
+   "title": "Saul becomes king",
+   "text": "Israel asks for a king like the other nations.",
+   "refs": [
+    "1SA.10.1"
+   ]
+  },
+  {
+   "era": "kingdom",
+   "when": "c. 1025 BC",
+   "title": "David defeats Goliath",
+   "text": "A shepherd boy trusts God against a giant.",
+   "refs": [
+    "1SA.17"
+   ],
+   "story": "david"
+  },
+  {
+   "era": "kingdom",
+   "when": "c. 1010 BC",
+   "title": "David becomes king",
+   "text": "David reigns 40 years and makes Jerusalem his capital.",
+   "refs": [
+    "2SA.5.4-7"
+   ]
+  },
+  {
+   "era": "kingdom",
+   "when": "c. 966–959 BC",
+   "title": "Solomon builds the temple",
+   "text": "The first temple is built in Jerusalem and filled with God's glory.",
+   "refs": [
+    "1KI.6.1",
+    "1KI.8.10-11"
+   ],
+   "story": "solomon"
+  },
+  {
+   "era": "divided",
+   "when": "c. 930 BC",
+   "title": "The kingdom splits",
+   "text": "Israel (north) and Judah (south) divide after Solomon's death.",
+   "refs": [
+    "1KI.12.16-20"
+   ]
+  },
+  {
+   "era": "divided",
+   "when": "c. 860 BC",
+   "title": "Elijah on Mount Carmel",
+   "text": "Fire from heaven proves the LORD is God.",
+   "refs": [
+    "1KI.18"
+   ],
+   "story": "elijah"
+  },
+  {
+   "era": "divided",
+   "when": "c. 780 BC",
+   "title": "Jonah preaches to Nineveh",
+   "text": "A reluctant prophet and a repentant city.",
+   "refs": [
+    "JON.3"
+   ],
+   "story": "jonah"
+  },
+  {
+   "era": "divided",
+   "when": "c. 740–700 BC",
+   "title": "Isaiah prophesies",
+   "text": "Isaiah foretells Immanuel and the suffering servant.",
+   "refs": [
+    "ISA.6",
+    "ISA.53"
+   ]
+  },
+  {
+   "era": "divided",
+   "when": "722 BC",
+   "title": "Assyria conquers Israel",
+   "text": "The northern kingdom falls and its people are scattered.",
+   "refs": [
+    "2KI.17.6"
+   ]
+  },
+  {
+   "era": "divided",
+   "when": "627–586 BC",
+   "title": "Jeremiah, the weeping prophet",
+   "text": "Jeremiah warns Judah and promises a new covenant.",
+   "refs": [
+    "JER.31.31-34"
+   ]
+  },
+  {
+   "era": "exile",
+   "when": "605 BC",
+   "title": "Daniel taken to Babylon",
+   "text": "Young nobles are carried off to serve Nebuchadnezzar.",
+   "refs": [
+    "DAN.1.1-6"
+   ],
+   "story": "furnace"
+  },
+  {
+   "era": "exile",
+   "when": "586 BC",
+   "title": "Jerusalem and the temple destroyed",
+   "text": "Babylon burns the city; Judah goes into exile.",
+   "refs": [
+    "2KI.25.8-11"
+   ]
+  },
+  {
+   "era": "exile",
+   "when": "539 BC",
+   "title": "Persia conquers Babylon",
+   "text": "Daniel survives the lions' den under Darius.",
+   "refs": [
+    "DAN.5.30-31",
+    "DAN.6"
+   ],
+   "story": "daniel"
+  },
+  {
+   "era": "exile",
+   "when": "538 BC",
+   "title": "Cyrus lets the Jews go home",
+   "text": "The first exiles return to rebuild the temple.",
+   "refs": [
+    "EZR.1.1-4"
+   ]
+  },
+  {
+   "era": "exile",
+   "when": "516 BC",
+   "title": "Second temple completed",
+   "text": "The rebuilt temple is dedicated with joy.",
+   "refs": [
+    "EZR.6.15-16"
+   ]
+  },
+  {
+   "era": "exile",
+   "when": "c. 479 BC",
+   "title": "Esther becomes queen",
+   "text": "Esther saves her people in Persia.",
+   "refs": [
+    "EST.2.17"
+   ],
+   "story": "esther"
+  },
+  {
+   "era": "exile",
+   "when": "445 BC",
+   "title": "Nehemiah rebuilds the walls",
+   "text": "Jerusalem's walls are finished in 52 days.",
+   "refs": [
+    "NEH.6.15"
+   ],
+   "story": "nehemiah"
+  },
+  {
+   "era": "exile",
+   "when": "c. 430 BC",
+   "title": "Malachi, the last OT prophet",
+   "text": "He promises a messenger before the Lord comes.",
+   "refs": [
+    "MAL.3.1",
+    "MAL.4.5"
+   ]
+  },
+  {
+   "era": "between",
+   "when": "c. 300–100 BC",
+   "title": "Books like 1 Enoch and Jubilees written",
+   "text": "Many Jewish writings now in the Lost Books section come from this period.",
+   "refs": []
+  },
+  {
+   "era": "between",
+   "when": "c. 250 BC",
+   "title": "The Septuagint",
+   "text": "The Hebrew Scriptures are translated into Greek in Alexandria.",
+   "refs": []
+  },
+  {
+   "era": "between",
+   "when": "167–164 BC",
+   "title": "The Maccabean revolt",
+   "text": "Judas Maccabeus retakes and rededicates the temple, which is remembered at Hanukkah.",
+   "refs": [
+    "1MA.4.52-59",
+    "JHN.10.22"
+   ]
+  },
+  {
+   "era": "between",
+   "when": "63 BC",
+   "title": "Rome takes Jerusalem",
+   "text": "Judea comes under Roman rule.",
+   "refs": []
+  },
+  {
+   "era": "jesus",
+   "when": "c. 6–4 BC",
+   "title": "Jesus is born in Bethlehem",
+   "text": "Born to Mary during the reign of Herod the Great.",
+   "refs": [
+    "LUK.2.1-7"
+   ],
+   "story": "birth"
+  },
+  {
+   "era": "jesus",
+   "when": "c. AD 8",
+   "title": "Jesus at the temple, age 12",
+   "text": "He amazes the teachers with His understanding.",
+   "refs": [
+    "LUK.2.41-52"
+   ]
+  },
+  {
+   "era": "jesus",
+   "when": "c. AD 26–27",
+   "title": "Baptism and temptation",
+   "text": "Jesus begins His public ministry around age 30.",
+   "refs": [
+    "LUK.3.21-23"
+   ],
+   "story": "baptism"
+  },
+  {
+   "era": "jesus",
+   "when": "c. AD 27–30",
+   "title": "Teaching and miracles",
+   "text": "The Sermon on the Mount, parables, healings and the feeding of the 5,000.",
+   "refs": [
+    "MAT.5.1-2",
+    "JHN.6.1-14"
+   ],
+   "story": "sermon"
+  },
+  {
+   "era": "jesus",
+   "when": "c. AD 30 (or 33)",
+   "title": "The cross",
+   "text": "Jesus is crucified at Passover under Pontius Pilate.",
+   "refs": [
+    "LUK.23.33"
+   ],
+   "story": "cross"
+  },
+  {
+   "era": "jesus",
+   "when": "Three days later",
+   "title": "The resurrection",
+   "text": "The tomb is empty. Jesus appears to many over 40 days.",
+   "refs": [
+    "LUK.24.1-8",
+    "ACT.1.3"
+   ],
+   "story": "resurrection"
+  },
+  {
+   "era": "church",
+   "when": "c. AD 30",
+   "title": "Pentecost",
+   "text": "The Holy Spirit comes and 3,000 believe in one day.",
+   "refs": [
+    "ACT.2"
+   ],
+   "story": "pentecost"
+  },
+  {
+   "era": "church",
+   "when": "c. AD 34",
+   "title": "Saul meets Jesus",
+   "text": "The persecutor becomes Paul the apostle.",
+   "refs": [
+    "ACT.9"
+   ],
+   "story": "paul"
+  },
+  {
+   "era": "church",
+   "when": "c. AD 46–57",
+   "title": "Paul's missionary journeys",
+   "text": "Churches are planted across the Roman world; Paul writes most of his letters.",
+   "refs": [
+    "ACT.13.1-3"
+   ],
+   "story": "journeys"
+  },
+  {
+   "era": "church",
+   "when": "c. AD 49",
+   "title": "The Jerusalem Council",
+   "text": "Gentile believers don't need to become Jewish to follow Jesus.",
+   "refs": [
+    "ACT.15.19-20"
+   ]
+  },
+  {
+   "era": "church",
+   "when": "c. AD 60–62",
+   "title": "Paul in Rome",
+   "text": "Under house arrest, Paul preaches \"without hindrance.\"",
+   "refs": [
+    "ACT.28.30-31"
+   ]
+  },
+  {
+   "era": "church",
+   "when": "c. AD 64–67",
+   "title": "Peter and Paul martyred",
+   "text": "According to early church tradition, both die in Rome under Nero.",
+   "refs": [
+    "2TI.4.6-8"
+   ]
+  },
+  {
+   "era": "church",
+   "when": "AD 70",
+   "title": "Rome destroys the temple",
+   "text": "Jerusalem falls, as Jesus had warned.",
+   "refs": [
+    "LUK.21.5-6"
+   ]
+  },
+  {
+   "era": "church",
+   "when": "c. AD 95",
+   "title": "John writes Revelation",
+   "text": "On Patmos, John sees the risen Jesus and the new creation.",
+   "refs": [
+    "REV.1.9"
+   ],
+   "story": "newcreation"
+  },
+  {
+   "era": "patriarchs",
+   "ord": 5.5,
+   "when": "c. 2065 BC",
+   "title": "Sodom and Gomorrah destroyed",
+   "text": "Abraham pleads for the cities; God rescues Lot's family before fire falls.",
+   "refs": [
+    "GEN.19"
+   ]
+  },
+  {
+   "era": "patriarchs",
+   "ord": 10.5,
+   "when": "Patriarchal era (traditional)",
+   "title": "Job's trials",
+   "text": "A faithful man loses everything, wrestles honestly with God and is restored. Many scholars place the story in this era.",
+   "refs": [
+    "JOB.1",
+    "JOB.42"
+   ],
+   "story": "job"
+  },
+  {
+   "era": "egypt",
+   "ord": 10.9,
+   "when": "c. 1885 BC",
+   "title": "Joseph rules in Egypt",
+   "text": "Joseph interprets Pharaoh's dreams and becomes second only to Pharaoh, saving many from famine.",
+   "refs": [
+    "GEN.41"
+   ]
+  },
+  {
+   "era": "egypt",
+   "ord": 12.5,
+   "when": "c. 1446 BC",
+   "title": "The plagues and the first Passover",
+   "text": "Ten plagues strike Egypt; the blood of a lamb protects Israel's homes on the night of Passover.",
+   "refs": [
+    "EXO.7",
+    "EXO.12"
+   ],
+   "story": "passover"
+  },
+  {
+   "era": "judges",
+   "ord": 17.3,
+   "when": "c. 1190 BC",
+   "title": "Gideon's 300",
+   "text": "God defeats the Midianites with a tiny army carrying trumpets, jars and torches.",
+   "refs": [
+    "JDG.7"
+   ],
+   "story": "gideon"
+  },
+  {
+   "era": "judges",
+   "ord": 17.6,
+   "when": "c. 1070 BC",
+   "title": "Samson",
+   "text": "The strongest judge begins Israel's rescue from the Philistines, and prays one last prayer.",
+   "refs": [
+    "JDG.16"
+   ],
+   "story": "samson"
+  },
+  {
+   "era": "kingdom",
+   "ord": 22.5,
+   "when": "c. 1000 BC",
+   "title": "David brings the ark to Jerusalem",
+   "text": "Jerusalem becomes the center of worship as David dances before the Lord.",
+   "refs": [
+    "2SA.6"
+   ]
+  },
+  {
+   "era": "kingdom",
+   "ord": 23.5,
+   "when": "c. 1000–930 BC",
+   "title": "Psalms and Proverbs written",
+   "text": "David writes many psalms; Solomon collects proverbs and wisdom.",
+   "refs": [
+    "PSA.1",
+    "PRO.1"
+   ]
+  },
+  {
+   "era": "divided",
+   "ord": 25.5,
+   "when": "c. 850 BC",
+   "title": "Elisha and Naaman",
+   "text": "Elijah's successor performs many miracles; a foreign general is healed in the Jordan.",
+   "refs": [
+    "2KI.5"
+   ],
+   "story": "naaman"
+  },
+  {
+   "era": "divided",
+   "ord": 28.5,
+   "when": "701 BC",
+   "title": "Hezekiah and the Assyrian siege",
+   "text": "King Hezekiah prays, and God delivers Jerusalem from the army of Sennacherib.",
+   "refs": [
+    "2KI.19",
+    "ISA.37"
+   ]
+  },
+  {
+   "era": "divided",
+   "ord": 28.8,
+   "when": "622 BC",
+   "title": "Josiah finds the Book of the Law",
+   "text": "Workers repairing the temple find God's law; young King Josiah leads a great return to God.",
+   "refs": [
+    "2KI.22"
+   ]
+  },
+  {
+   "era": "exile",
+   "ord": 30.5,
+   "when": "c. 580 BC",
+   "title": "The fiery furnace",
+   "text": "Three young men refuse to bow to a golden statue, and a fourth figure walks with them in the fire.",
+   "refs": [
+    "DAN.3"
+   ],
+   "story": "furnace"
+  },
+  {
+   "era": "exile",
+   "ord": 33.5,
+   "when": "c. 539 BC",
+   "title": "Daniel in the lions' den",
+   "text": "Under the Persian king Darius, Daniel keeps praying and God shuts the lions' mouths.",
+   "refs": [
+    "DAN.6"
+   ],
+   "story": "daniel"
+  },
+  {
+   "era": "exile",
+   "ord": 35.5,
+   "when": "458 BC",
+   "title": "Ezra teaches the Law",
+   "text": "Ezra the scribe leads a second group home and teaches God's Word to the returned exiles.",
+   "refs": [
+    "EZR.7"
+   ]
+  },
+  {
+   "era": "between",
+   "ord": 37.9,
+   "when": "333 BC",
+   "title": "Alexander the Great",
+   "text": "Alexander conquers the Persian Empire, spreading Greek language and culture, the world the New Testament was written into.",
+   "refs": [
+    "DAN.8.21"
+   ]
+  },
+  {
+   "era": "between",
+   "ord": 41.5,
+   "when": "c. 20 BC",
+   "title": "Herod rebuilds the temple",
+   "text": "Herod the Great begins a huge expansion of the temple, the one Jesus would teach in.",
+   "refs": [
+    "JHN.2.20"
+   ]
+  },
+  {
+   "era": "jesus",
+   "ord": 44.5,
+   "when": "c. AD 27",
+   "title": "Water into wine at Cana",
+   "text": "At a wedding in Galilee, Jesus performs His first sign.",
+   "refs": [
+    "JHN.2"
+   ],
+   "story": "wedding"
+  },
+  {
+   "era": "jesus",
+   "ord": 45.8,
+   "when": "c. AD 30",
+   "title": "Palm Sunday",
+   "text": "Jesus rides into Jerusalem on a donkey as crowds shout \"Hosanna!\"",
+   "refs": [
+    "MAT.21",
+    "JHN.12"
+   ],
+   "story": "palmsunday"
+  },
+  {
+   "era": "jesus",
+   "ord": 47.5,
+   "when": "c. AD 30",
+   "title": "The ascension",
+   "text": "After forty days, the risen Jesus is taken up into heaven from the Mount of Olives.",
+   "refs": [
+    "ACT.1"
+   ],
+   "story": "ascension"
+  },
+  {
+   "era": "church",
+   "ord": 48.6,
+   "when": "c. AD 34",
+   "title": "Philip and the Ethiopian",
+   "text": "The gospel spreads to Samaria and toward Africa as an Ethiopian official is baptized.",
+   "refs": [
+    "ACT.8"
+   ],
+   "story": "philip"
+  },
+  {
+   "era": "church",
+   "ord": 49.5,
+   "when": "AD 44",
+   "title": "Peter escapes from prison",
+   "text": "While the church prays, an angel leads Peter out of Herod's prison.",
+   "refs": [
+    "ACT.12"
+   ],
+   "story": "prison"
+  }
+ ]
 }

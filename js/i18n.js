@@ -178,6 +178,8 @@ export async function loadPack() {
   PACK_LANG = l;
 }
 export const hasPack = () => !!(PACK && PACK_LANG === lang());
+/** Language the long-form content is currently in: the UI language when a pack is loaded, else English. */
+export const contentLang = () => (hasPack() ? lang() : 'en');
 export const bookNameTx = id => (hasPack() && PACK.books && PACK.books[id]) || null;
 /** Overlay translated strings onto a content object (deep-cloned). */
 export function overlay(name, data) {

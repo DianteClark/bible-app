@@ -3,7 +3,7 @@ import { state, save, streak, level, vkey } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import { CONFIG } from '../config.js';
-import { t, translateButton, lang as uiLang, content } from '../i18n.js';
+import { t, translateButton, lang as uiLang, content, contentLang } from '../i18n.js';
 import { spotsStrip } from '../spots.js';
 import { plansCard } from './plans.js';
 
@@ -51,7 +51,7 @@ export async function render(ctx) {
     </div>
 
     <section class="verse-hero">
-      <div class="eyebrow">${t('votd')} · <span data-tx lang="en">${esc(item.title || '')}</span></div>
+      <div class="eyebrow">${t('votd')} · <span data-tx lang="${contentLang()}">${esc(item.title || '')}</span></div>
       <div class="vh-text" translate="no">“${verseHtml(text)}”</div>
       <div class="vh-ref">${esc(label)} <span class="muted small">· ${esc(bible.tr(tr).short)}</span></div>
       <div class="vh-actions">
@@ -67,10 +67,10 @@ export async function render(ctx) {
     <section class="card explain">
       <div class="row" style="justify-content:flex-end;margin:-6px 0 4px" id="txRow"></div>
       <h3>📜 ${t('context')}</h3>
-      <p data-tx lang="en" id="ctxText">${esc(item.context)}</p>
+      <p data-tx lang="${contentLang()}" id="ctxText">${esc(item.context)}</p>
       <h3>💡 ${t('plain')}</h3>
-      <p data-tx lang="en" id="meanText">${esc(item.meaning)}</p>
-      ${item.reflect ? `<div class="reflect" data-tx lang="en">${esc(item.reflect)}</div>` : ''}
+      <p data-tx lang="${contentLang()}" id="meanText">${esc(item.meaning)}</p>
+      ${item.reflect ? `<div class="reflect" data-tx lang="${contentLang()}">${esc(item.reflect)}</div>` : ''}
     </section>
 
     <div class="row" style="justify-content:space-between;margin:10px 4px 0">
