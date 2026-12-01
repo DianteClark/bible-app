@@ -39,7 +39,10 @@ export async function render(ctx) {
   const lv = level();
   const memDue = Object.values(state.memory || {}).filter(c => (c.due || 0) <= Date.now()).length;
   const last = state.last;
-  const dateStr = date.toLocaleDateString(uiLang(), { weekday: 'long', month: 'long', day: 'numeric' });
+  // Browsers ship no Esperanto date names, so spell them out here.
+  const dateStr = uiLang() === 'eo'
+    ? `${['dimanĉo', 'lundo', 'mardo', 'merkredo', 'ĵaŭdo', 'vendredo', 'sabato'][date.getDay()]}, la ${date.getDate()}-a de ${['januaro', 'februaro', 'marto', 'aprilo', 'majo', 'junio', 'julio', 'aŭgusto', 'septembro', 'oktobro', 'novembro', 'decembro'][date.getMonth()]}`
+    : date.toLocaleDateString(uiLang(), { weekday: 'long', month: 'long', day: 'numeric' });
   const dailyDone = state.trivia.daily[todayKey()];
   const conns = await content('connections').catch(() => null);
   const conn = conns ? conns.items[(dayOfYear() + 3) % conns.items.length] : null;
