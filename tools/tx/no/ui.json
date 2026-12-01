@@ -747,5 +747,18 @@
 "plan.lent": "Fastetiden: 40 dager til korset",
 "plan.lent.sub": "Gå med Jesus gjennom Markusevangeliet, med salmer og løfter om omvendelse og nåde",
 "plan.holyweek": "Påskeuken til påskedag",
-"plan.holyweek.sub": "Fra palmesøndag til den tomme graven, dag for dag"
+"plan.holyweek.sub": "Fra palmesøndag til den tomme graven, dag for dag",
+"sb.study": "Studer dette kapitlet",
+"sb.commentary": "Kommentar",
+"sb.people": "Personer og steder",
+"sb.bookintro": "Innledning til boken",
+"sb.english": "Dette studiematerialet finnes bare på engelsk.",
+"sb.mhsrc": "Matthew Henrys korte kommentar (1706), fri for opphavsrett.",
+"sb.eastonsrc": "Eastons bibelordbok (1897), fri for opphavsrett.",
+"sb.none": "Ingen kommentar til dette avsnittet.",
+"sb.noentry": "Fant ikke noe oppslag i ordboken.",
+"sb.dict": "Bibelordbok",
+"sb.dictintro": "Slå opp personer, steder og begreper i Bibelen. Trykk på et navn mens du leser for å åpne det her også.",
+"sb.dictsearch": "Søk i ordboken",
+"sb.banner": "Slå opp hvilken som helst person, sted eller begrep i Bibelen"
 }

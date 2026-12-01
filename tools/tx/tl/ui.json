@@ -747,5 +747,18 @@
 "plan.lent": "Kuwaresma: 40 araw patungo sa krus",
 "plan.lent.sub": "Lumakad kasama si Jesus sa Ebanghelyo ni Marcos, kasama ang mga awit at pangako ng pagsisisi at biyaya",
 "plan.holyweek": "Semana Santa hanggang Pasko ng Pagkabuhay",
-"plan.holyweek.sub": "Mula Linggo ng Palaspas hanggang sa walang-lamang libingan, araw-araw"
+"plan.holyweek.sub": "Mula Linggo ng Palaspas hanggang sa walang-lamang libingan, araw-araw",
+"sb.study": "Pag-aralan ang kabanatang ito",
+"sb.commentary": "Komentaryo",
+"sb.people": "Mga tao at lugar",
+"sb.bookintro": "Pambungad sa aklat",
+"sb.english": "Ang materyal na pag-aaral na ito ay sa Ingles lamang.",
+"sb.mhsrc": "Maikling Komentaryo ni Matthew Henry (1706), pampublikong domain.",
+"sb.eastonsrc": "Diksiyonaryo ng Bibliya ni Easton (1897), pampublikong domain.",
+"sb.none": "Walang komentaryo para sa talatang ito.",
+"sb.noentry": "Walang nahanap na entry sa diksiyonaryo.",
+"sb.dict": "Diksiyonaryo ng Bibliya",
+"sb.dictintro": "Hanapin ang mga tao, lugar, at ideya sa Bibliya. I-tap ang isang pangalan habang nagbabasa para mabuksan din ito rito.",
+"sb.dictsearch": "Maghanap sa diksiyonaryo",
+"sb.banner": "Hanapin ang sinumang tao, lugar, o ideya sa Bibliya"
 }

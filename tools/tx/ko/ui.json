@@ -747,5 +747,18 @@
 "plan.lent": "사순절: 십자가를 향한 40일",
 "plan.lent.sub": "회개와 은혜의 시편과 약속과 함께 마가복음을 예수님과 걸어요",
 "plan.holyweek": "고난주간에서 부활절까지",
-"plan.holyweek.sub": "종려주일부터 빈 무덤까지, 하루씩"
+"plan.holyweek.sub": "종려주일부터 빈 무덤까지, 하루씩",
+"sb.study": "이 장 공부하기",
+"sb.commentary": "주석",
+"sb.people": "인물과 장소",
+"sb.bookintro": "책 소개",
+"sb.english": "이 학습 자료는 영어로만 제공됩니다.",
+"sb.mhsrc": "매튜 헨리 간추린 주석(1706), 퍼블릭 도메인.",
+"sb.eastonsrc": "이스턴 성경 사전(1897), 퍼블릭 도메인.",
+"sb.none": "이 본문에 대한 주석이 없습니다.",
+"sb.noentry": "사전 항목을 찾을 수 없습니다.",
+"sb.dict": "성경 사전",
+"sb.dictintro": "성경의 인물, 장소, 개념을 찾아보세요. 읽는 중에 이름을 누르면 여기서도 열립니다.",
+"sb.dictsearch": "사전 검색",
+"sb.banner": "성경의 모든 인물, 장소, 개념을 찾아보세요"
 }

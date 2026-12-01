@@ -747,5 +747,18 @@
 "plan.lent": "Postní doba: 40 dní ke kříži",
 "plan.lent.sub": "Projdi s Ježíšem Markovo evangelium spolu se žalmy a zaslíbeními o pokání a milosti",
 "plan.holyweek": "Svatý týden až k Velikonocům",
-"plan.holyweek.sub": "Od Květné neděle k prázdnému hrobu, den po dni"
+"plan.holyweek.sub": "Od Květné neděle k prázdnému hrobu, den po dni",
+"sb.study": "Studovat tuto kapitolu",
+"sb.commentary": "Komentář",
+"sb.people": "Lidé a místa",
+"sb.bookintro": "Úvod ke knize",
+"sb.english": "Tento studijní materiál je dostupný pouze v angličtině.",
+"sb.mhsrc": "Stručný komentář Matthewa Henryho (1706), volné dílo.",
+"sb.eastonsrc": "Eastonův biblický slovník (1897), volné dílo.",
+"sb.none": "K této pasáži není komentář.",
+"sb.noentry": "Heslo ve slovníku nebylo nalezeno.",
+"sb.dict": "Biblický slovník",
+"sb.dictintro": "Vyhledejte lidi, místa a pojmy z Bible. Klepnutím na jméno při čtení ho otevřete i zde.",
+"sb.dictsearch": "Hledat ve slovníku",
+"sb.banner": "Vyhledejte jakoukoli osobu, místo či pojem z Bible"
 }

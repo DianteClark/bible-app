@@ -747,5 +747,18 @@
 "plan.lent": "Nagyböjt: 40 nap a keresztig",
 "plan.lent.sub": "Járd végig Jézussal Márk evangéliumát zsoltárokkal, a megtérés és a kegyelem ígéreteivel",
 "plan.holyweek": "Nagyhét húsvétig",
-"plan.holyweek.sub": "Virágvasárnaptól az üres sírig, napról napra"
+"plan.holyweek.sub": "Virágvasárnaptól az üres sírig, napról napra",
+"sb.study": "Tanulmányozd ezt a fejezetet",
+"sb.commentary": "Magyarázat",
+"sb.people": "Személyek és helyek",
+"sb.bookintro": "Bevezetés a könyvhöz",
+"sb.english": "Ez a tanulmányi anyag csak angolul érhető el.",
+"sb.mhsrc": "Matthew Henry tömör kommentárja (1706), közkincs.",
+"sb.eastonsrc": "Easton bibliai szótára (1897), közkincs.",
+"sb.none": "Ehhez a szakaszhoz nincs magyarázat.",
+"sb.noentry": "Nincs ilyen szócikk a szótárban.",
+"sb.dict": "Bibliai szótár",
+"sb.dictintro": "Keresd meg a Biblia személyeit, helyeit és fogalmait. Olvasás közben koppints egy névre, hogy itt is megnyisd.",
+"sb.dictsearch": "Keresés a szótárban",
+"sb.banner": "Keress meg bármely bibliai személyt, helyet vagy fogalmat"
 }

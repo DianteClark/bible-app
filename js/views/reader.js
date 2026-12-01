@@ -70,12 +70,15 @@ export async function render(ctx) {
       ${!isX && ch === 1 ? `<div dir="${document.dir || 'ltr'}" class="reader-intro">${await bible.introHtml(bookId)}</div>` : ''}
       <div id="verses">${body || `<p class="muted center">${t('r.empty', "This chapter is empty in this translation.")}</p>`}</div>
     </article>
+    ${isX ? '' : '<div id="studyBox"></div>'}
     <div class="mark-read center"><button class="btn ${isRead ? '' : 'primary'}" id="markRead">${isRead ? '✓ ' + t('isread') : t('markread')}</button> <button class="btn" id="journalBtn">✍️ ${t('jr.write', 'Journal')}</button></div>
     <div class="reader-nav">
       ${prev ? `<a class="btn" href="${url(prev)}">‹ ${isX ? t('r.chapter', "Chapter {n}").replace('{n}', prev.ch) : esc(bible.bookName(prev.book)) + ' ' + prev.ch}</a>` : '<span class="spacer"></span>'}
       ${next ? `<a class="btn" href="${url(next)}">${isX ? t('r.chapter', 'Chapter {n}').replace('{n}', next.ch) : esc(bible.bookName(next.book)) + ' ' + next.ch} ›</a>` : '<span class="spacer"></span>'}
     </div>
     ${isX ? '' : `<p class="center small muted" style="margin-top:22px">${esc(bible.tr(trId).name)}</p>`}`;
+
+  if (!isX) import('../study.js').then(async S => { const box = el.querySelector('#studyBox'); if (!box) return; box.innerHTML = await S.chapterHtml(bookId, ch); S.wire(box); });
 
   const vEls = () => [...el.querySelectorAll('.verse')];
   const vEl = v => el.querySelector(`.verse[data-v="${v}"]`);
@@ -130,7 +133,7 @@ export async function render(ctx) {
         ${isX ? '' : `<button data-a="compare"><span>⚖️</span>${t('r.compare', 'Compare')}</button><button data-a="xref"><span>🔗</span>${t('r.xref', 'Related')}</button>`}
         <button data-a="image"><span>🖼️</span>${t('r.image', 'Image')}</button>
         <button data-a="memorize"><span>🧠</span>${t('r.memorize', 'Memorize')}</button>
-        ${isX ? '' : `<button data-a="words"><span>🔍</span>${t('r.words', 'Word study')}</button>`}
+        ${isX ? '' : `<button data-a="words"><span>🔍</span>${t('r.words', 'Word study')}</button><button data-a="study"><span>📚</span>${t('sb.commentary', 'Commentary')}</button>`}
       </div>`, { onClose: clearSel });
     s.el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const c = b.dataset.c;
@@ -147,6 +150,7 @@ export async function render(ctx) {
     s.el.querySelector('[data-a="note"]').onclick = () => noteSheet();
     const cmp = s.el.querySelector('[data-a="compare"]'); if (cmp) cmp.onclick = () => compareSheet();
     const xr = s.el.querySelector('[data-a="xref"]'); if (xr) xr.onclick = () => xrefSheet();
+    const sb = s.el.querySelector('[data-a="study"]'); if (sb) sb.onclick = () => { const v = Math.min(...sel), lbl = selRef(); clearSel(); import('../study.js').then(S => S.verseSheet(bookId, ch, v, lbl)); };
     s.el.querySelector('[data-a="image"]').onclick = () => { const txt = selText(), ref = selRef(); s.close(); import('../verseimg.js').then(m => m.open(txt, ref + (isX ? '' : ' ' + bible.tr(trId).short))); };
     s.el.querySelector('[data-a="memorize"]').onclick = () => { const vs = [...sel].sort((a, b) => a - b); const txt = selText(), ref = selRef(); s.close(); import('./memory.js').then(m => m.add({ key: keyOf(vs[0]) + (vs.length > 1 ? '-' + vs[vs.length - 1] : ''), ref, text: txt, tr: isX ? '' : trId, url: location.hash })); };
     const wd = s.el.querySelector('[data-a="words"]'); if (wd) wd.onclick = () => { const v = Math.min(...sel); s.close(); import('../wordstudy.js').then(m => m.open(bookId, ch, v)); };

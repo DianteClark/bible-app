@@ -747,5 +747,18 @@
 "plan.lent": "大斋期：走向十字架的 40 天",
 "plan.lent.sub": "与耶稣一起读马可福音，配合关于悔改与恩典的诗篇和应许",
 "plan.holyweek": "从圣周到复活节",
-"plan.holyweek.sub": "从棕枝主日到空坟墓，一天一段"
+"plan.holyweek.sub": "从棕枝主日到空坟墓，一天一段",
+"sb.study": "研读本章",
+"sb.commentary": "注释",
+"sb.people": "人物与地点",
+"sb.bookintro": "书卷简介",
+"sb.english": "此研读资料仅提供英文版。",
+"sb.mhsrc": "马太·亨利简明注释（1706），公有领域。",
+"sb.eastonsrc": "伊斯顿圣经辞典（1897），公有领域。",
+"sb.none": "这段经文暂无注释。",
+"sb.noentry": "辞典中没有找到此条目。",
+"sb.dict": "圣经辞典",
+"sb.dictintro": "查阅圣经中的人物、地点和概念。阅读时点按名字，也会在这里打开。",
+"sb.dictsearch": "搜索辞典",
+"sb.banner": "查阅圣经中的任何人物、地点或概念"
 }

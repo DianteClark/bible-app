@@ -747,5 +747,18 @@
 "plan.lent": "Carême : 40 jours vers la croix",
 "plan.lent.sub": "Marchez avec Jésus dans l’Évangile de Marc, avec des psaumes et des promesses de repentance et de grâce",
 "plan.holyweek": "De la Semaine sainte à Pâques",
-"plan.holyweek.sub": "Des Rameaux au tombeau vide, jour après jour"
+"plan.holyweek.sub": "Des Rameaux au tombeau vide, jour après jour",
+"sb.study": "Étudier ce chapitre",
+"sb.commentary": "Commentaire",
+"sb.people": "Personnages et lieux",
+"sb.bookintro": "Introduction au livre",
+"sb.english": "Ce matériel d’étude n’est disponible qu’en anglais.",
+"sb.mhsrc": "Commentaire concis de Matthew Henry (1706), domaine public.",
+"sb.eastonsrc": "Dictionnaire biblique d’Easton (1897), domaine public.",
+"sb.none": "Aucun commentaire pour ce passage.",
+"sb.noentry": "Aucune entrée trouvée dans le dictionnaire.",
+"sb.dict": "Dictionnaire biblique",
+"sb.dictintro": "Recherchez les personnages, les lieux et les notions de la Bible. Touchez un nom pendant la lecture pour l’ouvrir ici aussi.",
+"sb.dictsearch": "Rechercher dans le dictionnaire",
+"sb.banner": "Recherchez tout personnage, lieu ou notion de la Bible"
 }

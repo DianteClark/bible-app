@@ -747,5 +747,18 @@
 "plan.lent": "Quaresma: 40 dias até a cruz",
 "plan.lent.sub": "Caminhe com Jesus pelo Evangelho de Marcos, com salmos e promessas de arrependimento e graça",
 "plan.holyweek": "Semana Santa até a Páscoa",
-"plan.holyweek.sub": "Do Domingo de Ramos ao túmulo vazio, dia a dia"
+"plan.holyweek.sub": "Do Domingo de Ramos ao túmulo vazio, dia a dia",
+"sb.study": "Estudar este capítulo",
+"sb.commentary": "Comentário",
+"sb.people": "Pessoas e lugares",
+"sb.bookintro": "Introdução ao livro",
+"sb.english": "Este material de estudo só está disponível em inglês.",
+"sb.mhsrc": "Comentário conciso de Matthew Henry (1706), domínio público.",
+"sb.eastonsrc": "Dicionário bíblico de Easton (1897), domínio público.",
+"sb.none": "Não há comentário para esta passagem.",
+"sb.noentry": "Nenhum verbete encontrado no dicionário.",
+"sb.dict": "Dicionário bíblico",
+"sb.dictintro": "Pesquise as pessoas, os lugares e as ideias da Bíblia. Toque num nome durante a leitura para abri-lo aqui também.",
+"sb.dictsearch": "Pesquisar no dicionário",
+"sb.banner": "Pesquise qualquer pessoa, lugar ou ideia da Bíblia"
 }

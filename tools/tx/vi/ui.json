@@ -747,5 +747,18 @@
 "plan.lent": "Mùa Chay: 40 ngày đến thập tự giá",
 "plan.lent.sub": "Bước đi cùng Chúa Giê-xu qua sách Mác, cùng các thi thiên và lời hứa về sự ăn năn và ân điển",
 "plan.holyweek": "Tuần Thánh đến Lễ Phục Sinh",
-"plan.holyweek.sub": "Từ Chúa Nhật Lễ Lá đến ngôi mộ trống, từng ngày một"
+"plan.holyweek.sub": "Từ Chúa Nhật Lễ Lá đến ngôi mộ trống, từng ngày một",
+"sb.study": "Học chương này",
+"sb.commentary": "Giải kinh",
+"sb.people": "Nhân vật và địa danh",
+"sb.bookintro": "Giới thiệu sách",
+"sb.english": "Tài liệu học này chỉ có bằng tiếng Anh.",
+"sb.mhsrc": "Giải kinh vắn tắt của Matthew Henry (1706), phạm vi công cộng.",
+"sb.eastonsrc": "Từ điển Kinh Thánh Easton (1897), phạm vi công cộng.",
+"sb.none": "Không có giải kinh cho đoạn này.",
+"sb.noentry": "Không tìm thấy mục từ trong từ điển.",
+"sb.dict": "Từ điển Kinh Thánh",
+"sb.dictintro": "Tra cứu nhân vật, địa danh và khái niệm trong Kinh Thánh. Chạm vào một tên khi đang đọc để mở nó tại đây.",
+"sb.dictsearch": "Tìm trong từ điển",
+"sb.banner": "Tra cứu bất kỳ nhân vật, địa danh hay khái niệm nào trong Kinh Thánh"
 }

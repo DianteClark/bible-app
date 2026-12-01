@@ -747,5 +747,18 @@
 "plan.lent": "Wielki Post: 40 dni do krzyża",
 "plan.lent.sub": "Idź z Jezusem przez Ewangelię Marka, z psalmami i obietnicami nawrócenia i łaski",
 "plan.holyweek": "Wielki Tydzień aż do Wielkanocy",
-"plan.holyweek.sub": "Od Niedzieli Palmowej do pustego grobu, dzień po dniu"
+"plan.holyweek.sub": "Od Niedzieli Palmowej do pustego grobu, dzień po dniu",
+"sb.study": "Studiuj ten rozdział",
+"sb.commentary": "Komentarz",
+"sb.people": "Postacie i miejsca",
+"sb.bookintro": "Wprowadzenie do księgi",
+"sb.english": "Te materiały do studium są dostępne tylko po angielsku.",
+"sb.mhsrc": "Zwięzły komentarz Matthew Henry’ego (1706), domena publiczna.",
+"sb.eastonsrc": "Słownik biblijny Eastona (1897), domena publiczna.",
+"sb.none": "Brak komentarza do tego fragmentu.",
+"sb.noentry": "Nie znaleziono hasła w słowniku.",
+"sb.dict": "Słownik biblijny",
+"sb.dictintro": "Sprawdzaj postacie, miejsca i pojęcia z Biblii. Stuknij imię podczas czytania, aby otworzyć je także tutaj.",
+"sb.dictsearch": "Szukaj w słowniku",
+"sb.banner": "Sprawdź każdą postać, miejsce lub pojęcie z Biblii"
 }

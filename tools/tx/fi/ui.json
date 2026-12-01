@@ -747,5 +747,18 @@
 "plan.lent": "Paasto: 40 päivää ristille",
 "plan.lent.sub": "Kulje Jeesuksen kanssa Markuksen evankeliumin läpi psalmien sekä parannuksen ja armon lupausten kanssa",
 "plan.holyweek": "Hiljainen viikko pääsiäiseen",
-"plan.holyweek.sub": "Palmusunnuntaista tyhjälle haudalle, päivä kerrallaan"
+"plan.holyweek.sub": "Palmusunnuntaista tyhjälle haudalle, päivä kerrallaan",
+"sb.study": "Tutki tätä lukua",
+"sb.commentary": "Selitys",
+"sb.people": "Henkilöt ja paikat",
+"sb.bookintro": "Johdatus kirjaan",
+"sb.english": "Tämä tutkimusaineisto on saatavilla vain englanniksi.",
+"sb.mhsrc": "Matthew Henryn tiivis selitysteos (1706), vapaa tekijänoikeuksista.",
+"sb.eastonsrc": "Eastonin raamatunsanakirja (1897), vapaa tekijänoikeuksista.",
+"sb.none": "Tähän kohtaan ei ole selitystä.",
+"sb.noentry": "Sanakirjasta ei löytynyt hakusanaa.",
+"sb.dict": "Raamatun sanakirja",
+"sb.dictintro": "Etsi Raamatun henkilöitä, paikkoja ja käsitteitä. Napauta nimeä lukiessasi avataksesi sen myös täällä.",
+"sb.dictsearch": "Hae sanakirjasta",
+"sb.banner": "Etsi mikä tahansa Raamatun henkilö, paikka tai käsite"
 }

@@ -747,5 +747,18 @@
 "plan.lent": "Fasto: 40 tagoj ĝis la kruco",
 "plan.lent.sub": "Iru kun Jesuo tra Marko, kun psalmoj kaj promesoj pri pento kaj graco",
 "plan.holyweek": "La Sankta Semajno ĝis Pasko",
-"plan.holyweek.sub": "De Palmodimanĉo ĝis la malplena tombo, tagon post tago"
+"plan.holyweek.sub": "De Palmodimanĉo ĝis la malplena tombo, tagon post tago",
+"sb.study": "Studi ĉi tiun ĉapitron",
+"sb.commentary": "Komentario",
+"sb.people": "Homoj kaj lokoj",
+"sb.bookintro": "Enkonduko al la libro",
+"sb.english": "Ĉi tiu studmaterialo estas disponebla nur en la angla.",
+"sb.mhsrc": "Konciza komentario de Matthew Henry (1706), publika havaĵo.",
+"sb.eastonsrc": "Biblia vortaro de Easton (1897), publika havaĵo.",
+"sb.none": "Neniu komentario por ĉi tiu teksto.",
+"sb.noentry": "Neniu vortara artikolo troviĝis.",
+"sb.dict": "Biblia vortaro",
+"sb.dictintro": "Serĉu la homojn, lokojn kaj ideojn de la Biblio. Tuŝu nomon dum legado por malfermi ĝin ankaŭ ĉi tie.",
+"sb.dictsearch": "Serĉi en la vortaro",
+"sb.banner": "Serĉu ajnan homon, lokon aŭ ideon de la Biblio"
 }

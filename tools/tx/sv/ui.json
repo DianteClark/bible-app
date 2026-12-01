@@ -747,5 +747,18 @@
 "plan.lent": "Fastan: 40 dagar till korset",
 "plan.lent.sub": "Gå med Jesus genom Markusevangeliet, med psalmer och löften om omvändelse och nåd",
 "plan.holyweek": "Stilla veckan till påsk",
-"plan.holyweek.sub": "Från palmsöndagen till den tomma graven, dag för dag"
+"plan.holyweek.sub": "Från palmsöndagen till den tomma graven, dag för dag",
+"sb.study": "Studera detta kapitel",
+"sb.commentary": "Kommentar",
+"sb.people": "Personer och platser",
+"sb.bookintro": "Inledning till boken",
+"sb.english": "Det här studiematerialet finns bara på engelska.",
+"sb.mhsrc": "Matthew Henrys korta kommentar (1706), fri från upphovsrätt.",
+"sb.eastonsrc": "Eastons bibelordbok (1897), fri från upphovsrätt.",
+"sb.none": "Ingen kommentar till detta avsnitt.",
+"sb.noentry": "Inget uppslagsord hittades i ordboken.",
+"sb.dict": "Bibelordbok",
+"sb.dictintro": "Slå upp Bibelns personer, platser och begrepp. Tryck på ett namn medan du läser för att öppna det här också.",
+"sb.dictsearch": "Sök i ordboken",
+"sb.banner": "Slå upp vilken person, plats eller vilket begrepp som helst i Bibeln"
 }

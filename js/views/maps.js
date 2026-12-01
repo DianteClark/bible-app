@@ -15,7 +15,7 @@ function loadLeaflet() {
   return leaflet;
 }
 
-export async function render({ el, setTitle, params }) {
+export async function render({ el, setTitle, params, query = {} }) {
   const data = await content('maps');
   const id = params[0];
   if (!id) {
@@ -56,5 +56,6 @@ export async function render({ el, setTitle, params }) {
   el.querySelector('#next').onclick = () => go(cur + 1);
   el.querySelectorAll('.map-stop').forEach(c => c.onclick = e => { if (!e.target.closest('a')) { go(+c.dataset.i); el.querySelector('#map').scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
   el.querySelector('#stopName').textContent = `1. ${j.stops[0].name}`;
+  if (query.s && j.stops[+query.s]) setTimeout(() => go(+query.s), map ? 300 : 0);
   return () => map && map.remove();
 }

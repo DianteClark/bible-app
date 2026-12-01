@@ -36,6 +36,7 @@ const routes = [
   [/^\/quiet$/, () => import('./views/quiet.js'), 'home'],
   [/^\/memory$/, () => import('./views/memory.js'), 'home'],
   [/^\/memory\/(practice)$/, () => import('./views/memory.js'), 'home'],
+  [/^\/dict$/, () => import('./views/dict.js'), 'explore'],
   [/^\/maps$/, () => import('./views/maps.js'), 'explore'],
   [/^\/maps\/(\w+)$/, () => import('./views/maps.js'), 'explore'],
   [/^\/word\/([HG]\d{4})$/, () => import('./wordstudy.js'), 'read'],
@@ -74,7 +75,9 @@ function setTitle(t, onClick) {
 function setActions(html) { $('#topActions').innerHTML = html || ''; return $('#topActions'); }
 
 let lastHash = location.hash || '#/';
+let routeSeq = 0;
 async function route() {
+  const my = ++routeSeq;
   const hash = location.hash.slice(1) || '/';
   scrollPos.set(lastHash, scrollY);
   const isBack = stack.length > 1 && stack[stack.length - 2] === (location.hash || '#/');
@@ -94,12 +97,21 @@ async function route() {
   cleanup = null;
   setActions('');
   const mod = await loader();
-  view.innerHTML = '';
+  if (my !== routeSeq) return;
+  // Each route renders into its own box, so a slow page that finishes late can't overwrite a newer one.
+  const box = document.createElement('div'); box.style.display = 'contents';
+  view.replaceChildren(box);
   view.className = 'fade-in';
   void view.offsetWidth;
-  const ctx = { params: match.slice(1), query, mode, el: view, setTitle, setActions, path };
-  try { cleanup = await mod.render(ctx); }
-  catch (e) { console.error(e); view.innerHTML = `<div class="empty"><div class="big">⚠️</div>${t('g.error', "Something went wrong loading this page.")}<br><span class="small muted">${e.message}</span></div>`; }
+  const live = () => my === routeSeq;
+  const ctx = { params: match.slice(1), query, mode, el: box, path,
+    setTitle: (...a) => live() ? setTitle(...a) : undefined,
+    setActions: (...a) => live() ? setActions(...a) : document.createElement('div') };
+  let c;
+  try { c = await mod.render(ctx); }
+  catch (e) { console.error(e); box.innerHTML = `<div class="empty"><div class="big">⚠️</div>${t('g.error', "Something went wrong loading this page.")}<br><span class="small muted">${e.message}</span></div>`; }
+  if (!live()) { try { c && c(); } catch { } return; }
+  cleanup = c;
   if (query.v) return;
   const y = isBack ? scrollPos.get(location.hash || '#/') : 0;
   if (y) { requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y))); setTimeout(() => { if (Math.abs(scrollY - y) > 40) window.scrollTo(0, y); }, 350); }

@@ -747,5 +747,18 @@
 "plan.lent": "Veertigdagentijd: 40 dagen naar het kruis",
 "plan.lent.sub": "Loop met Jezus door Marcus, met psalmen en beloften van bekering en genade",
 "plan.holyweek": "De Stille Week tot Pasen",
-"plan.holyweek.sub": "Van Palmzondag tot het lege graf, dag voor dag"
+"plan.holyweek.sub": "Van Palmzondag tot het lege graf, dag voor dag",
+"sb.study": "Dit hoofdstuk bestuderen",
+"sb.commentary": "Commentaar",
+"sb.people": "Personen en plaatsen",
+"sb.bookintro": "Inleiding op het boek",
+"sb.english": "Dit studiemateriaal is alleen in het Engels beschikbaar.",
+"sb.mhsrc": "Beknopt commentaar van Matthew Henry (1706), publiek domein.",
+"sb.eastonsrc": "Bijbels woordenboek van Easton (1897), publiek domein.",
+"sb.none": "Geen commentaar bij dit gedeelte.",
+"sb.noentry": "Geen woordenboekartikel gevonden.",
+"sb.dict": "Bijbels woordenboek",
+"sb.dictintro": "Zoek personen, plaatsen en begrippen uit de Bijbel op. Tik tijdens het lezen op een naam om die ook hier te openen.",
+"sb.dictsearch": "Zoeken in het woordenboek",
+"sb.banner": "Zoek elke persoon, plaats of elk begrip uit de Bijbel op"
 }

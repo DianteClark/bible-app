@@ -747,5 +747,18 @@
 "plan.lent": "Passionszeit: 40 Tage zum Kreuz",
 "plan.lent.sub": "Geh mit Jesus durch das Markusevangelium, mit Psalmen und Zusagen von Umkehr und Gnade",
 "plan.holyweek": "Karwoche bis Ostern",
-"plan.holyweek.sub": "Von Palmsonntag bis zum leeren Grab, Tag für Tag"
+"plan.holyweek.sub": "Von Palmsonntag bis zum leeren Grab, Tag für Tag",
+"sb.study": "Dieses Kapitel studieren",
+"sb.commentary": "Kommentar",
+"sb.people": "Personen & Orte",
+"sb.bookintro": "Einführung in das Buch",
+"sb.english": "Dieses Studienmaterial gibt es nur auf Englisch.",
+"sb.mhsrc": "Matthew Henrys Kurzkommentar (1706), gemeinfrei.",
+"sb.eastonsrc": "Eastons Bibelwörterbuch (1897), gemeinfrei.",
+"sb.none": "Kein Kommentar zu dieser Stelle.",
+"sb.noentry": "Kein Wörterbucheintrag gefunden.",
+"sb.dict": "Bibellexikon",
+"sb.dictintro": "Schlag Personen, Orte und Begriffe der Bibel nach. Tippe beim Lesen auf einen Namen, um ihn auch hier zu öffnen.",
+"sb.dictsearch": "Im Lexikon suchen",
+"sb.banner": "Schlag jede Person, jeden Ort und jeden Begriff der Bibel nach"
 }

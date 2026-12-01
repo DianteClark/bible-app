@@ -70,4 +70,6 @@ python3 tools/build_data.py /tmp/sbd/formats/json /tmp/dc
 ## Credits
 
 - Cross-references: [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC BY), via scrollmapper/bible_databases.
+- Commentary: Matthew Henry's Concise Commentary on the Whole Bible (public domain), from the CrossWire SWORD module MHCC. Built into `data/mhcc/`.
+- Dictionary: Easton's Bible Dictionary (1897, public domain). Built into `data/dict/` by `tools/build_dict.py`, which also lists the people and places named in each BSB chapter.
 - Fonts (self-hosted, SIL Open Font License 1.1): Fraunces, Literata, Outfit, Fredoka, Atkinson Hyperlegible, OpenDyslexic. License texts are in `assets/fonts/`.
