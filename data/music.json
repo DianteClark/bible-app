@@ -100,7 +100,11 @@
    ],
    "home": "https://thewind.radio",
    "pinned": true,
-   "match": "kwnd|thewind|88\\.3"
+   "match": "kwnd|thewind|88\\.3",
+   "stream": "https://www.rtndev.com/streams/thewind.aac",
+   "meta": {
+    "rtn": "thewind"
+   }
   },
   {
    "id": "lfradio",
@@ -113,7 +117,11 @@
     "LFRadio"
    ],
    "home": "https://lfradio.com",
-   "match": "lf ?radio"
+   "match": "lf ?radio",
+   "stream": "https://www.rtndev.com/streams/lfradio.aac",
+   "meta": {
+    "rtn": "lfradio"
+   }
   },
   {
    "id": "klove",
@@ -126,7 +134,11 @@
     "KLOVE"
    ],
    "home": "https://www.klove.com",
-   "match": "k-?love"
+   "match": "k-?love",
+   "stream": "https://maestro.emfcdn.com/stream_for/k-love/airable/aac",
+   "meta": {
+    "icy": 1
+   }
   },
   {
    "id": "air1",
@@ -139,7 +151,11 @@
     "Air 1"
    ],
    "home": "https://www.air1.com",
-   "match": "air ?1"
+   "match": "air ?1",
+   "stream": "https://maestro.emfcdn.com/stream_for/air1/airable/aac",
+   "meta": {
+    "icy": 1
+   }
   },
   {
    "id": "joy",
@@ -152,7 +168,11 @@
     "Joy FM Florida"
    ],
    "home": "https://thejoyfm.com",
-   "match": "joy"
+   "match": "joy",
+   "stream": "https://www.rtndev.com/streams/joyflorida.aac",
+   "meta": {
+    "rtn": "thejoyfm"
+   }
   },
   {
    "id": "wayfm",
@@ -165,7 +185,11 @@
     "WAYFM"
    ],
    "home": "https://www.wayfm.com",
-   "match": "way"
+   "match": "way",
+   "stream": "https://ais-sa8.cdnstream1.com/3147_64.aac",
+   "meta": {
+    "icy": 1
+   }
   }
  ],
  "genres": [

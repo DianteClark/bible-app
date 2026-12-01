@@ -41,6 +41,9 @@ const routes = [
 ];
 
 let cleanup = null, navDepth = 0;
+// Remember scroll positions so Back returns you to where you were.
+const scrollPos = new Map(), stack = [];
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const view = $('#view');
 
 export function applySettings() {
@@ -62,8 +65,13 @@ function setTitle(t, onClick) {
 }
 function setActions(html) { $('#topActions').innerHTML = html || ''; return $('#topActions'); }
 
+let lastHash = location.hash || '#/';
 async function route() {
   const hash = location.hash.slice(1) || '/';
+  scrollPos.set(lastHash, scrollY);
+  const isBack = stack.length > 1 && stack[stack.length - 2] === (location.hash || '#/');
+  if (isBack) stack.pop(); else stack.push(location.hash || '#/');
+  lastHash = location.hash || '#/';
   const [path, qs] = hash.split('?');
   const query = Object.fromEntries(new URLSearchParams(qs || ''));
   let match = null, entry = null;
@@ -84,7 +92,10 @@ async function route() {
   const ctx = { params: match.slice(1), query, mode, el: view, setTitle, setActions, path };
   try { cleanup = await mod.render(ctx); }
   catch (e) { console.error(e); view.innerHTML = `<div class="empty"><div class="big">⚠️</div>Something went wrong loading this page.<br><span class="small muted">${e.message}</span></div>`; }
-  if (!query.v) window.scrollTo(0, 0);
+  if (query.v) return;
+  const y = isBack ? scrollPos.get(location.hash || '#/') : 0;
+  if (y) { requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y))); setTimeout(() => { if (Math.abs(scrollY - y) > 40) window.scrollTo(0, y); }, 350); }
+  else window.scrollTo(0, 0);
 }
 
 async function boot() {
@@ -92,6 +103,10 @@ async function boot() {
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', applySettings);
   tts.wire();
   music.wireMini();
+  const top = document.createElement('button'); top.id = 'toTop'; top.setAttribute('aria-label', 'Back to top'); top.textContent = '↑';
+  top.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' }); document.body.appendChild(top);
+  let ticking = false;
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { top.classList.toggle('show', scrollY > innerHeight * 1.5); ticking = false; }); }, { passive: true });
   $('#backBtn').onclick = () => { if (navDepth > 0) history.back(); else location.hash = '#/'; };
   window.addEventListener('hashchange', () => { navDepth++; route(); });
   applyStatic();

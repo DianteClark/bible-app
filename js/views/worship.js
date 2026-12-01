@@ -59,26 +59,104 @@ export function playEmbed(embed, title) {
   stopAll();
   $('#miniTitle').textContent = title || 'Now playing';
   $('#miniFrame').innerHTML = `<iframe src="${embed.src}" height="${Math.min(embed.h, 380)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-  $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾';
+  showMini();
 }
+// ---------- now playing (song title / artist / artwork) ----------
+let metaTimer = null, metaAbort = null, nowSong = null;
+const songHistory = [];
+async function rtnMeta(id) {
+  const r = await fetch(`https://www.rtndev.com/rtndev2026/pages/playlist/${id}/api/current.json?src=lamp`, { cache: 'no-store' });
+  const j = await r.json(); const tr = j.track || {};
+  if (tr.type !== 'song') return null;
+  return { title: tr.title, artist: tr.subtitle, art: tr.images?.['600'] || tr.images?.['200'] || '' };
+}
+/** Read ICY "StreamTitle" from the stream itself (only where the server allows it). */
+async function icyMeta(url) {
+  metaAbort?.abort(); metaAbort = new AbortController();
+  const r = await fetch(url, { headers: { 'Icy-MetaData': '1' }, cache: 'no-store', signal: metaAbort.signal });
+  const rd = r.body.getReader(); let buf = '', got = 0;
+  try {
+    while (got < 160000) {
+      const { value, done } = await rd.read(); if (done) break;
+      got += value.length; buf += String.fromCharCode.apply(null, value);
+      const m = buf.match(/StreamTitle='(.*?)';/);
+      if (m) {
+        const raw = decodeURIComponent(escape(m[1])).trim();
+        const art = (buf.match(/(?:StreamUrl|StreamArtwork)='[^']*?(https?:\/\/[^';]+\.(?:jpg|jpeg|png))/i) || [])[1] || '';
+        if (!raw) return null;
+        const [artist, ...rest] = raw.split(' - ');
+        return rest.length ? { artist: artist.trim(), title: rest.join(' - ').trim(), art } : { title: raw, artist: '', art };
+      }
+      if (buf.length > 200000) buf = buf.slice(-2000);
+    }
+  } finally { try { rd.cancel(); metaAbort.abort(); } catch { } }
+  return null;
+}
+const artCache = {};
+async function artwork(song) {
+  if (song.art) return song.art;
+  const k = song.artist + '|' + song.title;
+  if (k in artCache) return artCache[k];
+  try {
+    const r = await fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=1&term=${encodeURIComponent((song.artist + ' ' + song.title).slice(0, 90))}`);
+    const j = await r.json();
+    return (artCache[k] = (j.results?.[0]?.artworkUrl100 || '').replace('100x100', '600x600'));
+  } catch { return (artCache[k] = ''); }
+}
+function stopMeta() { clearTimeout(metaTimer); metaTimer = null; metaAbort?.abort(); nowSong = null; }
+function startMeta(st, url) {
+  stopMeta();
+  let fails = 0;
+  const tick = async () => {
+    let song = null;
+    try { song = st.meta?.rtn ? await rtnMeta(st.meta.rtn) : await icyMeta(url); fails = 0; } catch { fails++; }
+    if (!audio) return;
+    if (song && song.title && (!nowSong || nowSong.title !== song.title)) {
+      song.art = await artwork(song);
+      nowSong = { ...song, t: Date.now() };
+      if (!songHistory.length || songHistory[0].title !== song.title) { songHistory.unshift(nowSong); songHistory.length = Math.min(songHistory.length, 12); }
+      paintNow(st);
+    } else if (!song && !nowSong) paintNow(st);
+    if (fails < 3) metaTimer = setTimeout(tick, st.meta?.rtn ? 15000 : 25000);
+  };
+  tick();
+}
+function paintNow(st) {
+  const box = $('#nowBox'); if (!box) return;
+  const s = nowSong;
+  box.innerHTML = s ? `<div class="np">
+      ${s.art ? `<img class="np-art" src="${esc(s.art)}" alt="" loading="lazy">` : `<div class="np-art np-ph">🎵</div>`}
+      <div class="np-main"><div class="np-title">${esc(s.title)}</div><div class="np-artist">${esc(s.artist || st.name)}</div><div class="np-station"><span class="eq"><i></i><i></i><i></i></span> ${esc(st.name)}${st.call ? ' · ' + esc(st.call) : ''}</div></div>
+    </div>
+    ${songHistory.length > 1 ? `<details class="np-hist"><summary class="small">${t('w.earlier', 'Earlier on this station')}</summary>${songHistory.slice(1).map(h => `<div class="np-h">${h.art ? `<img src="${esc(h.art)}" alt="">` : '<span>🎵</span>'}<div><b>${esc(h.title)}</b><br><span class="small muted">${esc(h.artist)} · ${new Date(h.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span></div></div>`).join('')}</details>` : ''}`
+    : `<div class="np"><div class="np-art np-ph">${st.icon || '📻'}</div><div class="np-main"><div class="np-title">${esc(st.name)}</div><div class="np-artist">${esc(st.style || '')}</div><div class="np-station"><span class="eq"><i></i><i></i><i></i></span> ${t('w.live', 'Live')}</div></div></div>`;
+  $('#miniTitle').innerHTML = `<span class="eq"><i></i><i></i><i></i></span> ${s ? esc(s.title) + ' · ' + esc(s.artist || '') : esc(st.name)}`;
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s ? s.title : st.name, artist: s ? `${s.artist} · ${st.name}` : (st.style || 'Live radio'), album: st.name, artwork: [{ src: s?.art || new URL('assets/icons/icon-512.png', location.href).href, sizes: '512x512', type: s?.art ? 'image/jpeg' : 'image/png' }] });
+  document.dispatchEvent(new CustomEvent('lamp:nowplaying', { detail: { st, song: s } }));
+}
+export const nowPlaying = () => ({ song: nowSong, station: currentStation, playing: !!audio && !audio.paused });
+let currentStation = null;
 export function playStream(url, st) {
   stopAll();
+  currentStation = st; songHistory.length = 0;
   $('#miniTitle').innerHTML = `<span class="eq"><i></i><i></i><i></i></span> ${esc(st.name)}${st.call ? ' · ' + esc(st.call) : ''}`;
-  $('#miniFrame').innerHTML = `<div style="padding:4px 14px 12px" class="row"><button class="btn sm primary" id="radioPP">⏸ Pause</button><span class="small muted" id="radioStatus">Connecting…</span></div>`;
+  $('#miniFrame').innerHTML = `<div id="nowBox"></div><div style="padding:4px 14px 12px" class="row"><button class="btn sm primary" id="radioPP">⏸ ${t('w.pause', 'Pause')}</button><span class="small muted" id="radioStatus">${t('w.connecting', 'Connecting…')}</span>${st.home ? `<span class="spacer"></span><a class="btn sm ghost" href="${esc(st.home)}" target="_blank" rel="noopener">↗</a>` : ''}</div>`;
+  paintNow(st);
   audio = new Audio(url);
-  audio.play().catch(() => { $('#radioStatus').textContent = 'Tap play to start'; $('#radioPP').textContent = '▶ Play'; });
-  audio.onplaying = () => { $('#radioStatus').textContent = '● Live'; $('#radioPP').textContent = '⏸ Pause'; $('#miniPlayer').classList.add('playing'); };
-  audio.onpause = () => { $('#radioPP') && ($('#radioPP').textContent = '▶ Play'); $('#miniPlayer').classList.remove('playing'); };
-  audio.onerror = () => { $('#radioStatus').textContent = 'Stream unavailable right now'; };
+  audio.play().catch(() => { $('#radioStatus').textContent = t('w.tapplay', 'Tap play to start'); $('#radioPP').textContent = '▶ ' + t('w.play', 'Play'); });
+  audio.onplaying = () => { $('#radioStatus').textContent = '● ' + t('w.live', 'Live'); $('#radioPP').textContent = '⏸ ' + t('w.pause', 'Pause'); $('#miniPlayer').classList.add('playing'); };
+  audio.onpause = () => { $('#radioPP') && ($('#radioPP').textContent = '▶ ' + t('w.play', 'Play')); $('#miniPlayer').classList.remove('playing'); };
+  audio.onerror = () => { $('#radioStatus').textContent = t('w.unavail', 'Stream unavailable right now'); };
   $('#radioPP').onclick = () => audio.paused ? audio.play() : audio.pause();
   if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: st.name, artist: st.style || 'Live radio', album: 'Lamp Radio', artwork: [{ src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
     navigator.mediaSession.setActionHandler('play', () => audio && audio.play());
     navigator.mediaSession.setActionHandler('pause', () => audio && audio.pause());
-    navigator.mediaSession.setActionHandler('stop', () => stopAll());
+    navigator.mediaSession.setActionHandler('stop', () => { stopAll(); $('#miniPlayer').hidden = true; });
   }
-  $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾';
+  showMini();
+  startMeta(st, url);
 }
+function showMini() { $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾'; document.body.classList.add('has-mini'); }
 /** Play a narrated Bible chapter in the mini player. */
 export function playChapter(url, title, { onEnded, start = 0, credit = '' } = {}) {
   stopAll();
@@ -111,14 +189,16 @@ export function playChapter(url, title, { onEnded, start = 0, credit = '' } = {}
     navigator.mediaSession.setActionHandler('seekbackward', () => audio && (audio.currentTime -= 15));
     navigator.mediaSession.setActionHandler('seekforward', () => audio && (audio.currentTime += 15));
   }
-  $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾';
+  showMini();
 }
 function stopAll() {
+  stopMeta(); currentStation = null;
   if (audio) { audio.pause(); audio.src = ''; audio = null; }
   $('#miniFrame').innerHTML = '';
 }
 export function wireMini() {
-  $('#miniClose').onclick = () => { stopAll(); $('#miniPlayer').hidden = true; };
+  $('#miniClose').onclick = () => { stopAll(); $('#miniPlayer').hidden = true; document.body.classList.remove('has-mini'); document.dispatchEvent(new CustomEvent('lamp:nowplaying', { detail: {} })); };
+  new ResizeObserver(() => document.documentElement.style.setProperty('--mini-h', ($('#miniPlayer').hidden ? 0 : $('#miniPlayer').offsetHeight) + 'px')).observe($('#miniPlayer'));
   $('#miniToggle').onclick = () => { const c = $('#miniPlayer').classList.toggle('collapsed'); $('#miniToggle').textContent = c ? '▴' : '▾'; };
 }
 
@@ -132,7 +212,7 @@ export async function render(ctx) {
     <div class="chips">${[['radio', '📻 ' + t('radio')], ['artists', '🎤 ' + t('artists')], ['mine', '💾 ' + t('mymusic')]].map(([k, v]) => `<a class="chip ${tab === k ? 'active' : ''}" href="#/worship?t=${k}">${v}</a>`).join('')}</div>
     <div id="wbody" class="section" style="margin-top:12px"></div>`;
   const body = el.querySelector('#wbody');
-  if (tab === 'radio') return radio(body, data);
+  if (tab === 'radio') { await radio(body, data); return () => body._cleanup && body._cleanup(); }
   if (tab === 'artists') return artists(body, data);
   return mine(body);
 }
@@ -161,7 +241,7 @@ function wireRows(container, list, onPlay) {
   });
 }
 async function playStation(st, btn) {
-  if (st.url) { remember(st, st.url); return playStream(st.url, st); }
+  if (st.url || st.stream) { const u = st.stream || st.url; remember(st, u); return playStream(u, st); }
   const chev = btn?.querySelector('.st-av'); const old = chev?.textContent; if (chev) chev.textContent = '⏳';
   const found = await resolveStation(st);
   if (chev) chev.textContent = old;
@@ -174,18 +254,33 @@ async function radio(body, data) {
   const favList = Object.values(m.favStations).sort((a, b) => b.t - a.t);
   const COLORS = ['#ffd43b', '#ff8787', '#74c0fc', '#8ce99a', '#b197fc', '#ffa94d'];
   data.stations.forEach((st, i) => st.color ||= COLORS[i % COLORS.length]);
+  const favKeys = new Set(Object.keys(m.favStations));
+  const featured = [...data.stations].sort((a, b) => favKeys.has(stKey(b)) - favKeys.has(stKey(a)));
   body.innerHTML = `
+    <div id="radioNow"></div>
     ${favList.length ? `<div class="section-head"><h2>♥ ${t('favorites')}</h2></div><div class="list" id="favs">${favList.map((st, i) => stationRow(st, i)).join('')}</div>` : ''}
     ${m.recent.length ? `<div class="section-head" style="margin-top:20px"><h2>🕘 ${t('w.recent', 'Recently played')}</h2></div><div class="chips" id="recent">${m.recent.map((r, i) => `<button class="chip" data-r="${i}">${esc(r.name)}</button>`).join('')}</div>` : ''}
     <div class="section-head" style="margin-top:20px"><h2>${t('w.featured', 'Featured stations')}</h2></div>
-    <div class="list" id="featured">${data.stations.map((st, i) => stationRow(st, i)).join('')}</div>
+    <div class="list" id="featured">${featured.map((st, i) => stationRow(st, i)).join('')}</div>
     <p class="small muted">${t('w.info', 'Tap ♡ to save a station. Radio keeps playing while you read.')} Radio Browser: <a class="link" href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>, a free open directory.</p>
     <div class="section-head" style="margin-top:22px"><h2>${t('w.genre', 'Browse by genre')}</h2></div>
     <div class="chips" id="genres">${data.genres.map((g, i) => `<button class="chip ${i === 0 ? 'active' : ''}" data-tag="${esc(g.tag)}">${esc(g.label)}</button>`).join('')}</div>
     <input class="input" id="rsearch" placeholder="${t('w.search', 'Search any station by name…')}" style="margin-bottom:10px">
     <div class="list" id="glist"><div class="spinner"></div></div>`;
   if (favList.length) wireRows(body.querySelector('#favs'), favList, playStation);
-  wireRows(body.querySelector('#featured'), data.stations, playStation);
+  wireRows(body.querySelector('#featured'), featured, playStation);
+  const paintRadioNow = () => {
+    const box = body.querySelector('#radioNow'); if (!box) return;
+    const { song, station, playing } = nowPlaying();
+    box.innerHTML = station ? `<div class="card now-card">${song ? `${song.art ? `<img class="np-art big" src="${esc(song.art)}" alt="">` : '<div class="np-art big np-ph">🎵</div>'}` : `<div class="np-art big np-ph">${station.icon || '📻'}</div>`}
+      <div class="np-main"><div class="eyebrow"><span class="eq"><i></i><i></i><i></i></span> ${t('w.nowplaying', 'Now playing')} · ${esc(station.name)}</div>
+      <div class="np-title big">${esc(song ? song.title : station.name)}</div><div class="np-artist">${esc(song ? song.artist : station.style || '')}</div>
+      ${song ? `<div class="row" style="gap:6px;margin-top:8px"><a class="btn sm" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(song.artist + ' ' + song.title)}">Spotify ↗</a><a class="btn sm" target="_blank" rel="noopener" href="https://music.apple.com/us/search?term=${encodeURIComponent(song.artist + ' ' + song.title)}">Apple ↗</a><a class="btn sm" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${encodeURIComponent(song.artist + ' ' + song.title)}">YouTube ↗</a></div>` : ''}</div></div>` : '';
+  };
+  paintRadioNow();
+  const onNow = () => paintRadioNow();
+  document.addEventListener('lamp:nowplaying', onNow);
+  body._cleanup = () => document.removeEventListener('lamp:nowplaying', onNow);
   body.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const r = m.recent[+b.dataset.r]; playStream(r.url, r); remember(r, r.url); });
   const showList = (res, label) => {
     const list = body.querySelector('#glist');

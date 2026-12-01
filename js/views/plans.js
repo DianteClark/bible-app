@@ -63,6 +63,7 @@ function planView({ el, setTitle }, p) {
   if (!p) { location.hash = '#/plans'; return; }
   setTitle(pTitle(p));
   const s = store(), days = p.build();
+  let first = true;
   const draw = () => {
     const pr = s[p.id];
     if (!pr) {
@@ -89,13 +90,14 @@ function planView({ el, setTitle }, p) {
       <button class="btn block ghost" id="reset" style="margin-top:18px">${t('pl.reset', 'Restart or leave this plan')}</button>`;
     el.querySelectorAll('[data-day]').forEach(b => b.onclick = () => toggle(+b.dataset.day));
     el.querySelector('#reset').onclick = () => { if (confirm(t('pl.confirm', 'Remove your progress in this plan?'))) { delete s[p.id]; save(); draw(); } };
-    setTimeout(() => el.querySelector('#d' + Math.max(0, next - 1))?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 150);
+    if (first && next > 1) setTimeout(() => el.querySelector('#d' + Math.max(0, next - 1))?.scrollIntoView({ block: 'start' }), 120);
+    first = false;
   };
   const toggle = i => {
     const pr = s[p.id];
     if (pr.done[i]) delete pr.done[i]; else { pr.done[i] = Date.now(); markActive(); }
     if (Object.keys(pr.done).length === days.length && !pr.finished) { pr.finished = Date.now(); confetti(140); toast('🎉 ' + t('pl.complete', 'Plan complete!')); }
-    save(); draw();
+    const y = scrollY; save(); draw(); scrollTo(0, y);
   };
   draw();
 }

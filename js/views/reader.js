@@ -173,6 +173,9 @@ export async function render(ctx) {
   }
 
   // ---------- read aloud ----------
+  let userScrollT = 0, autoScrolling = 0;
+  const markUser = () => { if (Date.now() - autoScrolling > 900) userScrollT = Date.now(); };
+  addEventListener('touchmove', markUser, { passive: true }); addEventListener('wheel', markUser, { passive: true });
   function listen(fromV = nums[0]) {
     const items = nums.filter(v => v >= fromV).map(v => ({ id: v, text: verses[v - 1] }));
     if (fromV === nums[0]) items.unshift({ id: 0, text: `${name}, chapter ${ch}.` });
@@ -180,7 +183,7 @@ export async function render(ctx) {
       lang, label: `${name} ${ch}`,
       onItem: id => {
         vEls().forEach(n => n.classList.remove('speaking'));
-        const n = vEl(id); if (n) { n.classList.add('speaking'); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        const n = vEl(id); if (n) { n.classList.add('speaking'); if (Date.now() - userScrollT > 6000) { const r = n.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 160) { autoScrolling = Date.now(); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } }
       },
       onEnd: () => {
         vEls().forEach(n => n.classList.remove('speaking'));
@@ -269,12 +272,12 @@ export async function render(ctx) {
   }
 
   // ---------- swipe between chapters ----------
-  let sx = null, sy = null;
-  const ts = e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; };
+  let sx = null, sy = null, st0 = 0;
+  const ts = e => { if (e.touches.length > 1 || e.target.closest('.chips, input, textarea, .sheet')) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st0 = Date.now(); };
   const te = e => {
     if (sx == null) return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-    if (Math.abs(dx) > 90 && Math.abs(dy) < 50 && !window.getSelection()?.toString()) {
+    if (Math.abs(dx) > 110 && Math.abs(dx) > Math.abs(dy) * 2.5 && Date.now() - st0 < 700 && !window.getSelection()?.toString()) {
       if (dx < 0 && next) location.hash = url(next);
       if (dx > 0 && prev) location.hash = url(prev);
     }
@@ -282,5 +285,5 @@ export async function render(ctx) {
   el.addEventListener('touchstart', ts, { passive: true });
   el.addEventListener('touchend', te, { passive: true });
 
-  return () => { io.disconnect(); el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); closeSheet(); if (!sessionStorage.getItem('lamp.autoplay')) tts.stop(true); };
+  return () => { removeEventListener('touchmove', markUser); removeEventListener('wheel', markUser); io.disconnect(); el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); closeSheet(); if (!sessionStorage.getItem('lamp.autoplay')) tts.stop(true); };
 }

@@ -444,5 +444,13 @@
 "au.ask": "Preguntarme",
 "au.narrator": "Narrador favorito",
 "au.change": "Cambiar",
-"au.auto": "Automático (el mejor para tu idioma)"
+"au.auto": "Automático (el mejor para tu idioma)",
+"w.earlier": "Antes en esta emisora",
+"w.live": "En vivo",
+"w.pause": "Pausa",
+"w.connecting": "Conectando…",
+"w.tapplay": "Toca reproducir para empezar",
+"w.play": "Reproducir",
+"w.unavail": "La transmisión no está disponible ahora",
+"w.nowplaying": "Sonando ahora"
 }
