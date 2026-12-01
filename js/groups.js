@@ -24,7 +24,7 @@ async function call(path, data) {
 }
 // The server's listing can lag about a minute, so remember what we just wrote and merge it in.
 const recent = {};
-const remember = (planId, g) => { recent[planId] = { g, t: Date.now() }; return g; };
+
 function merge(planId, g) {
   const r = recent[planId]; if (!r || Date.now() - r.t > 120000) return g;
   for (const [id, m] of Object.entries(r.g.members)) if (!g.members[id] || g.members[id].t < m.t) g.members[id] = m;
@@ -32,6 +32,7 @@ function merge(planId, g) {
   g.notes.sort((a, b) => a.t - b.t);
   return g;
 }
+const remember = (planId, g) => { g = merge(planId, g); recent[planId] = { g, t: Date.now() }; return g; };
 const me = done => ({ id: myId(), name: state.name || t('m.friend', 'Friend'), done });
 
 export async function create(planId, done) {
