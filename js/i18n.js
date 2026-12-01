@@ -207,6 +207,7 @@ export async function content(name) {
 export function applyStatic(root = document) {
   root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.documentElement.lang = lang();
+  document.documentElement.dir = langInfo(lang()).rtl ? 'rtl' : 'ltr';
 }
 
 export function setLang(code) {

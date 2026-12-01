@@ -752,3 +752,6 @@ details.tr-lang summary::after { content: '›'; color: var(--text-3); transitio
 details.tr-lang[open] summary::after { transform: rotate(90deg); }
 details.tr-lang .list { margin-bottom: 10px; }
 ul.facts { margin: 8px 0 12px; padding-left: 20px; } ul.facts li { margin: 4px 0; }
+html[dir="rtl"] [translate="no"] { unicode-bidi: plaintext; }
+html[dir="rtl"] ul.facts { padding-left: 0; padding-right: 20px; }
+html[dir="rtl"] .chev, html[dir="rtl"] .conn-arrow { display: inline-block; transform: scaleX(-1); }

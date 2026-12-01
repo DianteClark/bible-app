@@ -58,7 +58,7 @@ export async function render(ctx) {
   const isRead = !!state.read[chKey];
 
   el.innerHTML = `
-    <article translate="no" class="reader ${state.settings.layout === 'line' ? 'line-mode' : 'para-mode'}" ${rtl ? 'dir="rtl" lang="he"' : ''}>
+    <article translate="no" class="reader ${state.settings.layout === 'line' ? 'line-mode' : 'para-mode'}" ${rtl ? 'dir="rtl" lang="he"' : 'dir="ltr"'}>
       <div class="ch-sub">${esc(isX ? t('lost') : bible.secName(bible.book(bookId).section))}</div>
       <h2 class="ch-title">${esc(name)}</h2>
       <span class="ch-num-big">${ch}</span>
