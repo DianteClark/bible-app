@@ -68,17 +68,20 @@ export async function render(ctx) {
 const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 let _topics = null;
 async function topics() {
-  _topics ||= Promise.all([content('topics').catch(() => ({ topics: [] })), import('./pray.js').then(m => m.prayers()).catch(() => ({ topics: [] }))])
-    .then(([a, b]) => [...a.topics, ...b.topics.map(x => ({ ...x, alt: '', hard: true }))]);
+  // Your language first, with the English names as extra keywords so "forgiveness" works everywhere.
+  const en = fetch('data/topics.json').then(r => r.json()).then(d => Object.fromEntries(d.topics.map(x => [x.id, x.title + ',' + x.alt]))).catch(() => ({}));
+  _topics ||= Promise.all([content('topics').catch(() => ({ topics: [] })), import('./pray.js').then(m => m.prayers()).catch(() => ({ topics: [] })), en])
+    .then(([a, b, e]) => [...a.topics.map(x => ({ ...x, alt: `${x.alt || ''},${e[x.id] || ''}` })), ...b.topics.map(x => ({ ...x, alt: '', hard: true }))]);
   return _topics;
 }
 function findTopic(list, q) {
-  const f = fold(q); if (f.length < 3) return null;
+  const f = fold(q), cjk = /[\u3040-\u9fff\uac00-\ud7af]/.test(f), min = cjk ? 2 : 3;
+  if (f.length < min) return null;
   let best = null, score = 0;
   for (const x of list) {
     const names = [x.title, ...String(x.alt || '').split(',')].map(fold).filter(Boolean);
     for (const n of names) {
-      const sc = n === f ? 3 : n.split(' ').includes(f) || (f.length >= 4 && n.startsWith(f)) ? 2 : f.length >= 5 && n.includes(f) ? 1 : 0;
+      const sc = n === f ? 3 : n.split(' ').includes(f) || (f.length >= min + 1 && n.startsWith(f)) ? 2 : f.length >= min + 2 && n.includes(f) ? 1 : 0;
       if (sc > score) { score = sc; best = x; }
     }
   }
