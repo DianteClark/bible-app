@@ -9,7 +9,7 @@ export async function init() {
   [_trs, _books, _extra] = await Promise.all([
     getJSON('data/translations.json'), getJSON('data/books.json'), getJSON('data/extra.json').then(d => overlay('extra', d)),
   ]);
-  _books.forEach(b => { const n = bookNameTx(b.id); if (n) b.name = n; });
+  _books.forEach(b => { b.en ||= b.name; const n = bookNameTx(b.id); if (n) b.name = n; }); // keep the English name so English references still work
 }
 export const translations = () => _trs;
 export const books = () => _books;

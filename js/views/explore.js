@@ -117,7 +117,7 @@ const VIEWS = {
         const cur = curMonth && norm(curMonth) === norm(m.name);
         return `<button class="month-card pop ${cur ? 'current' : ''}" data-m="${m.n}">
           <span class="mc-num">${m.n}</span><span class="mc-name">${esc(m.name)}</span><span class="mc-modern">${esc(m.modern)}</span>
-          ${m.feasts.length ? `<span class="mc-feast">🎉 ${m.feasts.map(f => esc(feast(f).name)).join(', ')}</span>` : ''}${cur ? '<span class="badge-new">NOW</span>' : ''}</button>`;
+          ${m.feasts.length ? `<span class="mc-feast">🎉 ${m.feasts.map(f => esc(feast(f).name)).join(', ')}</span>` : ''}${cur ? `<span class="badge-new">${t('x.now', "Now")}</span>` : ''}</button>`;
       }).join('')}</div>
       <div class="section-head" style="margin-top:26px"><h2>${t('x.feastsT', 'Feasts of the LORD')}</h2></div>
       <p class="small muted" style="margin-top:-4px">${t('x.feastsSub', "Leviticus 23 lists God's appointed festivals. Christians see each one as a picture that Jesus fulfills.")}</p>

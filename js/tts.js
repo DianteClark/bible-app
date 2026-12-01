@@ -1,6 +1,7 @@
 // Read-aloud using the browser's built-in, free Web Speech API.
 import { $, esc, sheet } from './ui.js';
 import { state, save } from './store.js';
+import { t, lang as uiLang } from './i18n.js';
 
 const synth = window.speechSynthesis;
 export const supported = !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -26,7 +27,7 @@ function pickVoice(lang) {
 
 /** items: [{ id, text }]; options: { lang, label, onItem(id), onEnd(), onStop() } */
 export function play(items, options = {}) {
-  if (!supported) { alert('Read-aloud isn\'t supported in this browser.'); return; }
+  if (!supported) { alert(t('v.nosupport', "Read-aloud isn't supported in this browser.")); return; }
   stop(true);
   queue = items.filter(i => i.text && i.text.trim()); idx = options.start || 0; opts = options; playing = true;
   startedAt = Date.now();
@@ -53,8 +54,9 @@ function speakCurrent() {
 }
 export function pause() {
   if (!playing) return;
-  if (synth.paused) { synth.resume(); $('#ttsPlay').textContent = '⏸'; }
-  else { synth.pause(); $('#ttsPlay').textContent = '▶'; }
+  const btn = $('#ttsPlay');
+  if (synth.paused) { synth.resume(); btn.textContent = '⏸'; btn.setAttribute('aria-label', t('a.pause', 'Pause')); }
+  else { synth.pause(); btn.textContent = '▶'; btn.setAttribute('aria-label', t('a.play', 'Play')); }
 }
 export function skip(d) {
   if (!queue.length) return;
@@ -79,7 +81,7 @@ export const isPlaying = () => playing;
 function showBar(on) {
   $('#ttsBar').hidden = !on;
   document.body.classList.toggle('has-tts', on);
-  $('#ttsPlay').textContent = '⏸';
+  $('#ttsPlay').textContent = '⏸'; $('#ttsPlay').setAttribute('aria-label', t('a.pause', 'Pause'));
 }
 export const PRESETS = {
   natural: { name: 'Natural', icon: '🙂', rate: 1, pitch: 1 },
@@ -89,9 +91,10 @@ export const PRESETS = {
   deep: { name: 'Deep', icon: '🎙️', rate: .95, pitch: .78 },
   fast: { name: 'Quick', icon: '⚡', rate: 1.3, pitch: 1 },
 };
-let LANG_NAMES = null;
-try { LANG_NAMES = new Intl.DisplayNames([navigator.language || 'en'], { type: 'language' }); } catch { }
-export const langName = code => { try { return LANG_NAMES?.of(code) || code; } catch { return code; } };
+// Language names in the app's own language (falls back to the code if the browser has no names for it).
+export const langName = code => { try { return new Intl.DisplayNames([uiLang(), 'en'], { type: 'language' }).of(code) || code; } catch { return code; } };
+
+export const presetName = k => { const p = PRESETS[k] ? k : 'natural'; return t('vp.' + p, PRESETS[p].name); };
 
 /** Preview a voice saying a short line. */
 export function preview(voice, text) {
@@ -107,10 +110,10 @@ const SAMPLE = { en: 'The Lord is my shepherd; I shall not want.', es: 'El Seño
 
 /** Voice chooser sheet: presets, pitch, speed and every installed voice with a preview button. */
 export function voiceSheet(lang = 'en') {
-  if (!supported) { alert('Read-aloud isn\'t supported in this browser.'); return; }
+  if (!supported) { alert(t('v.nosupport', "Read-aloud isn't supported in this browser.")); return; }
   let showAll = false;
   const s = state.settings;
-  const sh = sheet(`<h3>Reading voice</h3><div id="vbody"></div>`);
+  const sh = sheet(`<h3>${t('m.voice', "Read-aloud voice")}</h3><div id="vbody"></div>`);
   const body = sh.el.querySelector('#vbody');
   const draw = () => {
     const all = voices();
@@ -118,19 +121,19 @@ export function voiceSheet(lang = 'en') {
     const chosen = (s.voices || {})[lang] || '';
     const langs = [...new Set(all.map(v => v.lang.split(/[-_]/)[0].toLowerCase()))];
     body.innerHTML = `
-      <div class="small muted" style="margin-bottom:8px">Style</div>
-      <div class="chips">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip ${(s.preset || 'natural') === k ? 'active' : ''}" data-pre="${k}">${p.icon} ${p.name}</button>`).join('')}</div>
+      <div class="small muted" style="margin-bottom:8px">${t('v.style', "Style")}</div>
+      <div class="chips">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip ${(s.preset || 'natural') === k ? 'active' : ''}" data-pre="${k}">${p.icon} ${esc(presetName(k))}</button>`).join('')}</div>
       <div class="grid-2" style="margin:6px 0 14px">
-        <label class="small">Speed <b id="rv">${(s.rate || 1).toFixed(2)}×</b><input class="range" type="range" min="0.6" max="1.8" step="0.05" value="${s.rate || 1}" id="rate"></label>
-        <label class="small">Pitch <b id="pv">${(s.pitch || 1).toFixed(2)}</b><input class="range" type="range" min="0.6" max="1.5" step="0.05" value="${s.pitch || 1}" id="pitch"></label>
+        <label class="small">${t('v.speed', "Speed")} <b id="rv">${(s.rate || 1).toFixed(2)}×</b><input class="range" type="range" min="0.6" max="1.8" step="0.05" value="${s.rate || 1}" id="rate"></label>
+        <label class="small">${t('v.pitch', "Pitch")} <b id="pv">${(s.pitch || 1).toFixed(2)}</b><input class="range" type="range" min="0.6" max="1.5" step="0.05" value="${s.pitch || 1}" id="pitch"></label>
       </div>
-      <div class="row"><div class="small muted" style="flex:1">${showAll ? `All voices (${all.length}) in ${langs.length} languages` : `${esc(langName(lang))} voices on this device (${list.length})`}</div><button class="chip" id="toggleAll">${showAll ? 'Just ' + esc(langName(lang)) : 'Show all languages'}</button></div>
+      <div class="row"><div class="small muted" style="flex:1">${showAll ? t('v.allvoices', "All voices ({n}) in {l} languages").replace('{n}', all.length).replace('{l}', langs.length) : t('v.langvoices', "{lang} voices on this device ({n})").replace('{lang}', esc(langName(lang))).replace('{n}', list.length)}</div><button class="chip" id="toggleAll">${showAll ? t('v.just', "Only {lang}").replace('{lang}', esc(langName(lang))) : t('v.showall', "Show all languages")}</button></div>
       <div class="list" style="margin-top:8px;max-height:40vh;overflow:auto">
-        <button class="list-item" data-v=""><span>${chosen ? '○' : '●'}</span><div class="li-main"><div class="li-title">Automatic</div><div class="li-sub">Best available voice for each language</div></div></button>
-        ${list.map((v, i) => `<div class="list-item"><button class="li-main" style="text-align:left" data-v="${esc(v.name)}"><div class="li-title">${chosen === v.name ? '● ' : ''}${esc(v.name)}</div><div class="li-sub">${esc(langName(v.lang))}${v.localService ? '' : ' · online'}${/natural|neural|enhanced|premium|siri/i.test(v.name) ? ' · ✨ high quality' : ''}</div></button><button class="icon-btn sm" data-prev="${i}" aria-label="Preview">▶</button></div>`).join('')}
-        ${list.length ? '' : '<div class="empty small">No voices for this language are installed. On iPhone: Settings → Accessibility → Spoken Content → Voices. On Android: Settings → Text-to-speech → install voice data.</div>'}
+        <button class="list-item" data-v=""><span>${chosen ? '○' : '●'}</span><div class="li-main"><div class="li-title">${t('v.auto', "Automatic")}</div><div class="li-sub">${t('v.autosub', "Best available voice for each language")}</div></div></button>
+        ${list.map((v, i) => `<div class="list-item"><button class="li-main" style="text-align:left" data-v="${esc(v.name)}"><div class="li-title">${chosen === v.name ? '● ' : ''}${esc(v.name)}</div><div class="li-sub">${esc(langName(v.lang))}${v.localService ? '' : ' · ' + t('v.online', "online")}${/natural|neural|enhanced|premium|siri/i.test(v.name) ? ' · ✨ ' + t('v.hq', "high quality") : ''}</div></button><button class="icon-btn sm" data-prev="${i}" aria-label="${t('v.preview', "Preview")}">▶</button></div>`).join('')}
+        ${list.length ? '' : `<div class="empty small">${t('v.none', "No voices for this language are installed. On iPhone: Settings → Accessibility → Spoken Content → Voices. On Android: Settings → Text-to-speech → install voice data.")}</div>`}
       </div>
-      <p class="small muted">Voices come free with your device. iPhone and Mac can download higher-quality voices in Accessibility → Spoken Content → Voices; Android in Settings → Text-to-speech.</p>`;
+      <p class="small muted">${t('v.free', "Voices come free with your device. iPhone and Mac can download higher-quality voices in Accessibility → Spoken Content → Voices; Android in Settings → Text-to-speech.")}</p>`;
     body.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { s.preset = b.dataset.pre; save(); draw(); const v = pickVoice(lang); v && preview(v, SAMPLE[lang] || SAMPLE.en); });
     body.querySelector('#rate').oninput = e => { s.rate = +e.target.value; body.querySelector('#rv').textContent = s.rate.toFixed(2) + '×'; save(); };
     body.querySelector('#pitch').oninput = e => { s.pitch = +e.target.value; body.querySelector('#pv').textContent = s.pitch.toFixed(2); save(); };

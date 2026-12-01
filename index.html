@@ -20,27 +20,27 @@
 <body>
 <div id="app">
   <header class="topbar" id="topbar">
-    <button class="icon-btn" id="backBtn" aria-label="Back" hidden>‹</button>
+    <button class="icon-btn" id="backBtn" aria-label="Back" data-i18n-aria="a.back" hidden>‹</button>
     <h1 class="topbar-title" id="topTitle">Lamp</h1>
     <div class="topbar-actions" id="topActions"></div>
-    <a class="me-btn" id="meBtn" href="#/me" aria-label="My profile"><span id="meAvatar">🕯️</span></a>
+    <a class="me-btn" id="meBtn" href="#/me" aria-label="My profile" data-i18n-aria="a.profile"><span id="meAvatar">🕯️</span></a>
   </header>
   <main id="view" tabindex="-1"></main>
   <div id="miniPlayer" class="mini-player" hidden>
     <div class="mini-head">
-      <span class="mini-title" id="miniTitle">Now playing</span>
-      <button class="icon-btn sm" id="miniToggle" aria-label="Expand player">▴</button>
-      <button class="icon-btn sm" id="miniClose" aria-label="Close player">✕</button>
+      <span class="mini-title" id="miniTitle" data-i18n="w.nowplaying">Now playing</span>
+      <button class="icon-btn sm" id="miniToggle" aria-label="Expand player" data-i18n-aria="a.expand">▴</button>
+      <button class="icon-btn sm" id="miniClose" aria-label="Close player" data-i18n-aria="a.close">✕</button>
     </div>
     <div class="mini-frame" id="miniFrame"></div>
   </div>
   <div id="ttsBar" class="tts-bar" hidden>
-    <button class="icon-btn" id="ttsPrev" aria-label="Previous verse">⏮</button>
-    <button class="icon-btn big" id="ttsPlay" aria-label="Pause">⏸</button>
-    <button class="icon-btn" id="ttsNext" aria-label="Next verse">⏭</button>
-    <button class="icon-btn" id="ttsVoice" aria-label="Choose voice">🗣️</button>
+    <button class="icon-btn" id="ttsPrev" aria-label="Previous verse" data-i18n-aria="a.prevv">⏮</button>
+    <button class="icon-btn big" id="ttsPlay" aria-label="Pause" data-i18n-aria="a.pause">⏸</button>
+    <button class="icon-btn" id="ttsNext" aria-label="Next verse" data-i18n-aria="a.nextv">⏭</button>
+    <button class="icon-btn" id="ttsVoice" aria-label="Choose voice" data-i18n-aria="a.voice">🗣️</button>
     <span class="tts-label" id="ttsLabel"></span>
-    <button class="icon-btn" id="ttsStop" aria-label="Stop reading">✕</button>
+    <button class="icon-btn" id="ttsStop" aria-label="Stop reading" data-i18n-aria="a.stop">✕</button>
   </div>
   <nav class="tabbar" id="tabbar">
     <a href="#/" data-tab="home"><span class="ti">☀️</span><span data-i18n="tab.today">Today</span></a>

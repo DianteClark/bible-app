@@ -3,7 +3,7 @@ import { state, save, streak, level, vkey } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import { CONFIG } from '../config.js';
-import { t, translateButton, lang as uiLang, content, contentLang } from '../i18n.js';
+import { t, lang as uiLang, content, contentLang } from '../i18n.js';
 import { spotsStrip } from '../spots.js';
 import { plansCard } from './plans.js';
 
@@ -68,7 +68,6 @@ export async function render(ctx) {
     </section>
 
     <section class="card explain">
-      <div class="row" style="justify-content:flex-end;margin:-6px 0 4px" id="txRow"></div>
       <h3>📜 ${t('context')}</h3>
       <p data-tx lang="${contentLang()}" id="ctxText">${esc(item.context)}</p>
       <h3>💡 ${t('plain')}</h3>
@@ -78,7 +77,7 @@ export async function render(ctx) {
 
     <div class="row" style="justify-content:space-between;margin:10px 4px 0">
       <a class="link" href="#/?d=${offset + 1}">‹ ${t('prev')}</a>
-      ${offset ? `<a class="link" href="#/?d=${offset - 1}">Next day ›</a>` : `<a class="link" href="#/daily">${t('archive')}</a>`}
+      ${offset ? `<a class="link" href="#/?d=${offset - 1}">${t('h.nextday', "Next day")} ›</a>` : `<a class="link" href="#/daily">${t('archive')}</a>`}
     </div>
 
     <div class="section stat-row">
@@ -114,7 +113,6 @@ export async function render(ctx) {
     </div>
   `;
 
-  const txRow = el.querySelector('#txRow'); txRow.innerHTML = translateButton(el.querySelector('.explain'));
   el.querySelector('#listen').onclick = () => {
     const parts = [{ id: 'ref', text: label + '.' }, ...verses.map(v => ({ id: v.v, text: v.text })),
       { id: 'c', text: t('context') + '. ' + el.querySelector('#ctxText').textContent, lang: el.querySelector('#ctxText').getAttribute('lang') },
@@ -144,8 +142,8 @@ async function archive({ el, setTitle }, list) {
     const item = list[(dayOfYear(date) - 1 + list.length) % list.length];
     rows.push(`<a class="list-item" href="#/?d=${d}">
       <div class="li-main"><div class="li-title">${esc(bible.refLabel(item.ref))}</div>
-      <div class="li-sub">${esc(date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))} · ${esc(item.title || '')}</div></div>
+      <div class="li-sub">${esc(date.toLocaleDateString(uiLang(), { month: 'short', day: 'numeric' }))} · ${esc(item.title || '')}</div></div>
       ${state.daily[todayKey(date)] ? '<span>✓</span>' : ''}<span class="chev">›</span></a>`);
   }
-  el.innerHTML = `<p class="muted">The last 60 days of daily verses. A new one arrives every morning, and there are ${list.length} in the full cycle.</p><div class="list">${rows.join('')}</div>`;
+  el.innerHTML = `<p class="muted">${t('h.archiveintro', "The last 60 days of daily verses. A new one arrives every morning, and there are {n} in the full cycle.").replace('{n}', list.length)}</p><div class="list">${rows.join('')}</div>`;
 }

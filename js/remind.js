@@ -30,7 +30,7 @@ export async function enable(at) {
 const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 async function register(sub, at) {
   const r = await post('/subscribe', { sub: sub.toJSON(), at, tz: tz(), lang: lang(), msg: msg() });
-  if (!r.ok) throw new Error('Reminder server error');
+  if (!r.ok) throw new Error(t('rem.server', "Couldn't reach the reminder server. Try again in a moment."));
   state.settings.remind = { on: true, at, tz: tz(), lang: lang() }; save();
 }
 /** Keep the server copy current when the language or time zone changes (e.g. after travel). */
@@ -46,7 +46,7 @@ export async function disable() {
 }
 export async function test() {
   const sub = await subscription(false);
-  if (!sub) throw new Error('Turn reminders on first.');
+  if (!sub) throw new Error(t('rem.first', "Turn reminders on first."));
   const r = await post('/test', { sub: sub.toJSON(), msg: ['Lamp', t('rem.testbody', 'Reminders are working. See you tomorrow!')] });
   return r.ok && (await r.json()).ok;
 }

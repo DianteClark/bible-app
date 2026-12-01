@@ -3,7 +3,7 @@ import { esc, verseHtml } from '../ui.js';
 import { state } from '../store.js';
 import * as bible from '../bible.js';
 
-const SCOPES = { all: 'Whole Bible', ot: 'Old Testament', nt: 'New Testament', gospels: 'Gospels' };
+const SCOPES = () => ({ all: tx('q.all', "Whole Bible"), ot: tx('x.ot', 'Old Testament'), nt: tx('x.nt', 'New Testament'), gospels: tx('sec.gospels', 'Gospels') });
 const NT_SECS = ['gospels', 'acts', 'paul', 'general', 'prophecy'];
 let token = 0;
 
@@ -13,9 +13,9 @@ export async function render(ctx) {
   const trId = state.settings.tr;
   const scope = query.s || 'all';
   el.innerHTML = `
-    <form id="f" class="row"><input class="input" id="q" type="search" placeholder="Search words, e.g. “peace”, “good shepherd”" value="${esc(query.q || '')}" autocomplete="off"><button class="btn primary">Go</button></form>
-    <div class="chips" style="margin-top:10px">${Object.entries(SCOPES).map(([k, v]) => `<a class="chip ${k === scope ? 'active' : ''}" href="#/search?q=${encodeURIComponent(query.q || '')}&s=${k}">${v}</a>`).join('')}</div>
-    <p class="small muted" id="status">Searching the ${esc(bible.tr(trId).name)}. Tip: try a reference like “John 3:16”.</p>
+    <form id="f" class="row"><input class="input" id="q" type="search" placeholder="${tx('q.ph', "Search words, e.g. “peace”, “good shepherd”")}" value="${esc(query.q || '')}" autocomplete="off"><button class="btn primary">${tx('q.go', "Go")}</button></form>
+    <div class="chips" style="margin-top:10px">${Object.entries(SCOPES()).map(([k, v]) => `<a class="chip ${k === scope ? 'active' : ''}" href="#/search?q=${encodeURIComponent(query.q || '')}&s=${k}">${v}</a>`).join('')}</div>
+    <p class="small muted" id="status">${tx('q.intro', 'Searching the {tr}. Tip: try a reference like “{ref}”.').replace('{tr}', esc(bible.tr(trId).name)).replace('{ref}', esc(bible.bookName('JHN')) + ' 3:16')}</p>
     <div class="list" id="res" hidden></div>`;
   const input = el.querySelector('#q');
   el.querySelector('#f').onsubmit = e => { e.preventDefault(); location.hash = `#/search?q=${encodeURIComponent(input.value.trim())}&s=${scope}`; };
@@ -38,7 +38,7 @@ export async function render(ctx) {
   const re = new RegExp('(' + terms.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
   for (const [i, b] of ids.entries()) {
     if (my !== token) return;
-    status.textContent = `Searching ${b.name}… (${i + 1}/${ids.length})`;
+    status.textContent = tx('q.searching', "Searching {book}…").replace('{book}', b.name) + ` (${i + 1}/${ids.length})`;
     let data; try { data = await bible.bookData(trId, b.id); } catch { continue; }
     data.forEach((chap, ci) => chap.forEach((v, vi) => {
       if (!v) return;
@@ -49,7 +49,7 @@ export async function render(ctx) {
   }
   if (my !== token) return;
   results.sort((a, b) => (b.exact - a.exact));
-  status.textContent = results.length ? `${results.length > 500 ? '500+' : results.length} verses found` : 'No verses found. Try fewer or different words.';
+  status.textContent = results.length ? tx('q.found', "{n} verses found").replace('{n}', results.length > 500 ? '500+' : results.length) : tx('q.none', "No verses found. Try fewer or different words.");
   res.hidden = !results.length;
   res.innerHTML = results.slice(0, 300).map(r => `<a class="search-result" href="#/read/${trId}/${r.b.id}/${r.c}?v=${r.v}">
     <div class="sr-ref">${esc(r.b.name)} ${r.c}:${r.v}</div><div class="sr-text">${verseHtml(r.text).replace(re, '<mark>$1</mark>')}</div></a>`).join('');
@@ -63,14 +63,21 @@ const ABBR = { gen: 'GEN', ge: 'GEN', exo: 'EXO', ex: 'EXO', lev: 'LEV', num: 'N
   gal: 'GAL', eph: 'EPH', phil: 'PHP', php: 'PHP', col: 'COL', '1th': '1TH', '2th': '2TH', '1thess': '1TH', '2thess': '2TH', '1tim': '1TI', '2tim': '2TI', '1ti': '1TI', '2ti': '2TI', tit: 'TIT', phm: 'PHM', philem: 'PHM',
   heb: 'HEB', jas: 'JAS', jam: 'JAS', '1pe': '1PE', '2pe': '2PE', '1pet': '1PE', '2pet': '2PE', '1jn': '1JN', '2jn': '2JN', '3jn': '3JN', '1john': '1JN', '2john': '2JN', '3john': '3JN', jud: 'JUD', jude: 'JUD', rev: 'REV', re: 'REV' };
 function parseHumanRef(q) {
-  const m = q.trim().toLowerCase().replace(/(\d)\s+(?=[a-z])/, '$1').match(/^((?:[1-3]|i{1,3})?\s*[a-z]+(?:\s(?:of\s)?[a-z]+)?)\.?\s+(\d+)(?:[:.](\d+))?$/);
+  // "john 3:16", "1 cor 13", "ii kings 2", "Johano 3:16", "Иоанна 3", "约翰福音3:16" …
+  const m = q.trim().toLowerCase().match(/^(?:([1-3]|i{1,3})(\s*))?(\p{L}[\p{L}\p{M}\s.'’-]*?)\.?\s*(\d+)(?:\s*[:.,]\s*(\d+))?$/u);
   if (!m) return null;
-  let name = m[1].replace(/^iii/, '3').replace(/^ii/, '2').replace(/^i(?=[a-z])/, '1').replace(/\s+/g, '');
-  let id = ABBR[name];
+  const [, pre, gap, rest, ch, v] = m;
+  // A roman numeral only counts when it stands apart ("ii kings"); "isa" is Isaiah, not 1 Samuel.
+  let num = pre;
+  if (pre && /^i+$/.test(pre)) num = gap ? String(pre.length) : null;
+  const key = (num || '') + (pre && !num ? pre : '') + rest.replace(/[\s.'’-]+/g, '');
+  const norm = n => n.toLowerCase().replace(/[\s.'’-]+/g, '');
+  let id = ABBR[key];
   if (!id) {
-    const b = bible.books().find(b => b.name.toLowerCase().replace(/\s+/g, '') === name || b.name.toLowerCase().replace(/\s+/g, '').startsWith(name));
-    id = b?.id;
+    const all = bible.books();
+    const hit = (f) => all.find(b => f(norm(b.name)) || (b.en && f(norm(b.en))));
+    id = (hit(n => n === key) || (key.length >= 2 && hit(n => n.startsWith(key))))?.id;
   }
   if (!id) return null;
-  return { book: id, ch: +m[2], v1: m[3] ? +m[3] : null };
+  return { book: id, ch: +ch, v1: v ? +v : null };
 }

@@ -1,4 +1,4 @@
-import { t, translateButton, content, contentLang } from '../i18n.js';
+import { t, content, contentLang } from '../i18n.js';
 import { esc, verseHtml, toast, confetti } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
@@ -58,7 +58,6 @@ async function story(ctx, data) {
       <div class="timeline-bar">${data.stories.map((x, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>
     </div>
     <div class="story-body" id="sbody">
-      <div class="row" style="justify-content:flex-end" id="stx"></div>
       ${s.scenes.map(sc => `<div class="story-scene"><h3 data-tx lang="${contentLang()}">${esc(sc.title)}</h3>${sc.text.split('\n').map(p => `<p data-tx lang="${contentLang()}">${esc(p)}</p>`).join('')}</div>`).join('')}
       <p data-tx lang="${contentLang()}" id="takeTx" hidden>${esc(s.takeaway)}</p>
     </div>
@@ -72,7 +71,6 @@ async function story(ctx, data) {
       ${next ? `<a class="btn" href="#/story/${next.id}">${esc(next.title)} ›</a>` : '<span class="spacer"></span>'}
     </div>`;
 
-  el.querySelector('#stx').innerHTML = translateButton(el.querySelector('#sbody'));
   // Quick check quiz to "collect" the story
   const qbox = el.querySelector('#quiz');
   let qi = 0, right = 0;

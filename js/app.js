@@ -6,7 +6,7 @@ import * as tts from './tts.js';
 import { evaluate, setContext } from './achievements.js';
 import { CONFIG } from './config.js';
 import * as music from './views/worship.js';
-import { applyStatic, pickLanguage } from './i18n.js';
+import { applyStatic, pickLanguage, t } from './i18n.js';
 
 const routes = [
   [/^\/?$/, () => import('./views/home.js'), 'home'],
@@ -91,7 +91,7 @@ async function route() {
   void view.offsetWidth;
   const ctx = { params: match.slice(1), query, mode, el: view, setTitle, setActions, path };
   try { cleanup = await mod.render(ctx); }
-  catch (e) { console.error(e); view.innerHTML = `<div class="empty"><div class="big">⚠️</div>Something went wrong loading this page.<br><span class="small muted">${e.message}</span></div>`; }
+  catch (e) { console.error(e); view.innerHTML = `<div class="empty"><div class="big">⚠️</div>${t('g.error', "Something went wrong loading this page.")}<br><span class="small muted">${e.message}</span></div>`; }
   if (query.v) return;
   const y = isBack ? scrollPos.get(location.hash || '#/') : 0;
   if (y) { requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y))); setTimeout(() => { if (Math.abs(scrollY - y) > 40) window.scrollTo(0, y); }, 350); }
@@ -103,7 +103,7 @@ async function boot() {
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', applySettings);
   tts.wire();
   music.wireMini();
-  const top = document.createElement('button'); top.id = 'toTop'; top.setAttribute('aria-label', 'Back to top'); top.textContent = '↑';
+  const top = document.createElement('button'); top.id = 'toTop'; top.setAttribute('aria-label', t('a.top', "Back to top")); top.textContent = '↑';
   top.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' }); document.body.appendChild(top);
   let ticking = false;
   addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { top.classList.toggle('show', scrollY > innerHeight * 1.5); ticking = false; }); }, { passive: true });

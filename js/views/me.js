@@ -6,7 +6,7 @@ import * as tts from '../tts.js';
 import * as sync from '../sync.js';
 import { ACHIEVEMENTS, unlockedCount, explore, evaluate, achName, achDesc } from '../achievements.js';
 import { applySettings } from '../app.js';
-import { pickLanguage, langInfo, canTranslate, hasPack } from '../i18n.js';
+import { pickLanguage, langInfo } from '../i18n.js';
 import { spots, spotUrl, spotRef } from '../spots.js';
 
 export async function render(ctx) {
@@ -44,10 +44,10 @@ export async function render(ctx) {
       <button class="list-item" id="langBtn"><span>🌐</span><div class="li-main"><div class="li-title">${esc(tx('lang'))}</div><div class="li-sub">${esc(langInfo().flag + ' ' + langInfo().name)}</div></div><span class="chev">›</span></button>
       <a class="list-item" href="#/me/settings"><span>⚙️</span><div class="li-main"><div class="li-title">${tx('settings')}</div><div class="li-sub">${tx('m.setsub', 'Theme, text, voice, translation')}</div></div><span class="chev">›</span></a>
     </div>
-    <p class="center small muted" style="margin-top:26px">“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105</p>`;
+    <p class="center small muted" style="margin-top:26px">${tx('m.motto', "“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105")}</p>`;
   el.querySelector('#langBtn').onclick = async () => { await pickLanguage(); location.reload(); };
   el.querySelector('#editName').onclick = () => {
-    const s = sheet(`<h3>Your name</h3><input class="input" id="nm" value="${esc(state.name)}" placeholder="What should we call you?" maxlength="40"><button class="btn primary block" style="margin-top:12px" id="ok">Save</button>`);
+    const s = sheet(`<h3>${tx('m.name', "Your name")}</h3><input class="input" id="nm" value="${esc(state.name)}" placeholder="${tx('m.nameph', "What should we call you?")}" maxlength="40"><button class="btn primary block" style="margin-top:12px" id="ok">${tx('save')}</button>`);
     s.el.querySelector('#ok').onclick = () => { state.name = s.el.querySelector('#nm').value.trim(); save(); s.close(); render(ctx); };
   };
 }
@@ -78,14 +78,14 @@ const SUB = {
     const row = b => { const [c, n] = count(b.id); return `<a class="prog-row" href="#/book/${b.id}"><span>${esc(b.name)}</span><span class="progress"><i style="width:${c / n * 100}%"></i></span><span class="small muted">${c}/${n}</span></a>`; };
     const sp = spots();
     el.innerHTML = `
-      <div class="prog-big"><div class="eyebrow">Whole Bible</div><b>${pct(oc + nc, on + nn)}%</b><div class="progress" style="margin:8px auto 0;max-width:320px"><i style="width:${pct(oc + nc, on + nn)}%"></i></div><div class="small muted" style="margin-top:6px">${oc + nc} of ${on + nn} chapters</div></div>
-      <div class="section grid-2"><div class="stat"><b>${pct(oc, on)}%</b><span>Old Testament · ${oc}/${on}</span></div><div class="stat"><b>${pct(nc, nn)}%</b><span>New Testament · ${nc}/${nn}</span></div></div>
+      <div class="prog-big"><div class="eyebrow">${tx('q.all', "Whole Bible")}</div><b>${pct(oc + nc, on + nn)}%</b><div class="progress" style="margin:8px auto 0;max-width:320px"><i style="width:${pct(oc + nc, on + nn)}%"></i></div><div class="small muted" style="margin-top:6px">${tx('p.of', "{a} of {b} chapters").replace('{a}', oc + nc).replace('{b}', on + nn)}</div></div>
+      <div class="section grid-2"><div class="stat"><b>${pct(oc, on)}%</b><span>${tx('x.ot', 'Old Testament')} · ${oc}/${on}</span></div><div class="stat"><b>${pct(nc, nn)}%</b><span>${tx('x.nt', 'New Testament')} · ${nc}/${nn}</span></div></div>
       ${state.last ? `<div class="section"><a class="continue-card" href="${state.last.x ? `#/x/${state.last.x}/${state.last.ch}${state.last.v ? '?v=' + state.last.v : ''}` : `#/read/${state.last.tr}/${state.last.book}/${state.last.ch}${state.last.v ? '?v=' + state.last.v : ''}`}"><span class="cc-icon">📖</span><span style="flex:1"><span class="eyebrow">${esc(tx('continueAt'))}</span><br><b>${esc(state.last.x ? bible.extra(state.last.x)?.name : bible.bookName(state.last.book))} ${state.last.ch}${state.last.v ? ':' + state.last.v : ''}</b></span><span class="chev">›</span></a></div>` : ''}
-      <div class="section"><div class="section-head"><h2>📍 Reading spots</h2></div>
-        ${sp.length ? `<div class="list">${sp.map((p, i) => `<div class="list-item"><span class="sp-dot" style="background:${p.color}"></span><a class="li-main" href="${spotUrl(p)}"><div class="li-title">${esc(p.label)}</div><div class="li-sub">${esc(spotRef(p))} · saved ${new Date(p.t).toLocaleDateString()}</div></a><button class="icon-btn sm" data-del="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>`
-          : '<div class="spot-empty">📍 While reading, tap <b>📍</b> in the top bar to save a spot. You can keep as many as you like, e.g. one for a devotional, one for a study and one for Enoch.</div>'}</div>
-      <div class="section"><div class="section-head"><h2>Old Testament</h2></div><div class="list">${books.filter(b => OT.includes(b.section)).map(row).join('')}</div></div>
-      <div class="section"><div class="section-head"><h2>New Testament</h2></div><div class="list">${books.filter(b => NT.includes(b.section)).map(row).join('')}</div></div>`;
+      <div class="section"><div class="section-head"><h2>📍 ${tx('sp.title', "Reading spots")}</h2></div>
+        ${sp.length ? `<div class="list">${sp.map((p, i) => `<div class="list-item"><span class="sp-dot" style="background:${p.color}"></span><a class="li-main" href="${spotUrl(p)}"><div class="li-title">${esc(p.label)}</div><div class="li-sub">${esc(spotRef(p))} · ${new Date(p.t).toLocaleDateString()}</div></a><button class="icon-btn sm" data-del="${i}" aria-label="${tx('a.remove', 'Remove')}">✕</button></div>`).join('')}</div>`
+          : `<div class="spot-empty">📍 ${tx('sp.emptyme', "While reading, tap 📍 in the top bar to save a spot. You can keep as many as you like, e.g. one for a devotional, one for a study and one for Enoch.")}</div>`}</div>
+      <div class="section"><div class="section-head"><h2>${tx('x.ot', 'Old Testament')}</h2></div><div class="list">${books.filter(b => OT.includes(b.section)).map(row).join('')}</div></div>
+      <div class="section"><div class="section-head"><h2>${tx('x.nt', 'New Testament')}</h2></div><div class="list">${books.filter(b => NT.includes(b.section)).map(row).join('')}</div></div>`;
     el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sp.splice(+b.dataset.del, 1); save(); SUB.progress({ el, setTitle }); });
   },
   async highlights({ el, setTitle }) {
@@ -96,9 +96,9 @@ const SUB = {
       const ord = BOOK_ORDER();
       let keys = Object.keys(state.highlights).filter(k => filter === 'all' || state.highlights[k].c === filter);
       keys.sort(sort === 'recent' ? (a, b) => state.highlights[b].t - state.highlights[a].t : (a, b) => { const x = refFromKey(a), y = refFromKey(b); return (ord[x.b] ?? 999) - (ord[y.b] ?? 999) || x.c - y.c || x.v - y.v; });
-      el.innerHTML = `<div class="chips">${colors.map(c => `<button class="chip ${c === filter ? 'active' : ''}" data-c="${c}">${c === 'all' ? 'All' : `<span class="swatch sw-${c}" style="width:14px;height:14px;border:0"></span>`}</button>`).join('')}
-        <button class="chip" id="sort">${sort === 'recent' ? 'Newest first' : 'Bible order'}</button></div>
-        <div class="list" id="hl">${keys.length ? '<div class="spinner"></div>' : ''}</div>${keys.length ? '' : '<div class="empty"><div class="big">🖍️</div>Tap any verse while reading to highlight it.</div>'}`;
+      el.innerHTML = `<div class="chips">${colors.map(c => `<button class="chip ${c === filter ? 'active' : ''}" data-c="${c}">${c === 'all' ? tx('x.all', 'All') : `<span class="swatch sw-${c}" style="width:14px;height:14px;border:0"></span>`}</button>`).join('')}
+        <button class="chip" id="sort">${sort === 'recent' ? tx('m.newest', "Newest first") : tx('m.bibleorder', "Bible order")}</button></div>
+        <div class="list" id="hl">${keys.length ? '<div class="spinner"></div>' : ''}</div>${keys.length ? '' : `<div class="empty"><div class="big">🖍️</div>${tx('m.hlempty', "Tap any verse while reading to highlight it.")}</div>`}`;
       el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { filter = b.dataset.c; draw(); });
       el.querySelector('#sort').onclick = () => { sort = sort === 'recent' ? 'bible' : 'recent'; draw(); };
       const items = await Promise.all(keys.slice(0, 300).map(async k => { const r = refFromKey(k); return `<a class="hl-item" href="${link(r)}"><div class="hl-ref">${esc(label(r))}</div><div class="hl-text" style="background:var(--hl-${state.highlights[k].c})">${verseHtml(await verseText(r))}</div>${state.notes[k] ? `<div class="hl-note">📝 ${esc(state.notes[k].text)}</div>` : ''}</a>`; }));
@@ -109,15 +109,15 @@ const SUB = {
   async notes({ el, setTitle }) {
     setTitle(tx('m.notes', 'Notes'));
     const keys = Object.keys(state.notes).sort((a, b) => state.notes[b].t - state.notes[a].t);
-    if (!keys.length) { el.innerHTML = '<div class="empty"><div class="big">📝</div>Tap a verse while reading and choose <b>Note</b>.</div>'; return; }
-    el.innerHTML = `<div class="row" style="margin-bottom:10px"><span class="spacer"></span><button class="btn sm" id="exp">Export notes</button></div><div class="list">${keys.map(k => { const r = refFromKey(k), n = state.notes[k];
+    if (!keys.length) { el.innerHTML = `<div class="empty"><div class="big">📝</div>${tx('m.noteempty', "Tap a verse while reading and choose “Note”.")}</div>`; return; }
+    el.innerHTML = `<div class="row" style="margin-bottom:10px"><span class="spacer"></span><button class="btn sm" id="exp">${tx('m.export', "Export notes")}</button></div><div class="list">${keys.map(k => { const r = refFromKey(k), n = state.notes[k];
       return `<a class="hl-item" href="${link(r)}"><div class="hl-ref">${esc(n.ref || label(r))} · <span class="muted">${new Date(n.t).toLocaleDateString()}</span></div><div class="hl-note" style="color:var(--text);font-size:15px">${esc(n.text)}</div></a>`; }).join('')}</div>`;
-    el.querySelector('#exp').onclick = () => share({ title: 'My Bible notes', text: keys.map(k => `${state.notes[k].ref || label(refFromKey(k))}\n${state.notes[k].text}`).join('\n\n') });
+    el.querySelector('#exp').onclick = () => share({ title: tx('m.mynotes', "My Bible notes"), text: keys.map(k => `${state.notes[k].ref || label(refFromKey(k))}\n${state.notes[k].text}`).join('\n\n') });
   },
   async bookmarks({ el, setTitle }) {
     setTitle(tx('m.bm', 'Bookmarks'));
     const keys = Object.keys(state.bookmarks).sort((a, b) => state.bookmarks[b] - state.bookmarks[a]);
-    if (!keys.length) { el.innerHTML = '<div class="empty"><div class="big">☆</div>Tap the star while reading to bookmark a chapter.</div>'; return; }
+    if (!keys.length) { el.innerHTML = `<div class="empty"><div class="big">☆</div>${tx('m.bmempty', "Tap the star while reading to bookmark a chapter.")}</div>`; return; }
     el.innerHTML = `<div class="list">${keys.map(k => { const x = k.startsWith('x:'); const [b, c] = k.replace(/^x:/, '').split('.');
       return `<a class="list-item" href="${x ? `#/x/${b}/${c}` : `#/read/${bible.trFor(b)}/${b}/${c}`}"><span>★</span><div class="li-main"><div class="li-title">${esc(x ? bible.extra(b)?.name : bible.bookName(b))} ${c}</div><div class="li-sub">${new Date(state.bookmarks[k]).toLocaleDateString()}</div></div><span class="chev">›</span></a>`; }).join('')}</div>`;
   },
@@ -142,17 +142,16 @@ const SUB = {
         <div><b>🎧 ${tx('au.pref', 'When I tap listen')}</b><div class="chips" style="margin-top:6px">${[['', tx('au.ask', 'Ask me')], ['human', '🎙️ ' + tx('au.human', 'Real narrator')], ['tts', '🔊 ' + tx('au.tts', 'Read-aloud voice')]].map(([k, l]) => `<button class="chip ${(s.listenMode || '') === k ? 'active' : ''}" data-lm="${k}">${l}</button>`).join('')}</div></div>
         <div class="row"><div style="flex:1"><b>🎙️ ${tx('au.narrator', 'Favorite narrator')}</b><div class="small muted" id="narName">…</div></div><button class="btn sm" id="narBtn">${tx('au.change', 'Change')}</button></div>
         <label class="row"><b style="flex:1">📖 ${tx('au.match', 'When a narrator plays, switch the text to the translation they read')}</b><span class="toggle"><input type="checkbox" id="matchText" ${s.matchText ? 'checked' : ''}><span></span></span></label>
-        <div><b>${tx('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>
+        <div><b>${tx('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${tx('th.' + x, x[0].toUpperCase() + x.slice(1))}</button>`).join('')}</div></div>
         <div><div class="row"><b>${tx('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
       </div>
       <div class="section card stack">
         <b>${tx('m.voice', 'Read-aloud voice')}</b>
         ${tts.supported ? `<button class="btn" id="voicePick">🗣️ ${tx('m.choosevoice', 'Choose voice, style, speed & pitch')}</button>
-        <div class="small muted">Current style: ${esc((tts.PRESETS[s.preset || 'natural'] || tts.PRESETS.natural).name)} · ${tts.voices().length} voices installed on this device</div>
-        <p class="small muted" style="margin:0">Voices come free with your device. On iPhone, add higher-quality voices in Settings → Accessibility → Spoken Content → Voices.</p>`
-        : '<p class="muted">Your browser doesn\'t support read-aloud.</p>'}
+        <div class="small muted">${tx('v.current', "Current style")}: ${esc(tts.presetName(s.preset))} · ${tx('v.installed', "{n} voices installed on this device").replace('{n}', tts.voices().length)}</div>
+        <p class="small muted" style="margin:0">${tx('v.free', "Voices come free with your device. iPhone and Mac can download higher-quality voices in Accessibility → Spoken Content → Voices; Android in Settings → Text-to-speech.")}</p>`
+        : `<p class="muted">${tx('v.nosupport', "Read-aloud isn't supported in this browser.")}</p>`}
         <label class="row"><b style="flex:1">${tx('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
-        ${hasPack() ? '' : `<label class="row"><b style="flex:1">Auto-translate explanations & stories into ${esc(langInfo().name)}${canTranslate() ? '' : ' (not supported in this browser)'}</b><span class="toggle"><input type="checkbox" id="autoTx" ${s.autoTx ? 'checked' : ''} ${canTranslate() ? '' : 'disabled'}><span></span></span></label>`}
         <label class="row"><b style="flex:1">${tx('m.sounds', 'Sound effects & vibration')}</b><span class="toggle"><input type="checkbox" id="sounds" ${s.sounds ? 'checked' : ''}><span></span></span></label>
       </div>
       <div class="section card stack" id="remCard">
@@ -163,16 +162,16 @@ const SUB = {
         <div class="small muted" id="remInfo"></div>
       </div>
       <div class="section card stack">
-        <b>Install as an app</b>
-        <p class="small muted" style="margin:0">iPhone: tap Share → “Add to Home Screen”. Android: tap ⋮ → “Install app”. It works offline for anything you've opened.</p>
+        <b>${tx('set.install', "Install as an app")}</b>
+        <p class="small muted" style="margin:0">${tx('set.installsub', "iPhone: tap Share → “Add to Home Screen”. Android: tap ⋮ → “Install app”. It works offline for anything you've opened.")}</p>
       </div>
       <div class="section card stack">
-        <b>Your data</b>
-        <button class="btn" id="backup">⬇ Download backup file</button>
-        <label class="btn" style="position:relative">⬆ Restore from file<input type="file" accept="application/json" id="restore" style="position:absolute;inset:0;opacity:0"></label>
-        <button class="btn" id="reset" style="color:var(--bad)">Erase everything on this device</button>
+        <b>${tx('set.data', "Your data")}</b>
+        <button class="btn" id="backup">⬇ ${tx('set.backup', "Download backup file")}</button>
+        <label class="btn" style="position:relative">⬆ ${tx('set.restore', "Restore from file")}<input type="file" accept="application/json" id="restore" style="position:absolute;inset:0;opacity:0"></label>
+        <button class="btn" id="reset" style="color:var(--bad)">${tx('set.erase', "Erase everything on this device")}</button>
       </div>
-      <p class="small muted center" style="margin-top:22px">Bible texts are public domain (BSB, KJV, WEB-family, and others) or freely licensed. Lost books are public-domain translations. Radio by Radio Browser.</p>`;
+      <p class="small muted center" style="margin-top:22px">${tx('set.credits', "Bible texts are public domain (BSB, KJV, WEB-family and others) or freely licensed. Lost books are public-domain translations. Radio by Radio Browser.")}</p>`;
     const q = x => el.querySelector(x);
     el.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { s.listenMode = b.dataset.lm; save(); el.querySelectorAll('[data-lm]').forEach(x => x.classList.toggle('active', x === b)); });
     import('../narrators.js').then(async N => {
@@ -197,7 +196,7 @@ const SUB = {
       info.textContent = '✓ ' + tx('off.have', 'Downloaded on this device'); b.disabled = false; b.textContent = '↻';
       toast('📥 ' + t.short + ' ' + tx('off.ready', 'is ready offline'));
     };
-    q('#tr').onchange = e => { s.tr = e.target.value; explore().trs[s.tr] = 1; save(); toast('Translation updated'); SUB.settings(ctx); };
+    q('#tr').onchange = e => { s.tr = e.target.value; explore().trs[s.tr] = 1; save(); toast(tx('set.trupdated', "Translation updated")); SUB.settings(ctx); };
     el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { s.theme = b.dataset.t; save(); applySettings(); el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b)); });
     q('#font').oninput = e => { s.font = +e.target.value; q('#fs').textContent = s.font + 'px'; applySettings(); save(); };
     if (tts.supported) {
@@ -219,34 +218,33 @@ const SUB = {
       };
       on.onchange = apply;
       at.onchange = () => { if (on.checked) apply(); };
-      tb.onclick = async () => { try { toast((await R.test()) ? '✓' : 'Could not send'); } catch (e) { toast(e.message); } };
+      tb.onclick = async () => { try { toast((await R.test()) ? '✓' : tx('rem.fail', "Couldn't send the test notification")); } catch (e) { toast(e.message); } };
     });
-    q('#autoTx') && (q('#autoTx').onchange = e => { s.autoTx = e.target.checked; save(); });
     q('#backup').onclick = () => sync.downloadFile();
     q('#restore').onchange = async e => {
       const f = e.target.files[0]; if (!f) return;
-      try { mergeState(JSON.parse(await f.text())); explore().synced++; save(); toast('Backup restored'); }
-      catch { toast('That file couldn\'t be read'); }
+      try { mergeState(JSON.parse(await f.text())); explore().synced++; save(); toast(tx('set.restored', "Backup restored")); }
+      catch { toast(tx('set.badfile', "That file couldn't be read")); }
     };
-    q('#reset').onclick = () => { if (confirm('Erase all highlights, notes, progress and achievements on this device? This can\'t be undone.')) { replaceState({}); applySettings(); toast('Everything erased'); location.hash = '#/'; } };
+    q('#reset').onclick = () => { if (confirm(tx('set.eraseq', "Erase all highlights, notes, progress and achievements on this device? This can't be undone."))) { replaceState({}); applySettings(); toast(tx('set.erased', "Everything erased")); location.hash = '#/'; } };
   },
   async sync({ el, setTitle }) {
     setTitle(tx('m.move', 'Move to another device'));
     const short = sync.shortCodesEnabled();
     el.innerHTML = `
       <div class="card stack">
-        <div class="eyebrow">Step 1 · On this device</div>
-        <b>Create your transfer code</b>
-        <p class="small muted" style="margin:0">Your highlights, notes, progress, streak, XP, medals and saved music are packed into one code. Nothing is uploaded${short ? ' unless you choose a short code' : ''}.</p>
-        <button class="btn primary" id="make">Create transfer code</button>
+        <div class="eyebrow">${tx('sy.step1', "Step 1 · On this device")}</div>
+        <b>${tx('sy.create', "Create your transfer code")}</b>
+        <p class="small muted" style="margin:0">${short ? tx('sy.packedshort', "Your highlights, notes, plans, prayers, progress and saved music are packed into one code. Nothing is uploaded unless you choose a short code.") : tx('sy.packed', "Your highlights, notes, plans, prayers, progress and saved music are packed into one code. Nothing is uploaded.")}</p>
+        <button class="btn primary" id="make">${tx('sy.make', "Create transfer code")}</button>
         <div id="out"></div>
       </div>
       <div class="section card stack">
-        <div class="eyebrow">Step 2 · On your other device</div>
-        <b>Enter a transfer code</b>
-        <textarea class="input" id="code" placeholder="${short ? 'Paste the long code or type the 6-letter code' : 'Paste the code (starts with LAMP1.)'}" style="min-height:90px"></textarea>
-        <div class="chips"><button class="chip active" data-m="merge">Merge with this device</button><button class="chip" data-m="replace">Replace this device</button></div>
-        <button class="btn primary" id="apply">Load my data</button>
+        <div class="eyebrow">${tx('sy.step2', "Step 2 · On your other device")}</div>
+        <b>${tx('sy.enter', "Enter a transfer code")}</b>
+        <textarea class="input" id="code" placeholder="${short ? tx('sy.phshort', "Paste the long code or type the 6-letter code") : tx('sy.ph', "Paste the code (starts with LAMP1.)")}" style="min-height:90px"></textarea>
+        <div class="chips"><button class="chip active" data-m="merge">${tx('sy.merge', "Merge with this device")}</button><button class="chip" data-m="replace">${tx('sy.replace', "Replace this device")}</button></div>
+        <button class="btn primary" id="apply">${tx('sy.load', "Load my data")}</button>
       </div>`;
     let how = 'merge';
     el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { how = b.dataset.m; el.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', x === b)); });
@@ -254,26 +252,26 @@ const SUB = {
       const out = el.querySelector('#out');
       const code = await sync.makeCode();
       out.innerHTML = `<div class="code-box">${esc(code)}</div>
-        <div class="row" style="margin-top:10px"><button class="btn sm" id="cp">Copy</button><button class="btn sm" id="sh">Share</button><span class="spacer"></span><span class="small muted">${code.length.toLocaleString()} characters</span></div>
-        ${short ? '<button class="btn block" id="shortBtn" style="margin-top:10px">Get a short 6-letter code instead</button>' : ''}`;
+        <div class="row" style="margin-top:10px"><button class="btn sm" id="cp">${tx('r.copy', 'Copy')}</button><button class="btn sm" id="sh">${tx('share')}</button><span class="spacer"></span><span class="small muted">${tx('sy.chars', "{n} characters").replace('{n}', code.length.toLocaleString())}</span></div>
+        ${short ? `<button class="btn block" id="shortBtn" style="margin-top:10px">${tx('sy.getshort', "Get a short 6-letter code instead")}</button>` : ''}`;
       out.querySelector('#cp').onclick = () => copy(code);
-      out.querySelector('#sh').onclick = () => share({ title: 'My Lamp transfer code', text: code });
+      out.querySelector('#sh').onclick = () => share({ title: tx('sy.sharetitle', "My Lamp transfer code"), text: code });
       const sb = out.querySelector('#shortBtn');
       if (sb) sb.onclick = async () => {
-        sb.disabled = true; sb.textContent = 'Creating…';
-        try { const c = await sync.uploadShort(); sb.outerHTML = `<div class="short-code" style="margin-top:12px">${esc(c)}</div><p class="small muted center">Enter this on your other device within 30 days.</p>`; }
-        catch (e) { sb.disabled = false; sb.textContent = 'Short code failed. Use the long code.'; }
+        sb.disabled = true; sb.textContent = tx('sy.creating', "Creating…");
+        try { const c = await sync.uploadShort(); sb.outerHTML = `<div class="short-code" style="margin-top:12px">${esc(c)}</div><p class="small muted center">${tx('sy.within', "Enter this on your other device within 30 days.")}</p>`; }
+        catch (e) { sb.disabled = false; sb.textContent = tx('sy.shortfail', "Couldn't make a short code. Use the long code instead."); }
       };
     };
     el.querySelector('#apply').onclick = async () => {
       const v = el.querySelector('#code').value.trim();
-      if (!v) return toast('Paste a code first');
+      if (!v) return toast(tx('sy.pastefirst', "Paste a code first"));
       try {
         const data = /^[A-Za-z0-9]{6}$/.test(v) && short ? await sync.downloadShort(v) : await sync.readCode(v);
         if (how === 'replace') replaceState(data); else mergeState(data);
         explore().synced++; save(); applySettings();
-        toast('Your data is here! 🎉'); location.hash = '#/me';
-      } catch (e) { toast(e.message || 'That code didn\'t work'); }
+        toast(tx('sy.done', "Your data is here!") + ' 🎉'); location.hash = '#/me';
+      } catch (e) { toast(e.message || tx('sy.badcode', "That code didn't work")); }
     };
   },
 };

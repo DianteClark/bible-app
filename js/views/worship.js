@@ -57,7 +57,7 @@ export function toEmbed(input) {
 let audio = null;
 export function playEmbed(embed, title) {
   stopAll();
-  $('#miniTitle').textContent = title || 'Now playing';
+  $('#miniTitle').textContent = title || t('w.nowplaying', "Now playing");
   $('#miniFrame').innerHTML = `<iframe src="${embed.src}" height="${Math.min(embed.h, 380)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
   showMini();
 }
@@ -131,7 +131,7 @@ function paintNow(st) {
     ${songHistory.length > 1 ? `<details class="np-hist"><summary class="small">${t('w.earlier', 'Earlier on this station')}</summary>${songHistory.slice(1).map(h => `<div class="np-h">${h.art ? `<img src="${esc(h.art)}" alt="">` : '<span>🎵</span>'}<div><b>${esc(h.title)}</b><br><span class="small muted">${esc(h.artist)} · ${new Date(h.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span></div></div>`).join('')}</details>` : ''}`
     : `<div class="np"><div class="np-art np-ph">${st.icon || '📻'}</div><div class="np-main"><div class="np-title">${esc(st.name)}</div><div class="np-artist">${esc(st.style || '')}</div><div class="np-station"><span class="eq"><i></i><i></i><i></i></span> ${t('w.live', 'Live')}</div></div></div>`;
   $('#miniTitle').innerHTML = `<span class="eq"><i></i><i></i><i></i></span> ${s ? esc(s.title) + ' · ' + esc(s.artist || '') : esc(st.name)}`;
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s ? s.title : st.name, artist: s ? `${s.artist} · ${st.name}` : (st.style || 'Live radio'), album: st.name, artwork: [{ src: s?.art || new URL('assets/icons/icon-512.png', location.href).href, sizes: '512x512', type: s?.art ? 'image/jpeg' : 'image/png' }] });
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s ? s.title : st.name, artist: s ? `${s.artist} · ${st.name}` : (st.style || t('w.liveradio', "Live radio")), album: st.name, artwork: [{ src: s?.art || new URL('assets/icons/icon-512.png', location.href).href, sizes: '512x512', type: s?.art ? 'image/jpeg' : 'image/png' }] });
   document.dispatchEvent(new CustomEvent('lamp:nowplaying', { detail: { st, song: s } }));
 }
 export const nowPlaying = () => ({ song: nowSong, station: currentStation, playing: !!audio && !audio.paused });
@@ -176,7 +176,7 @@ export function playChapter(url, title, { onEnded, start = 0, credit = '', readA
   audio.onplaying = () => { pp.textContent = '⏸'; $('#miniPlayer').classList.add('playing'); };
   audio.onpause = () => { pp.textContent = '▶'; $('#miniPlayer').classList.remove('playing'); };
   audio.ontimeupdate = () => { if (!audio) return; seek.value = audio.duration ? audio.currentTime / audio.duration * 100 : 0; $('#abTime').textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; };
-  audio.onerror = () => { $('#abTime').textContent = 'Audio unavailable right now'; };
+  audio.onerror = () => { $('#abTime').textContent = t('w.audiofail', "Audio unavailable right now"); };
   audio.onended = () => { $('#miniPlayer').classList.remove('playing'); onEnded && onEnded(); };
   seek.oninput = () => { if (audio?.duration) audio.currentTime = seek.value / 100 * audio.duration; };
   pp.onclick = () => audio.paused ? audio.play() : audio.pause();
@@ -231,14 +231,14 @@ function stationRow(st, i, extra = '') {
     <button class="st-play" data-play="${i}"><span class="avatar st-av" style="background:${st.color || 'var(--card-2)'}">${st.icon || (st.pinned ? '⭐' : '📻')}</span>
     <span class="li-main"><span class="li-title">${esc(st.name)} ${st.call ? `<span class="small muted">${esc(st.call)}</span>` : ''}</span>
     <span class="li-sub">${esc([st.where, st.style].filter(Boolean).join(' · '))}${extra}</span></span></button>
-    <button class="heart ${fav ? 'on' : ''}" data-fav="${i}" aria-label="Favorite">${fav ? '♥' : '♡'}</button></div>`;
+    <button class="heart ${fav ? 'on' : ''}" data-fav="${i}" aria-label="${t('w.fav', "Favorite")}">${fav ? '♥' : '♡'}</button></div>`;
 }
 function wireRows(container, list, onPlay) {
   container.querySelectorAll('[data-play]').forEach(b => b.onclick = () => onPlay(list[+b.dataset.play], b));
   container.querySelectorAll('[data-fav]').forEach(b => b.onclick = () => {
     const st = list[+b.dataset.fav], m = favs(), k = stKey(st);
-    if (m.favStations[k]) { delete m.favStations[k]; toast('Removed from favorites'); }
-    else { m.favStations[k] = { ...st, key: k, t: Date.now() }; toast('♥ Added to favorites'); sfx.play('tap'); }
+    if (m.favStations[k]) { delete m.favStations[k]; toast(t('w.unfaved', "Removed from favorites")); }
+    else { m.favStations[k] = { ...st, key: k, t: Date.now() }; toast('♥ ' + t('w.faved', "Added to favorites")); sfx.play('tap'); }
     save(); b.classList.toggle('on', !!m.favStations[k]); b.textContent = m.favStations[k] ? '♥' : '♡'; b.classList.add('bump'); setTimeout(() => b.classList.remove('bump'), 400);
   });
 }
@@ -248,7 +248,7 @@ async function playStation(st, btn) {
   const found = await resolveStation(st);
   if (chev) chev.textContent = old;
   if (found) { const url = found.url_resolved || found.url; remember(st, url); playStream(url, st); }
-  else sheet(`<h3>${esc(st.name)}</h3><p class="muted">We couldn't find a stream for this station that plays inside the app right now. You can listen on the station's own site:</p><a class="btn primary block" href="${st.home}" target="_blank" rel="noopener">Open ${esc(st.name)} ↗</a>`);
+  else sheet(`<h3>${esc(st.name)}</h3><p class="muted">${t('w.nostream', "We couldn't find a stream for this station that plays inside the app right now. You can listen on the station's own site:")}</p><a class="btn primary block" href="${esc(st.home)}" target="_blank" rel="noopener">${esc(st.name)} ↗</a>`);
 }
 
 async function radio(body, data) {
@@ -287,14 +287,14 @@ async function radio(body, data) {
   const showList = (res, label) => {
     const list = body.querySelector('#glist');
     const sts = res.slice(0, 40).map(s => ({ uuid: s.stationuuid, name: s.name.trim(), url: s.url_resolved || s.url, where: [s.state, s.country].filter(Boolean).join(', '), style: label, icon: '📻', home: s.homepage }));
-    if (!sts.length) { list.innerHTML = '<div class="empty">No stations found.</div>'; return; }
+    if (!sts.length) { list.innerHTML = `<div class="empty">${t('w.none', "No stations found.")}</div>`; return; }
     list.innerHTML = sts.map((st, i) => stationRow(st, i)).join('');
     wireRows(list, sts, playStation);
   };
   const loadTag = async (tag) => {
     const list = body.querySelector('#glist'); list.innerHTML = '<div class="spinner"></div>';
     try { showList(httpsOnly(await rb(`stations/bytagexact/${encodeURIComponent(tag)}?hidebroken=true&order=clickcount&reverse=true&limit=60`)), tag); }
-    catch { list.innerHTML = '<div class="empty">Couldn\'t reach the radio directory. Check your connection.</div>'; }
+    catch { list.innerHTML = `<div class="empty">${t('w.offline', "Couldn't reach the radio directory. Check your connection.")}</div>`; }
   };
   body.querySelectorAll('[data-tag]').forEach(b => b.onclick = () => { body.querySelectorAll('[data-tag]').forEach(x => x.classList.toggle('active', x === b)); loadTag(b.dataset.tag); });
   let tmr; body.querySelector('#rsearch').oninput = e => {
@@ -321,13 +321,13 @@ function artistSheet(a, refresh) {
   const isFav = () => !!favs().favArtists[a.name];
   const s = sheet(`<div class="row"><h3 style="flex:1">${esc(a.name)}</h3><button class="heart ${isFav() ? 'on' : ''}" id="afav">${isFav() ? '♥' : '♡'}</button></div><p class="muted small" style="margin-top:-6px">${esc(a.style)}</p>
     ${a.spotify ? `<div class="embed-wrap"><iframe src="https://open.spotify.com/embed/artist/${a.spotify}?theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-      <button class="btn primary block" style="margin-top:10px" id="pin">Keep playing while I read</button>` : ''}
+      <button class="btn primary block" style="margin-top:10px" id="pin">${t('w.pin', "Keep playing while I read")}</button>` : ''}
     <div class="link-row" style="margin-top:12px">
       <a class="btn sm" target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify ↗</a>
       <a class="btn sm" target="_blank" rel="noopener" href="${a.apple ? `https://music.apple.com/us/artist/${a.apple}` : `https://music.apple.com/us/search?term=${q}`}">Apple Music ↗</a>
       <a class="btn sm" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${q}">YouTube Music ↗</a>
     </div>
-    <p class="small muted" style="margin-top:14px">Tip: copy a song or playlist link from any of these apps and paste it under <b>My music</b> to play it right here.</p>`);
+    <p class="small muted" style="margin-top:14px">${t('w.tip', "Tip: copy a song or playlist link from any of these apps and paste it under “My music” to play it right here.")}</p>`);
   s.el.querySelector('#afav').onclick = e => { const m = favs(); if (m.favArtists[a.name]) delete m.favArtists[a.name]; else m.favArtists[a.name] = Date.now(); save(); e.target.textContent = isFav() ? '♥' : '♡'; e.target.classList.toggle('on', isFav()); refresh && refresh(); };
   const pin = s.el.querySelector('#pin');
   if (pin) pin.onclick = () => { playEmbed({ src: `https://open.spotify.com/embed/artist/${a.spotify}?theme=0`, h: 352 }, a.name); s.close(); };
@@ -340,20 +340,20 @@ function mine(body) {
       <b>${t('w.playany', 'Play any song or playlist')}</b>
       <p class="small muted" style="margin:4px 0 10px">${t('w.paste', 'Paste a link from Spotify, YouTube, YouTube Music, Apple Music or SoundCloud.')}</p>
       <form id="f" class="stack"><input class="input" id="url" placeholder="https://open.spotify.com/playlist/…" inputmode="url">
-      <input class="input" id="title" placeholder="Name (optional)"><div class="row"><button class="btn" type="button" id="play">▶ Play</button><span class="spacer"></span><button class="btn primary">Save</button></div></form>
+      <input class="input" id="title" placeholder="${t('w.nameopt', "Name (optional)")}"><div class="row"><button class="btn" type="button" id="play">▶ ${t('w.play', 'Play')}</button><span class="spacer"></span><button class="btn primary">${t('save')}</button></div></form>
     </div>
     <div class="section-head" style="margin-top:22px"><h2>${t('saved')}</h2></div>
-    ${saved.length ? `<div class="list">${saved.map((m, i) => `<div class="list-item"><button class="li-main" style="text-align:left" data-play="${i}"><div class="li-title">${esc(m.title)}</div><div class="li-sub">${esc(m.kind)}</div></button><button class="icon-btn sm" data-del="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>`
-      : '<div class="empty"><div class="big">🎶</div>Save your favorite worship playlists here.<br>They sync with your transfer code too.</div>'}`;
+    ${saved.length ? `<div class="list">${saved.map((m, i) => `<div class="list-item"><button class="li-main" style="text-align:left" data-play="${i}"><div class="li-title">${esc(m.title)}</div><div class="li-sub">${esc(m.kind)}</div></button><button class="icon-btn sm" data-del="${i}" aria-label="${t('a.remove', 'Remove')}">✕</button></div>`).join('')}</div>`
+      : `<div class="empty"><div class="big">🎶</div>${t('w.mineempty', "Save your favorite worship playlists here. They move with your transfer code too.")}</div>`}`;
   const read = () => {
     const url = body.querySelector('#url').value, e = toEmbed(url);
-    if (!e) { toast('That link isn\'t supported yet'); return null; }
+    if (!e) { toast(t('w.badlink', "That link isn't supported yet")); return null; }
     return { url, ...e, title: body.querySelector('#title').value.trim() || e.kind[0].toUpperCase() + e.kind.slice(1) + ' link' };
   };
   body.querySelector('#play').onclick = () => { const e = read(); if (e) playEmbed(e, e.title); };
   body.querySelector('#f').onsubmit = ev => {
     ev.preventDefault(); const e = read(); if (!e) return;
-    state.music.saved.unshift({ url: e.url, title: e.title, kind: e.kind, t: Date.now() }); save(); toast('Saved'); mine(body);
+    state.music.saved.unshift({ url: e.url, title: e.title, kind: e.kind, t: Date.now() }); save(); toast(t('saved')); mine(body);
   };
   body.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { const m = saved[+b.dataset.play]; const e = toEmbed(m.url); if (e) playEmbed(e, m.title); });
   body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { saved.splice(+b.dataset.del, 1); save(); mine(body); });

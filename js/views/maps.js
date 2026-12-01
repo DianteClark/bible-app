@@ -31,7 +31,7 @@ export async function render({ el, setTitle, params }) {
     <div id="map" class="bible-map"><div class="spinner"></div></div>
     <div class="row" style="gap:8px;margin:10px 0"><button class="btn sm" id="prev">‹</button><b id="stopName" style="flex:1;text-align:center"></b><button class="btn sm primary" id="next">›</button></div>
     <div class="stack" id="stops">${j.stops.map((s, i) => `<div class="card map-stop" data-i="${i}" style="--c:${j.color}"><div class="row"><span class="map-num">${i + 1}</span><div style="flex:1;min-width:0"><b>${esc(s.name)}</b><div class="small">${esc(s.note)}</div><a class="small link" href="${bible.readerUrl(s.ref)}">${esc(bible.refLabel(s.ref))} ›</a></div></div></div>`).join('')}</div>
-    <p class="tiny muted">${t('mp.credit', 'Some locations are approximate or debated.')} Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>`;
+    <p class="tiny muted">${t('mp.credit', 'Some locations are approximate or debated.')} ${t('mp.data', "Map data")} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>`;
   let L;
   try { L = await loadLeaflet(); } catch { el.querySelector('#map').innerHTML = `<div class="empty small">${t('mp.offline', 'The map needs an internet connection. The stops are listed below.')}</div>`; }
   let map, markers = [], cur = 0;

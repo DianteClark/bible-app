@@ -92,7 +92,7 @@ def extract_ui():
     lib = open(os.path.join(ROOT, 'js', 'views', 'library.js'), encoding='utf-8').read()
     for k, v in re.findall(r"(\w+): '([^']+)'", re.search(r"const GROUPS = \{(.*?)\};", lib).group(1)): ui['trg.' + k] = v
     ex = open(os.path.join(ROOT, 'js', 'views', 'explore.js'), encoding='utf-8').read()
-    for sid, title, sub in re.findall(r"\{ id: '(\w+)', icon: '[^']*', title: '((?:\\'|[^'])*)', sub: '((?:\\'|[^'])*)'", ex):
+    for sid, _q1, title, _q2, sub in re.findall(r"\{ id: '(\w+)', icon: '[^']*', title: (['\"])(.*?)\2, sub: (['\"])(.*?)\4", ex):
         ui['x.' + sid] = title.replace("\\'", "'"); ui['x.' + sid + '.sub'] = sub.replace("\\'", "'")
     st = open(os.path.join(ROOT, 'js', 'store.js'), encoding='utf-8').read()
     for ttl in re.findall(r"'([A-Za-z]+)'", re.search(r"export const TITLES = \[(.*?)\];", st).group(1)): ui['lvl.' + ttl] = ttl
@@ -102,10 +102,18 @@ def extract_ui():
     for aid, name, desc, cat in re.findall(r"\{ id: '(\w+)', icon: '[^']*', name: '((?:\\'|[^'])*)', desc: '((?:\\'|[^'])*)', cat: '(\w+)'", ach):
         ui['ach.' + aid] = name.replace("\\'", "'"); ui['achd.' + aid] = desc.replace("\\'", "'"); ui['achc.' + cat] = cat
     pl = open(os.path.join(ROOT, 'js', 'views', 'plans.js'), encoding='utf-8').read()
-    for pid, title, sub in re.findall(r"\{ id: '(\w+)', icon: '[^']*', color: '[^']*', title: '((?:\\'|[^'])*)', sub: '((?:\\'|[^'])*)'", pl):
+    for pid, _q1, title, _q2, sub in re.findall(r"\{ id: '(\w+)', icon: '[^']*', color: '[^']*', title: (['\"])(.*?)\2, sub: (['\"])(.*?)\4", pl):
         ui['plan.' + pid] = title.replace("\\'", "'"); ui['plan.' + pid + '.sub'] = sub.replace("\\'", "'")
     pr = open(os.path.join(ROOT, 'js', 'views', 'prayer.js'), encoding='utf-8').read()
     for cid, name in re.findall(r"\['(\w+)', '[^']*', '(\w+)'\]", pr): ui['pr.c.' + cid] = name
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    for en, k in re.findall(r'aria-label="([^"]+)" data-i18n-aria="([\w.]+)"', html): ui[k] = en
+    for k, en in re.findall(r'data-i18n="([\w.]+)">([^<]+)<', html):
+        if not k.startswith('tab.'): ui.setdefault(k, en)  # tab names live in the built-in dictionary
+    tts = open(os.path.join(ROOT, 'js', 'tts.js'), encoding='utf-8').read()
+    for k, name in re.findall(r"(\w+): \{ name: '([^']+)', icon:", tts): ui['vp.' + k] = name
+    for k in ('bright', 'light', 'sepia', 'dark', 'auto', 'yellow', 'green', 'blue', 'pink', 'purple'): ui['th.' + k] = k.capitalize()
+    ui['a.play'] = 'Play'
     return ui
 
 if __name__ == '__main__' and len(sys.argv) == 1:

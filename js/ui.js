@@ -1,4 +1,5 @@
 // Small DOM helpers shared by every view.
+import { t } from './i18n.js';
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -90,8 +91,8 @@ export async function share({ title, text, url }) {
   return true;
 }
 export async function copy(text) {
-  try { await navigator.clipboard.writeText(text); toast('Copied'); }
-  catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast('Copied'); }
+  try { await navigator.clipboard.writeText(text); toast(t('g.copied', "Copied")); }
+  catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast(t('g.copied', "Copied")); }
 }
 const cache = new Map();
 export async function getJSON(url) {

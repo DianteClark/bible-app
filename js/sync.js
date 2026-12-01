@@ -4,6 +4,7 @@
 //     /sync-worker, the long code is stored there for 30 days behind a 6-character code.
 import { state } from './store.js';
 import { CONFIG } from './config.js';
+import { t } from './i18n.js';
 
 const PREFIX = 'LAMP1.';
 
@@ -36,7 +37,7 @@ export async function makeCode() {
 }
 export async function readCode(code) {
   code = code.trim().replace(/\s+/g, '');
-  if (!code.startsWith(PREFIX)) throw new Error('That doesn\'t look like a Lamp transfer code.');
+  if (!code.startsWith(PREFIX)) throw new Error(t('sy.notcode', "That doesn't look like a Lamp transfer code."));
   const kind = code[PREFIX.length], body = unb64url(code.slice(PREFIX.length + 1));
   const bytes = kind === 'z' ? await pipe(body, new DecompressionStream('deflate-raw')) : body;
   return JSON.parse(new TextDecoder().decode(bytes));
@@ -45,13 +46,13 @@ export const shortCodesEnabled = () => !!CONFIG.SYNC_ENDPOINT;
 export async function uploadShort() {
   const code = await makeCode();
   const r = await fetch(CONFIG.SYNC_ENDPOINT.replace(/\/$/, '') + '/code', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: code });
-  if (!r.ok) throw new Error('Sync server error');
+  if (!r.ok) throw new Error(t('sy.server', "Couldn't reach the sync server. Try again in a moment."));
   return (await r.json()).code;
 }
 export async function downloadShort(short) {
   const r = await fetch(CONFIG.SYNC_ENDPOINT.replace(/\/$/, '') + '/code/' + encodeURIComponent(short.trim().toUpperCase()));
-  if (r.status === 404) throw new Error('Code not found or expired.');
-  if (!r.ok) throw new Error('Sync server error');
+  if (r.status === 404) throw new Error(t('sy.expired', "Code not found or expired."));
+  if (!r.ok) throw new Error(t('sy.server', "Couldn't reach the sync server. Try again in a moment."));
   return readCode(await r.text());
 }
 export function downloadFile() {

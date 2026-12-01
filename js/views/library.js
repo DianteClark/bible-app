@@ -91,7 +91,7 @@ export async function render(ctx) {
 
   // ----- default: library -----
   setTitle(tx('tab.bible'));
-  setActions(`<a class="icon-btn" href="#/search" aria-label="Search">⌕</a>`);
+  setActions(`<a class="icon-btn" href="#/search" aria-label="${tx('search')}">⌕</a>`);
   const canon = state.settings.canon || 'protestant';
   const groups = bible.canonGroups(canon);
   const trId = state.settings.tr;
@@ -104,7 +104,7 @@ export async function render(ctx) {
       <span class="cc-icon">📖</span><span style="flex:1"><span class="eyebrow">${esc(tx('continueAt'))}</span><br><b>${esc(state.last.x ? (bible.extra(state.last.x)?.name || '') : bible.bookName(state.last.book))} ${state.last.ch}${state.last.v ? ':' + state.last.v : ''}</b></span><span class="chev">›</span></a>` : ''}
     ${spotsStrip()}
     <div class="lib-shortcuts">
-      <a class="lib-sc" href="#/explore/enoch">📕 Enoch</a>
+      <a class="lib-sc" href="#/explore/enoch">📕 ${esc(bible.extra('1-enoch')?.name || 'Enoch')}</a>
       <a class="lib-sc" href="#/lost">🗝️ ${tx('lib.lostshort', 'Lost Books')}</a>
       <a class="lib-sc" href="#/me/progress">📊 ${tx('lib.progress', 'Progress')}</a>
       <a class="lib-sc" href="#/search">🔍 ${esc(tx('search'))}</a>
@@ -119,8 +119,8 @@ export async function render(ctx) {
       return `<a class="book-btn ${bible.tr(trId).books[id] ? '' : ''}" href="#/book/${id}">${esc(b.name)}<small>${n} ch${use !== trId ? ' · ' + esc(bible.tr(use).short) : ''}</small>${p ? `<span class="bp" style="width:${p * 100}%"></span>` : ''}</a>`;
     }).join('')}</div></div>`).join('')}
     ${canon === 'ethiopian' ? `<div class="book-group"><h3>${tx('lib.ethiopian', 'Ethiopian canon: Enoch & Jubilees')}</h3><div class="book-grid">
-      <a class="book-btn" href="#/xbook/1-enoch">1 Enoch<small>108 ch · Lost Books</small></a>
-      <a class="book-btn" href="#/xbook/book-of-jubilees">Jubilees<small>50 ch · Lost Books</small></a></div></div>` : ''}
+      <a class="book-btn" href="#/xbook/1-enoch">${esc(bible.extra('1-enoch')?.name || '1 Enoch')}<small>108 ${tx('chs', 'ch.')} · ${tx('lib.lostshort', 'Lost Books')}</small></a>
+      <a class="book-btn" href="#/xbook/book-of-jubilees">${esc(bible.extra('book-of-jubilees')?.name || 'Jubilees')}<small>50 ${tx('chs', 'ch.')} · ${tx('lib.lostshort', 'Lost Books')}</small></a></div></div>` : ''}
     <div class="section">
       <a class="collection-card" href="#/lost">
         <div class="eyebrow">${tx('lib.beyond', 'Beyond the canon')}</div>

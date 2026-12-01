@@ -45,16 +45,16 @@ export async function render(ctx) {
   setTitle(`${name} ${ch}`, () => chapterSheet());
   const actions = setActions(`
     ${isX ? '' : `<button class="btn sm" id="trBtn" style="height:32px">${esc(bible.tr(trId).short)}</button>`}
-    <button class="icon-btn" id="playBtn" aria-label="Listen">🔊</button>
-    <button class="icon-btn" id="aaBtn" aria-label="Text settings">Aa</button>
-    <button class="icon-btn" id="spotBtn" aria-label="Reading spots">📍</button>
-    <button class="icon-btn ${state.bookmarks[chKey] ? 'on' : ''}" id="bmBtn" aria-label="Bookmark">${state.bookmarks[chKey] ? '★' : '☆'}</button>`);
+    <button class="icon-btn" id="playBtn" aria-label="${t('listen')}">🔊</button>
+    <button class="icon-btn" id="aaBtn" aria-label="${t('r.settings', "Reading settings")}">Aa</button>
+    <button class="icon-btn" id="spotBtn" aria-label="${t('sp.title', "Reading spots")}">📍</button>
+    <button class="icon-btn ${state.bookmarks[chKey] ? 'on' : ''}" id="bmBtn" aria-label="${t('r.bookmark', "Bookmark")}">${state.bookmarks[chKey] ? '★' : '☆'}</button>`);
 
   const nums = verses.map((t, i) => t ? i + 1 : null).filter(Boolean);
-  const body = verses.map((t, i) => {
-    if (!t) return '';
+  const body = verses.map((text, i) => {
+    if (!text) return '';
     const v = i + 1, k = keyOf(v), hl = state.highlights[k], note = state.notes[k];
-    return `<span class="verse ${hl ? 'hl-' + hl.c : ''}" data-v="${v}"><sup>${v}</sup>${verseHtml(t)}${note ? '<span class="note-dot" title="Has note">📝</span>' : ''}</span> `;
+    return `<span class="verse ${hl ? 'hl-' + hl.c : ''}" data-v="${v}"><sup>${v}</sup>${verseHtml(text)}${note ? `<span class="note-dot" title="${t('r.note', 'Note')}">📝</span>` : ''}</span> `;
   }).join('');
   const prev = isX ? (ch > 1 ? { ch: ch - 1 } : null) : bible.prevChapter(bookId, ch, trId);
   const next = isX ? (ch < total ? { ch: ch + 1 } : null) : bible.nextChapter(bookId, ch, trId);
@@ -66,12 +66,12 @@ export async function render(ctx) {
       <div class="ch-sub">${esc(isX ? t('lost') : bible.secName(bible.book(bookId).section))}</div>
       <h2 class="ch-title">${esc(name)}</h2>
       <span class="ch-num-big">${ch}</span>
-      <div id="verses">${body || '<p class="muted center">This chapter is empty in this translation.</p>'}</div>
+      <div id="verses">${body || `<p class="muted center">${t('r.empty', "This chapter is empty in this translation.")}</p>`}</div>
     </article>
     <div class="mark-read center"><button class="btn ${isRead ? '' : 'primary'}" id="markRead">${isRead ? '✓ ' + t('isread') : t('markread')}</button></div>
     <div class="reader-nav">
-      ${prev ? `<a class="btn" href="${url(prev)}">‹ ${isX ? 'Chapter ' + prev.ch : esc(bible.bookName(prev.book)) + ' ' + prev.ch}</a>` : '<span class="spacer"></span>'}
-      ${next ? `<a class="btn" href="${url(next)}">${isX ? 'Chapter ' + next.ch : esc(bible.bookName(next.book)) + ' ' + next.ch} ›</a>` : '<span class="spacer"></span>'}
+      ${prev ? `<a class="btn" href="${url(prev)}">‹ ${isX ? t('r.chapter', "Chapter {n}").replace('{n}', prev.ch) : esc(bible.bookName(prev.book)) + ' ' + prev.ch}</a>` : '<span class="spacer"></span>'}
+      ${next ? `<a class="btn" href="${url(next)}">${isX ? t('r.chapter', 'Chapter {n}').replace('{n}', next.ch) : esc(bible.bookName(next.book)) + ' ' + next.ch} ›</a>` : '<span class="spacer"></span>'}
     </div>
     ${isX ? '' : `<p class="center small muted" style="margin-top:22px">${esc(bible.tr(trId).name)}</p>`}`;
 
@@ -117,8 +117,8 @@ export async function render(ctx) {
     const cur = state.highlights[keyOf(first)]?.c;
     const s = sheet(`
       <h3>${esc(selRef())}</h3>
-      <div class="swatches">${COLORS.map(c => `<button class="swatch sw-${c} ${cur === c ? 'sel' : ''}" data-c="${c}" aria-label="${c}"></button>`).join('')}
-        <button class="swatch sw-none" data-c="" aria-label="Remove highlight">✕</button></div>
+      <div class="swatches">${COLORS.map(c => `<button class="swatch sw-${c} ${cur === c ? 'sel' : ''}" data-c="${c}" aria-label="${t('th.' + c, c)}"></button>`).join('')}
+        <button class="swatch sw-none" data-c="" aria-label="${t('r.unhl', "Remove highlight")}">✕</button></div>
       <div class="action-grid">
         <button data-a="note"><span>📝</span>${t('r.note', 'Note')}</button>
         <button data-a="copy"><span>📋</span>${t('r.copy', 'Copy')}</button>
@@ -151,7 +151,7 @@ export async function render(ctx) {
   function noteSheet() {
     const v = Math.min(...sel), k = keyOf(v);
     const vs = [...sel];
-    const s = sheet(`<h3>Note · ${esc(selRef())}</h3>
+    const s = sheet(`<h3>${t('r.note', 'Note')} · ${esc(selRef())}</h3>
       <p class="small muted" style="margin-top:-6px">“${esc(selText().slice(0, 220))}${selText().length > 220 ? '…' : ''}”</p>
       <textarea class="input" id="noteText" placeholder="${t('r.noteph', 'What is God showing you here?')}">${esc(state.notes[k]?.text || '')}</textarea>
       <div class="row" style="margin-top:12px"><button class="btn" id="delNote">${t('r.delete', 'Delete')}</button><span class="spacer"></span><button class="btn primary" id="saveNote">${t('r.savenote', 'Save note')}</button></div>`, { onClose: clearSel });
@@ -167,13 +167,13 @@ export async function render(ctx) {
 
   async function compareSheet() {
     const vs = [...sel].sort((a, b) => a - b);
-    const s = sheet(`<h3>Compare · ${esc(selRef())}</h3><div id="cmp"><div class="spinner"></div></div>`, { onClose: clearSel });
+    const s = sheet(`<h3>${t('r.compare', 'Compare')} · ${esc(selRef())}</h3><div id="cmp"><div class="spinner"></div></div>`, { onClose: clearSel });
     const list = [...new Set([trId, ...COMPARE])].filter(id => bible.tr(id)?.books[bookId]);
     const parts = await Promise.all(list.map(async id => {
       try { const c = await bible.chapter(id, bookId, ch); return `<div class="compare-block"><div class="cb-tr">${esc(bible.tr(id).name)}</div><div class="cb-text">${vs.map(v => c[v - 1] ? verseHtml(c[v - 1]) : '').join(' ') || '<span class="muted">—</span>'}</div></div>`; }
       catch { return ''; }
     }));
-    const box = s.el.querySelector('#cmp'); if (box) box.innerHTML = parts.join('') + '<p class="small muted">Verse numbers can differ slightly between Catholic, Jewish and Protestant editions (especially in Psalms).</p>';
+    const box = s.el.querySelector('#cmp'); if (box) box.innerHTML = parts.join('') + `<p class="small muted">${t('r.cmpnote', "Verse numbers can differ slightly between Catholic, Jewish and Protestant editions (especially in Psalms).")}</p>`;
   }
 
   // ---------- read aloud ----------
@@ -230,7 +230,7 @@ export async function render(ctx) {
   actions.querySelector('#bmBtn').onclick = (e) => {
     if (state.bookmarks[chKey]) delete state.bookmarks[chKey]; else state.bookmarks[chKey] = Date.now();
     save(); e.currentTarget.textContent = state.bookmarks[chKey] ? '★' : '☆'; e.currentTarget.classList.toggle('on', !!state.bookmarks[chKey]);
-    toast(state.bookmarks[chKey] ? 'Bookmarked' : 'Bookmark removed');
+    toast(state.bookmarks[chKey] ? t('r.bmadded', "Bookmarked") : t('r.bmremoved', "Bookmark removed"));
   };
   const trBtn = actions.querySelector('#trBtn');
   if (trBtn) trBtn.onclick = () => pickTranslation(id => { state.settings.tr = id; save(); location.hash = `#/read/${id}/${bookId}/${ch}`; }, { bookId, current: trId });
@@ -259,7 +259,7 @@ export async function render(ctx) {
         <div><div class="row"><b>${t('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
         <div><div class="row"><b>${t('r.spacing', 'Line spacing')}</b><span class="spacer"></span><span id="ls">${s.leading}</span></div><input class="range" type="range" min="1.4" max="2.2" step="0.05" value="${s.leading}" id="lead"></div>
         <div><b>${t('r.layout', 'Layout')}</b><div class="chips" style="margin-top:6px"><button class="chip ${s.layout !== 'line' ? 'active' : ''}" data-l="para">${t('r.para', 'Paragraph')}</button><button class="chip ${s.layout === 'line' ? 'active' : ''}" data-l="line">${t('r.line', 'Verse by verse')}</button></div></div>
-        <div><b>${t('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(t => `<button class="chip ${s.theme === t ? 'active' : ''}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
+        <div><b>${t('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${t('th.' + x, x[0].toUpperCase() + x.slice(1))}</button>`).join('')}</div></div>
         <label class="row"><b style="flex:1">${t('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
       </div>`);
     const q = x => sh.el.querySelector(x);

@@ -4,7 +4,7 @@ import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import * as sfx from '../sfx.js';
-import { translateButton, content, t, contentLang } from '../i18n.js';
+import { content, t, contentLang } from '../i18n.js';
 import { ordered } from './stories.js';
 
 const kidsState = () => (state.kids ||= { stories: {}, verses: {}, stars: 0 });
@@ -58,17 +58,16 @@ async function story({ el, setTitle, setActions, params }, kids, stories) {
   if (!s || !kid) { location.hash = '#/kids/stories'; return; }
   setTitle(s.title);
   const next = stories.stories[i + 1];
-  const act = setActions(`<button class="icon-btn" id="read" aria-label="Read to me">🔊</button>`);
+  const act = setActions(`<button class="icon-btn" id="read" aria-label="${t('k.readme', "Read to me")}">🔊</button>`);
   el.innerHTML = `
     <figure class="scene"><img src="assets/scenes/${id}.webp" alt=""></figure>
     <h2 class="kid-title">${esc(s.title)}</h2>
-    <div id="kbody"><div class="row" style="justify-content:flex-end" id="ktx"></div>
+    <div id="kbody">
     <div class="kid-text">${kid.text.map((t, j) => `<p data-p="${j}" data-tx lang="${contentLang()}">${esc(t)}</p>`).join('')}</div>
     <div class="kid-big pop">💛 <b>${t('k.bigidea', 'Big idea')}:</b> <span data-tx lang="${contentLang()}">${esc(kid.big)}</span></div>
     <div class="kid-ask">🗣️ <b>${t('k.talk', 'Talk about it')}:</b> <span data-tx lang="${contentLang()}">${esc(kid.ask)}</span></div></div>
     <div class="center" style="margin-top:20px"><button class="btn primary big-btn" id="done">⭐ ${t('k.iread', 'I read it!')}</button></div>
     <div class="reader-nav">${next ? `<a class="btn" href="#/kids/story/${next.id}">${t('next')}: ${esc(next.title)} ›</a>` : `<a class="btn" href="#/kids">${t('kids')}</a>`}</div>`;
-  el.querySelector('#ktx').innerHTML = translateButton(el.querySelector('#kbody'));
   act.querySelector('#read').onclick = () => {
     if (tts.isPlaying()) return tts.stop();
     const ps = [...el.querySelectorAll('.kid-text p')];
@@ -97,7 +96,9 @@ function questions({ el, setTitle }, kids) {
 async function verses({ el, setTitle }, kids) {
   setTitle(t('k.verses', 'Memory Verses'));
   const k = kidsState();
-  const texts = await Promise.all(kids.verses.map(v => bible.passage(v.ref, 'BBE').catch(() => bible.passage(v.ref))));
+  // Simple-English BBE for English; otherwise the family's own Bible translation.
+  const trId = contentLang() === 'en' ? 'BBE' : state.settings.tr, vLang = bible.tr(trId).lang;
+  const texts = await Promise.all(kids.verses.map(v => bible.passage(v.ref, trId).catch(() => bible.passage(v.ref))));
   el.innerHTML = `<p class="muted center">${t('k.flipinfo', 'Tap a card to flip it. Say the verse out loud 3 times, then tap “I know it!”')}</p>
     <div class="verse-cards">${kids.verses.map((v, i) => `
       <div class="flip pop ${k.verses[v.ref] ? 'learned' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 40}ms">
@@ -106,7 +107,7 @@ async function verses({ el, setTitle }, kids) {
           <div class="row" style="justify-content:center;margin-top:10px"><button class="chip" data-say="${i}">🔊</button><button class="chip ${k.verses[v.ref] ? 'active' : ''}" data-know="${i}">${k.verses[v.ref] ? '⭐ ' + t('k.learned', 'Learned') : t('k.know', 'I know it!')}</button></div></div></div>
       </div>`).join('')}</div>`;
   el.querySelectorAll('.flip').forEach(f => f.onclick = e => { if (e.target.closest('button')) return; f.classList.toggle('flipped'); sfx.play('tap'); });
-  el.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const i = +b.dataset.say; tts.play([{ id: 1, text: bible.refLabel(kids.verses[i].ref) + '. ' + texts[i].verses.map(x => x.text).join(' ') }], { lang: contentLang(), label: 'Memory verse', kid: true }); });
+  el.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const i = +b.dataset.say; tts.play([{ id: 1, text: bible.refLabel(kids.verses[i].ref) + '. ' + texts[i].verses.map(x => x.text).join(' ') }], { lang: vLang, label: t('k.verses', 'Memory Verses'), kid: true }); });
   el.querySelectorAll('[data-know]').forEach(b => b.onclick = () => {
     const v = kids.verses[+b.dataset.know];
     if (!k.verses[v.ref]) { k.verses[v.ref] = Date.now(); k.stars += 2; save(); confetti(60); sfx.play('achievement'); toast('+2 ⭐', 'award'); b.textContent = '⭐ ' + t('k.learned', 'Learned'); b.classList.add('active'); b.closest('.flip').classList.add('learned'); }
