@@ -5,8 +5,17 @@ import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import * as sfx from '../sfx.js';
 
+/** Stories added later carry an "after" id so they appear in Bible order. */
+export function ordered(list) {
+  const base = list.filter(s => !s.after), extra = list.filter(s => s.after);
+  const out = [...base];
+  for (let pass = 0; pass < 3 && extra.length; pass++)
+    for (const s of [...extra]) { const k = out.findIndex(x => x.id === s.after); if (k >= 0) { let j = k + 1; while (out[j]?.after === s.after) j++; out.splice(j, 0, s); extra.splice(extra.indexOf(s), 1); } }
+  return [...out, ...extra];
+}
 export async function render(ctx) {
-  const data = await content('stories');
+  const raw = await content('stories');
+  const data = { ...raw, stories: ordered(raw.stories) };
   if (ctx.mode === 'story') return story(ctx, data);
   const { el, setTitle } = ctx;
   setTitle(t('storymode'));

@@ -885,9 +885,131 @@ def newcreation():
     s.animal('rabbit', 520, 560, h=44); s.animal('bear', 690, 560, h=56, flip=True)
     s.save('newcreation')
 
+def samson():
+    s = Scene(None, sky=('#2a1d3a', '#7a4a3a'))
+    s.d.rectangle(s.P(0, 0, W, H), fill=hexc('#3b2a2a'))
+    for x in (440, 760):
+        s.d.rectangle(s.P(x - 34, 120, x + 34, 600), fill=hexc('#c9b089')); s.d.rectangle(s.P(x - 46, 100, x + 46, 130), fill=hexc('#a8916a'))
+    s.d.rectangle(s.P(300, 70, 900, 110), fill=hexc('#a8916a'))
+    for x, r in ((470, -8), (730, 8)): s.d.line(s.P(x, 150, x + r * 6, 210), fill=hexc('#2a1d14'), width=5 * S)
+    s.glow(600, 330, 160, '#ffd27a', 90)
+    s.person(600, 600, 'a', 'shove', 'brown', h=170)
+    s.crowd(40, 330, 600, 3, 100, seed=31, poses=('cheer0', 'talk')); s.crowd(870, 1170, 600, 3, 100, seed=32, poses=('cheer1', 'talk'))
+    s.vignette(120); s.save('samson')
+
+def samuel():
+    s = Scene(None, sky=('#0b1230', '#2c3a70'))
+    s.stars(160, 380, seed=9); s.moon(1040, 110, 70)
+    s.ground(500, '#2b3350', '#3b456a')
+    s.tent(600, 520, 520, '#8a7a5c', '#6a5c42')
+    s.torch_jar(700, 500)
+    s.glow(600, 300, 140, '#fff2c4', 110)
+    s.person(560, 560, 'a', 'think', 'cream', h=96)
+    s.person(860, 560, 'm', 'idle', 'brown', h=125, flip=True)
+    s.save('samuel')
+
+def naaman():
+    s = Scene('desert', tint=('#9a7a4a', '#fff1d6'))
+    s.water(430, '#3f8fcf', '#9fd3f5', 6, 3)
+    s.person(560, 560, 'a', 'cheer1', 'white', h=120)
+    s.water(520, '#3a86c4', '#9fd3f5', 5, 4, 1)
+    s.animal('horse', 960, 470, h=120, flip=True)
+    s.person(880, 600, 'm', 'show', 'brown', h=125, flip=True)
+    s.person(200, 600, 'a', 'idle', 'cream', h=120)
+    s.glow(560, 470, 90, '#ffffff', 90)
+    s.save('naaman')
+
+def job():
+    s = Scene('desert', tint=('#5a4a3a', '#c8b89a'))
+    s.cloud(300, 90, 360, 4, dark=True); s.cloud(820, 70, 380, 6, dark=True)
+    s.rays(860, -40, '#fff6d6', 7, 700, 60, (95, 140), 5)
+    s.glow(860, 80, 160, '#ffffff', 130)
+    s.person(480, 600, 'a', 'down', 'gray', h=110)
+    s.crowd(120, 320, 600, 3, 105, seed=41, poses=('talk', 'think'))
+    s.save('job')
+
+def temple12():
+    s = Scene('desert', tint=('#b07a3a', '#fff0c8'))
+    s.temple(600, 560, 640, 300)
+    s.person(600, 600, 'b', 'talk', 'white', h=92)
+    s.glow(600, 520, 80, '#fff7d6', 80)
+    for i, x in enumerate((360, 450, 750, 840)): s.person(x, 600, 'm', 'think' if i % 2 else 'idle', 'cream' if i % 2 else 'blue', h=125, flip=x > 600)
+    s.save('temple12')
+
+def wedding():
+    s = Scene(None, sky=('#ffcf8a', '#ff9b6a'))
+    s.d.rectangle(s.P(0, 380, W, H), fill=hexc('#e8c79a'))
+    s.table(600, 470, 760)
+    for x in (380, 520, 680, 820): s.cup(x, 455, 22)
+    for x in (140, 200, 1000, 1060): s.d.rounded_rectangle(s.P(x - 26, 500, x + 26, 590), radius=14 * S, fill=hexc('#b98a5a')); s.d.ellipse(s.P(x - 22, 494, x + 22, 510), fill=hexc('#7a1f3d'))
+    s.crowd(260, 940, 600, 6, 105, seed=51, poses=('cheer0', 'cheer1', 'talk'))
+    s.glow(600, 300, 200, '#fff3c4', 80)
+    s.save('wedding')
+
+def samaritan():
+    s = Scene('desert', tint=('#a87a4a', '#ffe6c4'))
+    s.d.polygon([(int(x * S), int(y * S)) for x, y in ((520, 600), (700, 600), (640, 430), (590, 430))], fill=hexc('#d9b98a'))
+    s.person(520, 600, 'm', 'down', 'gray', h=110)
+    s.person(660, 600, 'a', 'interact', 'red', h=120, flip=True)
+    s.animal('horse', 900, 520, h=90, flip=True, tint=('#5a3a20', '#b98a5a'))
+    s.person(180, 600, 'm', 'back', 'white', h=110, alpha=.7)
+    s.save('samaritan')
+
+def zacchaeus():
+    s = Scene('grass')
+    s.fruit_tree(820, 600, 400)
+    s.person(840, 360, 'a', 'climb0', 'purple', h=80)
+    s.person(560, 600, 'a', 'show', 'white', h=125, flip=True)
+    s.glow(560, 520, 80, '#fff6d0', 80)
+    s.crowd(80, 460, 600, 4, 110, seed=61)
+    s.save('zacchaeus')
+
+def palmsunday():
+    s = Scene('desert', tint=('#c58f4a', '#fff0c8'))
+    s.city(600, 430, 700, 210)
+    for x in (120, 1080): s.sprite('treePalm', x, 600, h=300)
+    s.animal('horse', 600, 540, h=100, tint=('#6a6a6a', '#c8c8c8'))
+    s.person(600, 520, 'a', 'cheer0', 'white', h=90)
+    s.crowd(150, 460, 600, 4, 105, seed=71, poses=('cheer0', 'cheer1')); s.crowd(740, 1060, 600, 4, 105, seed=72, poses=('cheer0', 'cheer1'))
+    for x in (220, 330, 860, 970): s.particle('leaf_01' if os.path.exists(f'{PART}/leaf_01.png') else 'star_01', x, 420, 40, '#4caf50', .9)
+    s.save('palmsunday')
+
+def ascension():
+    s = Scene('grass')
+    s.rays(600, 120, '#fffbe6', 14, 700, 55)
+    s.glow(600, 170, 220, '#ffffff', 170)
+    s.cloud(600, 250, 300, 3, alpha=.95)
+    s.person(600, 230, 'a', 'cheer1', 'white', h=100)
+    s.hill([(0, 600), (600, 440), (1200, 600)], '#5fb35f')
+    s.crowd(200, 1000, 600, 8, 100, seed=81, back=True)
+    s.save('ascension')
+
+def philip():
+    s = Scene('desert', tint=('#c99a5a', '#fff2d6'))
+    s.water(560, '#4aa3d9', '#9fd3f5', 4, 3)
+    s.animal('horse', 780, 470, h=110, flip=True, tint=('#3a2a1a', '#8a6a4a'))
+    s.d.rounded_rectangle(s.P(560, 430, 720, 500), radius=12 * S, fill=hexc('#8a5a2a'))
+    for x in (590, 690): s.d.ellipse(s.P(x - 26, 478, x + 26, 530), outline=hexc('#3a2a1a'), width=6 * S)
+    s.person(640, 440, 'm', 'think', 'purple', h=90, tone='cush')
+    s.person(420, 600, 'a', 'show', 'cream', h=120)
+    s.save('philip')
+
+def prison():
+    s = Scene(None, sky=('#0d1124', '#252c4a'))
+    s.d.rectangle(s.P(0, 0, W, H), fill=hexc('#2a2f45'))
+    for x in range(140, 1100, 90): s.d.rectangle(s.P(x, 120, x + 14, 600), fill=hexc('#555c78'))
+    s.d.rectangle(s.P(520, 100, 760, 600), fill=hexc('#3a4060'))
+    s.glow(640, 340, 240, '#fff7d6', 190)
+    s.rays(640, 300, '#fffbe6', 12, 500, 50)
+    s.person(560, 600, 'a', 'walk0', 'brown', h=120)
+    s.person(700, 580, 'b', 'show', 'white', h=150, alpha=.9)
+    s.d.line(s.P(470, 560, 520, 600), fill=hexc('#9a9a9a'), width=6 * S)
+    s.save('prison')
+
 ALL = [creation, fall, flood, babel, abraham, isaac, jacob, joseph, moses, passover, redsea, sinai, jericho, gideon, ruth, david,
        solomon, elijah, jonah, furnace, daniel, esther, nehemiah, birth, baptism, sermon, miracles, prodigal, lazarus, lastsupper,
-       cross, resurrection, pentecost, paul, journeys, newcreation]
+       cross, resurrection, pentecost, paul, journeys, newcreation,
+       samson, samuel, naaman, job, temple12, wedding, samaritan, zacchaeus, palmsunday, ascension, philip, prison]
 if __name__ == '__main__':
     for fn in ALL:
         if not ONLY or fn.__name__ in ONLY:

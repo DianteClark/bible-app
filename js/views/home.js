@@ -34,7 +34,8 @@ export async function render(ctx) {
   const saved = !!state.highlights[hk];
 
   const stories = await content('stories').catch(() => ({ stories: [] }));
-  const nextStory = stories.stories.find(s => !state.stories[s.id]) || stories.stories[0];
+  const { ordered } = await import('./stories.js'); const sList = ordered(stories.stories);
+  const nextStory = sList.find(s => !state.stories[s.id]) || sList[0];
   const lv = level();
   const memDue = Object.values(state.memory || {}).filter(c => (c.due || 0) <= Date.now()).length;
   const last = state.last;
