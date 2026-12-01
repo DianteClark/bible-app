@@ -1,5 +1,6 @@
 name = "lamp-sync"
 main = "worker.js"
+account_id = "795a5e93de5d0fd722e3494c8ed58d48"
 compatibility_date = "2026-11-01"
 
 [[kv_namespaces]]
