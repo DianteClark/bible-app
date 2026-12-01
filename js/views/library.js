@@ -1,4 +1,4 @@
-import { t as tx } from '../i18n.js';
+import { t as tx, lang as uiLang } from '../i18n.js';
 import { esc, sheet, closeSheet } from '../ui.js';
 import { state, save } from '../store.js';
 import * as bible from '../bible.js';
@@ -10,19 +10,44 @@ const GROUPS = { modern: 'Modern English', classic: 'Classic English', literal: 
 export function pickTranslation(onPick, { bookId, current } = {}) {
   const trs = bible.translations();
   const cur = current || state.settings.tr;
-  let out = `<h3>${tx('tr.choose', 'Choose a translation')}</h3><p class="small muted" style="margin-top:-6px">${tx('tr.free', 'All are public domain or free to share.')} ${trs.length}</p>`;
+  const ul = uiLang();
+  const row = t => {
+    const has = !bookId || t.books[bookId];
+    return `<button class="list-item tr-item" data-tr="${t.id}" ${has ? '' : 'disabled style="opacity:.4"'}>
+      <div class="li-main"><div class="li-title">${esc(t.name)} ${t.id === cur ? `<span class="badge-new">${tx('tr.current', 'CURRENT')}</span>` : ''}</div>
+      <div class="li-sub">${esc(t.short)} · ${esc(t.langName)}${t.langEn && t.langEn !== t.langName ? ' (' + esc(t.langEn) + ')' : ''} · ${esc(t.note)}${has ? '' : ' (not in this book)'}</div></div></button>`;
+  };
+  const mine = trs.filter(t => t.lang === ul && ul !== 'en');
+  const english = trs.filter(t => t.lang === 'en' || t.group === 'original');
+  const others = trs.filter(t => t.lang !== 'en' && t.group !== 'original' && t.lang !== ul);
+  const byLang = {};
+  others.forEach(t => (byLang[t.langEn || t.langName] ||= []).push(t));
+  const langs = Object.keys(byLang).sort((x, y) => x.localeCompare(y));
+  let out = `<h3>${tx('tr.choose', 'Choose a translation')}</h3>
+    <p class="small muted" style="margin-top:-6px">${tx('tr.free', 'All are public domain or free to share.')} ${trs.length} ${tx('tr.count', 'translations')} · ${langs.length + 2} ${tx('tr.langs', 'languages')}</p>
+    <input class="input" id="trq" type="search" placeholder="${tx('tr.search', 'Search by name or language…')}" autocomplete="off" style="margin-bottom:10px">
+    <div id="trAll">`;
+  if (mine.length) out += `<div class="book-group"><h3>${esc(mine[0].langName)}</h3></div><div class="list">${mine.map(row).join('')}</div>`;
   for (const g of Object.keys(GROUPS)) {
-    const items = trs.filter(t => t.group === g);
-    if (!items.length) continue;
-    out += `<div class="book-group"><h3>${tx('trg.' + g, GROUPS[g])}</h3></div><div class="list">` + items.map(t => {
-      const has = !bookId || t.books[bookId];
-      return `<button class="list-item" data-tr="${t.id}" ${has ? '' : 'disabled style="opacity:.4"'}>
-        <div class="li-main"><div class="li-title">${esc(t.name)} ${t.id === cur ? '<span class="badge-new">CURRENT</span>' : ''}</div>
-        <div class="li-sub">${esc(t.short)} · ${esc(t.langName)} · ${esc(t.note)}${has ? '' : ' (not in this book)'}</div></div></button>`;
-    }).join('') + '</div>';
+    const items = english.filter(t => t.group === g);
+    if (items.length) out += `<div class="book-group"><h3>${tx('trg.' + g, GROUPS[g])}</h3></div><div class="list">${items.map(row).join('')}</div>`;
   }
+  out += `<div class="book-group"><h3>🌍 ${tx('trg.world', 'Other languages')}</h3></div>` + langs.map(l => `<details class="tr-lang"><summary><b>${esc(l)}</b> <span class="muted small">${byLang[l].length}</span></summary><div class="list" data-lang="${esc(l)}"></div></details>`).join('');
+  out += `</div><div id="trRes" class="list" hidden></div>`;
   const s = sheet(out);
-  s.el.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { s.close(); onPick(b.dataset.tr); });
+  const wire = root => root.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { s.close(); onPick(b.dataset.tr); });
+  wire(s.el);
+  s.el.querySelectorAll('details.tr-lang').forEach(d => d.addEventListener('toggle', () => {
+    const box = d.querySelector('[data-lang]'); if (d.open && !box.childElementCount) { box.innerHTML = byLang[box.dataset.lang].map(row).join(''); wire(box); }
+  }));
+  const res = s.el.querySelector('#trRes'), all = s.el.querySelector('#trAll');
+  s.el.querySelector('#trq').oninput = e => {
+    const q = e.target.value.trim().toLowerCase();
+    if (q.length < 2) { res.hidden = true; all.hidden = false; return; }
+    const hits = trs.filter(t => `${t.name} ${t.short} ${t.langName} ${t.langEn || ''} ${t.lang}`.toLowerCase().includes(q)).slice(0, 80);
+    res.innerHTML = hits.length ? hits.map(row).join('') : `<div class="empty small">—</div>`; wire(res);
+    res.hidden = false; all.hidden = true;
+  };
 }
 
 function bookProgress(id, n) {

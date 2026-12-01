@@ -746,3 +746,8 @@ body.has-tts #view { padding-bottom: calc(var(--tabbar-h) + 110px + var(--mini-h
 body.has-tts #toTop { bottom: calc(var(--tabbar-h) + 84px + var(--mini-h, 0px) + env(safe-area-inset-bottom)); }
 @media (min-width: 900px) { #toTop { bottom: 24px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+details.tr-lang { border-top: 1px solid var(--line); }
+details.tr-lang summary { padding: 12px 6px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+details.tr-lang summary::after { content: '›'; color: var(--text-3); transition: transform .2s; }
+details.tr-lang[open] summary::after { transform: rotate(90deg); }
+details.tr-lang .list { margin-bottom: 10px; }

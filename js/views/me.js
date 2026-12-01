@@ -183,7 +183,7 @@ const SUB = {
       const ids = Object.keys(t.books), c = await caches.open('lamp-data');
       let n = 0;
       for (const id of ids) {
-        const url = new URL(`data/bible/${t.id}/${id}.json`, location.href).href;
+        const url = new URL(`data/bible/${t.id}/${id}.json${t.gz ? ".gz" : ""}`, location.href).href;
         try { if (!(await c.match(url))) await c.add(url); } catch { }
         info.textContent = `⬇ ${++n} / ${ids.length}`;
       }

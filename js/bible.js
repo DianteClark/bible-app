@@ -27,12 +27,29 @@ export function trFor(bookId, preferred = state.settings.tr) {
   return _trs.find(t => t.books[bookId])?.id || 'BSB';
 }
 
-export async function chapter(trId, bookId, ch) {
-  const data = await getJSON(`data/bible/${trId}/${bookId}.json`);
-  return data[ch - 1] || [];
+const gzCache = new Map();
+/** Books of the larger eBible collection are stored gzip-compressed to keep the site small. */
+async function gzJSON(url) {
+  if (gzCache.has(url)) return gzCache.get(url);
+  const p = (async () => {
+    const r = await fetch(url); if (!r.ok) throw new Error(r.status + ' ' + url);
+    const buf = new Uint8Array(await r.arrayBuffer());
+    if (buf[0] === 0x1f && buf[1] === 0x8b) {
+      const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return JSON.parse(await new Response(ds).text());
+    }
+    return JSON.parse(new TextDecoder().decode(buf)); // server already decompressed it
+  })();
+  gzCache.set(url, p); p.catch(() => gzCache.delete(url));
+  return p;
 }
 export async function bookData(trId, bookId) {
-  return getJSON(`data/bible/${trId}/${bookId}.json`);
+  const t = tr(trId);
+  return t?.gz ? gzJSON(`data/bible/${trId}/${bookId}.json.gz`) : getJSON(`data/bible/${trId}/${bookId}.json`);
+}
+export async function chapter(trId, bookId, ch) {
+  const data = await bookData(trId, bookId);
+  return data[ch - 1] || [];
 }
 export async function extraChapter(slug, ch) {
   const data = await getJSON(`data/extra/${slug}.json`);
