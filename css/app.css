@@ -819,3 +819,47 @@ html[dir="rtl"] .book-num { left: auto; right: 10px; }
 .group-card .gm-row .pbar { display: block; }
 .gm-notes { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
 .gm-note { background: var(--card-2); border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+
+/* ---------- seasonal plans ---------- */
+.season-card { background: linear-gradient(120deg, color-mix(in srgb, var(--c) 18%, var(--card)), var(--card)); border-color: color-mix(in srgb, var(--c) 40%, var(--line)); }
+/* ---------- group prayer requests ---------- */
+.gp { margin: 14px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.gp-item { background: var(--card-2); border-radius: 14px; padding: 10px 12px; }
+.gp-item.ans { background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
+.gp-text { margin: 4px 0 8px; }
+/* ---------- book introductions ---------- */
+.book-intro { font-family: var(--font-ui); font-size: 15px; line-height: 1.55; text-align: start; }
+.book-intro summary { cursor: pointer; list-style: none; }
+.book-intro summary::-webkit-details-marker { display: none; }
+.book-intro summary::after { content: ' ▾'; color: var(--text-2); }
+.book-intro[open] summary::after { content: ' ▴'; }
+.book-intro p { margin: 10px 0; }
+.bi-meta { display: grid; gap: 4px; }
+.reader-intro { margin: 10px 0 18px; }
+/* ---------- topic search ---------- */
+.topic-card .search-result { padding-left: 0; padding-right: 0; }
+.topic-chips { flex-wrap: wrap; }
+/* ---------- quiet time ---------- */
+.qt-dots { display: flex; gap: 6px; justify-content: center; margin: 4px 0 14px; }
+.qt-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.qt-dots i.on { background: var(--accent); }
+.qt-card { text-align: center; padding: 26px 20px; }
+.qt-card h2 { font-family: var(--font-display); margin: 6px 0 12px; }
+.qt-card h3 { text-align: start; margin: 14px 0 4px; font-size: 16px; }
+.qt-card p { text-align: start; }
+.qt-card .eyebrow { margin-bottom: 8px; }
+.qt-ic { font-size: 44px; }
+.qt-breathe { animation: qtb 8s ease-in-out infinite; }
+@keyframes qtb { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+.qt-quote { text-align: center !important; font-family: var(--font-scripture); font-size: 18px; }
+.qt-verse { font-family: var(--font-scripture); font-size: 21px; line-height: 1.55; margin: 10px 0 6px; }
+.qt-verse.small { font-size: 16px; }
+.qt-q { font-family: var(--font-scripture); font-size: 19px; text-align: center !important; }
+.qt-prayer { font-family: var(--font-scripture); font-size: 17px; line-height: 1.6; }
+.qt-nav { margin-top: 14px; }
+.qt-start { margin-top: 14px; }
+/* ---------- journal ---------- */
+.jr-field { display: flex; flex-direction: column; gap: 6px; }
+.jr-field textarea { min-height: 72px; }
+.jr-entry .jr-text { margin: 2px 0 6px; white-space: pre-wrap; }
+.mark-read { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }

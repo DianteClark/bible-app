@@ -17,7 +17,7 @@ function code() {
 
 const GROUP_TTL = 60 * 60 * 24 * 400; // groups live ~13 months after their last update
 const MAX_MEMBERS = 40;
-const ID = /^[a-z0-9]{6,24}$/, PLAN = /^[a-z0-9]{2,20}$/;
+const PID = /^[a-z0-9]{6,20}$/, ID = /^[a-z0-9]{6,24}$/, PLAN = /^[a-z0-9]{2,20}$/;
 const clean = s => String(s || '').replace(/[<>]/g, '').trim().slice(0, 30) || '?';
 const member = j => ({ n: clean(j.name), d: Math.max(0, Math.min(400, j.done | 0)), t: Date.now() });
 const bad = () => cors(new Response('bad request', { status: 400 }));
@@ -25,7 +25,8 @@ async function body(req) { try { const t = await req.text(); return t.length < 4
 const putM = (env, c, id, m) => env.CODES.put(`g:${c}:m:${id}`, '', { expirationTtl: GROUP_TTL, metadata: m });
 /** Build the group view from its keys. KV listings can lag ~60s, so the caller's own write is merged in. */
 async function readG(env, c, meta, extra = {}) {
-  const g = { plan: meta.plan, created: meta.created, members: {}, notes: [] };
+  const g = { plan: meta.plan, created: meta.created, members: {}, notes: [], prayers: {} };
+  const xs = [];
   let cursor;
   do {
     const page = await env.CODES.list({ prefix: `g:${c}:`, cursor });
@@ -33,9 +34,15 @@ async function readG(env, c, meta, extra = {}) {
       const [, , kind, id] = k.name.split(':');
       if (kind === 'm' && k.metadata) g.members[id] = k.metadata;
       if (kind === 'n' && k.metadata) g.notes.push(k.metadata);
+      if (kind === 'p' && k.metadata) g.prayers[id] = { ...k.metadata, by: [] };
+      if (kind === 'x') xs.push(k.name.split(':').slice(3));
     }
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
+  if (extra.p) g.prayers[extra.p[0]] = { ...extra.p[1], by: [] };
+  if (extra.unp) delete g.prayers[extra.unp];
+  if (extra.x) xs.push(extra.x);
+  for (const [pid, who] of xs) { const p = g.prayers[pid]; if (p && !p.by.includes(who)) p.by.push(who); }
   if (extra.m) g.members[extra.m[0]] = extra.m[1];
   if (extra.gone) delete g.members[extra.gone];
   if (extra.n && !g.notes.some(n => n.t === extra.n.t && n.id === extra.n.id)) g.notes.push(extra.n);
@@ -71,7 +78,7 @@ export default {
       if (ID.test(j.id || '')) { extra.m = [j.id, member(j)]; await putM(env, c, j.id, extra.m[1]); }
       return cors(Response.json({ code: c, group: await readG(env, c, meta, extra) }));
     }
-    const gm = url.pathname.match(/^\/group\/([A-Z0-9]{6})(?:\/(me|note|leave))?$/);
+    const gm = url.pathname.match(/^\/group\/([A-Z0-9]{6})(?:\/(me|note|leave|pr|prayed|answer|unpr))?$/);
     if (gm) {
       const c = gm[1];
       const meta = await env.CODES.get('g:' + c, 'json');
@@ -90,6 +97,20 @@ export default {
         await env.CODES.put(`g:${c}:n:${n.t.toString(36)}${j.id.slice(0, 4)}`, '', { expirationTtl: GROUP_TTL, metadata: n });
         extra.n = n;
       } else if (gm[2] === 'leave') { await env.CODES.delete(`g:${c}:m:${j.id}`); extra.gone = j.id; }
+      else if (gm[2] === 'pr') { // share a prayer request
+        const text = String(j.text || '').trim().slice(0, 240); if (!text) return bad();
+        const r = { id: j.id, n: clean(j.name), text, t: Date.now() }, pid = r.t.toString(36) + j.id.slice(0, 4);
+        await env.CODES.put(`g:${c}:p:${pid}`, '', { expirationTtl: GROUP_TTL, metadata: r }); extra.p = [pid, r];
+      } else if (gm[2] === 'prayed') { // one key per person per request, so counts never collide
+        if (!PID.test(j.pid || '')) return bad();
+        await env.CODES.put(`g:${c}:x:${j.pid}:${j.id}`, '', { expirationTtl: GROUP_TTL, metadata: { t: Date.now() } }); extra.x = [j.pid, j.id];
+      } else if (gm[2] === 'answer' || gm[2] === 'unpr') { // only the person who shared it can mark it answered or remove it
+        if (!PID.test(j.pid || '')) return bad();
+        const k = await env.CODES.getWithMetadata(`g:${c}:p:${j.pid}`);
+        if (!k.metadata || k.metadata.id !== j.id) return cors(new Response('forbidden', { status: 403 }));
+        if (gm[2] === 'unpr') { await env.CODES.delete(`g:${c}:p:${j.pid}`); extra.unp = j.pid; }
+        else { const r = { ...k.metadata, ans: Date.now(), note: String(j.note || '').trim().slice(0, 140) }; await env.CODES.put(`g:${c}:p:${j.pid}`, '', { expirationTtl: GROUP_TTL, metadata: r }); extra.p = [j.pid, r]; }
+      }
       await env.CODES.put('g:' + c, JSON.stringify(meta), { expirationTtl: GROUP_TTL }); // keep the group alive while it's used
       return cors(Response.json(await readG(env, c, meta, extra)));
     }

@@ -23,12 +23,20 @@ async function call(path, data) {
   try { return await r.json(); } catch { throw err(); }
 }
 // The server's listing can lag about a minute, so remember what we just wrote and merge it in.
-const recent = {};
+const recent = {}, removed = new Set();
 
 function merge(planId, g) {
   const r = recent[planId]; if (!r || Date.now() - r.t > 120000) return g;
   for (const [id, m] of Object.entries(r.g.members)) if (!g.members[id] || g.members[id].t < m.t) g.members[id] = m;
   for (const n of r.g.notes) if (!g.notes.some(x => x.t === n.t && x.id === n.id)) g.notes.push(n);
+  g.prayers ||= {};
+  for (const [pid, p] of Object.entries(r.g.prayers || {})) {
+    const cur = g.prayers[pid];
+    if (!cur) { if (!removed.has(pid)) g.prayers[pid] = p; continue; }
+    cur.by = [...new Set([...(cur.by || []), ...(p.by || [])])];
+    if (p.ans && !cur.ans) Object.assign(cur, { ans: p.ans, note: p.note });
+  }
+  for (const pid of removed) delete g.prayers[pid];
   g.notes.sort((a, b) => a.t - b.t);
   return g;
 }
@@ -52,6 +60,12 @@ export async function load(planId) {
   catch (e) { if (e.gone) { delete groups()[planId]; save(); } throw e; }
 }
 export const note = async (planId, text) => remember(planId, await call(`/${codeFor(planId)}/note`, { ...me(0), text }));
+// ---- shared prayer requests ----
+const post = async (planId, path, data) => remember(planId, await call(`/${codeFor(planId)}/${path}`, { ...me(0), ...data }));
+export const addPrayer = (planId, text) => post(planId, 'pr', { text });
+export const prayed = (planId, pid) => post(planId, 'prayed', { pid });
+export const answered = (planId, pid, note) => post(planId, 'answer', { pid, note });
+export const removePrayer = (planId, pid) => { removed.add(pid); return post(planId, 'unpr', { pid }); };
 export async function leave(planId) {
   const code = codeFor(planId); delete groups()[planId]; delete recent[planId]; save();
   if (code) try { await call(`/${code}/leave`, { id: myId() }); } catch { }

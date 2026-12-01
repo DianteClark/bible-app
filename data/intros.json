@@ -1,0 +1,466 @@
+{
+ "books": [
+  {
+   "id": "GEN",
+   "who": "Traditionally Moses",
+   "when": "Events from creation to about 1800 BC",
+   "about": "The book of beginnings: creation, the fall, the flood, and God's promise to Abraham and his family. Everything that follows in the Bible grows out of these stories.",
+   "key": "GEN.12.2-3"
+  },
+  {
+   "id": "EXO",
+   "who": "Traditionally Moses",
+   "when": "About 1450–1250 BC",
+   "about": "God rescues Israel from slavery in Egypt, meets them at Mount Sinai, gives the Ten Commandments and comes to live among them in the tabernacle.",
+   "key": "EXO.3.14"
+  },
+  {
+   "id": "LEV",
+   "who": "Traditionally Moses",
+   "when": "At Mount Sinai, after the exodus",
+   "about": "A guide to worship and holy living: sacrifices, priests, festivals and everyday holiness. It shows how a holy God can live among His people.",
+   "key": "LEV.19.2"
+  },
+  {
+   "id": "NUM",
+   "who": "Traditionally Moses",
+   "when": "Israel's 40 years in the wilderness",
+   "about": "Israel's journey from Sinai to the edge of the Promised Land. A story of grumbling and rebellion, and of God's patience and faithfulness.",
+   "key": "NUM.6.24-26"
+  },
+  {
+   "id": "DEU",
+   "who": "Traditionally Moses",
+   "when": "On the plains of Moab, before entering Canaan",
+   "about": "Moses' farewell sermons, retelling God's law to a new generation. Love the Lord with all your heart, and choose life.",
+   "key": "DEU.6.4-5"
+  },
+  {
+   "id": "JOS",
+   "who": "Traditionally Joshua",
+   "when": "About 1400–1200 BC",
+   "about": "Joshua leads Israel into the Promised Land. God keeps His promises, and the people are called to be strong, courageous and faithful.",
+   "key": "JOS.1.9"
+  },
+  {
+   "id": "JDG",
+   "who": "Unknown, perhaps Samuel",
+   "when": "The time before Israel had kings",
+   "about": "A repeating cycle: Israel turns from God, suffers, cries out, and God sends a judge to rescue them. It shows how much people need a faithful King.",
+   "key": "JDG.21.25"
+  },
+  {
+   "id": "RUT",
+   "who": "Unknown",
+   "when": "In the days of the judges",
+   "about": "A beautiful story of loyalty and redemption. A foreign widow, Ruth, finds a home in Israel and becomes the great-grandmother of King David.",
+   "key": "RUT.1.16"
+  },
+  {
+   "id": "1SA",
+   "who": "Unknown, using records of Samuel and others",
+   "when": "About 1100–1010 BC",
+   "about": "Israel moves from judges to kings: the prophet Samuel, King Saul's rise and fall, and young David, the shepherd who defeats Goliath.",
+   "key": "1SA.16.7"
+  },
+  {
+   "id": "2SA",
+   "who": "Unknown, using court records",
+   "when": "About 1010–970 BC",
+   "about": "The reign of King David, his victories and his failures. God promises David a kingdom that will last forever.",
+   "key": "2SA.7.16"
+  },
+  {
+   "id": "1KI",
+   "who": "Unknown, perhaps a prophet in exile",
+   "when": "About 970–850 BC",
+   "about": "Solomon's wisdom and temple, then the kingdom splits in two. Prophets like Elijah call Israel back to the one true God.",
+   "key": "1KI.18.21"
+  },
+  {
+   "id": "2KI",
+   "who": "Unknown, perhaps a prophet in exile",
+   "when": "About 850–560 BC",
+   "about": "The decline of Israel and Judah, king by king, until both are conquered and taken into exile. God's warnings were real, and so is His mercy.",
+   "key": "2KI.17.13"
+  },
+  {
+   "id": "1CH",
+   "who": "Traditionally Ezra",
+   "when": "Written after the exile, about 450–400 BC",
+   "about": "Israel's history retold from Adam to David, focusing on worship and God's covenant with David, to give hope to those who returned from exile.",
+   "key": "1CH.16.34"
+  },
+  {
+   "id": "2CH",
+   "who": "Traditionally Ezra",
+   "when": "Written after the exile, about 450–400 BC",
+   "about": "From Solomon's temple to the exile and the call to return home. When God's people humble themselves and pray, He hears and heals.",
+   "key": "2CH.7.14"
+  },
+  {
+   "id": "EZR",
+   "who": "Ezra",
+   "when": "About 538–450 BC",
+   "about": "The exiles return to Jerusalem, rebuild the temple and recommit to God's word under Ezra the priest.",
+   "key": "EZR.7.10"
+  },
+  {
+   "id": "NEH",
+   "who": "Nehemiah",
+   "when": "About 445–430 BC",
+   "about": "Nehemiah leads the rebuilding of Jerusalem's walls through prayer, hard work and courage, and the people renew their covenant with God.",
+   "key": "NEH.8.10"
+  },
+  {
+   "id": "EST",
+   "who": "Unknown",
+   "when": "In Persia, about 480 BC",
+   "about": "God's name is never mentioned, yet He is everywhere in this story. Queen Esther risks her life to save her people.",
+   "key": "EST.4.14"
+  },
+  {
+   "id": "JOB",
+   "who": "Unknown",
+   "when": "Setting very old, writing date uncertain",
+   "about": "A righteous man loses everything and wrestles honestly with God. A book about suffering, faith and trusting God when we don't understand.",
+   "key": "JOB.19.25"
+  },
+  {
+   "id": "PSA",
+   "who": "David and others",
+   "when": "About 1000–400 BC",
+   "about": "Israel's songbook and prayer book: 150 songs of praise, lament, thanks and trust, for every emotion and season of life.",
+   "key": "PSA.23.1"
+  },
+  {
+   "id": "PRO",
+   "who": "Mainly Solomon",
+   "when": "About 950–700 BC",
+   "about": "Short, practical sayings for living wisely: work, words, money, friendship and family. Wisdom begins with respect for the Lord.",
+   "key": "PRO.3.5-6"
+  },
+  {
+   "id": "ECC",
+   "who": "The Teacher, traditionally Solomon",
+   "when": "About 950 BC or later",
+   "about": "An honest look at life's meaning. Without God everything is fleeting, so enjoy His gifts and fear Him.",
+   "key": "ECC.12.13"
+  },
+  {
+   "id": "SNG",
+   "who": "Traditionally Solomon",
+   "when": "About 950 BC",
+   "about": "A love poem celebrating romance and marriage, often also read as a picture of God's love for His people.",
+   "key": "SNG.8.6-7"
+  },
+  {
+   "id": "ISA",
+   "who": "Isaiah",
+   "when": "About 740–680 BC",
+   "about": "Warnings of judgment and wonderful promises of comfort: a coming King, a suffering Servant, and a new creation.",
+   "key": "ISA.53.5"
+  },
+  {
+   "id": "JER",
+   "who": "Jeremiah",
+   "when": "About 627–580 BC",
+   "about": "The weeping prophet warns Judah before Babylon's conquest and promises a new covenant written on the heart.",
+   "key": "JER.29.11"
+  },
+  {
+   "id": "LAM",
+   "who": "Traditionally Jeremiah",
+   "when": "Soon after 586 BC",
+   "about": "Five poems mourning Jerusalem's destruction. Even in deep grief, God's mercies are new every morning.",
+   "key": "LAM.3.22-23"
+  },
+  {
+   "id": "EZK",
+   "who": "Ezekiel",
+   "when": "About 593–570 BC",
+   "about": "A priest and prophet in exile in Babylon sees visions of God's glory, judgment, and dry bones coming back to life.",
+   "key": "EZK.36.26"
+  },
+  {
+   "id": "DAN",
+   "who": "Daniel",
+   "when": "About 605–535 BC",
+   "about": "Daniel and his friends stay faithful in Babylon: the fiery furnace, the lions' den, and visions of God's everlasting kingdom.",
+   "key": "DAN.2.20-21"
+  },
+  {
+   "id": "HOS",
+   "who": "Hosea",
+   "when": "About 750–715 BC",
+   "about": "Hosea's painful marriage to an unfaithful wife pictures God's faithful love for His unfaithful people.",
+   "key": "HOS.6.6"
+  },
+  {
+   "id": "JOL",
+   "who": "Joel",
+   "when": "Date uncertain",
+   "about": "A locust plague becomes a call to return to God, with the promise that He will pour out His Spirit on all people.",
+   "key": "JOL.2.28"
+  },
+  {
+   "id": "AMO",
+   "who": "Amos",
+   "when": "About 760 BC",
+   "about": "A shepherd from Judah calls Israel to justice: let justice roll on like a river.",
+   "key": "AMO.5.24"
+  },
+  {
+   "id": "OBA",
+   "who": "Obadiah",
+   "when": "Probably after 586 BC",
+   "about": "The shortest Old Testament book: judgment on Edom for its pride and cruelty, and hope for God's people.",
+   "key": "OBA.1.15"
+  },
+  {
+   "id": "JON",
+   "who": "Traditionally Jonah",
+   "when": "Around 760 BC",
+   "about": "A runaway prophet, a great fish, and a city that repents. God's mercy reaches even Israel's enemies.",
+   "key": "JON.4.2"
+  },
+  {
+   "id": "MIC",
+   "who": "Micah",
+   "when": "About 735–700 BC",
+   "about": "Judgment for injustice and a promise of a ruler from Bethlehem. What does God want? To act justly, love mercy and walk humbly.",
+   "key": "MIC.6.8"
+  },
+  {
+   "id": "NAM",
+   "who": "Nahum",
+   "when": "Before 612 BC",
+   "about": "The fall of Nineveh, Assyria's cruel capital. The Lord is good, a refuge in times of trouble.",
+   "key": "NAM.1.7"
+  },
+  {
+   "id": "HAB",
+   "who": "Habakkuk",
+   "when": "About 610–600 BC",
+   "about": "A prophet asks God hard questions and learns to trust and rejoice even when everything fails.",
+   "key": "HAB.3.17-18"
+  },
+  {
+   "id": "ZEP",
+   "who": "Zephaniah",
+   "when": "About 640–620 BC",
+   "about": "The coming day of the Lord brings judgment and then joy. God rejoices over His people with singing.",
+   "key": "ZEP.3.17"
+  },
+  {
+   "id": "HAG",
+   "who": "Haggai",
+   "when": "520 BC",
+   "about": "A short call to the returned exiles: put God first and finish rebuilding His house.",
+   "key": "HAG.1.8"
+  },
+  {
+   "id": "ZEC",
+   "who": "Zechariah",
+   "when": "About 520–480 BC",
+   "about": "Visions encouraging the rebuilding of the temple, and prophecies of a humble King riding on a donkey.",
+   "key": "ZEC.9.9"
+  },
+  {
+   "id": "MAL",
+   "who": "Malachi",
+   "when": "About 450–430 BC",
+   "about": "The last Old Testament prophet calls for wholehearted worship and promises a messenger who will prepare the way.",
+   "key": "MAL.3.1"
+  },
+  {
+   "id": "MAT",
+   "who": "Matthew, a tax collector who followed Jesus",
+   "when": "About AD 60–80",
+   "about": "Jesus is the promised King and Messiah who fulfills the Scriptures. It includes the Sermon on the Mount and the Great Commission.",
+   "key": "MAT.28.19-20"
+  },
+  {
+   "id": "MRK",
+   "who": "Mark, a companion of Peter",
+   "when": "About AD 55–70",
+   "about": "The shortest, fastest-moving Gospel. Jesus is the Son of God who came to serve and to give His life.",
+   "key": "MRK.10.45"
+  },
+  {
+   "id": "LUK",
+   "who": "Luke, a doctor and companion of Paul",
+   "when": "About AD 60–80",
+   "about": "A careful account of Jesus' life, full of His care for the poor, the outsider and the lost.",
+   "key": "LUK.19.10"
+  },
+  {
+   "id": "JHN",
+   "who": "John, the beloved disciple",
+   "when": "About AD 85–95",
+   "about": "Written so that you may believe Jesus is the Son of God and have life in His name. Signs, “I am” sayings and deep love.",
+   "key": "JHN.20.31"
+  },
+  {
+   "id": "ACT",
+   "who": "Luke",
+   "when": "About AD 62–80",
+   "about": "The story of the early church: the Holy Spirit comes, and the good news spreads from Jerusalem to Rome.",
+   "key": "ACT.1.8"
+  },
+  {
+   "id": "ROM",
+   "who": "Paul",
+   "when": "About AD 57",
+   "about": "Paul's fullest explanation of the gospel: all have sinned, and all can be made right with God through faith in Jesus.",
+   "key": "ROM.8.28"
+  },
+  {
+   "id": "1CO",
+   "who": "Paul",
+   "when": "About AD 55",
+   "about": "A letter to a gifted but troubled church about unity, worship, marriage and the resurrection. Love is the greatest.",
+   "key": "1CO.13.13"
+  },
+  {
+   "id": "2CO",
+   "who": "Paul",
+   "when": "About AD 56",
+   "about": "A very personal letter about suffering, comfort and ministry. God's power is made perfect in weakness.",
+   "key": "2CO.12.9"
+  },
+  {
+   "id": "GAL",
+   "who": "Paul",
+   "when": "About AD 48–55",
+   "about": "Freedom in Christ: we are saved by grace through faith, not by keeping the law, and we live by the Spirit.",
+   "key": "GAL.2.20"
+  },
+  {
+   "id": "EPH",
+   "who": "Paul",
+   "when": "About AD 60–62, from prison",
+   "about": "Every spiritual blessing in Christ, saved by grace, and one new family living a life worthy of the calling.",
+   "key": "EPH.2.8-9"
+  },
+  {
+   "id": "PHP",
+   "who": "Paul",
+   "when": "About AD 61, from prison",
+   "about": "A letter full of joy, written from prison. Rejoice in the Lord always, and don't worry about anything.",
+   "key": "PHP.4.4"
+  },
+  {
+   "id": "COL",
+   "who": "Paul",
+   "when": "About AD 60–62",
+   "about": "Christ is supreme over everything, and in Him we have all we need. Set your hearts on things above.",
+   "key": "COL.1.17"
+  },
+  {
+   "id": "1TH",
+   "who": "Paul",
+   "when": "About AD 50",
+   "about": "Encouragement for a young church: keep growing, love each other, and live in hope of Jesus' return.",
+   "key": "1TH.5.16-18"
+  },
+  {
+   "id": "2TH",
+   "who": "Paul",
+   "when": "About AD 51",
+   "about": "More encouragement about Jesus' return, and a call to keep working faithfully in the meantime.",
+   "key": "2TH.3.3"
+  },
+  {
+   "id": "1TI",
+   "who": "Paul",
+   "when": "About AD 62–64",
+   "about": "Paul coaches young Timothy on leading the church: sound teaching, good leaders and godly living.",
+   "key": "1TI.4.12"
+  },
+  {
+   "id": "2TI",
+   "who": "Paul",
+   "when": "About AD 64–67",
+   "about": "Paul's last letter before his death: stay faithful, guard the gospel, and keep God's word at the center.",
+   "key": "2TI.3.16-17"
+  },
+  {
+   "id": "TIT",
+   "who": "Paul",
+   "when": "About AD 62–64",
+   "about": "Instructions for the churches on Crete: good leaders, sound teaching and lives shaped by God's grace.",
+   "key": "TIT.2.11-12"
+  },
+  {
+   "id": "PHM",
+   "who": "Paul",
+   "when": "About AD 60–62",
+   "about": "A short, personal letter asking Philemon to welcome back his runaway slave Onesimus as a brother in Christ.",
+   "key": "PHM.1.16"
+  },
+  {
+   "id": "HEB",
+   "who": "Unknown",
+   "when": "Before AD 70",
+   "about": "Jesus is greater than angels, Moses and the priests. Hold on to faith, and run the race with your eyes on Him.",
+   "key": "HEB.12.1-2"
+  },
+  {
+   "id": "JAS",
+   "who": "James, the brother of Jesus",
+   "when": "About AD 45–50",
+   "about": "Practical faith: faith without works is dead. Control your tongue, care for the poor, and ask God for wisdom.",
+   "key": "JAS.1.22"
+  },
+  {
+   "id": "1PE",
+   "who": "Peter",
+   "when": "About AD 62–64",
+   "about": "Hope for Christians who are suffering: you have a living hope, so live as God's people in a hostile world.",
+   "key": "1PE.5.7"
+  },
+  {
+   "id": "2PE",
+   "who": "Peter",
+   "when": "About AD 64–68",
+   "about": "Grow in grace, beware of false teachers, and remember that the Lord is patient and will return.",
+   "key": "2PE.3.9"
+  },
+  {
+   "id": "1JN",
+   "who": "John",
+   "when": "About AD 85–95",
+   "about": "God is light and God is love. Those who know Him walk in the light and love one another.",
+   "key": "1JN.4.19"
+  },
+  {
+   "id": "2JN",
+   "who": "John",
+   "when": "About AD 85–95",
+   "about": "A short letter: walk in truth and love, and don't welcome false teaching.",
+   "key": "2JN.1.6"
+  },
+  {
+   "id": "3JN",
+   "who": "John",
+   "when": "About AD 85–95",
+   "about": "A short letter praising Gaius for his hospitality and faithfulness.",
+   "key": "3JN.1.4"
+  },
+  {
+   "id": "JUD",
+   "who": "Jude, a brother of Jesus",
+   "when": "About AD 65–80",
+   "about": "A short, urgent call to contend for the faith and to keep yourselves in God's love.",
+   "key": "JUD.1.24-25"
+  },
+  {
+   "id": "REV",
+   "who": "John",
+   "when": "About AD 95",
+   "about": "Visions of Jesus, the struggle between good and evil, and the final victory: a new heaven and a new earth where God wipes away every tear.",
+   "key": "REV.21.4"
+  }
+ ]
+}

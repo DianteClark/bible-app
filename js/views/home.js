@@ -74,6 +74,7 @@ export async function render(ctx) {
       <h3>💡 ${t('plain')}</h3>
       <p data-tx lang="${contentLang()}" id="meanText">${esc(item.meaning)}</p>
       ${item.reflect ? `<div class="reflect" data-tx lang="${contentLang()}">${esc(item.reflect)}</div>` : ''}
+      ${offset ? '' : `<a class="btn ${state.quiet?.[todayKey()] ? '' : 'primary'} block qt-start" href="#/quiet">${state.quiet?.[todayKey()] ? '✓ ' : '🕯️ '}${t('qt.start', 'Quiet Time · 5 minutes')}</a>`}
     </section>
 
     <div class="row" style="justify-content:space-between;margin:10px 4px 0">
@@ -93,6 +94,7 @@ export async function render(ctx) {
       <div class="grow-row">
         <a class="grow-item" href="#/prayer"><span>🙏</span><b>${t('pr.title', 'Prayer Journal')}</b><small>${(state.prayers || []).filter(p => !p.ans).length} ${t('pr.praying', 'Praying')}</small></a>
         <a class="grow-item" href="#/memory"><span>🧠</span><b>${t('mv.title', 'Memory Verses')}</b><small>${memDue ? `⏰ ${memDue} ${t('mv.due', 'Due today')}` : Object.keys(state.memory || {}).length + ' ' + t('mv.verses', 'Verses')}</small></a>
+        <a class="grow-item" href="#/journal"><span>✍️</span><b>${t('jr.title', 'Journal')}</b><small>${(state.journal || []).length}</small></a>
         <a class="grow-item" href="#/maps"><span>🗺️</span><b>${t('mp.title', 'Bible Maps')}</b><small>${t('mp.sub', 'Where it happened')}</small></a>
       </div></div>
     ${state.spots?.length ? `<div class="section"><div class="section-head"><h2>📍 ${t('h.spots', 'Your reading spots')}</h2></div>${spotsStrip()}</div>` : ''}

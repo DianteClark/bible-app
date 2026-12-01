@@ -158,26 +158,45 @@ export function playStream(url, st) {
 }
 function showMini() { $('#miniPlayer').hidden = false; $('#miniPlayer').classList.remove('collapsed'); $('#miniToggle').textContent = '▾'; document.body.classList.add('has-mini'); }
 /** Play a narrated Bible chapter in the mini player. */
-export function playChapter(url, title, { onEnded, start = 0, credit = '', readAlong = null } = {}) {
+export async function playChapter(url, title, { onEnded, onNext, onPrev, start = 0, credit = '', readAlong = null, resumeKey = '' } = {}) {
   stopAll();
   $('#miniTitle').innerHTML = `🎙️ ${esc(title)}`;
   $('#miniFrame').innerHTML = `<div style="padding:4px 14px 12px">
     <input type="range" class="range" id="abSeek" min="0" max="100" value="0" style="width:100%">
-    <div class="row" style="gap:6px"><button class="btn sm" id="abBack">↺ 15</button><button class="btn sm primary" id="abPP">⏸</button><button class="btn sm" id="abFwd">15 ↻</button><button class="btn sm" id="abRate">1×</button><button class="btn sm sleep-btn" id="abSleep" aria-label="${t('sl.title', 'Sleep timer')}">🌙</button><span class="spacer"></span><span class="small muted" id="abTime">…</span></div>
+    <div class="row" style="gap:6px"><button class="btn sm" id="abBack">↺ 15</button><button class="btn sm primary" id="abPP">⏸</button><button class="btn sm" id="abFwd">15 ↻</button><button class="btn sm" id="abRate">1×</button><button class="btn sm sleep-btn" id="abSleep" aria-label="${t('sl.title', 'Sleep timer')}">🌙</button><button class="btn sm" id="abSave" aria-label="${t('oa.save', 'Save for offline')}">⬇</button><span class="spacer"></span><span class="small muted" id="abTime">…</span></div>
     ${readAlong ? `<a class="btn sm block" id="abRead" style="margin-top:8px" href="${esc(readAlong.url)}">📖 ${t('au.readalong', 'Read along in')} ${esc(readAlong.short)}</a>` : ''}
     <div class="tiny muted" style="margin-top:4px">${esc(credit)}${start ? ' · ' + 'starts near this chapter' : ''}</div></div>`;
-  audio = new Audio(url);
+  const OA = await import('../offaudio.js');
+  audio = new Audio(await OA.playable(url));
+  const saveBtn = $('#abSave');
+  const paintSave = () => { if (saveBtn) { saveBtn.textContent = OA.has(url) ? '✓' : '⬇'; saveBtn.title = OA.has(url) ? t('oa.saved', 'Saved for offline') : t('oa.save', 'Save for offline'); } };
+  paintSave();
+  if (saveBtn) saveBtn.onclick = async () => {
+    if (OA.has(url)) { if (confirm(t('oa.removeq', 'Remove this chapter from your device?'))) { await OA.remove(url); paintSave(); } return; }
+    saveBtn.textContent = '…'; saveBtn.disabled = true;
+    try { await OA.add(url, title); toast('⬇ ' + t('oa.done', 'Saved. It will play with no signal.')); } catch { toast(t('oa.fail', 'Couldn’t save this one. Try again with a connection.')); }
+    saveBtn.disabled = false; paintSave();
+  };
+  // Pick up where you left off in this chapter.
+  const pos = (state.audioAt ||= {});
+  let lastSave = 0;
   audio.preload = 'auto';
   $('#abRead')?.addEventListener('click', () => { sessionStorage.setItem('lamp.keepaudio', '1'); setTimeout(() => $('#abRead')?.remove(), 50); });
-  if (start) audio.addEventListener('loadedmetadata', () => { if (isFinite(audio.duration)) audio.currentTime = Math.max(0, start * audio.duration - 4); }, { once: true });
+  audio.addEventListener('loadedmetadata', () => {
+    if (!isFinite(audio.duration)) return;
+    const at = resumeKey && pos[resumeKey];
+    if (at && at > 10 && at < audio.duration - 15) { audio.currentTime = at; toast('▶ ' + t('au.resume', 'Picking up where you left off')); }
+    else if (start) audio.currentTime = Math.max(0, start * audio.duration - 4);
+  }, { once: true });
   const fmt = x => isFinite(x) ? `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}` : '–';
   const pp = $('#abPP'), seek = $('#abSeek');
   audio.play().catch(() => { pp.textContent = '▶'; });
   audio.onplaying = () => { pp.textContent = '⏸'; $('#miniPlayer').classList.add('playing'); };
   audio.onpause = () => { pp.textContent = '▶'; $('#miniPlayer').classList.remove('playing'); };
-  audio.ontimeupdate = () => { if (!audio) return; seek.value = audio.duration ? audio.currentTime / audio.duration * 100 : 0; $('#abTime').textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; };
+  audio.ontimeupdate = () => { if (!audio) return;
+    if (resumeKey && Date.now() - lastSave > 5000) { lastSave = Date.now(); pos[resumeKey] = Math.floor(audio.currentTime); const ks = Object.keys(pos); if (ks.length > 40) delete pos[ks[0]]; save(); } seek.value = audio.duration ? audio.currentTime / audio.duration * 100 : 0; $('#abTime').textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; };
   audio.onerror = () => { $('#abTime').textContent = t('w.audiofail', "Audio unavailable right now"); };
-  audio.onended = () => { $('#miniPlayer').classList.remove('playing'); onEnded && onEnded(); };
+  audio.onended = () => { $('#miniPlayer').classList.remove('playing'); if (resumeKey) { delete pos[resumeKey]; save(); } onEnded && onEnded(); };
   seek.oninput = () => { if (audio?.duration) audio.currentTime = seek.value / 100 * audio.duration; };
   pp.onclick = () => audio.paused ? audio.play() : audio.pause();
   $('#abBack').onclick = () => audio.currentTime = Math.max(0, audio.currentTime - 15);
@@ -191,6 +210,7 @@ export function playChapter(url, title, { onEnded, start = 0, credit = '', readA
     navigator.mediaSession.setActionHandler('pause', () => audio && audio.pause());
     navigator.mediaSession.setActionHandler('seekbackward', () => audio && (audio.currentTime -= 15));
     navigator.mediaSession.setActionHandler('seekforward', () => audio && (audio.currentTime += 15));
+    try { navigator.mediaSession.setActionHandler('nexttrack', onNext || null); navigator.mediaSession.setActionHandler('previoustrack', onPrev || null); } catch { }
   }
   showMini();
 }
@@ -198,6 +218,7 @@ export function playChapter(url, title, { onEnded, start = 0, credit = '', readA
 export function sleepStop() { if (audio || $('#miniFrame').innerHTML) { stopAll(); $('#miniPlayer').hidden = true; document.body.classList.remove('has-mini'); document.dispatchEvent(new CustomEvent('lamp:nowplaying', { detail: {} })); } }
 function stopAll() {
   stopMeta(); currentStation = null;
+  if ('mediaSession' in navigator) try { navigator.mediaSession.setActionHandler('nexttrack', null); navigator.mediaSession.setActionHandler('previoustrack', null); } catch { }
   if (audio) { audio.pause(); audio.src = ''; audio = null; }
   $('#miniFrame').innerHTML = '';
 }

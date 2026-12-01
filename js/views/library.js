@@ -66,7 +66,8 @@ export async function render(ctx) {
     const n = bible.tr(trId).books[b.id];
     setTitle(b.name);
     el.innerHTML = `<p class="muted small" style="margin:0 2px 14px">${esc(bible.secName(b.section))} · ${n} ${tx('chs', 'chapters')} · ${esc(bible.tr(trId).short)}</p>
-      <div class="ch-grid">${Array.from({ length: n }, (_, i) => `<a class="ch-btn row ${state.read[`${b.id}.${i + 1}`] ? 'read' : ''}" style="justify-content:center" href="#/read/${trId}/${b.id}/${i + 1}">${i + 1}</a>`).join('')}</div>`;
+      ${await bible.introHtml(b.id, { open: true })}
+      <div class="ch-grid section">${Array.from({ length: n }, (_, i) => `<a class="ch-btn row ${state.read[`${b.id}.${i + 1}`] ? 'read' : ''}" style="justify-content:center" href="#/read/${trId}/${b.id}/${i + 1}">${i + 1}</a>`).join('')}</div>`;
     return;
   }
   if (mode === 'xbook') {

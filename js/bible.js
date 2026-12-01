@@ -157,3 +157,20 @@ export async function xrefs(bookId, ch, vs) {
   for (let i = 0; i < 8; i++) for (const l of lists) if (l[i] && !out.includes(l[i])) out.push(l[i]);
   return out;
 }
+
+// Book introductions (who wrote it, when, what it's about, a key verse).
+let _intros = null;
+export async function intro(bookId) {
+  _intros ||= import('./i18n.js').then(m => m.content('intros')).then(d => Object.fromEntries(d.books.map(b => [b.id, b]))).catch(() => ({}));
+  return (await _intros)[bookId] || null;
+}
+/** A compact "About this book" card; `open` shows it expanded. */
+export async function introHtml(bookId, { open = false } = {}) {
+  const b = await intro(bookId); if (!b) return '';
+  const { esc } = await import('./ui.js');
+  const { t, contentLang } = await import('./i18n.js');
+  return `<details class="card book-intro" ${open ? 'open' : ''}><summary><b>📘 ${t('bi.about', 'About this book')}</b></summary>
+    <p data-tx lang="${contentLang()}">${esc(b.about)}</p>
+    <div class="bi-meta small"><div><span class="muted">${t('bi.who', 'Written by')}</span> <span data-tx lang="${contentLang()}">${esc(b.who)}</span></div><div><span class="muted">${t('bi.when', 'When')}</span> <span data-tx lang="${contentLang()}">${esc(b.when)}</span></div>
+    <div><span class="muted">${t('bi.key', 'Key verse')}</span> <a href="${readerUrl(b.key)}">${esc(refLabel(b.key))}</a></div></div></details>`;
+}

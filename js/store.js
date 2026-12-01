@@ -95,6 +95,10 @@ export function mergeState(inc) {
   s.prayed = { ...(inc.prayed || {}), ...(s.prayed || {}) }; // days the daily prayer was prayed
   s.prayDays = { ...(inc.prayDays || {}), ...(s.prayDays || {}) };
   s.memDays = { ...(inc.memDays || {}), ...(s.memDays || {}) };
+  s.quiet = { ...(inc.quiet || {}), ...(s.quiet || {}) };
+  s.journal ||= [];
+  for (const e of inc.journal || []) { const cur = s.journal.find(x => x.id === e.id); if (!cur) s.journal.push(e); else if ((e.u || e.t) > (cur.u || cur.t)) Object.assign(cur, e); }
+  s.journal.sort((a, b) => b.t - a.t);
   // Memory verses: keep whichever copy of a card is further along.
   s.memory ||= {};
   for (const k in inc.memory || {}) { const a = s.memory[k], b = inc.memory[k]; if (!a || (b.box || 0) > (a.box || 0) || ((b.box || 0) === (a.box || 0) && (b.due || 0) > (a.due || 0))) s.memory[k] = b; }

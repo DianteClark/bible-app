@@ -32,7 +32,22 @@ export function play(items, options = {}) {
   queue = items.filter(i => i.text && i.text.trim()); idx = options.start || 0; opts = options; playing = true;
   startedAt = Date.now();
   showBar(true);
+  mediaSession(options.label);
   speakCurrent();
+}
+// Lock-screen / headphone controls where the browser supports them for speech.
+function mediaSession(label) {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: label || 'Lamp', artist: t('au.tts', 'Read-aloud voice'), album: 'Lamp', artwork: [{ src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    const ms = navigator.mediaSession;
+    ms.setActionHandler('play', () => { if (synth.paused) pause(); });
+    ms.setActionHandler('pause', () => { if (!synth.paused) pause(); });
+    ms.setActionHandler('nexttrack', () => skip(1));
+    ms.setActionHandler('previoustrack', () => skip(-1));
+    ms.setActionHandler('stop', () => stop());
+    ms.playbackState = 'playing';
+  } catch { }
 }
 function speakCurrent() {
   if (idx >= queue.length) { const end = opts.onEnd; finish(); end && end(); return; }
@@ -65,6 +80,7 @@ export function skip(d) {
   setTimeout(() => { if (playing) speakCurrent(); }, 60);
 }
 function finish() {
+  if ('mediaSession' in navigator) try { navigator.mediaSession.playbackState = 'none'; } catch { }
   if (startedAt) { state.listenSecs = (state.listenSecs || 0) + Math.round((Date.now() - startedAt) / 1000); save(); startedAt = 0; }
   playing = false; queue = []; showBar(false);
 }

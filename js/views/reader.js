@@ -67,9 +67,10 @@ export async function render(ctx) {
       <div class="ch-sub">${esc(isX ? t('lost') : bible.secName(bible.book(bookId).section))}</div>
       <h2 class="ch-title">${esc(name)}</h2>
       <span class="ch-num-big">${ch}</span>
+      ${!isX && ch === 1 ? `<div dir="${document.dir || 'ltr'}" class="reader-intro">${await bible.introHtml(bookId)}</div>` : ''}
       <div id="verses">${body || `<p class="muted center">${t('r.empty', "This chapter is empty in this translation.")}</p>`}</div>
     </article>
-    <div class="mark-read center"><button class="btn ${isRead ? '' : 'primary'}" id="markRead">${isRead ? '✓ ' + t('isread') : t('markread')}</button></div>
+    <div class="mark-read center"><button class="btn ${isRead ? '' : 'primary'}" id="markRead">${isRead ? '✓ ' + t('isread') : t('markread')}</button> <button class="btn" id="journalBtn">✍️ ${t('jr.write', 'Journal')}</button></div>
     <div class="reader-nav">
       ${prev ? `<a class="btn" href="${url(prev)}">‹ ${isX ? t('r.chapter', "Chapter {n}").replace('{n}', prev.ch) : esc(bible.bookName(prev.book)) + ' ' + prev.ch}</a>` : '<span class="spacer"></span>'}
       ${next ? `<a class="btn" href="${url(next)}">${isX ? t('r.chapter', 'Chapter {n}').replace('{n}', next.ch) : esc(bible.bookName(next.book)) + ' ' + next.ch} ›</a>` : '<span class="spacer"></span>'}
@@ -93,6 +94,7 @@ export async function render(ctx) {
     b.className = 'btn ' + (on ? '' : 'primary');
     b.textContent = on ? '✓ ' + t('isread') : t('markread');
   };
+  el.querySelector('#journalBtn').onclick = () => import('./journal.js').then(J => J.openEntry({ ref: chKey, label: `${name} ${ch}`, url: location.hash.split('?')[0] }));
   el.querySelector('#markRead').onclick = () => { const on = !state.read[chKey]; markRead(on); if (on) toast(t('r.done', 'Nice! Chapter complete')); };
 
   // ---------- selection ----------
@@ -197,17 +199,24 @@ export async function render(ctx) {
   let userScrollT = 0, autoScrolling = 0;
   const markUser = () => { if (Date.now() - autoScrolling > 900) userScrollT = Date.now(); };
   addEventListener('touchmove', markUser, { passive: true }); addEventListener('wheel', markUser, { passive: true });
-  function listen(fromV = nums[0]) {
+  function listen(fromV) {
+    if (fromV == null) {
+      const at = state.ttsAt;
+      fromV = at && at.k === chKey && nums.includes(at.v) && at.v !== nums[0] ? at.v : nums[0];
+      if (fromV !== nums[0]) toast('▶ ' + t('au.resumev', 'Picking up at verse {n}').replace('{n}', fromV));
+    }
     const items = nums.filter(v => v >= fromV).map(v => ({ id: v, text: verses[v - 1] }));
     if (fromV === nums[0]) items.unshift({ id: 0, text: `${name} ${ch}.` });
     tts.play(items, {
       lang, label: `${name} ${ch}`,
       onItem: id => {
         vEls().forEach(n => n.classList.remove('speaking'));
+        if (id) { state.ttsAt = { k: chKey, v: id }; save(); }
         const n = vEl(id); if (n) { n.classList.add('speaking'); if (Date.now() - userScrollT > 6000) { const r = n.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 160) { autoScrolling = Date.now(); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } }
       },
       onEnd: () => {
         vEls().forEach(n => n.classList.remove('speaking'));
+        if (state.ttsAt?.k === chKey) { delete state.ttsAt; save(); }
         markRead(true);
         if (Sleep.atChapterEnd()) return;
         if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', '1'); location.hash = url(next); }
@@ -227,7 +236,8 @@ export async function render(ctx) {
     sessionStorage.setItem('lamp.narrator', n.id);
     const match = n.tr && n.tr !== trId && bible.tr(n.tr)?.books[bookId] ? { short: bible.tr(n.tr).short, url: `#/read/${n.tr}/${bookId}/${ch}` } : null;
     if (match && state.settings.matchText) { sessionStorage.setItem('lamp.keepaudio', '1'); location.hash = match.url; }
-    m.playChapter(a.src, `${name} ${ch}`, { start: a.start, readAlong: state.settings.matchText ? null : match, credit: `${n.name} · ${n.reader} · ${n.credit}`, onEnded: () => { markRead(true); if (Sleep.atChapterEnd()) return; if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', 'human'); location.hash = match && state.settings.matchText ? `#/read/${n.tr}/${next.book || bookId}/${next.ch}` : url(next); } } });
+    const goTo = c => { if (!c) return; sessionStorage.setItem('lamp.autoplay', 'human'); location.hash = match && state.settings.matchText ? `#/read/${n.tr}/${c.book || bookId}/${c.ch}` : url(c); };
+    m.playChapter(a.src, `${name} ${ch}`, { start: a.start, resumeKey: `${n.id}:${bookId}.${ch}`, onNext: next ? () => goTo(next) : null, onPrev: prev ? () => goTo(prev) : null, readAlong: state.settings.matchText ? null : match, credit: `${n.name} · ${n.reader} · ${n.credit}`, onEnded: () => { markRead(true); if (Sleep.atChapterEnd()) return; if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', 'human'); location.hash = match && state.settings.matchText ? `#/read/${n.tr}/${next.book || bookId}/${next.ch}` : url(next); } } });
   }
   async function listenChoice() {
     const pref = state.settings.listenMode;

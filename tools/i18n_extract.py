@@ -10,9 +10,9 @@ overlays it on the English data at load time, so refs/ids never change.
 import json, os, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calendar', 'enoch', 'names', 'people', 'jesus', 'extra', 'maps', 'prayers']
+FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calendar', 'enoch', 'names', 'people', 'jesus', 'extra', 'maps', 'prayers', 'intros', 'topics']
 # keys whose string values are translatable
-TX = {'title', 'subtitle', 'text', 'takeaway', 'q', 'a', 'why', 'context', 'meaning', 'reflect', 'summary', 'about', 'intro',
+TX = {'alt', 'who', 'when', 'title', 'subtitle', 'text', 'takeaway', 'q', 'a', 'why', 'context', 'meaning', 'reflect', 'summary', 'about', 'intro',
       'note', 'name', 'role', 'jesus', 'when', 'modern', 'season', 'label', 'simple', 'big', 'ask', 'tagline', 'who', 'k', 'v',
       'range', 'blurb', 'chapters_label', 'kind', 'sub', 'facts', 'lesson', 'prayer'}
 SKIP_FILE_KEYS = {('calendar', 'name'), ('enoch', 'name')}   # Hebrew month names, angel names stay as-is
@@ -102,7 +102,7 @@ def extract_ui():
     for aid, name, desc, cat in re.findall(r"\{ id: '(\w+)', icon: '[^']*', name: '((?:\\'|[^'])*)', desc: '((?:\\'|[^'])*)', cat: '(\w+)'", ach):
         ui['ach.' + aid] = name.replace("\\'", "'"); ui['achd.' + aid] = desc.replace("\\'", "'"); ui['achc.' + cat] = cat
     pl = open(os.path.join(ROOT, 'js', 'views', 'plans.js'), encoding='utf-8').read()
-    for pid, _q1, title, _q2, sub in re.findall(r"\{ id: '(\w+)', icon: '[^']*', color: '[^']*', title: (['\"])(.*?)\2, sub: (['\"])(.*?)\4", pl):
+    for pid, _q1, title, _q2, sub in re.findall(r"\{ id: '(\w+)', icon: '[^']*', color: '[^']*',(?: season: '\w+',)? title: (['\"])(.*?)\2, sub: (['\"])(.*?)\4", pl):
         ui['plan.' + pid] = title.replace("\\'", "'"); ui['plan.' + pid + '.sub'] = sub.replace("\\'", "'")
     pr = open(os.path.join(ROOT, 'js', 'views', 'prayer.js'), encoding='utf-8').read()
     for cid, name in re.findall(r"\['(\w+)', '[^']*', '(\w+)'\]", pr): ui['pr.c.' + cid] = name
