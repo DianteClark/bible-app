@@ -3,6 +3,7 @@ import { esc, toast, confetti, todayKey } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import { t } from '../i18n.js';
+const dayLbl = n => { const d = t('pl.day', 'Day'); return d.includes('{n}') ? d.replace('{n}', n) : `${d} ${n}`; };
 
 const range = (book, a, b) => Array.from({ length: b - a + 1 }, (_, i) => `${book}.${a + i}`);
 const STD = { EST: 10, DAN: 12, PSA: 150, JOL: 3 }; // Protestant chapter counts
@@ -40,7 +41,7 @@ export function plansCard() {
   const a = activePlans();
   if (!a.length) return `<a class="card list-item plan-mini" href="#/plans"><span style="font-size:26px">📅</span><div class="li-main"><div class="li-title">${t('pl.start', 'Start a reading plan')}</div><div class="li-sub">${t('pl.startsub', 'Bible in a Year, the Gospels in 30 days and more')}</div></div><span class="chev">›</span></a>`;
   return a.map(({ p, days, done, next }) => `<a class="card plan-mini" href="#/plans/${p.id}" style="--c:${p.color}">
-    <div class="row"><span style="font-size:24px">${p.icon}</span><div style="flex:1;min-width:0"><b>${esc(pTitle(p))}</b><div class="small muted">${t('pl.day', 'Day')} ${next + 1}: ${esc(days[next].map(r => bible.refLabel(r)).join(', '))}</div></div><span class="chev">›</span></div>
+    <div class="row"><span style="font-size:24px">${p.icon}</span><div style="flex:1;min-width:0"><b>${esc(pTitle(p))}</b><div class="small muted">${dayLbl(next + 1)}: ${esc(days[next].map(r => bible.refLabel(r)).join(', '))}</div></div><span class="chev">›</span></div>
     <div class="pbar"><i style="width:${(done / days.length * 100).toFixed(1)}%"></i></div></a>`).join('');
 }
 
@@ -71,7 +72,7 @@ function planView({ el, setTitle }, p) {
         <p class="small">${p.days} ${t('pl.days', 'days')} · ${days.flat().length} ${t('chs', 'chapters')}</p>
         <button class="btn primary block" id="go">${t('pl.begin', 'Start today')}</button></div>
         <h3 class="h" style="margin-top:22px">${t('pl.preview', 'First week')}</h3>
-        <div class="card list">${days.slice(0, 7).map((d, i) => `<div class="list-item"><b style="width:52px">${t('pl.day', 'Day')} ${i + 1}</b><div class="li-main small">${esc(d.map(r => bible.refLabel(r)).join(', '))}</div></div>`).join('')}</div>`;
+        <div class="card list">${days.slice(0, 7).map((d, i) => `<div class="list-item"><b style="width:52px">${dayLbl(i + 1)}</b><div class="li-main small">${esc(d.map(r => bible.refLabel(r)).join(', '))}</div></div>`).join('')}</div>`;
       el.querySelector('#go').onclick = () => { s[p.id] = { start: todayKey(), done: {} }; save(); draw(); toast('📅 ' + t('pl.started', 'Plan started!')); };
       return;
     }
@@ -84,7 +85,7 @@ function planView({ el, setTitle }, p) {
       <div class="plan-days">${days.map((d, i) => `
         <div class="card plan-day ${pr.done[i] ? 'done' : ''} ${i === next ? 'next' : ''}" id="d${i}">
           <button class="check" data-day="${i}" aria-label="done">${pr.done[i] ? '✓' : ''}</button>
-          <div style="flex:1;min-width:0"><div class="small muted">${t('pl.day', 'Day')} ${i + 1}</div>
+          <div style="flex:1;min-width:0"><div class="small muted">${dayLbl(i + 1)}</div>
             <div class="chips">${d.map(r => { const { book, ch } = bible.parseRef(r); const rd = state.read[`${book}.${ch}`]; return `<a class="chip ${rd ? 'active' : ''}" href="${bible.readerUrl(r)}?plan=${p.id}">${rd ? '✓ ' : ''}${esc(bible.refLabel(r))}</a>`; }).join('')}</div></div>
         </div>`).join('')}</div>
       <button class="btn block ghost" id="reset" style="margin-top:18px">${t('pl.reset', 'Restart or leave this plan')}</button>`;
