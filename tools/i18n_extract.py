@@ -10,11 +10,11 @@ overlays it on the English data at load time, so refs/ids never change.
 import json, os, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calendar', 'enoch', 'names', 'people', 'jesus', 'extra', 'maps']
+FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calendar', 'enoch', 'names', 'people', 'jesus', 'extra', 'maps', 'prayers']
 # keys whose string values are translatable
 TX = {'title', 'subtitle', 'text', 'takeaway', 'q', 'a', 'why', 'context', 'meaning', 'reflect', 'summary', 'about', 'intro',
       'note', 'name', 'role', 'jesus', 'when', 'modern', 'season', 'label', 'simple', 'big', 'ask', 'tagline', 'who', 'k', 'v',
-      'range', 'blurb', 'chapters_label', 'kind', 'sub', 'facts', 'lesson'}
+      'range', 'blurb', 'chapters_label', 'kind', 'sub', 'facts', 'lesson', 'prayer'}
 SKIP_FILE_KEYS = {('calendar', 'name'), ('enoch', 'name')}   # Hebrew month names, angel names stay as-is
 
 def walk(obj, path, fname, out):

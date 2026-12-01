@@ -6,6 +6,7 @@ import { CONFIG } from '../config.js';
 import { t, lang as uiLang, content, contentLang } from '../i18n.js';
 import { spotsStrip } from '../spots.js';
 import { plansCard } from './plans.js';
+import { prayerCard } from './pray.js';
 
 function greeting() {
   const h = new Date().getHours();
@@ -79,6 +80,7 @@ export async function render(ctx) {
       <a class="link" href="#/?d=${offset + 1}">‹ ${t('prev')}</a>
       ${offset ? `<a class="link" href="#/?d=${offset - 1}">${t('h.nextday', "Next day")} ›</a>` : `<a class="link" href="#/daily">${t('archive')}</a>`}
     </div>
+    ${offset ? '' : '<div class="section" id="prayMini"></div>'}
 
     <div class="section stat-row">
       <div class="stat fire"><b>${streak()}🔥</b><span>${t('streak')}</span></div>
@@ -113,6 +115,7 @@ export async function render(ctx) {
     </div>
   `;
 
+  const pm = el.querySelector('#prayMini'); if (pm) prayerCard().then(h => { pm.innerHTML = h; }).catch(() => pm.remove());
   el.querySelector('#listen').onclick = () => {
     const parts = [{ id: 'ref', text: label + '.' }, ...verses.map(v => ({ id: v.v, text: v.text })),
       { id: 'c', text: t('context') + '. ' + el.querySelector('#ctxText').textContent, lang: el.querySelector('#ctxText').getAttribute('lang') },

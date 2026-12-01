@@ -22,6 +22,7 @@ export async function render({ el, setTitle, setActions, query }) {
       <div class="stat-row" style="margin-top:12px"><div class="stat"><b>${praying.length}</b><span>${t('pr.praying', 'Praying')}</span></div><div class="stat"><b>${answered.length}</b><span>${t('pr.answered', 'Answered')}</span></div><div class="stat"><b>${ps.filter(p => p.last && new Date(p.last).toDateString() === today).length}</b><span>${t('pr.today', 'Prayed today')}</span></div></div>
     </div>
     <button class="btn primary block" id="add" style="margin-top:14px">＋ ${t('pr.add', 'New prayer request')}</button>
+    <div class="grid-2" style="margin-top:10px"><a class="btn" href="#/pray">🙏 ${t('dp.title', 'Daily Prayer')}</a><a class="btn" href="#/pray?s=help">🤲 ${t('hp.short', 'Hard days')}</a></div>
     <div class="chips" style="margin-top:14px"><a class="chip ${tab === 'praying' ? 'active' : ''}" href="#/prayer">🕯️ ${t('pr.praying', 'Praying')} ${praying.length}</a><a class="chip ${tab === 'answered' ? 'active' : ''}" href="#/prayer?tab=answered">✨ ${t('pr.answered', 'Answered')} ${answered.length}</a></div>
     <div class="stack" style="margin-top:12px">${shown.length ? shown.map(p => {
       const c = CATS.find(c => c[0] === p.cat) || CATS[0];

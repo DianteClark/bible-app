@@ -761,3 +761,20 @@ html[dir="rtl"] .chev, html[dir="rtl"] .conn-arrow { display: inline-block; tran
 .book-num { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); min-width: 20px; font-size: 12px; font-weight: 700; color: var(--text-3); text-align: center; font-variant-numeric: tabular-nums; }
 html[dir="rtl"] .book-grid.numbered .book-btn { padding-left: 14px; padding-right: 38px; }
 html[dir="rtl"] .book-num { left: auto; right: 10px; }
+
+/* Daily prayer & "When you're struggling" */
+.pray-hero { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, var(--card)), var(--card) 70%); }
+.pray-title { font-family: var(--font-display); font-size: 24px; margin: 6px 0 10px; }
+.pray-text { font-family: var(--font-scripture); font-size: 18px; line-height: 1.65; margin: 12px 0 4px; }
+.pray-intro { font-size: 16px; line-height: 1.6; margin: 8px 0 0; }
+.pray-actions { flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pray-verse { display: block; padding: 12px 14px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--card) 70%, var(--bg)); border: 1px solid var(--line); color: inherit; }
+.pray-hero .pray-verse { margin-top: 4px; }
+.pv-text { display: block; font-family: var(--font-scripture); line-height: 1.55; }
+.pv-ref { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--gold); }
+.tp-big { font-size: 44px; line-height: 1; }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.topic { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--line); color: inherit; font-weight: 600; font-size: 14px; line-height: 1.25; }
+.topic .tp-ic { font-size: 22px; }
+.crisis { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 10%, var(--card)); font-size: 14px; line-height: 1.5; }
+.pray-all summary { cursor: pointer; }

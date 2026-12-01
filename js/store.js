@@ -92,6 +92,7 @@ export function mergeState(inc) {
   if (!s.name && inc.name) s.name = inc.name;
   s.listenSecs = Math.max(s.listenSecs || 0, inc.listenSecs || 0);
   if (inc.last && !s.last) s.last = inc.last;
+  s.prayed = { ...(inc.prayed || {}), ...(s.prayed || {}) }; // days the daily prayer was prayed
   // Memory verses: keep whichever copy of a card is further along.
   s.memory ||= {};
   for (const k in inc.memory || {}) { const a = s.memory[k], b = inc.memory[k]; if (!a || (b.box || 0) > (a.box || 0) || ((b.box || 0) === (a.box || 0) && (b.due || 0) > (a.due || 0))) s.memory[k] = b; }
