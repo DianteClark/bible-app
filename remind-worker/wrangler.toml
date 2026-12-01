@@ -1,0 +1,18 @@
+name = "lamp-remind"
+main = "worker.js"
+account_id = "795a5e93de5d0fd722e3494c8ed58d48"
+compatibility_date = "2026-11-01"
+
+# Subscriptions live in the same KV namespace as sync codes, under the "sub:" prefix.
+[[kv_namespaces]]
+binding = "KV"
+id = "fc95c37e496c4036ab492357533a48ab"
+
+[vars]
+VAPID_PUBLIC = "BKEghwkUTNKuEOLjWhD6xZ56Gr-PkBwBYAA7Y7cIxZ3ZE0sSPRBm5c-p1irrNsvEf5yVNpwgOfKDEmsF0KooQaI"
+VAPID_SUBJECT = "mailto:dianteleeclark@gmail.com"
+APP_URL = "https://bible-app.dlwc.workers.dev/"
+
+# Every 15 minutes; each subscriber is notified once a day at their chosen local time.
+[triggers]
+crons = ["*/15 * * * *"]

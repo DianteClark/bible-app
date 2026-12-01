@@ -156,6 +156,13 @@ const SUB = {
         ${hasPack() ? '' : `<label class="row"><b style="flex:1">Auto-translate explanations & stories into ${esc(langInfo().name)}${canTranslate() ? '' : ' (not supported in this browser)'}</b><span class="toggle"><input type="checkbox" id="autoTx" ${s.autoTx ? 'checked' : ''} ${canTranslate() ? '' : 'disabled'}><span></span></span></label>`}
         <label class="row"><b style="flex:1">${tx('m.sounds', 'Sound effects & vibration')}</b><span class="toggle"><input type="checkbox" id="sounds" ${s.sounds ? 'checked' : ''}><span></span></span></label>
       </div>
+      <div class="section card stack" id="remCard">
+        <b>🔔 ${tx('rem.head', 'Daily reminder')}</b>
+        <label class="row"><span style="flex:1">${tx('rem.sub', 'A gentle nudge to open your daily verse')}</span><span class="toggle"><input type="checkbox" id="remOn" ${s.remind?.on ? 'checked' : ''}><span></span></span></label>
+        <label class="row"><span style="flex:1">${tx('rem.time', 'Time')}</span><input type="time" id="remAt" value="${s.remind?.at != null ? (s.remind.at / 60 | 0).toString().padStart(2, '0') + ':' + (s.remind.at % 60).toString().padStart(2, '0') : '07:00'}" style="width:auto"></label>
+        <button class="btn sm" id="remTest" ${s.remind?.on ? '' : 'hidden'}>${tx('rem.test', 'Send a test notification')}</button>
+        <div class="small muted" id="remInfo"></div>
+      </div>
       <div class="section card stack">
         <b>Install as an app</b>
         <p class="small muted" style="margin:0">iPhone: tap Share → “Add to Home Screen”. Android: tap ⋮ → “Install app”. It works offline for anything you've opened.</p>
@@ -199,6 +206,22 @@ const SUB = {
     }
     q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
     q('#sounds').onchange = e => { s.sounds = e.target.checked; save(); };
+    import('../remind.js').then(R => {
+      const on = q('#remOn'), at = q('#remAt'), info = q('#remInfo'), tb = q('#remTest');
+      if (!R.supported()) { on.disabled = true; info.textContent = tx('rem.nosupport', 'This browser can\'t show reminders.'); }
+      else if (R.needsInstall()) { on.disabled = true; info.textContent = tx('rem.install', 'On iPhone, first add Lamp to your Home Screen (Share → Add to Home Screen), then open it from there to turn on reminders.'); }
+      const apply = async () => {
+        on.disabled = true;
+        try {
+          if (on.checked) { await R.enable(R.toMins(at.value)); toast('🔔 ' + tx('rem.set', 'Reminder set')); }
+          else await R.disable();
+        } catch (e) { on.checked = false; info.textContent = e.message; }
+        tb.hidden = !on.checked; on.disabled = false;
+      };
+      on.onchange = apply;
+      at.onchange = () => { if (on.checked) apply(); };
+      tb.onclick = async () => { try { toast((await R.test()) ? '✓' : 'Could not send'); } catch (e) { toast(e.message); } };
+    });
     q('#autoTx') && (q('#autoTx').onchange = e => { s.autoTx = e.target.checked; save(); });
     q('#backup').onclick = () => sync.downloadFile();
     q('#restore').onchange = async e => {
