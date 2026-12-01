@@ -53,6 +53,11 @@ async function sendPush(env, sub, payload) {
   });
 }
 
+// Only talk to real Web Push services (stops the worker being used to POST to arbitrary URLs).
+const PUSH_HOSTS = ['fcm.googleapis.com', 'updates.push.services.mozilla.com', 'push.apple.com', 'notify.windows.com', 'push.services.mozilla.com'];
+const isPushHost = (u) => { try { const h = new URL(u).hostname; return PUSH_HOSTS.some((p) => h === p || h.endsWith('.' + p)); } catch { return false; } };
+const validTz = (tz) => { try { new Intl.DateTimeFormat('en', { timeZone: tz }); return true; } catch { return false; } };
+
 // ---- Scheduling ----
 function localParts(tz, d = new Date()) {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: tz || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -69,16 +74,19 @@ async function runCron(env) {
   do {
     const page = await env.KV.list({ prefix: 'sub:', cursor });
     for (const k of page.keys) {
-      const rec = await env.KV.get(k.name, 'json');
-      if (!rec) continue;
-      const now = localParts(rec.tz);
-      if (rec.last === now.day || now.mins < rec.at) continue; // already sent today, or too early
-      if (now.mins - rec.at > 180) { rec.last = now.day; await env.KV.put(k.name, JSON.stringify(rec)); continue; } // missed by >3h, skip today
-      const [title, body] = rec.msg || MSG[rec.lang] || MSG.en;
-      const r = await sendPush(env, rec.sub, { title, body, url: env.APP_URL });
-      if (r.status === 404 || r.status === 410) { await env.KV.delete(k.name); continue; }
-      rec.last = now.day; rec.status = r.status;
-      await env.KV.put(k.name, JSON.stringify(rec));
+      // One bad record (or a push service hiccup) must never stop everyone else's reminder.
+      try {
+        const rec = await env.KV.get(k.name, 'json');
+        if (!rec) continue;
+        const now = localParts(validTz(rec.tz) ? rec.tz : 'UTC');
+        if (rec.last === now.day || now.mins < rec.at) continue; // already sent today, or too early
+        if (now.mins - rec.at > 180) { rec.last = now.day; await env.KV.put(k.name, JSON.stringify(rec)); continue; } // missed by >3h, skip today
+        const [title, body] = rec.msg || MSG[rec.lang] || MSG.en;
+        const r = await sendPush(env, rec.sub, { title, body, url: env.APP_URL });
+        if (r.status === 404 || r.status === 410) { await env.KV.delete(k.name); continue; }
+        rec.last = now.day; rec.status = r.status;
+        await env.KV.put(k.name, JSON.stringify(rec));
+      } catch (e) { console.error('reminder failed', k.name, e); }
     }
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
@@ -92,15 +100,16 @@ export default {
     if (req.method === 'POST' && (url.pathname === '/subscribe' || url.pathname === '/test')) {
       let j; try { j = await req.json(); } catch { return cors(new Response('bad json', { status: 400 })); }
       const sub = j.sub;
-      if (!sub?.endpoint?.startsWith('https://') || !sub.keys?.p256dh || !sub.keys?.auth) return cors(new Response('bad subscription', { status: 400 }));
+      if (!sub?.endpoint?.startsWith('https://') || !isPushHost(sub.endpoint) || !sub.keys?.p256dh || !sub.keys?.auth) return cors(new Response('bad subscription', { status: 400 }));
       const k = await keyFor(sub.endpoint);
       if (url.pathname === '/test') {
         const r = await sendPush(env, sub, { title: (j.msg && j.msg[0]) || 'Lamp', body: (j.msg && j.msg[1]) || 'Reminders are on.', url: env.APP_URL });
         return cors(Response.json({ ok: r.ok, status: r.status }));
       }
       const at = Math.max(0, Math.min(1439, (j.at | 0)));
+      const tzIn = String(j.tz || 'UTC').slice(0, 64);
       const prev = await env.KV.get(k, 'json');
-      const rec = { sub, at, tz: String(j.tz || 'UTC').slice(0, 64), lang: String(j.lang || 'en').slice(0, 8), msg: Array.isArray(j.msg) ? j.msg.slice(0, 2).map((s) => String(s).slice(0, 140)) : null, last: prev?.last || null };
+      const rec = { sub, at, tz: validTz(tzIn) ? tzIn : 'UTC', lang: String(j.lang || 'en').slice(0, 8), msg: Array.isArray(j.msg) ? j.msg.slice(0, 2).map((s) => String(s).slice(0, 140)) : null, last: prev?.last || null };
       // If the chosen time already passed today, start tomorrow.
       if (localParts(rec.tz).mins > at && !prev) rec.last = localParts(rec.tz).day;
       await env.KV.put(k, JSON.stringify(rec));

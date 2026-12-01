@@ -1,4 +1,4 @@
-import { esc, verseHtml, plain, sheet, closeSheet, toast, copy, share, getJSON } from '../ui.js';
+import { esc, verseHtml, plain, sheet, closeSheet, toast, copy, share } from '../ui.js';
 import { state, save, vkey, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
@@ -17,16 +17,20 @@ export async function render(ctx) {
   let trId, bookId, ch, name, verses, total, lang = 'en', rtl = false;
   if (isX) {
     const x = bible.extra(params[0]);
+    if (!x) { location.replace('#/lost'); return; }
     bookId = x.id; ch = +params[1]; name = x.name; total = x.chapters;
+    if (ch < 1 || ch > total) { location.replace(`#/x/${bookId}/${Math.min(Math.max(ch, 1), total)}`); return; }
     verses = await bible.extraChapter(bookId, ch);
     explore().lost++;
   } else {
     [trId, bookId] = params; ch = +params[2];
     const b = bible.book(bookId);
-    if (!b) { location.hash = '#/read'; return; }
+    if (!b) { location.replace('#/read'); return; }
+    if (bible.tr(trId).id !== trId) { location.replace(`#/read/${bible.trFor(bookId)}/${bookId}/${ch}`); return; }
     if (!bible.tr(trId).books[bookId]) { location.replace(bible.readerUrl({ book: bookId, ch }, bible.trFor(bookId))); return; }
     const t = bible.tr(trId);
     name = b.name; total = t.books[bookId]; lang = t.lang; rtl = t.rtl;
+    if (!(ch >= 1 && ch <= total)) { location.replace(`#/read/${trId}/${bookId}/${Math.min(Math.max(ch || 1, 1), total)}`); return; }
     verses = await bible.chapter(trId, bookId, ch);
     if (['deutero', 'orthodox'].includes(b.section)) explore().deutero++;
     if (t.group === 'original') explore().original++;
@@ -178,7 +182,7 @@ export async function render(ctx) {
   addEventListener('touchmove', markUser, { passive: true }); addEventListener('wheel', markUser, { passive: true });
   function listen(fromV = nums[0]) {
     const items = nums.filter(v => v >= fromV).map(v => ({ id: v, text: verses[v - 1] }));
-    if (fromV === nums[0]) items.unshift({ id: 0, text: `${name}, chapter ${ch}.` });
+    if (fromV === nums[0]) items.unshift({ id: 0, text: `${name} ${ch}.` });
     tts.play(items, {
       lang, label: `${name} ${ch}`,
       onItem: id => {
@@ -280,8 +284,9 @@ export async function render(ctx) {
     if (sx == null) return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 110 && Math.abs(dx) > Math.abs(dy) * 2.5 && Date.now() - st0 < 700 && !window.getSelection()?.toString()) {
-      if (dx < 0 && next) location.hash = url(next);
-      if (dx > 0 && prev) location.hash = url(prev);
+      const fwd = rtl ? dx > 0 : dx < 0; // in right-to-left text the next page is to the left
+      if (fwd && next) location.hash = url(next);
+      if (!fwd && prev) location.hash = url(prev);
     }
   };
   el.addEventListener('touchstart', ts, { passive: true });

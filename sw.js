@@ -1,11 +1,11 @@
 // Offline support: app shell is pre-cached; Bible data is cached as you read.
-const VERSION = 'lamp-v43';
+const VERSION = 'lamp-v44';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'assets/theme/theme.css', 'manifest.webmanifest',
-  'js/app.js', 'js/ui.js', 'js/store.js', 'js/bible.js', 'js/tts.js', 'js/sync.js', 'js/config.js', 'js/achievements.js', 'js/sfx.js', 'assets/kenney/ui/frame_gold.png', 'assets/kenney/ui/panel_brown_corners_a.png',
+  'js/app.js', 'js/ui.js', 'js/store.js', 'js/bible.js', 'js/tts.js', 'js/sync.js', 'js/config.js', 'js/achievements.js', 'js/sfx.js', 'assets/kenney/ui/frame_gold.png', 'assets/kenney/ui/panel_brown_corners_a.png', 'assets/kenney/ui/minimap_ring_brown_detail.png', 'assets/kenney/ui/banner_classic_curtain.png',
   'js/views/home.js', 'js/views/library.js', 'js/views/reader.js', 'js/views/search.js', 'js/views/stories.js',
   'js/views/trivia.js', 'js/views/worship.js', 'js/views/me.js', 'js/views/explore.js', 'js/views/kids.js', 'js/i18n.js', 'js/spots.js', 'js/views/plans.js', 'js/views/prayer.js', 'js/views/memory.js', 'js/views/maps.js', 'js/verseimg.js', 'js/wordstudy.js', 'js/remind.js',
-  'data/translations.json', 'data/books.json', 'data/extra.json', 'data/daily.json', 'data/stories.json', 'data/trivia.json', 'data/music.json', 'data/connections.json', 'data/timeline.json', 'data/calendar.json', 'data/enoch.json', 'data/kids.json', 'data/maps.json', 'data/narrators.json', 'js/narrators.js',
+  'data/translations.json', 'data/books.json', 'data/extra.json', 'data/daily.json', 'data/stories.json', 'data/trivia.json', 'data/music.json', 'data/connections.json', 'data/timeline.json', 'data/calendar.json', 'data/enoch.json', 'data/kids.json', 'data/maps.json', 'data/narrators.json', 'data/jesus.json', 'data/names.json', 'data/people.json', 'js/narrators.js',
   'assets/icons/icon.svg', 'assets/icons/icon-192.png',
 ];
 self.addEventListener('install', e => {

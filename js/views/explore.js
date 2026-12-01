@@ -1,7 +1,7 @@
 // Explore hub: connections, timeline, calendar & feasts, Book of Enoch, names of God, people, Jesus.
 import { t, content, lang } from '../i18n.js';
-import { esc, verseHtml, getJSON, sheet, toast } from '../ui.js';
-import { state, save } from '../store.js';
+import { esc, verseHtml, sheet } from '../ui.js';
+import { save } from '../store.js';
 import * as bible from '../bible.js';
 import { explore as exploreStats } from '../achievements.js';
 
@@ -20,7 +20,7 @@ function seen(id) { const e = exploreStats(); e.sections ||= {}; if (!e.sections
 export async function render(ctx) {
   const { el, setTitle, params } = ctx;
   const sub = params[0];
-  if (sub) { seen(sub); return VIEWS[sub](ctx); }
+  if (sub) { if (!VIEWS[sub]) { location.replace('#/explore'); return; } seen(sub); return VIEWS[sub](ctx); }
   setTitle(t('tab.explore'));
   const e = exploreStats(); e.sections ||= {};
   el.innerHTML = `

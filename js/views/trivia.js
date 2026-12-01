@@ -1,10 +1,9 @@
 import { t as tx, content } from '../i18n.js';
-import { esc, getJSON, shuffle, seeded, todayKey, confetti, toast } from '../ui.js';
+import { esc, shuffle, seeded, todayKey, confetti } from '../ui.js';
 import { state, save, level, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as sfx from '../sfx.js';
 
-const MEDAL = { gold: 'gold', silver: 'silver', bronze: 'bronze' };
 const medalImg = m => `<img class="medal-img" src="assets/kenney/medals/${m}.png" alt="${m} medal">`;
 const DIFF = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
 

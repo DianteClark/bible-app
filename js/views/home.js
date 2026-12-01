@@ -1,4 +1,4 @@
-import { esc, verseHtml, plain, getJSON, dayOfYear, todayKey, share, toast } from '../ui.js';
+import { esc, verseHtml, plain, dayOfYear, todayKey, share, toast } from '../ui.js';
 import { state, save, streak, level, vkey } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';

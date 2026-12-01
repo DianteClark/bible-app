@@ -17,7 +17,6 @@ export function add({ key, ref, text, tr, url }, quiet) {
   d[key] = { ref, text: plain(text), tr, url, box: 0, due: 0, t: Date.now() };
   save(); quiet || toast('🧠 ' + t('mv.added', 'Added to Memory Verses'));
 }
-export const dueCount = () => Object.values(deck()).filter(due).length;
 
 export async function render(ctx) {
   const { el, setTitle, params } = ctx;
@@ -57,7 +56,7 @@ function practice(ctx) {
       el.innerHTML = `<div class="empty"><div class="big">🎉</div><h2>${t('mv.done', 'Review done!')}</h2><p>${right} / ${queue.length} ${t('mv.remembered', 'remembered')}</p><a class="btn primary" href="#/memory">${t('mv.back', 'Back to my verses')}</a></div>`;
       return;
     }
-    const [key, c] = queue[i];
+    const [, c] = queue[i];
     // the mode gets harder as the box grows
     const mode = c.box < 2 ? 'read' : c.box < 4 ? 'blanks' : 'letters';
     const ws = words(c.text);

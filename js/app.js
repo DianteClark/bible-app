@@ -1,6 +1,6 @@
 // Lamp — app shell & router
-import { $, $$, toast } from './ui.js';
-import { state, save, markActive, onChange } from './store.js';
+import { $, $$ } from './ui.js';
+import { state, markActive, onChange } from './store.js';
 import * as bible from './bible.js';
 import * as tts from './tts.js';
 import { evaluate, setContext } from './achievements.js';
@@ -117,11 +117,14 @@ async function boot() {
     setContext({ storyTotal: stories.stories.length, catTotal: trivia.categories.length });
   } catch { }
   markActive();
+  // An installed app can stay open for days: count today when it comes back to the foreground.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) markActive(); });
   onChange(() => evaluate());
   evaluate(true);
   await route();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(() => { });
+    if (state.settings.remind?.on) import('./remind.js').then(R => R.refresh());
   }
 }
 boot();

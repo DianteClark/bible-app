@@ -1,5 +1,5 @@
 // Achievements & medals. evaluate() is called after every state change.
-import { state, save, streak, bestStreak, level } from './store.js';
+import { state, save, bestStreak, level } from './store.js';
 import { toast, confetti } from './ui.js';
 import * as sfx from './sfx.js';
 import { t } from './i18n.js';

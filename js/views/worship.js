@@ -273,7 +273,7 @@ async function radio(body, data) {
   wireRows(body.querySelector('#featured'), featured, playStation);
   const paintRadioNow = () => {
     const box = body.querySelector('#radioNow'); if (!box) return;
-    const { song, station, playing } = nowPlaying();
+    const { song, station } = nowPlaying();
     box.innerHTML = station ? `<div class="card now-card">${song ? `${song.art ? `<img class="np-art big" src="${esc(song.art)}" alt="">` : '<div class="np-art big np-ph">🎵</div>'}` : `<div class="np-art big np-ph">${station.icon || '📻'}</div>`}
       <div class="np-main"><div class="eyebrow"><span class="eq"><i></i><i></i><i></i></span> ${t('w.nowplaying', 'Now playing')} · ${esc(station.name)}</div>
       <div class="np-title big">${esc(song ? song.title : station.name)}</div><div class="np-artist">${esc(song ? song.artist : station.style || '')}</div>

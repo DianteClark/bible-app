@@ -25,9 +25,19 @@ async function subscription(create) {
 export async function enable(at) {
   if ((await Notification.requestPermission()) !== 'granted') throw new Error(t('rem.denied', 'Notifications are blocked. Allow them in your browser or phone settings.'));
   const sub = await subscription(true);
-  const r = await post('/subscribe', { sub: sub.toJSON(), at, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: lang(), msg: msg() });
+  await register(sub, at);
+}
+const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+async function register(sub, at) {
+  const r = await post('/subscribe', { sub: sub.toJSON(), at, tz: tz(), lang: lang(), msg: msg() });
   if (!r.ok) throw new Error('Reminder server error');
-  state.settings.remind = { on: true, at }; save();
+  state.settings.remind = { on: true, at, tz: tz(), lang: lang() }; save();
+}
+/** Keep the server copy current when the language or time zone changes (e.g. after travel). */
+export async function refresh() {
+  const r = state.settings.remind;
+  if (!r?.on || !supported() || Notification.permission !== 'granted' || (r.tz === tz() && r.lang === lang())) return;
+  try { const sub = await subscription(false); if (sub) await register(sub, r.at); } catch { }
 }
 export async function disable() {
   const sub = await subscription(false);
@@ -41,4 +51,3 @@ export async function test() {
   return r.ok && (await r.json()).ok;
 }
 export const toMins = v => { const [h, m] = String(v || '07:00').split(':').map(Number); return h * 60 + (m || 0); };
-export const toHHMM = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;

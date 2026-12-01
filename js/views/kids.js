@@ -1,5 +1,5 @@
 // Kids Zone: simple stories, big questions, memory verses and an easy quiz.
-import { esc, verseHtml, getJSON, shuffle, confetti, toast } from '../ui.js';
+import { esc, verseHtml, shuffle, confetti, toast } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';

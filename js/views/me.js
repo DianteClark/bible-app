@@ -6,7 +6,7 @@ import * as tts from '../tts.js';
 import * as sync from '../sync.js';
 import { ACHIEVEMENTS, unlockedCount, explore, evaluate, achName, achDesc } from '../achievements.js';
 import { applySettings } from '../app.js';
-import { pickLanguage, langInfo, lang as uiLang, canTranslate, hasPack } from '../i18n.js';
+import { pickLanguage, langInfo, canTranslate, hasPack } from '../i18n.js';
 import { spots, spotUrl, spotRef } from '../spots.js';
 
 export async function render(ctx) {
@@ -135,7 +135,6 @@ const SUB = {
     setTitle(tx('settings'));
     const s = state.settings;
     const t = bible.tr(s.tr);
-    const vs = tts.voices(t.lang);
     el.innerHTML = `
       <div class="card stack">
         <div><b>${tx('m.deftr', 'Default translation')}</b><select class="input" id="tr" style="margin-top:6px">${bible.translations().map(x => `<option value="${x.id}" ${x.id === s.tr ? 'selected' : ''}>${esc(x.name)} (${esc(x.langName)})</option>`).join('')}</select></div>

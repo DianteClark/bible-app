@@ -12,10 +12,6 @@ export function verseHtml(t = '') {
 }
 export function plain(t = '') { return String(t).replace(/[{}]/g, ''); }
 
-export function html(strings, ...vals) {
-  return strings.reduce((a, s, i) => a + s + (i < vals.length ? (vals[i] ?? '') : ''), '');
-}
-
 export function toast(msg, kind = '') {
   const el = document.createElement('div');
   el.className = 'toast ' + kind;
@@ -73,8 +69,8 @@ export function todayKey(d = new Date()) {
   return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
 }
 export function dayOfYear(d = new Date()) {
-  const start = new Date(d.getFullYear(), 0, 0);
-  return Math.floor((d - start) / 86400000);
+  // Count calendar days in UTC so daylight-saving shifts can't make the day repeat.
+  return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 86400000);
 }
 /** Deterministic PRNG for daily challenges. */
 export function seeded(seed) {

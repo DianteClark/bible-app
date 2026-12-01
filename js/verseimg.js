@@ -1,5 +1,5 @@
 // Verse image maker: draws a shareable picture of a verse on a canvas.
-import { sheet, toast, esc } from './ui.js';
+import { sheet, toast } from './ui.js';
 import { t } from './i18n.js';
 import { CONFIG } from './config.js';
 

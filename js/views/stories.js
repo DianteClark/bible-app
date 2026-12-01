@@ -1,5 +1,5 @@
 import { t, translateButton, content, contentLang } from '../i18n.js';
-import { esc, verseHtml, getJSON, toast, confetti } from '../ui.js';
+import { esc, verseHtml, toast, confetti } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';

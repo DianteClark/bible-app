@@ -46,17 +46,24 @@ export const state = load();
 // v2: the app went bright by default
 if ((state.settings.themeV || 1) < 2) { state.settings.theme = 'bright'; state.settings.themeV = 2; }
 let saveTimer = null;
+function flush() {
+  if (!saveTimer) return;
+  clearTimeout(saveTimer); saveTimer = null;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('save failed', e); }
+}
 export function save() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('save failed', e); }
-  }, 120);
+  saveTimer = setTimeout(flush, 120);
   listeners.forEach(fn => { try { fn(state); } catch (e) { console.error(e); } });
 }
+// Write pending changes right away if the app is closed or backgrounded mid-save.
+addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
+/** Replace all data with `next`. This device's settings (language, voice…) are kept unless `next` overrides them. */
 export function replaceState(next) {
-  const fresh = merge(DEFAULT(), next);
+  const fresh = merge(DEFAULT(), { ...next, settings: { ...state.settings, ...(next.settings || {}) } });
   for (const k of Object.keys(state)) delete state[k];
   Object.assign(state, fresh);
   localStorage.setItem(KEY, JSON.stringify(state));
@@ -85,6 +92,39 @@ export function mergeState(inc) {
   if (!s.name && inc.name) s.name = inc.name;
   s.listenSecs = Math.max(s.listenSecs || 0, inc.listenSecs || 0);
   if (inc.last && !s.last) s.last = inc.last;
+  // Memory verses: keep whichever copy of a card is further along.
+  s.memory ||= {};
+  for (const k in inc.memory || {}) { const a = s.memory[k], b = inc.memory[k]; if (!a || (b.box || 0) > (a.box || 0) || ((b.box || 0) === (a.box || 0) && (b.due || 0) > (a.due || 0))) s.memory[k] = b; }
+  // Prayer journal: union by id, keeping the most-updated copy.
+  s.prayers ||= [];
+  const byId = new Map(s.prayers.map(p => [p.id, p]));
+  const stamp = p => Math.max(p.t || 0, p.last || 0, p.ans || 0);
+  for (const p of inc.prayers || []) { const cur = byId.get(p.id); if (!cur) { s.prayers.push(p); byId.set(p.id, p); } else if (stamp(p) > stamp(cur)) Object.assign(cur, p); }
+  // Reading plans: union of finished days.
+  s.plans ||= {};
+  for (const id in inc.plans || {}) {
+    const a = s.plans[id], b = inc.plans[id];
+    if (!a) { s.plans[id] = b; continue; }
+    a.done = { ...(b.done || {}), ...(a.done || {}) };
+    if (b.start && (!a.start || b.start < a.start)) a.start = b.start;
+    if (b.finished && !a.finished) a.finished = b.finished;
+  }
+  // Kids Zone: union of stories and verses; stars never go down.
+  if (inc.kids) {
+    const k = (s.kids ||= { stories: {}, verses: {}, stars: 0 });
+    k.stories = { ...(inc.kids.stories || {}), ...(k.stories || {}) };
+    k.verses = { ...(inc.kids.verses || {}), ...(k.verses || {}) };
+    k.stars = Math.max(k.stars || 0, inc.kids.stars || 0);
+  }
+  // Reading spots: union by id.
+  if (inc.spots?.length) { s.spots ||= []; const ids = new Set(s.spots.map(p => p.id)); for (const p of inc.spots) if (!ids.has(p.id)) s.spots.push(p); }
+  // Explore progress counters.
+  if (inc.explore) {
+    const e = (s.explore ||= { lost: 0, deutero: 0, original: 0, trs: {}, synced: 0 }), ie = inc.explore;
+    for (const k of ['lost', 'deutero', 'original', 'synced']) e[k] = Math.max(e[k] || 0, ie[k] || 0);
+    e.trs = { ...(ie.trs || {}), ...(e.trs || {}) };
+    if (ie.sections) e.sections = { ...ie.sections, ...(e.sections || {}) };
+  }
   save();
 }
 

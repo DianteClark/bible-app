@@ -1,5 +1,5 @@
 import { t as tx, lang as uiLang } from '../i18n.js';
-import { esc, sheet, closeSheet } from '../ui.js';
+import { esc, sheet } from '../ui.js';
 import { state, save } from '../store.js';
 import * as bible from '../bible.js';
 import { explore } from '../achievements.js';
@@ -61,6 +61,7 @@ export async function render(ctx) {
 
   if (mode === 'book') {
     const b = bible.book(params[0]);
+    if (!b) { location.replace('#/read'); return; }
     const trId = bible.trFor(b.id);
     const n = bible.tr(trId).books[b.id];
     setTitle(b.name);
@@ -70,6 +71,7 @@ export async function render(ctx) {
   }
   if (mode === 'xbook') {
     const x = bible.extra(params[0]);
+    if (!x) { location.replace('#/lost'); return; }
     setTitle(x.name);
     el.innerHTML = `<div class="canon-note">${esc(x.blurb)}</div>
       <div class="section ch-grid">${Array.from({ length: x.chapters }, (_, i) => `<a class="ch-btn row ${state.read[`x:${x.id}.${i + 1}`] ? 'read' : ''}" style="justify-content:center" href="#/x/${x.id}/${i + 1}">${i + 1}</a>`).join('')}</div>`;
@@ -89,7 +91,7 @@ export async function render(ctx) {
 
   // ----- default: library -----
   setTitle(tx('tab.bible'));
-  const act = setActions(`<a class="icon-btn" href="#/search" aria-label="Search">⌕</a>`);
+  setActions(`<a class="icon-btn" href="#/search" aria-label="Search">⌕</a>`);
   const canon = state.settings.canon || 'protestant';
   const groups = bible.canonGroups(canon);
   const trId = state.settings.tr;
