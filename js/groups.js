@@ -22,27 +22,37 @@ async function call(path, data) {
   if (!r.ok) throw err();
   try { return await r.json(); } catch { throw err(); }
 }
+// The server's listing can lag about a minute, so remember what we just wrote and merge it in.
+const recent = {};
+const remember = (planId, g) => { recent[planId] = { g, t: Date.now() }; return g; };
+function merge(planId, g) {
+  const r = recent[planId]; if (!r || Date.now() - r.t > 120000) return g;
+  for (const [id, m] of Object.entries(r.g.members)) if (!g.members[id] || g.members[id].t < m.t) g.members[id] = m;
+  for (const n of r.g.notes) if (!g.notes.some(x => x.t === n.t && x.id === n.id)) g.notes.push(n);
+  g.notes.sort((a, b) => a.t - b.t);
+  return g;
+}
 const me = done => ({ id: myId(), name: state.name || t('m.friend', 'Friend'), done });
 
 export async function create(planId, done) {
   const { code, group } = await call('', { plan: planId, ...me(done) });
   groups()[planId] = { code, t: Date.now() }; save();
-  return { code, group };
+  return { code, group: remember(planId, group) };
 }
 export async function join(planId, code, done) {
   const g = await call(`/${code}/me`, me(done));
   if (g.plan !== planId) throw new Error(t('gr.gone', 'That group link has expired or doesn’t exist.'));
   groups()[planId] = { code, t: Date.now() }; save();
-  return g;
+  return remember(planId, g);
 }
 export async function load(planId) {
   const code = codeFor(planId); if (!code) return null;
-  try { return await call(`/${code}`); }
+  try { return merge(planId, await call(`/${code}`)); }
   catch (e) { if (e.gone) { delete groups()[planId]; save(); } throw e; }
 }
-export const note = (planId, text) => call(`/${codeFor(planId)}/note`, { ...me(0), text });
+export const note = async (planId, text) => remember(planId, await call(`/${codeFor(planId)}/note`, { ...me(0), text }));
 export async function leave(planId) {
-  const code = codeFor(planId); delete groups()[planId]; save();
+  const code = codeFor(planId); delete groups()[planId]; delete recent[planId]; save();
   if (code) try { await call(`/${code}/leave`, { id: myId() }); } catch { }
 }
 const timers = {};
@@ -50,5 +60,5 @@ const timers = {};
 export function push(planId, done) {
   if (!codeFor(planId) || !navigator.onLine) return;
   clearTimeout(timers[planId]);
-  timers[planId] = setTimeout(() => call(`/${codeFor(planId)}/me`, me(done)).catch(() => { }), 1500);
+  timers[planId] = setTimeout(() => call(`/${codeFor(planId)}/me`, me(done)).then(g => remember(planId, g)).catch(() => { }), 1500);
 }

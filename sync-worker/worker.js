@@ -22,7 +22,26 @@ const clean = s => String(s || '').replace(/[<>]/g, '').trim().slice(0, 30) || '
 const member = j => ({ n: clean(j.name), d: Math.max(0, Math.min(400, j.done | 0)), t: Date.now() });
 const bad = () => cors(new Response('bad request', { status: 400 }));
 async function body(req) { try { const t = await req.text(); return t.length < 4000 ? JSON.parse(t) : null; } catch { return null; } }
-const putG = (env, c, g) => env.CODES.put('g:' + c, JSON.stringify(g), { expirationTtl: GROUP_TTL });
+const putM = (env, c, id, m) => env.CODES.put(`g:${c}:m:${id}`, '', { expirationTtl: GROUP_TTL, metadata: m });
+/** Build the group view from its keys. KV listings can lag ~60s, so the caller's own write is merged in. */
+async function readG(env, c, meta, extra = {}) {
+  const g = { plan: meta.plan, created: meta.created, members: {}, notes: [] };
+  let cursor;
+  do {
+    const page = await env.CODES.list({ prefix: `g:${c}:`, cursor });
+    for (const k of page.keys) {
+      const [, , kind, id] = k.name.split(':');
+      if (kind === 'm' && k.metadata) g.members[id] = k.metadata;
+      if (kind === 'n' && k.metadata) g.notes.push(k.metadata);
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  if (extra.m) g.members[extra.m[0]] = extra.m[1];
+  if (extra.gone) delete g.members[extra.gone];
+  if (extra.n && !g.notes.some(n => n.t === extra.n.t && n.id === extra.n.id)) g.notes.push(extra.n);
+  g.notes.sort((a, b) => a.t - b.t); g.notes = g.notes.slice(-60);
+  return g;
+}
 
 export default {
   async fetch(req, env) {
@@ -41,33 +60,38 @@ export default {
       const v = await env.CODES.get(m[1]);
       return cors(v ? new Response(v, { headers: { 'content-type': 'text/plain' } }) : new Response('not found', { status: 404 }));
     }
-    // ---- Shared reading plans: a small group record that friends read and update ----
+    // ---- Shared reading plans: each member and each note is its own key, so writes never collide ----
     if (url.pathname === '/group' && req.method === 'POST') {
       const j = await body(req); if (!j || !PLAN.test(j.plan || '')) return bad();
       let c;
       for (let i = 0; i < 5; i++) { c = code(); if (!(await env.CODES.get('g:' + c))) break; }
-      const g = { plan: j.plan, created: Date.now(), members: {}, notes: [] };
-      if (ID.test(j.id || '')) g.members[j.id] = member(j);
-      await putG(env, c, g);
-      return cors(Response.json({ code: c, group: g }));
+      const meta = { plan: j.plan, created: Date.now() };
+      await env.CODES.put('g:' + c, JSON.stringify(meta), { expirationTtl: GROUP_TTL });
+      const extra = {};
+      if (ID.test(j.id || '')) { extra.m = [j.id, member(j)]; await putM(env, c, j.id, extra.m[1]); }
+      return cors(Response.json({ code: c, group: await readG(env, c, meta, extra) }));
     }
     const gm = url.pathname.match(/^\/group\/([A-Z0-9]{6})(?:\/(me|note|leave))?$/);
     if (gm) {
-      const key = 'g:' + gm[1];
-      const g = await env.CODES.get(key, 'json');
-      if (!g) return cors(new Response('not found', { status: 404 }));
-      if (req.method === 'GET' && !gm[2]) return cors(Response.json(g));
+      const c = gm[1];
+      const meta = await env.CODES.get('g:' + c, 'json');
+      if (!meta) return cors(new Response('not found', { status: 404 }));
+      if (req.method === 'GET' && !gm[2]) return cors(Response.json(await readG(env, c, meta)));
       if (req.method !== 'POST') return bad();
       const j = await body(req); if (!j || !ID.test(j.id || '')) return bad();
+      const extra = {};
       if (gm[2] === 'me') {
+        const g = await readG(env, c, meta);
         if (!g.members[j.id] && Object.keys(g.members).length >= MAX_MEMBERS) return cors(new Response('full', { status: 409 }));
-        g.members[j.id] = member(j);
+        extra.m = [j.id, member(j)]; await putM(env, c, j.id, extra.m[1]);
       } else if (gm[2] === 'note') {
-        const text = String(j.text || '').trim().slice(0, 280); if (!text || !g.members[j.id]) return bad();
-        g.notes.push({ id: j.id, n: clean(j.name), text, t: Date.now() }); g.notes = g.notes.slice(-60);
-      } else if (gm[2] === 'leave') delete g.members[j.id];
-      await putG(env, gm[1], g);
-      return cors(Response.json(g));
+        const text = String(j.text || '').trim().slice(0, 240); if (!text) return bad();
+        const n = { id: j.id, n: clean(j.name), text, t: Date.now() };
+        await env.CODES.put(`g:${c}:n:${n.t.toString(36)}${j.id.slice(0, 4)}`, '', { expirationTtl: GROUP_TTL, metadata: n });
+        extra.n = n;
+      } else if (gm[2] === 'leave') { await env.CODES.delete(`g:${c}:m:${j.id}`); extra.gone = j.id; }
+      await env.CODES.put('g:' + c, JSON.stringify(meta), { expirationTtl: GROUP_TTL }); // keep the group alive while it's used
+      return cors(Response.json(await readG(env, c, meta, extra)));
     }
     return cors(new Response('Lamp sync', { status: 200 }));
   },

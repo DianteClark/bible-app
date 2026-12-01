@@ -145,7 +145,7 @@ async function invite(p) {
   const code = G.codeFor(p.id);
   share({ title: pTitle(p), text: t('gr.invitemsg', 'Read “{plan}” with me in the Lamp Bible app:').replace('{plan}', pTitle(p)), url: G.inviteUrl(p.id, code) });
 }
-async function together(box, p, total) {
+async function together(box, p, total, given) {
   if (!box) return;
   const s = store(), mine = () => Object.keys(s[p.id]?.done || {}).length;
   const head = `<div class="section-head"><h2>👥 ${t('gr.title', 'Read together')}</h2></div>`;
@@ -155,14 +155,14 @@ async function together(box, p, total) {
     box.querySelector('#mk').onclick = async e => {
       if (!(await askName())) return;
       e.target.disabled = true;
-      try { await G.create(p.id, mine()); await invite(p); together(box, p, total); }
+      try { const { group } = await G.create(p.id, mine()); invite(p); together(box, p, total, group); }
       catch (err) { toast(err.message); e.target.disabled = false; }
     };
     return;
   }
   box.innerHTML = `${head}<div class="card"><div class="spinner"></div></div>`;
   let g;
-  try { g = await G.load(p.id); } catch (e) { box.innerHTML = `${head}<div class="card small muted">${esc(e.message)}</div>`; if (e.gone) together(box, p, total); return; }
+  try { g = given || await G.load(p.id); } catch (e) { box.innerHTML = `${head}<div class="card small muted">${esc(e.message)}</div>`; if (e.gone) together(box, p, total); return; }
   if (!box.isConnected) return;
   const id = G.myId();
   const members = Object.entries(g.members).sort((a, b) => b[1].d - a[1].d);
@@ -171,12 +171,12 @@ async function together(box, p, total) {
     <div class="list">${members.map(([mid, m]) => `<div class="gm-row"><b>${esc(m.n)}${mid === id ? ` <span class="muted small">(${t('gr.you', 'you')})</span>` : ''}</b>
       <span class="pbar"><i style="width:${Math.min(100, m.d / total * 100).toFixed(1)}%"></i></span><span class="small muted">${m.d}/${total} · ${ago(m.t)}</span></div>`).join('')}</div>
     <div class="gm-notes">${g.notes.slice(-6).reverse().map(n => `<div class="gm-note"><b>${esc(n.n)}</b> ${esc(n.text)} <span class="tiny muted">${ago(n.t)}</span></div>`).join('') || `<p class="small muted">${t('gr.nonotes', 'No messages yet. Send the first encouragement!')}</p>`}</div>
-    <div class="row" style="gap:8px"><input class="input" id="msg" maxlength="280" placeholder="${t('gr.say', 'Say something encouraging…')}" aria-label="${t('gr.say', 'Say something encouraging…')}"><button class="btn primary" id="send" aria-label="${t('gr.send', 'Send')}">➤</button></div>
+    <div class="row" style="gap:8px"><input class="input" id="msg" maxlength="240" placeholder="${t('gr.say', 'Say something encouraging…')}" aria-label="${t('gr.say', 'Say something encouraging…')}"><button class="btn primary" id="send" aria-label="${t('gr.send', 'Send')}">➤</button></div>
     <div class="row" style="margin-top:10px"><button class="btn sm" id="inv">✉️ ${t('gr.more', 'Invite more')}</button><span class="spacer"></span><button class="btn sm ghost" id="leave">${t('gr.leave', 'Leave group')}</button></div></div>`;
   const msg = box.querySelector('#msg');
   box.querySelector('#send').onclick = async () => {
     const text = msg.value.trim(); if (!text) return;
-    try { await G.note(p.id, text); together(box, p, total); } catch (e) { toast(e.message); }
+    try { together(box, p, total, await G.note(p.id, text)); } catch (e) { toast(e.message); }
   };
   msg.onkeydown = e => { if (e.key === 'Enter') box.querySelector('#send').click(); };
   box.querySelector('#inv').onclick = () => invite(p);
