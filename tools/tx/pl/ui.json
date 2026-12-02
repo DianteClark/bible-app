@@ -813,5 +813,7 @@
 "hp.dangersub": "Jeśli ty lub ktoś inny jest w bezpośrednim niebezpieczeństwie, zadzwoń teraz na lokalny numer alarmowy.",
 "hp.trust": "Powiedz komuś, komu ufasz",
 "hp.trustsub": "Przyjacielowi, komuś z rodziny, pastorowi lub lekarzowi. Nie musisz dźwigać tego sam, a poproszenie o pomoc to odwaga.",
-"hp.melink": "Bezpłatne telefony zaufania, o każdej porze"
+"hp.melink": "Bezpłatne telefony zaufania, o każdej porze",
+"r.awake": "Nie wyłączaj ekranu podczas czytania na głos",
+"r.awakesub": "Telefony zatrzymują głos lektora, gdy ekran się wygasza. Nagrane Biblie grają dalej przy wyłączonym ekranie."
 }

@@ -813,5 +813,7 @@
 "hp.dangersub": "Se você ou outra pessoa estiver em perigo imediato, ligue agora para o número de emergência local.",
 "hp.trust": "Conte para alguém de confiança",
 "hp.trustsub": "Um amigo, um familiar, um pastor ou um médico. Você não precisa carregar isso sozinho, e pedir ajuda é um ato de coragem.",
-"hp.melink": "Linhas de apoio gratuitas, a qualquer hora"
+"hp.melink": "Linhas de apoio gratuitas, a qualquer hora",
+"r.awake": "Manter a tela ligada durante a leitura em voz alta",
+"r.awakesub": "Os celulares param a voz de leitura quando a tela apaga. As Bíblias narradas continuam tocando com a tela desligada."
 }

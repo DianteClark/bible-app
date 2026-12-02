@@ -813,5 +813,7 @@
 "hp.dangersub": "Pokud jsi ty nebo někdo jiný v bezprostředním nebezpečí, zavolej hned místní tísňové číslo.",
 "hp.trust": "Řekni to někomu, komu věříš",
 "hp.trustsub": "Kamarádovi, někomu z rodiny, faráři nebo lékaři. Nemusíš to nést sám a ozvat se je odvážná věc.",
-"hp.melink": "Bezplatné krizové linky, dostupné kdykoli"
+"hp.melink": "Bezplatné krizové linky, dostupné kdykoli",
+"r.awake": "Při čtení nahlas nechat obrazovku zapnutou",
+"r.awakesub": "Telefony při uspání obrazovky čtecí hlas zastaví. Namluvené Bible hrají i při vypnuté obrazovce."
 }

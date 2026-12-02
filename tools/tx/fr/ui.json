@@ -813,5 +813,7 @@
 "hp.dangersub": "Si vous ou quelqu’un d’autre êtes en danger immédiat, appelez dès maintenant le numéro d’urgence local.",
 "hp.trust": "Parlez-en à quelqu’un de confiance",
 "hp.trustsub": "Un ami, un proche, un pasteur ou un médecin. Vous n’avez pas à porter cela seul, et demander de l’aide est un acte courageux.",
-"hp.melink": "Lignes d’écoute gratuites, à toute heure"
+"hp.melink": "Lignes d’écoute gratuites, à toute heure",
+"r.awake": "Garder l’écran allumé pendant la lecture à voix haute",
+"r.awakesub": "Les téléphones arrêtent la voix de lecture quand l’écran se met en veille. Les Bibles audio continuent de jouer écran éteint."
 }

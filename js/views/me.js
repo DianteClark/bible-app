@@ -187,6 +187,7 @@ const SUB = {
         <p class="small muted" style="margin:0">${tx('v.free', "Voices come free with your device. iPhone and Mac can download higher-quality voices in Accessibility → Spoken Content → Voices; Android in Settings → Text-to-speech.")}</p>`
         : `<p class="muted">${tx('v.nosupport', "Read-aloud isn't supported in this browser.")}</p>`}
         <label class="row"><b style="flex:1">${tx('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
+        <label class="row"><span style="flex:1"><b>${tx('r.awake', 'Keep the screen on while reading aloud')}</b><br><span class="small muted">${tx('r.awakesub', 'Phones stop the reading voice when the screen sleeps. Narrated Bibles keep playing with the screen off.')}</span></span><span class="toggle"><input type="checkbox" id="keepAwake" ${s.keepAwake !== false ? 'checked' : ''}><span></span></span></label>
         <label class="row"><b style="flex:1">${tx('m.sounds', 'Sound effects & vibration')}</b><span class="toggle"><input type="checkbox" id="sounds" ${s.sounds ? 'checked' : ''}><span></span></span></label>
       </div>
       <div class="section card stack" id="remCard">
@@ -242,6 +243,7 @@ const SUB = {
       q('#voicePick').onclick = () => tts.voiceSheet(t.lang);
     }
     q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
+    q('#keepAwake').onchange = e => { s.keepAwake = e.target.checked; save(); import('../tts.js').then(m => m.refreshAwake()); };
     q('#sounds').onchange = e => { s.sounds = e.target.checked; save(); };
     import('../remind.js').then(R => {
       const on = q('#remOn'), at = q('#remAt'), info = q('#remInfo'), tb = q('#remTest');

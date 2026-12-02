@@ -813,5 +813,7 @@
 "hp.dangersub": "Hvis du eller en anden er i akut fare, så ring til dit lokale alarmnummer nu.",
 "hp.trust": "Fortæl det til en, du stoler på",
 "hp.trustsub": "En ven, et familiemedlem, en præst eller en læge. Du behøver ikke bære det alene, og det er modigt at række ud.",
-"hp.melink": "Gratis krisetelefoner, døgnet rundt"
+"hp.melink": "Gratis krisetelefoner, døgnet rundt",
+"r.awake": "Hold skærmen tændt under oplæsning",
+"r.awakesub": "Telefoner stopper oplæsningsstemmen, når skærmen går i dvale. Indlæste bibler spiller videre med skærmen slukket."
 }

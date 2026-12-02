@@ -813,5 +813,7 @@
 "hp.dangersub": "Kung ikaw o ang ibang tao ay nasa agarang panganib, tumawag ngayon sa lokal na emergency number.",
 "hp.trust": "Sabihin sa taong pinagkakatiwalaan mo",
 "hp.trustsub": "Isang kaibigan, kapamilya, pastor o doktor. Hindi mo kailangang pasanin ito nang mag-isa, at matapang ang humingi ng tulong.",
-"hp.melink": "Libreng crisis line, anumang oras"
+"hp.melink": "Libreng crisis line, anumang oras",
+"r.awake": "Panatilihing bukas ang screen habang binabasa nang malakas",
+"r.awakesub": "Pinahihinto ng mga telepono ang boses na nagbabasa kapag natulog ang screen. Patuloy na tumutugtog ang narrated na Bibliya kahit nakapatay ang screen."
 }

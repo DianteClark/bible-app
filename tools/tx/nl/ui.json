@@ -813,5 +813,7 @@
 "hp.dangersub": "Als jij of iemand anders in direct gevaar is, bel dan nu het alarmnummer.",
 "hp.trust": "Vertel het iemand die je vertrouwt",
 "hp.trustsub": "Een vriend, familielid, predikant of arts. Je hoeft dit niet alleen te dragen, en hulp vragen is moedig.",
-"hp.melink": "Gratis crisislijnen, altijd bereikbaar"
+"hp.melink": "Gratis crisislijnen, altijd bereikbaar",
+"r.awake": "Scherm aan laten tijdens voorlezen",
+"r.awakesub": "Telefoons stoppen de voorleesstem als het scherm uitgaat. Ingesproken bijbels spelen door met het scherm uit."
 }

@@ -813,5 +813,7 @@
 "hp.dangersub": "Jos sinä tai joku muu on välittömässä vaarassa, soita heti hätänumeroon.",
 "hp.trust": "Kerro jollekulle, johon luotat",
 "hp.trustsub": "Ystävälle, perheenjäsenelle, pastorille tai lääkärille. Sinun ei tarvitse kantaa tätä yksin, ja avun pyytäminen on rohkeaa.",
-"hp.melink": "Maksuttomat kriisipuhelimet, aina auki"
+"hp.melink": "Maksuttomat kriisipuhelimet, aina auki",
+"r.awake": "Pidä näyttö päällä ääneen luettaessa",
+"r.awakesub": "Puhelimet pysäyttävät lukuäänen, kun näyttö sammuu. Luetut Raamatut jatkavat soimista näytön ollessa pois päältä."
 }

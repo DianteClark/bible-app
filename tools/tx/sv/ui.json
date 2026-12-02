@@ -813,5 +813,7 @@
 "hp.dangersub": "Om du eller någon annan är i akut fara, ring det lokala nödnumret nu.",
 "hp.trust": "Berätta för någon du litar på",
 "hp.trustsub": "En vän, en familjemedlem, en präst eller en läkare. Du behöver inte bära det här ensam, och det är modigt att be om hjälp.",
-"hp.melink": "Kostnadsfria stödlinjer, dygnet runt"
+"hp.melink": "Kostnadsfria stödlinjer, dygnet runt",
+"r.awake": "Håll skärmen på vid uppläsning",
+"r.awakesub": "Telefoner stoppar uppläsningsrösten när skärmen somnar. Inlästa biblar fortsätter spela med skärmen avstängd."
 }

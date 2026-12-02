@@ -7307,6 +7307,8 @@
 "v.current": "Current style",
 "v.installed": "{n} voices installed on this device",
 "r.autonext": "Keep reading aloud into the next chapter",
+"r.awake": "Keep the screen on while reading aloud",
+"r.awakesub": "Phones stop the reading voice when the screen sleeps. Narrated Bibles keep playing with the screen off.",
 "m.sounds": "Sound effects & vibration",
 "rem.head": "Daily reminder",
 "rem.sub": "A gentle nudge to open your daily verse",

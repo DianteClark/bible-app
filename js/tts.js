@@ -33,8 +33,31 @@ export function play(items, options = {}) {
   startedAt = Date.now();
   showBar(true);
   mediaSession(options.label);
+  keepAwake(true);
   speakCurrent();
 }
+
+// Phones stop the browser voice when the screen sleeps, so keep the screen on while
+// reading aloud (Screen Wake Lock API). Turned off in Settings if the person prefers.
+let lock = null;
+async function keepAwake(on) {
+  try {
+    if (!on || state.settings.keepAwake === false) { const l = lock; lock = null; if (l) await l.release(); return; }
+    if (lock || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+    lock = await navigator.wakeLock.request('screen');
+    lock.addEventListener('release', () => { lock = null; });
+  } catch { lock = null; }
+}
+/** Call after the setting changes, so it applies to reading that is already playing. */
+export const refreshAwake = () => keepAwake(playing);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !playing) return;
+  keepAwake(true);
+  // If the phone locked anyway and cut the voice off, pick up again at the verse it stopped on.
+  setTimeout(() => {
+    if (playing && supported && !synth.speaking && !synth.pending && !synth.paused) { synth.cancel(); speakCurrent(); }
+  }, 400);
+});
 // Lock-screen / headphone controls where the browser supports them for speech.
 function mediaSession(label) {
   if (!('mediaSession' in navigator)) return;
@@ -80,6 +103,7 @@ export function skip(d) {
   setTimeout(() => { if (playing) speakCurrent(); }, 60);
 }
 function finish() {
+  keepAwake(false);
   if ('mediaSession' in navigator) try { navigator.mediaSession.playbackState = 'none'; } catch { }
   if (startedAt) { state.listenSecs = (state.listenSecs || 0) + Math.round((Date.now() - startedAt) / 1000); save(); startedAt = 0; }
   playing = false; queue = []; showBar(false);

@@ -813,5 +813,7 @@
 "hp.dangersub": "Wenn du oder jemand anderes in akuter Gefahr ist, ruf jetzt den Notruf an.",
 "hp.trust": "Sprich mit jemandem, dem du vertraust",
 "hp.trustsub": "Mit einem Freund, jemandem aus der Familie, einem Pastor oder einer Ärztin. Du musst das nicht allein tragen, und es ist mutig, dich zu melden.",
-"hp.melink": "Kostenlose Krisentelefone, jederzeit erreichbar"
+"hp.melink": "Kostenlose Krisentelefone, jederzeit erreichbar",
+"r.awake": "Bildschirm beim Vorlesen anlassen",
+"r.awakesub": "Handys stoppen die Vorlesestimme, wenn der Bildschirm ausgeht. Gesprochene Bibeln laufen auch bei ausgeschaltetem Bildschirm weiter."
 }

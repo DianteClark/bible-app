@@ -293,6 +293,7 @@ export async function render(ctx) {
         <div><b>${t('r.layout', 'Layout')}</b><div class="chips" style="margin-top:6px"><button class="chip ${s.layout !== 'line' ? 'active' : ''}" data-l="para">${t('r.para', 'Paragraph')}</button><button class="chip ${s.layout === 'line' ? 'active' : ''}" data-l="line">${t('r.line', 'Verse by verse')}</button></div></div>
         <div><b>${t('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${t('th.' + x, x[0].toUpperCase() + x.slice(1))}</button>`).join('')}</div></div>
         <label class="row"><b style="flex:1">${t('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
+        <label class="row"><b style="flex:1">${t('r.awake', 'Keep the screen on while reading aloud')}</b><span class="toggle"><input type="checkbox" id="keepAwake" ${s.keepAwake !== false ? 'checked' : ''}><span></span></span></label>
       </div>`);
     const q = x => sh.el.querySelector(x);
     q('#font').oninput = e => { s.font = +e.target.value; q('#fs').textContent = s.font + 'px'; applySettings(); save(); };
@@ -300,6 +301,7 @@ export async function render(ctx) {
     sh.el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { s.layout = b.dataset.l; save(); sh.close(); render(ctx); });
     sh.el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { s.theme = b.dataset.t; save(); applySettings(); sh.el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b)); });
     q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
+    q('#keepAwake').onchange = e => { s.keepAwake = e.target.checked; save(); tts.refreshAwake(); };
   }
 
   function chapterSheet() {

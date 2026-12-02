@@ -813,5 +813,7 @@
 "hp.dangersub": "Se vi aŭ iu alia estas en tuja danĝero, voku nun vian lokan krizan numeron.",
 "hp.trust": "Diru al iu, al kiu vi fidas",
 "hp.trustsub": "Al amiko, familiano, pastro aŭ kuracisto. Vi ne devas porti tion sola, kaj peti helpon estas kuraĝa afero.",
-"hp.melink": "Senpagaj krizaj linioj, iam ajn"
+"hp.melink": "Senpagaj krizaj linioj, iam ajn",
+"r.awake": "Teni la ekranon ŝaltita dum laŭtlegado",
+"r.awakesub": "Telefonoj haltigas la legvoĉon kiam la ekrano dormas. Voĉlegitaj Biblioj daŭre ludas kun malŝaltita ekrano."
 }
