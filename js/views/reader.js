@@ -103,9 +103,24 @@ export async function render(ctx) {
   // ---------- selection ----------
   let sel = new Set();
   const clearSel = () => { sel.forEach(v => vEl(v)?.classList.remove('sel')); sel = new Set(); };
+  // "You are here": the verse you're on gets the same glow as the read-aloud voice, so you
+  // can keep your place while reading. Tap a verse to move it; tap it again for the actions.
+  let place = state.place?.k === chKey ? state.place.v : 0;
+  const setPlace = v => {
+    vEls().forEach(n => n.classList.remove('here'));
+    place = v; const n = vEl(v); if (n) n.classList.add('here');
+    state.place = { k: chKey, v }; save();
+  };
+  if (place && vEl(place)) vEl(place).classList.add('here');
   el.querySelector('#verses').addEventListener('click', e => {
     const s = e.target.closest('.verse'); if (!s) return;
     const v = +s.dataset.v;
+    if (!sel.size && state.settings.tapTrack !== false && v !== place && !e.target.closest('a')) {
+      setPlace(v);
+      if (!state.tips?.track) { (state.tips ||= {}).track = 1; save(); toast(t('r.taptip', 'Tap the verse again to highlight, add a note or share.')); }
+      return;
+    }
+    if (!sel.size) setPlace(v);
     if (sel.has(v)) { sel.delete(v); s.classList.remove('sel'); }
     else { sel.add(v); s.classList.add('sel'); }
     if (sel.size) verseSheet(); else closeSheet();
@@ -204,6 +219,7 @@ export async function render(ctx) {
   const markUser = () => { if (Date.now() - autoScrolling > 900) userScrollT = Date.now(); };
   addEventListener('touchmove', markUser, { passive: true }); addEventListener('wheel', markUser, { passive: true });
   function listen(fromV) {
+    if (fromV == null && place && place !== nums[0] && nums.includes(place)) fromV = place;
     if (fromV == null) {
       const at = state.ttsAt;
       fromV = at && at.k === chKey && nums.includes(at.v) && at.v !== nums[0] ? at.v : nums[0];
@@ -215,7 +231,7 @@ export async function render(ctx) {
       lang, label: `${name} ${ch}`,
       onItem: id => {
         vEls().forEach(n => n.classList.remove('speaking'));
-        if (id) { state.ttsAt = { k: chKey, v: id }; save(); }
+        if (id) { state.ttsAt = { k: chKey, v: id }; setPlace(id); }
         const n = vEl(id); if (n) { n.classList.add('speaking'); if (Date.now() - userScrollT > 6000) { const r = n.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 160) { autoScrolling = Date.now(); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } }
       },
       onEnd: () => {
@@ -293,6 +309,7 @@ export async function render(ctx) {
         <div><b>${t('r.layout', 'Layout')}</b><div class="chips" style="margin-top:6px"><button class="chip ${s.layout !== 'line' ? 'active' : ''}" data-l="para">${t('r.para', 'Paragraph')}</button><button class="chip ${s.layout === 'line' ? 'active' : ''}" data-l="line">${t('r.line', 'Verse by verse')}</button></div></div>
         <div><b>${t('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${t('th.' + x, x[0].toUpperCase() + x.slice(1))}</button>`).join('')}</div></div>
         <label class="row"><b style="flex:1">${t('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
+        <label class="row"><span style="flex:1"><b>${t('r.taptrack', 'Tap a verse to mark your place')}</b><br><span class="small muted">${t('r.taptracksub', 'It glows like the read-aloud voice. Tap it again to highlight, add a note or share.')}</span></span><span class="toggle"><input type="checkbox" id="tapTrack" ${s.tapTrack !== false ? 'checked' : ''}><span></span></span></label>
         <label class="row"><b style="flex:1">${t('r.awake', 'Keep the screen on while reading aloud')}</b><span class="toggle"><input type="checkbox" id="keepAwake" ${s.keepAwake !== false ? 'checked' : ''}><span></span></span></label>
       </div>`);
     const q = x => sh.el.querySelector(x);
@@ -302,6 +319,7 @@ export async function render(ctx) {
     sh.el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { s.theme = b.dataset.t; save(); applySettings(); sh.el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b)); });
     q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
     q('#keepAwake').onchange = e => { s.keepAwake = e.target.checked; save(); tts.refreshAwake(); };
+    q('#tapTrack').onchange = e => { s.tapTrack = e.target.checked; save(); };
   }
 
   function chapterSheet() {

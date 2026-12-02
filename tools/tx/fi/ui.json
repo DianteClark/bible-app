@@ -815,5 +815,8 @@
 "hp.trustsub": "Ystävälle, perheenjäsenelle, pastorille tai lääkärille. Sinun ei tarvitse kantaa tätä yksin, ja avun pyytäminen on rohkeaa.",
 "hp.melink": "Maksuttomat kriisipuhelimet, aina auki",
 "r.awake": "Pidä näyttö päällä ääneen luettaessa",
-"r.awakesub": "Puhelimet pysäyttävät lukuäänen, kun näyttö sammuu. Luetut Raamatut jatkavat soimista näytön ollessa pois päältä."
+"r.awakesub": "Puhelimet pysäyttävät lukuäänen, kun näyttö sammuu. Luetut Raamatut jatkavat soimista näytön ollessa pois päältä.",
+"r.taptip": "Napauta jaetta uudelleen korostaaksesi sen, lisätäksesi muistiinpanon tai jakaaksesi sen.",
+"r.taptrack": "Merkitse kohtasi napauttamalla jaetta",
+"r.taptracksub": "Se hehkuu kuten ääneen luettaessa. Napauta uudelleen korostaaksesi, lisätäksesi muistiinpanon tai jakaaksesi."
 }

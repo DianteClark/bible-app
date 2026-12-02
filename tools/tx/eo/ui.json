@@ -815,5 +815,8 @@
 "hp.trustsub": "Al amiko, familiano, pastro aŭ kuracisto. Vi ne devas porti tion sola, kaj peti helpon estas kuraĝa afero.",
 "hp.melink": "Senpagaj krizaj linioj, iam ajn",
 "r.awake": "Teni la ekranon ŝaltita dum laŭtlegado",
-"r.awakesub": "Telefonoj haltigas la legvoĉon kiam la ekrano dormas. Voĉlegitaj Biblioj daŭre ludas kun malŝaltita ekrano."
+"r.awakesub": "Telefonoj haltigas la legvoĉon kiam la ekrano dormas. Voĉlegitaj Biblioj daŭre ludas kun malŝaltita ekrano.",
+"r.taptip": "Tuŝu la verson denove por emfazi, noti aŭ kunhavigi.",
+"r.taptrack": "Tuŝu verson por marki kie vi estas",
+"r.taptracksub": "Ĝi brilas kiel dum laŭtlegado. Tuŝu ĝin denove por emfazi, noti aŭ kunhavigi."
 }

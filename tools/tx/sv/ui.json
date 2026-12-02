@@ -815,5 +815,8 @@
 "hp.trustsub": "En vän, en familjemedlem, en präst eller en läkare. Du behöver inte bära det här ensam, och det är modigt att be om hjälp.",
 "hp.melink": "Kostnadsfria stödlinjer, dygnet runt",
 "r.awake": "Håll skärmen på vid uppläsning",
-"r.awakesub": "Telefoner stoppar uppläsningsrösten när skärmen somnar. Inlästa biblar fortsätter spela med skärmen avstängd."
+"r.awakesub": "Telefoner stoppar uppläsningsrösten när skärmen somnar. Inlästa biblar fortsätter spela med skärmen avstängd.",
+"r.taptip": "Tryck på versen igen för att markera, skriva en anteckning eller dela.",
+"r.taptrack": "Tryck på en vers för att markera var du är",
+"r.taptracksub": "Den lyser upp som vid uppläsning. Tryck igen för att markera, skriva en anteckning eller dela."
 }

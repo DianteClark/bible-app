@@ -815,5 +815,8 @@
 "hp.trustsub": "Um amigo, um familiar, um pastor ou um médico. Você não precisa carregar isso sozinho, e pedir ajuda é um ato de coragem.",
 "hp.melink": "Linhas de apoio gratuitas, a qualquer hora",
 "r.awake": "Manter a tela ligada durante a leitura em voz alta",
-"r.awakesub": "Os celulares param a voz de leitura quando a tela apaga. As Bíblias narradas continuam tocando com a tela desligada."
+"r.awakesub": "Os celulares param a voz de leitura quando a tela apaga. As Bíblias narradas continuam tocando com a tela desligada.",
+"r.taptip": "Toque no versículo de novo para destacar, adicionar uma nota ou compartilhar.",
+"r.taptrack": "Toque num versículo para marcar onde você está",
+"r.taptracksub": "Ele brilha como na leitura em voz alta. Toque de novo para destacar, adicionar uma nota ou compartilhar."
 }

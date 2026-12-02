@@ -259,7 +259,7 @@ button.list-item { width: 100%; text-align: left; }
 .verse.hl-pink { background: var(--hl-pink); }
 .verse.hl-purple { background: var(--hl-purple); }
 .verse.sel { outline: 2px dashed var(--gold); outline-offset: 1px; }
-.verse.speaking { background: color-mix(in srgb, var(--gold) 30%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 50%, transparent); }
+.verse.speaking, .verse.here { background: color-mix(in srgb, var(--gold) 30%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 50%, transparent); }
 .verse.flash { animation: flash 1.6s var(--ease); }
 @keyframes flash { 0%,40% { background: color-mix(in srgb, var(--gold) 45%, transparent); } }
 .verse .note-dot { font-size: .7em; margin-left: 2px; }
@@ -976,3 +976,5 @@ html[dir="rtl"] .book-num { left: auto; right: 10px; }
 .crisis-now { margin: 0 0 12px; border-color: color-mix(in srgb, #f59f00 55%, var(--line)); background: color-mix(in srgb, #ffd43b 18%, var(--card)); font-weight: 600; }
 .crisis-pick { display: grid; gap: 6px; margin: 12px 2px 0; }
 .crisis-link { margin-top: 18px; }
+
+.verse.here { transition: background .25s, box-shadow .25s; border-radius: 4px; }

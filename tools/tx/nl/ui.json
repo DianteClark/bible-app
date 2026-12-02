@@ -815,5 +815,8 @@
 "hp.trustsub": "Een vriend, familielid, predikant of arts. Je hoeft dit niet alleen te dragen, en hulp vragen is moedig.",
 "hp.melink": "Gratis crisislijnen, altijd bereikbaar",
 "r.awake": "Scherm aan laten tijdens voorlezen",
-"r.awakesub": "Telefoons stoppen de voorleesstem als het scherm uitgaat. Ingesproken bijbels spelen door met het scherm uit."
+"r.awakesub": "Telefoons stoppen de voorleesstem als het scherm uitgaat. Ingesproken bijbels spelen door met het scherm uit.",
+"r.taptip": "Tik nog eens op het vers om het te markeren, een notitie te maken of te delen.",
+"r.taptrack": "Tik op een vers om je plek te markeren",
+"r.taptracksub": "Het licht op zoals bij voorlezen. Tik er nog eens op om te markeren, een notitie te maken of te delen."
 }

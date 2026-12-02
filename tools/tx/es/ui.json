@@ -815,5 +815,8 @@
 "hp.trustsub": "Un amigo, un familiar, un pastor o un médico. No tienes que cargar con esto a solas, y pedir ayuda es un acto valiente.",
 "hp.melink": "Líneas de crisis gratuitas, a cualquier hora",
 "r.awake": "Mantener la pantalla encendida al leer en voz alta",
-"r.awakesub": "Los teléfonos detienen la voz de lectura cuando la pantalla se apaga. Las Biblias narradas siguen sonando con la pantalla apagada."
+"r.awakesub": "Los teléfonos detienen la voz de lectura cuando la pantalla se apaga. Las Biblias narradas siguen sonando con la pantalla apagada.",
+"r.taptip": "Toca el versículo otra vez para resaltarlo, añadir una nota o compartirlo.",
+"r.taptrack": "Toca un versículo para marcar por dónde vas",
+"r.taptracksub": "Se ilumina como en la lectura en voz alta. Tócalo otra vez para resaltarlo, añadir una nota o compartirlo."
 }

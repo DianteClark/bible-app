@@ -815,5 +815,8 @@
 "hp.trustsub": "Un ami, un proche, un pasteur ou un médecin. Vous n’avez pas à porter cela seul, et demander de l’aide est un acte courageux.",
 "hp.melink": "Lignes d’écoute gratuites, à toute heure",
 "r.awake": "Garder l’écran allumé pendant la lecture à voix haute",
-"r.awakesub": "Les téléphones arrêtent la voix de lecture quand l’écran se met en veille. Les Bibles audio continuent de jouer écran éteint."
+"r.awakesub": "Les téléphones arrêtent la voix de lecture quand l’écran se met en veille. Les Bibles audio continuent de jouer écran éteint.",
+"r.taptip": "Touchez à nouveau le verset pour le surligner, ajouter une note ou le partager.",
+"r.taptrack": "Toucher un verset pour marquer où vous en êtes",
+"r.taptracksub": "Il s’illumine comme pendant la lecture à voix haute. Touchez-le à nouveau pour le surligner, ajouter une note ou le partager."
 }

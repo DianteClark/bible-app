@@ -815,5 +815,8 @@
 "hp.trustsub": "Mit einem Freund, jemandem aus der Familie, einem Pastor oder einer Ärztin. Du musst das nicht allein tragen, und es ist mutig, dich zu melden.",
 "hp.melink": "Kostenlose Krisentelefone, jederzeit erreichbar",
 "r.awake": "Bildschirm beim Vorlesen anlassen",
-"r.awakesub": "Handys stoppen die Vorlesestimme, wenn der Bildschirm ausgeht. Gesprochene Bibeln laufen auch bei ausgeschaltetem Bildschirm weiter."
+"r.awakesub": "Handys stoppen die Vorlesestimme, wenn der Bildschirm ausgeht. Gesprochene Bibeln laufen auch bei ausgeschaltetem Bildschirm weiter.",
+"r.taptip": "Tippe den Vers noch einmal an, um ihn zu markieren, eine Notiz zu schreiben oder ihn zu teilen.",
+"r.taptrack": "Vers antippen, um deine Stelle zu merken",
+"r.taptracksub": "Er leuchtet wie beim Vorlesen. Tippe ihn noch einmal an, um ihn zu markieren, eine Notiz zu schreiben oder ihn zu teilen."
 }

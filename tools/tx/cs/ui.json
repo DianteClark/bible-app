@@ -815,5 +815,8 @@
 "hp.trustsub": "Kamarádovi, někomu z rodiny, faráři nebo lékaři. Nemusíš to nést sám a ozvat se je odvážná věc.",
 "hp.melink": "Bezplatné krizové linky, dostupné kdykoli",
 "r.awake": "Při čtení nahlas nechat obrazovku zapnutou",
-"r.awakesub": "Telefony při uspání obrazovky čtecí hlas zastaví. Namluvené Bible hrají i při vypnuté obrazovce."
+"r.awakesub": "Telefony při uspání obrazovky čtecí hlas zastaví. Namluvené Bible hrají i při vypnuté obrazovce.",
+"r.taptip": "Klepni na verš znovu a můžeš ho zvýraznit, přidat poznámku nebo sdílet.",
+"r.taptrack": "Klepnutím na verš si označíš, kde jsi",
+"r.taptracksub": "Rozsvítí se jako při čtení nahlas. Dalším klepnutím ho zvýrazníš, přidáš poznámku nebo sdílíš."
 }

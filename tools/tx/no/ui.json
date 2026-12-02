@@ -815,5 +815,8 @@
 "hp.trustsub": "En venn, et familiemedlem, en prest eller en lege. Du trenger ikke bære dette alene, og det er modig å be om hjelp.",
 "hp.melink": "Gratis krisetelefoner, døgnet rundt",
 "r.awake": "Hold skjermen på under opplesning",
-"r.awakesub": "Telefoner stopper opplesningsstemmen når skjermen går i dvale. Innleste bibler spiller videre med skjermen av."
+"r.awakesub": "Telefoner stopper opplesningsstemmen når skjermen går i dvale. Innleste bibler spiller videre med skjermen av.",
+"r.taptip": "Trykk på verset igjen for å utheve, skrive et notat eller dele.",
+"r.taptrack": "Trykk på et vers for å markere hvor du er",
+"r.taptracksub": "Det lyser opp som ved opplesning. Trykk igjen for å utheve, skrive et notat eller dele."
 }

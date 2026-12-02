@@ -815,5 +815,8 @@
 "hp.trustsub": "Một người bạn, người thân, mục sư hoặc bác sĩ. Bạn không phải gánh điều này một mình, và tìm sự giúp đỡ là việc làm can đảm.",
 "hp.melink": "Đường dây hỗ trợ miễn phí, bất cứ lúc nào",
 "r.awake": "Giữ màn hình sáng khi đọc to",
-"r.awakesub": "Điện thoại sẽ dừng giọng đọc khi màn hình tắt. Kinh Thánh có người đọc vẫn tiếp tục phát khi tắt màn hình."
+"r.awakesub": "Điện thoại sẽ dừng giọng đọc khi màn hình tắt. Kinh Thánh có người đọc vẫn tiếp tục phát khi tắt màn hình.",
+"r.taptip": "Chạm vào câu một lần nữa để tô sáng, ghi chú hoặc chia sẻ.",
+"r.taptrack": "Chạm vào một câu để đánh dấu chỗ đang đọc",
+"r.taptracksub": "Câu sẽ sáng lên như khi đọc to. Chạm lần nữa để tô sáng, ghi chú hoặc chia sẻ."
 }

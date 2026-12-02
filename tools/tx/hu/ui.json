@@ -815,5 +815,8 @@
 "hp.trustsub": "Egy barátnak, családtagnak, lelkésznek vagy orvosnak. Nem kell egyedül hordoznod, és bátor dolog segítséget kérni.",
 "hp.melink": "Ingyenes krízisvonalak, bármikor",
 "r.awake": "Felolvasás közben maradjon bekapcsolva a képernyő",
-"r.awakesub": "A telefonok leállítják a felolvasó hangot, amikor a képernyő elalszik. A hangoskönyv-bibliák kikapcsolt képernyővel is szólnak tovább."
+"r.awakesub": "A telefonok leállítják a felolvasó hangot, amikor a képernyő elalszik. A hangoskönyv-bibliák kikapcsolt képernyővel is szólnak tovább.",
+"r.taptip": "Koppints újra a versre a kiemeléshez, jegyzethez vagy megosztáshoz.",
+"r.taptrack": "Koppints egy versre, hogy megjelöld, hol tartasz",
+"r.taptracksub": "Úgy világít, mint felolvasáskor. Koppints rá újra a kiemeléshez, jegyzethez vagy megosztáshoz."
 }
