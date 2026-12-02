@@ -166,7 +166,7 @@ export async function playChapter(url, title, { onEnded, onNext, onPrev, start =
     <input type="range" class="range" id="abSeek" min="0" max="100" value="0" style="width:100%">
     <div class="row" style="gap:6px"><button class="btn sm" id="abBack">↺ 15</button><button class="btn sm primary" id="abPP">⏸</button><button class="btn sm" id="abFwd">15 ↻</button><button class="btn sm" id="abRate">1×</button><button class="btn sm sleep-btn" id="abSleep" aria-label="${t('sl.title', 'Sleep timer')}">🌙</button><button class="btn sm" id="abSave" aria-label="${t('oa.save', 'Save for offline')}">⬇</button><span class="spacer"></span><span class="small muted" id="abTime">…</span></div>
     ${readAlong ? `<a class="btn sm block" id="abRead" style="margin-top:8px" href="${esc(readAlong.url)}">📖 ${t('au.readalong', 'Read along in')} ${esc(readAlong.short)}</a>` : ''}
-    <div class="tiny muted" style="margin-top:4px">${esc(credit)}${start ? ' · ' + 'starts near this chapter' : ''}</div></div>`;
+    <div class="tiny muted" style="margin-top:4px">${esc(credit)}${start ? ' · ' + t('au.near', 'starts near this chapter') : ''}</div></div>`;
   const OA = await import('../offaudio.js');
   audio = new Audio(await OA.playable(url));
   const saveBtn = $('#abSave');

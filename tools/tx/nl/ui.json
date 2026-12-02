@@ -822,5 +822,13 @@
 "r.passage": "Lezing van vandaag",
 "r.passage2": "Gedeelte",
 "r.wholech": "Heel het hoofdstuk",
-"r.passdone": "Lezing klaar"
+"r.passdone": "Lezing klaar",
+"app.updated": "Lamp is bijgewerkt naar de nieuwste versie",
+"app.offline": "Je bent offline. Hoofdstukken die je al opende en opgeslagen audio werken nog.",
+"app.online": "Weer online",
+"r.notesaved": "Notitie opgeslagen",
+"au.near": "begint in de buurt van dit hoofdstuk",
+"app.offpage": "Deze pagina is nog niet op je apparaat opgeslagen.",
+"app.offpagesub": "Maak verbinding met internet om haar te openen. Download een vertaling via Instellingen → Offline lezen om overal te kunnen lezen.",
+"app.retry": "Opnieuw proberen"
 }

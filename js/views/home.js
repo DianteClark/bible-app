@@ -63,7 +63,7 @@ export async function render(ctx) {
         <button class="btn sm" id="save">${saved ? '★ ' + t('saved') : '☆ ' + t('save')}</button>
         <button class="btn sm" id="share">↗ ${t('share')}</button>
         <button class="btn sm" id="img">🖼️ ${t('r.image', 'Image')}</button>
-        <button class="btn sm" id="mem">🧠</button>
+        <button class="btn sm" id="mem" aria-label="${t('r.memorize', 'Memorize')}">🧠</button>
         <a class="btn sm ghost" href="${bible.readerUrl(item.ref, tr)}">${t('readch')} ›</a>
       </div>
     </section>

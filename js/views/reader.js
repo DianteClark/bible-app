@@ -102,6 +102,7 @@ export async function render(ctx) {
   // ---------- mark read ----------
   const markRead = (on = true) => {
     if (on) state.read[chKey] = Date.now(); else delete state.read[chKey];
+    if (on && query.plan && pFrom) (state.readP ||= {})[`${chKey}.${pFrom}-${pTo || pFrom}`] = Date.now();
     if (on && !isX) import('./plans.js').then(m => { m.onChapterRead(); save(); });
     save();
     const b = el.querySelector('#markRead');
@@ -190,13 +191,20 @@ export async function render(ctx) {
       <textarea class="input" id="noteText" placeholder="${t('r.noteph', 'What is God showing you here?')}">${esc(state.notes[k]?.text || '')}</textarea>
       <div class="row" style="margin-top:12px"><button class="btn" id="delNote">${t('r.delete', 'Delete')}</button><span class="spacer"></span><button class="btn primary" id="saveNote">${t('r.savenote', 'Save note')}</button></div>`, { onClose: clearSel });
     const ta = s.el.querySelector('#noteText'); setTimeout(() => ta.focus(), 300);
+    // Update the note marker in place (re-rendering the whole chapter would lose your scroll and stack up listeners).
+    const paintNote = () => {
+      const n = vEl(v); if (!n) return;
+      n.querySelector('.note-dot')?.remove();
+      if (state.notes[k]) n.insertAdjacentHTML('beforeend', `<span class="note-dot" title="${t('r.note', 'Note')}">📝</span>`);
+    };
     s.el.querySelector('#saveNote').onclick = () => {
       const text = ta.value.trim();
       if (text) state.notes[k] = { text, t: Date.now(), ref: selRef(), verses: vs };
       else delete state.notes[k];
-      save(); s.close(); render(ctx);
+      save(); s.close(); paintNote();
+      if (text) toast(t('r.notesaved', 'Note saved'));
     };
-    s.el.querySelector('#delNote').onclick = () => { delete state.notes[k]; save(); s.close(); render(ctx); };
+    s.el.querySelector('#delNote').onclick = () => { delete state.notes[k]; save(); s.close(); paintNote(); };
   }
 
   async function compareSheet() {
@@ -230,6 +238,7 @@ export async function render(ctx) {
   const markUser = () => { if (Date.now() - autoScrolling > 900) userScrollT = Date.now(); };
   addEventListener('touchmove', markUser, { passive: true }); addEventListener('wheel', markUser, { passive: true });
   function listen(fromV) {
+    const picked = fromV != null && pTo && (fromV < pFrom || fromV > pTo); // you chose a verse outside the passage
     if (fromV == null && pTo && el.querySelector('.verse.passage') && !(place >= pFrom && place <= pTo)) fromV = pFrom;
     if (fromV == null && place && place !== nums[0] && nums.includes(place)) fromV = place;
     if (fromV == null) {
@@ -238,7 +247,7 @@ export async function render(ctx) {
       if (fromV !== nums[0]) toast('▶ ' + t('au.resumev', 'Picking up at verse {n}').replace('{n}', fromV));
     }
     // In a passage, read just the passage (starting from its first verse unless you picked another inside it).
-    const inP = () => pTo && el.querySelector('.verse.passage');
+    const inP = () => !picked && pTo && el.querySelector('.verse.passage');
     if (inP() && (fromV < pFrom || fromV > pTo)) fromV = pFrom;
     const items = nums.filter(v => v >= fromV && (!inP() || v <= pTo)).map(v => ({ id: v, text: verses[v - 1] }));
     if (fromV === nums[0]) items.unshift({ id: 0, text: `${name} ${ch}.` });
@@ -320,8 +329,8 @@ export async function render(ctx) {
     const s = state.settings;
     const sh = sheet(`<h3>${t('r.settings', 'Reading settings')}</h3>
       <div class="stack">
-        <div><div class="row"><b>${t('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font"></div>
-        <div><div class="row"><b>${t('r.spacing', 'Line spacing')}</b><span class="spacer"></span><span id="ls">${s.leading}</span></div><input class="range" type="range" min="1.4" max="2.2" step="0.05" value="${s.leading}" id="lead"></div>
+        <div><div class="row"><b>${t('r.size', 'Text size')}</b><span class="spacer"></span><span id="fs">${s.font}px</span></div><input class="range" type="range" min="14" max="30" value="${s.font}" id="font" aria-label="${t('r.size', 'Text size')}"></div>
+        <div><div class="row"><b>${t('r.spacing', 'Line spacing')}</b><span class="spacer"></span><span id="ls">${s.leading}</span></div><input class="range" type="range" min="1.4" max="2.2" step="0.05" value="${s.leading}" id="lead" aria-label="${t('r.spacing', 'Line spacing')}"></div>
         <div><b>${t('r.layout', 'Layout')}</b><div class="chips" style="margin-top:6px"><button class="chip ${s.layout !== 'line' ? 'active' : ''}" data-l="para">${t('r.para', 'Paragraph')}</button><button class="chip ${s.layout === 'line' ? 'active' : ''}" data-l="line">${t('r.line', 'Verse by verse')}</button></div></div>
         <div><b>${t('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${t('th.' + x, x[0].toUpperCase() + x.slice(1))}</button>`).join('')}</div></div>
         <label class="row"><b style="flex:1">${t('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
@@ -331,7 +340,11 @@ export async function render(ctx) {
     const q = x => sh.el.querySelector(x);
     q('#font').oninput = e => { s.font = +e.target.value; q('#fs').textContent = s.font + 'px'; applySettings(); save(); };
     q('#lead').oninput = e => { s.leading = +e.target.value; q('#ls').textContent = s.leading; applySettings(); save(); };
-    sh.el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { s.layout = b.dataset.l; save(); sh.close(); render(ctx); });
+    sh.el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => {
+      s.layout = b.dataset.l; save();
+      const art = el.querySelector('article.reader'); art.classList.toggle('line-mode', s.layout === 'line'); art.classList.toggle('para-mode', s.layout !== 'line');
+      sh.el.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('active', x === b));
+    });
     sh.el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { s.theme = b.dataset.t; save(); applySettings(); sh.el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b)); });
     q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
     q('#keepAwake').onchange = e => { s.keepAwake = e.target.checked; save(); tts.refreshAwake(); };

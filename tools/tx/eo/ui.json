@@ -822,5 +822,13 @@
 "r.passage": "Hodiaŭa legaĵo",
 "r.passage2": "Teksto",
 "r.wholech": "Tuta ĉapitro",
-"r.passdone": "Legado finita"
+"r.passdone": "Legado finita",
+"app.updated": "Lamp estis ĝisdatigita al la plej nova versio",
+"app.offline": "Vi estas eksterrete. Ĉapitroj, kiujn vi malfermis, kaj konservita sono ankoraŭ funkcias.",
+"app.online": "Denove konektita",
+"r.notesaved": "Noto konservita",
+"au.near": "komenciĝas proksime al ĉi tiu ĉapitro",
+"app.offpage": "Ĉi tiu paĝo ankoraŭ ne estas konservita en via aparato.",
+"app.offpagesub": "Konektiĝu al la interreto por malfermi ĝin. Por legi ie ajn, elŝutu tradukon en Agordoj → Senkonekta legado.",
+"app.retry": "Provi denove"
 }

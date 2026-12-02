@@ -822,5 +822,13 @@
 "r.passage": "Dagens lesning",
 "r.passage2": "Avsnitt",
 "r.wholech": "Hele kapitlet",
-"r.passdone": "Lesningen er ferdig"
+"r.passdone": "Lesningen er ferdig",
+"app.updated": "Lamp er oppdatert til nyeste versjon",
+"app.offline": "Du er frakoblet. Kapitler du har åpnet og lagret lyd virker fortsatt.",
+"app.online": "Tilkoblet igjen",
+"r.notesaved": "Notat lagret",
+"au.near": "starter nær dette kapitlet",
+"app.offpage": "Denne siden er ikke lagret på enheten din ennå.",
+"app.offpagesub": "Koble til internett for å åpne den. For å lese hvor som helst, last ned en oversettelse under Innstillinger → Lese offline.",
+"app.retry": "Prøv igjen"
 }

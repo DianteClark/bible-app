@@ -822,5 +822,13 @@
 "r.passage": "Bài đọc hôm nay",
 "r.passage2": "Đoạn Kinh Thánh",
 "r.wholech": "Cả chương",
-"r.passdone": "Đã đọc xong"
+"r.passdone": "Đã đọc xong",
+"app.updated": "Lamp đã được cập nhật lên phiên bản mới nhất",
+"app.offline": "Bạn đang ngoại tuyến. Các chương đã mở và âm thanh đã lưu vẫn dùng được.",
+"app.online": "Đã có mạng trở lại",
+"r.notesaved": "Đã lưu ghi chú",
+"au.near": "bắt đầu gần chương này",
+"app.offpage": "Trang này chưa được lưu trên thiết bị của bạn.",
+"app.offpagesub": "Hãy kết nối internet để mở. Để đọc ở bất cứ đâu, hãy tải một bản dịch trong Cài đặt → Đọc ngoại tuyến.",
+"app.retry": "Thử lại"
 }

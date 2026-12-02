@@ -822,5 +822,13 @@
 "r.passage": "Dagens læsning",
 "r.passage2": "Afsnit",
 "r.wholech": "Hele kapitlet",
-"r.passdone": "Læsningen er færdig"
+"r.passdone": "Læsningen er færdig",
+"app.updated": "Lamp er opdateret til den nyeste version",
+"app.offline": "Du er offline. Kapitler, du har åbnet, og gemt lyd virker stadig.",
+"app.online": "Online igen",
+"r.notesaved": "Note gemt",
+"au.near": "starter tæt på dette kapitel",
+"app.offpage": "Denne side er ikke gemt på din enhed endnu.",
+"app.offpagesub": "Gå på internettet for at åbne den. Vil du kunne læse overalt, så download en oversættelse under Indstillinger → Læs offline.",
+"app.retry": "Prøv igen"
 }

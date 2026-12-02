@@ -822,5 +822,13 @@
 "r.passage": "Lecture du jour",
 "r.passage2": "Passage",
 "r.wholech": "Tout le chapitre",
-"r.passdone": "Lecture terminée"
+"r.passdone": "Lecture terminée",
+"app.updated": "Lamp a été mis à jour vers la dernière version",
+"app.offline": "Vous êtes hors ligne. Les chapitres déjà ouverts et l’audio enregistré fonctionnent toujours.",
+"app.online": "De nouveau en ligne",
+"r.notesaved": "Note enregistrée",
+"au.near": "commence près de ce chapitre",
+"app.offpage": "Cette page n’est pas encore enregistrée sur votre appareil.",
+"app.offpagesub": "Connectez-vous à internet pour l’ouvrir. Pour lire partout, téléchargez une traduction dans Réglages → Lire hors ligne.",
+"app.retry": "Réessayer"
 }

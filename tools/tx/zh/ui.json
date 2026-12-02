@@ -822,5 +822,13 @@
 "r.passage": "今日读经",
 "r.passage2": "经文段落",
 "r.wholech": "整章",
-"r.passdone": "读完了"
+"r.passdone": "读完了",
+"app.updated": "Lamp 已更新到最新版本",
+"app.offline": "你已离线。打开过的章节和已保存的音频仍可使用。",
+"app.online": "已重新联网",
+"r.notesaved": "笔记已保存",
+"au.near": "从这一章附近开始",
+"app.offpage": "此页面尚未保存在你的设备上。",
+"app.offpagesub": "请连接网络后打开。如需随时随地阅读，请在设置 → 离线阅读中下载译本。",
+"app.retry": "重试"
 }

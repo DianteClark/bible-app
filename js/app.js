@@ -1,5 +1,5 @@
 // Lamp — app shell & router
-import { $, $$ } from './ui.js';
+import { $, $$, esc } from './ui.js';
 import { state, markActive, onChange } from './store.js';
 import * as bible from './bible.js';
 import * as tts from './tts.js';
@@ -91,7 +91,11 @@ addEventListener('resize', fitTitle);
 
 let lastHash = location.hash || '#/';
 let routeSeq = 0;
+// A new version of the app was installed while this one is open. Pages load their code lazily, so
+// mixing old and new files could break a page: reload on the next navigation (unless audio is playing).
+let updateReady = false;
 async function route() {
+  if (updateReady && !tts.isPlaying() && !music.nowPlaying().playing) { updateReady = false; sessionStorage.setItem('lamp.updated', '1'); location.reload(); return; }
   const my = ++routeSeq;
   const hash = location.hash.slice(1) || '/';
   scrollPos.set(lastHash, scrollY);
@@ -124,7 +128,13 @@ async function route() {
     setActions: (...a) => live() ? setActions(...a) : document.createElement('div') };
   let c;
   try { c = await mod.render(ctx); }
-  catch (e) { console.error(e); box.innerHTML = `<div class="empty"><div class="big">⚠️</div>${t('g.error', "Something went wrong loading this page.")}<br><span class="small muted">${e.message}</span></div>`; }
+  catch (e) {
+    console.error(e);
+    const off = !navigator.onLine || /fetch|network|load/i.test(e.message || '');
+    box.innerHTML = off
+      ? `<div class="empty"><div class="big">📴</div><b>${t('app.offpage', 'This page isn’t saved on your device yet.')}</b><br><span class="small muted">${t('app.offpagesub', 'Connect to the internet to open it. To read anywhere, download a translation in Settings → Read offline.')}</span><br><div class="row" style="justify-content:center;gap:8px;margin-top:14px"><button class="btn sm primary" onclick="location.reload()">↻ ${t('app.retry', 'Try again')}</button><a class="btn sm" href="#/me/settings">⚙️ ${t('settings')}</a></div></div>`
+      : `<div class="empty"><div class="big">⚠️</div>${t('g.error', "Something went wrong loading this page.")}<br><span class="small muted">${esc(e.message)}</span><br><button class="btn sm" style="margin-top:12px" onclick="location.reload()">↻ ${t('app.retry', 'Try again')}</button></div>`;
+  }
   if (!live()) { try { c && c(); } catch { } return; }
   cleanup = c;
   if (query.v) return;
@@ -143,7 +153,7 @@ async function boot() {
   top.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' }); document.body.appendChild(top);
   let ticking = false;
   addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { top.classList.toggle('show', scrollY > innerHeight * 1.5); ticking = false; }); }, { passive: true });
-  $('#backBtn').onclick = () => { if (navDepth > 0) history.back(); else location.hash = '#/'; };
+  $('#backBtn').onclick = () => { if (navDepth > 0 && stack.length > 1) history.back(); else location.hash = '#/'; };
   let booted = false;
   // Before the Bible index has loaded, the first route() below picks up the latest hash.
   window.addEventListener('hashchange', () => { navDepth++; if (booted) route(); });
@@ -161,8 +171,17 @@ async function boot() {
   evaluate(true);
   booted = true;
   await route();
+  if (sessionStorage.getItem('lamp.updated')) { sessionStorage.removeItem('lamp.updated'); import('./ui.js').then(u => u.toast('✨ ' + t('app.updated', 'Lamp was updated to the newest version'))); }
+  // Say when the connection drops: saved chapters and audio keep working.
+  addEventListener('offline', () => import('./ui.js').then(u => u.toast('📴 ' + t('app.offline', 'You’re offline. Chapters you’ve opened and saved audio still work.'))));
+  addEventListener('online', () => import('./ui.js').then(u => u.toast('📶 ' + t('app.online', 'Back online'))));
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => { });
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) updateReady = true; });
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      // An installed app can stay open for days: look for a new version whenever it comes back to the front.
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => { }); });
+    }).catch(() => { });
     if (state.settings.remind?.on) import('./remind.js').then(R => R.refresh());
   }
 }

@@ -822,5 +822,13 @@
 "r.passage": "Leitura de hoje",
 "r.passage2": "Passagem",
 "r.wholech": "Capítulo inteiro",
-"r.passdone": "Leitura concluída"
+"r.passdone": "Leitura concluída",
+"app.updated": "O Lamp foi atualizado para a versão mais recente",
+"app.offline": "Você está offline. Os capítulos que você abriu e o áudio salvo continuam funcionando.",
+"app.online": "Online de novo",
+"r.notesaved": "Nota salva",
+"au.near": "começa perto deste capítulo",
+"app.offpage": "Esta página ainda não está salva no seu aparelho.",
+"app.offpagesub": "Conecte-se à internet para abri-la. Para ler em qualquer lugar, baixe uma tradução em Configurações → Ler sem internet.",
+"app.retry": "Tentar de novo"
 }

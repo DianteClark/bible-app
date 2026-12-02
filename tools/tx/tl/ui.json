@@ -822,5 +822,13 @@
 "r.passage": "Babasahin ngayon",
 "r.passage2": "Sipi",
 "r.wholech": "Buong kabanata",
-"r.passdone": "Tapos na ang pagbasa"
+"r.passdone": "Tapos na ang pagbasa",
+"app.updated": "Na-update ang Lamp sa pinakabagong bersyon",
+"app.offline": "Offline ka. Gumagana pa rin ang mga kabanatang nabuksan mo at ang naka-save na audio.",
+"app.online": "Online na ulit",
+"r.notesaved": "Na-save ang tala",
+"au.near": "nagsisimula malapit sa kabanatang ito",
+"app.offpage": "Hindi pa naka-save ang pahinang ito sa device mo.",
+"app.offpagesub": "Kumonekta sa internet para mabuksan ito. Para makabasa kahit saan, mag-download ng salin sa Settings → Magbasa nang offline.",
+"app.retry": "Subukan ulit"
 }

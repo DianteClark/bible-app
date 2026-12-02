@@ -48,10 +48,17 @@ export function season(now = new Date()) {
   if (d >= addDays(e, -46) && d < addDays(e, -7)) return 'lent';
   return '';
 }
+/** Seasonal plans follow the calendar: Advent day 1 is December 1 even if you start it on the 5th. */
+function startKey(p, now = new Date()) {
+  if (!p.season || season(now) !== p.season) return todayKey(now);
+  const y = now.getFullYear(), e = easter(y);
+  const d = p.season === 'advent' ? new Date(y, 11, 1) : p.season === 'lent' ? addDays(e, -46) : addDays(e, -7);
+  return todayKey(d);
+}
 const pTitle = p => t('plan.' + p.id, p.title), pSub = p => t('plan.' + p.id + '.sub', p.sub);
 
 function store() { state.plans ||= {}; return state.plans; }
-const dayIndex = pr => Math.max(0, Math.floor((new Date(todayKey()) - new Date(pr.start)) / 864e5));
+const dayIndex = pr => Math.max(0, Math.round((new Date(todayKey() + 'T12:00:00') - new Date(pr.start + 'T12:00:00')) / 864e5));
 export function activePlans() {
   const s = store();
   return PLANS.filter(p => s[p.id] && !s[p.id].finished).map(p => {
@@ -103,7 +110,7 @@ function planView({ el, setTitle, query }, p) {
         <button class="btn primary block" id="go">${t('pl.begin', 'Start today')}</button></div>
         <h3 class="h" style="margin-top:22px">${t('pl.preview', 'First week')}</h3>
         <div class="card list">${days.slice(0, 7).map((d, i) => `<div class="list-item"><b style="width:52px">${dayLbl(i + 1)}</b><div class="li-main small">${esc(d.map(r => bible.refLabel(r)).join(', '))}</div></div>`).join('')}</div>`;
-      el.querySelector('#go').onclick = () => { s[p.id] = { start: todayKey(), done: {} }; save(); draw(); toast('📅 ' + t('pl.started', 'Plan started!')); };
+      el.querySelector('#go').onclick = () => { s[p.id] = { start: startKey(p), done: {} }; save(); draw(); toast('📅 ' + t('pl.started', 'Plan started!')); };
       return;
     }
     const done = Object.keys(pr.done).length;
@@ -141,10 +148,23 @@ export function onChapterRead() {
   const s = store();
   for (const p of PLANS) {
     const pr = s[p.id]; if (!pr || pr.finished) continue;
-    const startT = new Date(pr.start).getTime();
+    const startT = new Date(pr.start + 'T00:00:00').getTime(); // local midnight (a bare date would be read as UTC)
+    // Passage days (Advent's Luke 1:5–25, Luke 1:26–38…) can share a chapter, so finishing a chapter
+    // must not tick them all. A passage counts when it was read from the plan (state.readP), or,
+    // once per chapter, when that chapter has just been finished.
+    const used = new Set(), fresh = Date.now() - 20000;
+    for (const k in state.readP || {}) if (state.readP[k] >= fresh) used.add(k.split('.').slice(0, 2).join('.'));
     p.build().forEach((d, i) => {
       if (pr.done[i]) return;
-      if (d.every(r => { const { book, ch } = bible.parseRef(r); return (state.read[`${book}.${ch}`] || 0) >= startT; })) pr.done[i] = Date.now();
+      const claim = [];
+      const ok = d.every(r => {
+        const { book, ch, v1, v2 } = bible.parseRef(r), c = `${book}.${ch}`, at = state.read[c] || 0;
+        if (!v1) return at >= startT;
+        if ((state.readP?.[`${c}.${v1}-${v2}`] || 0) >= startT) return true;
+        if (at >= Math.max(startT, fresh) && !used.has(c)) { claim.push(c); return true; }
+        return false;
+      });
+      if (ok) { pr.done[i] = Date.now(); claim.forEach(c => used.add(c)); }
     });
     if (Object.keys(pr.done).length === p.days && !pr.finished) { pr.finished = Date.now(); confetti(140); }
     G.push(p.id, Object.keys(pr.done).length);
@@ -164,7 +184,7 @@ function askName() {
 async function joinFlow(p, code) {
   const s = store();
   if (!(await askName())) { location.replace('#/plans/' + p.id); return; }
-  if (!s[p.id]) { s[p.id] = { start: todayKey(), done: {} }; save(); }
+  if (!s[p.id]) { s[p.id] = { start: startKey(p), done: {} }; save(); }
   try { await G.join(p.id, code, Object.keys(s[p.id].done).length); toast('👥 ' + t('gr.joined', 'You joined the group!')); }
   catch (e) { toast(e.message); }
   location.replace('#/plans/' + p.id);

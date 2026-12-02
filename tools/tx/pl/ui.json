@@ -822,5 +822,13 @@
 "r.passage": "Dzisiejsze czytanie",
 "r.passage2": "Fragment",
 "r.wholech": "Cały rozdział",
-"r.passdone": "Czytanie ukończone"
+"r.passdone": "Czytanie ukończone",
+"app.updated": "Lamp został zaktualizowany do najnowszej wersji",
+"app.offline": "Jesteś offline. Otwarte już rozdziały i zapisane nagrania nadal działają.",
+"app.online": "Znowu online",
+"r.notesaved": "Notatka zapisana",
+"au.near": "zaczyna się w pobliżu tego rozdziału",
+"app.offpage": "Ta strona nie jest jeszcze zapisana na twoim urządzeniu.",
+"app.offpagesub": "Połącz się z internetem, aby ją otworzyć. Aby czytać wszędzie, pobierz przekład w Ustawienia → Czytaj offline.",
+"app.retry": "Spróbuj ponownie"
 }

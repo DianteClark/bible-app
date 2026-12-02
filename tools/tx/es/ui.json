@@ -822,5 +822,13 @@
 "r.passage": "Lectura de hoy",
 "r.passage2": "Pasaje",
 "r.wholech": "Capítulo completo",
-"r.passdone": "Lectura terminada"
+"r.passdone": "Lectura terminada",
+"app.updated": "Lamp se actualizó a la versión más reciente",
+"app.offline": "Estás sin conexión. Los capítulos que abriste y el audio guardado siguen funcionando.",
+"app.online": "De nuevo en línea",
+"r.notesaved": "Nota guardada",
+"au.near": "empieza cerca de este capítulo",
+"app.offpage": "Esta página aún no está guardada en tu dispositivo.",
+"app.offpagesub": "Conéctate a internet para abrirla. Para leer en cualquier lugar, descarga una traducción en Ajustes → Leer sin conexión.",
+"app.retry": "Reintentar"
 }

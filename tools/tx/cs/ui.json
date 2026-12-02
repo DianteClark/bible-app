@@ -822,5 +822,13 @@
 "r.passage": "Dnešní čtení",
 "r.passage2": "Úryvek",
 "r.wholech": "Celá kapitola",
-"r.passdone": "Čtení dokončeno"
+"r.passdone": "Čtení dokončeno",
+"app.updated": "Lamp byl aktualizován na nejnovější verzi",
+"app.offline": "Jsi offline. Kapitoly, které jsi otevřel, a uložené nahrávky dál fungují.",
+"app.online": "Zase online",
+"r.notesaved": "Poznámka uložena",
+"au.near": "začíná poblíž této kapitoly",
+"app.offpage": "Tato stránka zatím není uložená ve tvém zařízení.",
+"app.offpagesub": "Pro otevření se připoj k internetu. Chceš-li číst kdekoli, stáhni si překlad v Nastavení → Čtení offline.",
+"app.retry": "Zkusit znovu"
 }

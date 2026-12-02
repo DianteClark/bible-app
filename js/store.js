@@ -77,6 +77,7 @@ export function mergeState(inc) {
   for (const k in inc.notes || {}) s.notes[k] = newer(s.notes[k], inc.notes[k]);
   Object.assign(s.bookmarks, inc.bookmarks || {});
   Object.assign(s.read, inc.read || {});
+  if (inc.readP) s.readP = { ...inc.readP, ...(s.readP || {}) };
   Object.assign(s.daily, inc.daily || {});
   Object.assign(s.stories, inc.stories || {});
   for (const k in inc.ach || {}) s.ach[k] = Math.min(s.ach[k] || Infinity, inc.ach[k]);
