@@ -818,5 +818,9 @@
 "r.awakesub": "Pinahihinto ng mga telepono ang boses na nagbabasa kapag natulog ang screen. Patuloy na tumutugtog ang narrated na Bibliya kahit nakapatay ang screen.",
 "r.taptip": "I-tap ulit ang talata para i-highlight, magdagdag ng tala, o i-share.",
 "r.taptrack": "I-tap ang talata para markahan kung nasaan ka",
-"r.taptracksub": "Umiilaw ito gaya ng sa pagbasa nang malakas. I-tap ulit para i-highlight, magdagdag ng tala, o i-share."
+"r.taptracksub": "Umiilaw ito gaya ng sa pagbasa nang malakas. I-tap ulit para i-highlight, magdagdag ng tala, o i-share.",
+"r.passage": "Babasahin ngayon",
+"r.passage2": "Sipi",
+"r.wholech": "Buong kabanata",
+"r.passdone": "Tapos na ang pagbasa"
 }

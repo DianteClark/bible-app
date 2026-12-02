@@ -818,5 +818,9 @@
 "r.awakesub": "Telefoner stoppar uppläsningsrösten när skärmen somnar. Inlästa biblar fortsätter spela med skärmen avstängd.",
 "r.taptip": "Tryck på versen igen för att markera, skriva en anteckning eller dela.",
 "r.taptrack": "Tryck på en vers för att markera var du är",
-"r.taptracksub": "Den lyser upp som vid uppläsning. Tryck igen för att markera, skriva en anteckning eller dela."
+"r.taptracksub": "Den lyser upp som vid uppläsning. Tryck igen för att markera, skriva en anteckning eller dela.",
+"r.passage": "Dagens läsning",
+"r.passage2": "Avsnitt",
+"r.wholech": "Hela kapitlet",
+"r.passdone": "Läsningen är klar"
 }

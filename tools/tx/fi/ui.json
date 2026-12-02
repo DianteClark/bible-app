@@ -818,5 +818,9 @@
 "r.awakesub": "Puhelimet pysäyttävät lukuäänen, kun näyttö sammuu. Luetut Raamatut jatkavat soimista näytön ollessa pois päältä.",
 "r.taptip": "Napauta jaetta uudelleen korostaaksesi sen, lisätäksesi muistiinpanon tai jakaaksesi sen.",
 "r.taptrack": "Merkitse kohtasi napauttamalla jaetta",
-"r.taptracksub": "Se hehkuu kuten ääneen luettaessa. Napauta uudelleen korostaaksesi, lisätäksesi muistiinpanon tai jakaaksesi."
+"r.taptracksub": "Se hehkuu kuten ääneen luettaessa. Napauta uudelleen korostaaksesi, lisätäksesi muistiinpanon tai jakaaksesi.",
+"r.passage": "Päivän luku",
+"r.passage2": "Kohta",
+"r.wholech": "Koko luku",
+"r.passdone": "Luku tehty"
 }

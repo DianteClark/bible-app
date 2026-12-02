@@ -83,9 +83,20 @@ export async function render(ctx) {
   const vEls = () => [...el.querySelectorAll('.verse')];
   const vEl = v => el.querySelector(`.verse[data-v="${v}"]`);
 
+  // A passage (from a reading plan, a hymn, a topic…): shade every verse in it, not just the first.
+  const pFrom = +query.v || 0, pTo = pFrom && +query.to > pFrom ? +query.to : 0;
+  if (pTo) {
+    nums.filter(v => v >= pFrom && v <= pTo).forEach(v => vEl(v)?.classList.add('passage'));
+    vEl(pFrom)?.classList.add('p-start'); vEl(pTo)?.classList.add('p-end');
+    const bar = document.createElement('div');
+    bar.className = 'passage-bar';
+    bar.innerHTML = `<span>📖 ${query.plan ? t('r.passage', 'Today’s reading') : t('r.passage2', 'Passage')}: <b>${esc(name)} ${ch}:${pFrom}–${pTo}</b></span><button class="chip sm-chip" id="pAll">${t('r.wholech', 'Whole chapter')}</button>`;
+    el.querySelector('#verses').before(bar);
+    bar.querySelector('#pAll').onclick = () => { el.querySelectorAll('.verse.passage').forEach(n => n.classList.remove('passage', 'p-start', 'p-end')); bar.remove(); };
+  }
   if (query.v) {
     const target = vEl(+query.v);
-    if (target) setTimeout(() => { target.scrollIntoView({ block: 'center' }); target.classList.add('flash'); }, 60);
+    if (target) setTimeout(() => { target.scrollIntoView({ block: pTo ? 'start' : 'center' }); if (pTo) scrollBy(0, -110); target.classList.add('flash'); }, 60);
   }
 
   // ---------- mark read ----------
@@ -219,13 +230,17 @@ export async function render(ctx) {
   const markUser = () => { if (Date.now() - autoScrolling > 900) userScrollT = Date.now(); };
   addEventListener('touchmove', markUser, { passive: true }); addEventListener('wheel', markUser, { passive: true });
   function listen(fromV) {
+    if (fromV == null && pTo && el.querySelector('.verse.passage') && !(place >= pFrom && place <= pTo)) fromV = pFrom;
     if (fromV == null && place && place !== nums[0] && nums.includes(place)) fromV = place;
     if (fromV == null) {
       const at = state.ttsAt;
       fromV = at && at.k === chKey && nums.includes(at.v) && at.v !== nums[0] ? at.v : nums[0];
       if (fromV !== nums[0]) toast('▶ ' + t('au.resumev', 'Picking up at verse {n}').replace('{n}', fromV));
     }
-    const items = nums.filter(v => v >= fromV).map(v => ({ id: v, text: verses[v - 1] }));
+    // In a passage, read just the passage (starting from its first verse unless you picked another inside it).
+    const inP = () => pTo && el.querySelector('.verse.passage');
+    if (inP() && (fromV < pFrom || fromV > pTo)) fromV = pFrom;
+    const items = nums.filter(v => v >= fromV && (!inP() || v <= pTo)).map(v => ({ id: v, text: verses[v - 1] }));
     if (fromV === nums[0]) items.unshift({ id: 0, text: `${name} ${ch}.` });
     tts.play(items, {
       lang, label: `${name} ${ch}`,
@@ -239,6 +254,7 @@ export async function render(ctx) {
         if (state.ttsAt?.k === chKey) { delete state.ttsAt; save(); }
         markRead(true);
         if (Sleep.atChapterEnd()) return;
+        if (inP()) { toast(t('r.passdone', 'Reading complete')); return; }
         if (state.settings.autoNext && next) { sessionStorage.setItem('lamp.autoplay', '1'); location.hash = url(next); }
       },
       onStop: () => vEls().forEach(n => n.classList.remove('speaking')),

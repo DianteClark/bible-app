@@ -818,5 +818,9 @@
 "r.awakesub": "Telefony při uspání obrazovky čtecí hlas zastaví. Namluvené Bible hrají i při vypnuté obrazovce.",
 "r.taptip": "Klepni na verš znovu a můžeš ho zvýraznit, přidat poznámku nebo sdílet.",
 "r.taptrack": "Klepnutím na verš si označíš, kde jsi",
-"r.taptracksub": "Rozsvítí se jako při čtení nahlas. Dalším klepnutím ho zvýrazníš, přidáš poznámku nebo sdílíš."
+"r.taptracksub": "Rozsvítí se jako při čtení nahlas. Dalším klepnutím ho zvýrazníš, přidáš poznámku nebo sdílíš.",
+"r.passage": "Dnešní čtení",
+"r.passage2": "Úryvek",
+"r.wholech": "Celá kapitola",
+"r.passdone": "Čtení dokončeno"
 }

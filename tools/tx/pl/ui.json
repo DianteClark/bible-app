@@ -818,5 +818,9 @@
 "r.awakesub": "Telefony zatrzymują głos lektora, gdy ekran się wygasza. Nagrane Biblie grają dalej przy wyłączonym ekranie.",
 "r.taptip": "Dotknij werset jeszcze raz, aby go zaznaczyć, dodać notatkę lub udostępnić.",
 "r.taptrack": "Dotknij wersetu, aby zaznaczyć, gdzie jesteś",
-"r.taptracksub": "Podświetla się jak przy czytaniu na głos. Dotknij go ponownie, aby zaznaczyć, dodać notatkę lub udostępnić."
+"r.taptracksub": "Podświetla się jak przy czytaniu na głos. Dotknij go ponownie, aby zaznaczyć, dodać notatkę lub udostępnić.",
+"r.passage": "Dzisiejsze czytanie",
+"r.passage2": "Fragment",
+"r.wholech": "Cały rozdział",
+"r.passdone": "Czytanie ukończone"
 }

@@ -818,5 +818,9 @@
 "r.awakesub": "Điện thoại sẽ dừng giọng đọc khi màn hình tắt. Kinh Thánh có người đọc vẫn tiếp tục phát khi tắt màn hình.",
 "r.taptip": "Chạm vào câu một lần nữa để tô sáng, ghi chú hoặc chia sẻ.",
 "r.taptrack": "Chạm vào một câu để đánh dấu chỗ đang đọc",
-"r.taptracksub": "Câu sẽ sáng lên như khi đọc to. Chạm lần nữa để tô sáng, ghi chú hoặc chia sẻ."
+"r.taptracksub": "Câu sẽ sáng lên như khi đọc to. Chạm lần nữa để tô sáng, ghi chú hoặc chia sẻ.",
+"r.passage": "Bài đọc hôm nay",
+"r.passage2": "Đoạn Kinh Thánh",
+"r.wholech": "Cả chương",
+"r.passdone": "Đã đọc xong"
 }

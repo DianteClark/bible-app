@@ -82,7 +82,8 @@ export async function passage(ref, trId = state.settings.tr) {
 
 export function readerUrl(ref, trId) {
   const r = typeof ref === 'string' ? parseRef(ref) : ref;
-  return `#/read/${trId || trFor(r.book)}/${r.book}/${r.ch}${r.v1 ? '?v=' + r.v1 : ''}`;
+  // A range (e.g. a plan's reading, JHN.1.1-14) also passes its end, so the reader can show the whole passage.
+  return `#/read/${trId || trFor(r.book)}/${r.book}/${r.ch}${r.v1 ? '?v=' + r.v1 + (r.v2 && r.v2 > r.v1 ? '&to=' + r.v2 : '') : ''}`;
 }
 
 export const secName = k => t('sec.' + k, SECTIONS[k]);

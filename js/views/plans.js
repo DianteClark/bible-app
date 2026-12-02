@@ -117,7 +117,7 @@ function planView({ el, setTitle, query }, p) {
         <div class="card plan-day ${pr.done[i] ? 'done' : ''} ${i === next ? 'next' : ''}" id="d${i}">
           <button class="check" data-day="${i}" aria-label="done">${pr.done[i] ? '✓' : ''}</button>
           <div style="flex:1;min-width:0"><div class="small muted">${dayLbl(i + 1)}</div>
-            <div class="chips">${d.map(r => { const { book, ch } = bible.parseRef(r); const rd = state.read[`${book}.${ch}`]; return `<a class="chip ${rd ? 'active' : ''}" href="${bible.readerUrl(r)}?plan=${p.id}">${rd ? '✓ ' : ''}${esc(bible.refLabel(r))}</a>`; }).join('')}</div></div>
+            <div class="chips">${d.map(r => { const { book, ch } = bible.parseRef(r); const rd = state.read[`${book}.${ch}`]; return `<a class="chip ${rd ? 'active' : ''}" href="${bible.readerUrl(r)}${bible.readerUrl(r).includes('?') ? '&' : '?'}plan=${p.id}">${rd ? '✓ ' : ''}${esc(bible.refLabel(r))}</a>`; }).join('')}</div></div>
         </div>`).join('')}</div>
       <button class="btn block ghost" id="reset" style="margin-top:18px">${t('pl.reset', 'Restart or leave this plan')}</button>`;
     el.querySelectorAll('[data-day]').forEach(b => b.onclick = () => toggle(+b.dataset.day));

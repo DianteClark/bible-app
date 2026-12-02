@@ -818,5 +818,9 @@
 "r.awakesub": "Telefoner stopper opplesningsstemmen når skjermen går i dvale. Innleste bibler spiller videre med skjermen av.",
 "r.taptip": "Trykk på verset igjen for å utheve, skrive et notat eller dele.",
 "r.taptrack": "Trykk på et vers for å markere hvor du er",
-"r.taptracksub": "Det lyser opp som ved opplesning. Trykk igjen for å utheve, skrive et notat eller dele."
+"r.taptracksub": "Det lyser opp som ved opplesning. Trykk igjen for å utheve, skrive et notat eller dele.",
+"r.passage": "Dagens lesning",
+"r.passage2": "Avsnitt",
+"r.wholech": "Hele kapitlet",
+"r.passdone": "Lesningen er ferdig"
 }

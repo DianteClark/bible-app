@@ -818,5 +818,9 @@
 "r.awakesub": "A telefonok leállítják a felolvasó hangot, amikor a képernyő elalszik. A hangoskönyv-bibliák kikapcsolt képernyővel is szólnak tovább.",
 "r.taptip": "Koppints újra a versre a kiemeléshez, jegyzethez vagy megosztáshoz.",
 "r.taptrack": "Koppints egy versre, hogy megjelöld, hol tartasz",
-"r.taptracksub": "Úgy világít, mint felolvasáskor. Koppints rá újra a kiemeléshez, jegyzethez vagy megosztáshoz."
+"r.taptracksub": "Úgy világít, mint felolvasáskor. Koppints rá újra a kiemeléshez, jegyzethez vagy megosztáshoz.",
+"r.passage": "A mai igeszakasz",
+"r.passage2": "Szakasz",
+"r.wholech": "Az egész fejezet",
+"r.passdone": "Az olvasás kész"
 }

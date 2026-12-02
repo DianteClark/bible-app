@@ -818,5 +818,9 @@
 "r.awakesub": "Los teléfonos detienen la voz de lectura cuando la pantalla se apaga. Las Biblias narradas siguen sonando con la pantalla apagada.",
 "r.taptip": "Toca el versículo otra vez para resaltarlo, añadir una nota o compartirlo.",
 "r.taptrack": "Toca un versículo para marcar por dónde vas",
-"r.taptracksub": "Se ilumina como en la lectura en voz alta. Tócalo otra vez para resaltarlo, añadir una nota o compartirlo."
+"r.taptracksub": "Se ilumina como en la lectura en voz alta. Tócalo otra vez para resaltarlo, añadir una nota o compartirlo.",
+"r.passage": "Lectura de hoy",
+"r.passage2": "Pasaje",
+"r.wholech": "Capítulo completo",
+"r.passdone": "Lectura terminada"
 }

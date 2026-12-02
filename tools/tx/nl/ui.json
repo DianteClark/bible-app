@@ -818,5 +818,9 @@
 "r.awakesub": "Telefoons stoppen de voorleesstem als het scherm uitgaat. Ingesproken bijbels spelen door met het scherm uit.",
 "r.taptip": "Tik nog eens op het vers om het te markeren, een notitie te maken of te delen.",
 "r.taptrack": "Tik op een vers om je plek te markeren",
-"r.taptracksub": "Het licht op zoals bij voorlezen. Tik er nog eens op om te markeren, een notitie te maken of te delen."
+"r.taptracksub": "Het licht op zoals bij voorlezen. Tik er nog eens op om te markeren, een notitie te maken of te delen.",
+"r.passage": "Lezing van vandaag",
+"r.passage2": "Gedeelte",
+"r.wholech": "Heel het hoofdstuk",
+"r.passdone": "Lezing klaar"
 }
