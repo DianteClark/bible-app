@@ -1,0 +1,23 @@
+{
+"advent|intro": "Zapalaj świecę w każdą niedzielę Adwentu, czekając na Boże Narodzenie. Przeczytajcie razem fragment, porozmawiajcie o nim i módlcie się.",
+"advent|candles.0.name": "Nadzieja",
+"advent|candles.0.text": "Długo przed narodzeniem Jezusa Bóg obiecał światło ludowi, który chodził w ciemności. Nasza nadzieja to nie pobożne życzenie: opiera się na Bogu, który dotrzymuje obietnic.",
+"advent|candles.0.ask": "Na co masz nadzieję w te święta? Której Bożej obietnicy możesz się trzymać?",
+"advent|candles.0.prayer": "Boże obietnic, napełnij nas nadzieją, gdy czekamy na Jezusa, Światłość świata. Amen.",
+"advent|candles.1.name": "Pokój",
+"advent|candles.1.text": "Zachariasz śpiewał, że Bóg skieruje nasze kroki na drogę pokoju. Jezus przyszedł, by zaprowadzić pokój między nami a Bogiem i dać nam swój pokój w każdej burzy.",
+"advent|candles.1.ask": "Gdzie teraz potrzebujesz Bożego pokoju? Z kim mógłbyś się pojednać?",
+"advent|candles.1.prayer": "Książę Pokoju, uspokój nasze serca i uczyń nas ludźmi, którzy niosą Twój pokój innym. Amen.",
+"advent|candles.2.name": "Radość",
+"advent|candles.2.text": "Anioł przyniósł dobrą nowinę o wielkiej radości dla całego ludu. Ta radość nie zależy od tego, jak mija dzień; płynie z tego, że narodził się nam Zbawiciel.",
+"advent|candles.2.ask": "Co daje ci prawdziwą radość? Jak możesz w tym tygodniu podzielić się z kimś dobrą nowiną o Jezusie?",
+"advent|candles.2.prayer": "Panie, dziękujemy za wielką radość z Jezusa. Niech nasz dom będzie pełen Twojej radości. Amen.",
+"advent|candles.3.name": "Miłość",
+"advent|candles.3.text": "Tak bardzo Bóg umiłował świat, że dał swojego jedynego Syna. Boże Narodzenie to historia miłości, która zeszła aż do nas i zaprasza nas, byśmy tak samo kochali innych.",
+"advent|candles.3.ask": "Jak Bóg okazał ci swoją miłość? Kto w tym tygodniu potrzebuje poczuć się kochany i co mógłbyś zrobić?",
+"advent|candles.3.prayer": "Kochający Ojcze, dziękujemy, że dałeś nam Jezusa. Pomóż nam kochać się nawzajem tak, jak Ty nas kochasz. Amen.",
+"advent|candles.4.name": "Chrystus",
+"advent|candles.4.text": "Czekanie się skończyło: Jezus się narodził! Środkowa świeca świeci dla Niego, Słowa, które stało się ciałem i zamieszkało wśród nas, pełne łaski i prawdy.",
+"advent|candles.4.ask": "Która część historii Bożego Narodzenia znaczy dla ciebie najwięcej w tym roku?",
+"advent|candles.4.prayer": "Jezu, witaj! Uwielbiamy Cię, nasz Zbawicielu i Królu. Dziękujemy, że przyszedłeś do nas. Amen."
+}

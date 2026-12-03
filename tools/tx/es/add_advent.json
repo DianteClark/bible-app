@@ -1,0 +1,23 @@
+{
+"advent|intro": "Enciende una vela cada domingo de Adviento mientras esperan la Navidad. Lean juntos el pasaje, hablen de él y oren.",
+"advent|candles.0.name": "Esperanza",
+"advent|candles.0.text": "Mucho antes de que naciera Jesús, Dios prometió una luz para el pueblo que andaba en tinieblas. Nuestra esperanza no es una ilusión: descansa en un Dios que cumple sus promesas.",
+"advent|candles.0.ask": "¿Qué esperas esta Navidad? ¿Qué promesa de Dios puedes sostener?",
+"advent|candles.0.prayer": "Dios de las promesas, llénanos de esperanza mientras esperamos a Jesús, la Luz del mundo. Amén.",
+"advent|candles.1.name": "Paz",
+"advent|candles.1.text": "Zacarías cantó que Dios guiaría nuestros pies por el camino de la paz. Jesús vino a hacer la paz entre nosotros y Dios, y a darnos su paz en cada tormenta.",
+"advent|candles.1.ask": "¿Dónde necesitas ahora la paz de Dios? ¿Con quién podrías hacer las paces?",
+"advent|candles.1.prayer": "Príncipe de Paz, calma nuestro corazón y haznos personas que llevan tu paz a los demás. Amén.",
+"advent|candles.2.name": "Gozo",
+"advent|candles.2.text": "El ángel trajo buenas noticias de gran gozo para todo el pueblo. Este gozo no depende de cómo vaya el día; viene de saber que nos ha nacido un Salvador.",
+"advent|candles.2.ask": "¿Qué te da verdadero gozo? ¿Cómo puedes compartir esta semana la buena noticia de Jesús con alguien?",
+"advent|candles.2.prayer": "Señor, gracias por el gran gozo de Jesús. Que nuestro hogar esté lleno de tu gozo. Amén.",
+"advent|candles.3.name": "Amor",
+"advent|candles.3.text": "Tanto amó Dios al mundo que dio a su Hijo único. La Navidad es la historia de un amor que bajó hasta nosotros y nos invita a amar a otros de la misma manera.",
+"advent|candles.3.ask": "¿Cómo te ha mostrado Dios su amor? ¿Quién necesita sentirse amado esta semana y qué podrías hacer?",
+"advent|candles.3.prayer": "Padre amoroso, gracias por darnos a Jesús. Ayúdanos a amarnos unos a otros como tú nos amas. Amén.",
+"advent|candles.4.name": "Cristo",
+"advent|candles.4.text": "¡Se acabó la espera: Jesús ha nacido! La vela del centro brilla por él, el Verbo que se hizo carne y habitó entre nosotros, lleno de gracia y de verdad.",
+"advent|candles.4.ask": "¿Qué parte de la historia de Navidad significa más para ti este año?",
+"advent|candles.4.prayer": "¡Bienvenido, Jesús! Te adoramos, nuestro Salvador y Rey. Gracias por venir a nosotros. Amén."
+}

@@ -45,6 +45,7 @@ export async function render(ctx) {
     <div class="section list">
       <a class="list-item" href="#/me/sync"><span>🔄</span><div class="li-main"><div class="li-title">${tx('m.move', 'Move to another device')}</div><div class="li-sub">${tx('m.movesub', 'Transfer code: no account needed')}</div></div><span class="chev">›</span></a>
       <button class="list-item" id="langBtn"><span>🌐</span><div class="li-main"><div class="li-title">${esc(tx('lang'))}</div><div class="li-sub">${esc(langInfo().flag + ' ' + langInfo().name)}</div></div><span class="chev">›</span></button>
+      <a class="list-item" href="#/drive"><span>🚗</span><div class="li-main"><div class="li-title">${tx('dr.title', 'Driving mode')}</div><div class="li-sub">${tx('dr.sub', 'Big buttons for listening in the car')}</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/help"><span>📞</span><div class="li-main"><div class="li-title">${tx('hp.now', 'Need help now?')}</div><div class="li-sub">${tx('hp.melink', 'Free crisis lines you can reach any time')}</div></div><span class="chev">›</span></a>
       <a class="list-item" href="#/me/settings"><span>⚙️</span><div class="li-main"><div class="li-title">${tx('settings')}</div><div class="li-sub">${tx('m.setsub', 'Theme, text, voice, translation')}</div></div><span class="chev">›</span></a>
     </div>

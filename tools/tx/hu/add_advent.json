@@ -1,0 +1,23 @@
+{
+"advent|intro": "Advent minden vasárnapján gyújts meg egy gyertyát, miközben a karácsonyt várjátok. Olvassátok el együtt az igét, beszélgessetek róla, és imádkozzatok.",
+"advent|candles.0.name": "Remény",
+"advent|candles.0.text": "Jóval Jézus születése előtt Isten világosságot ígért a sötétségben járó népnek. A reménységünk nem ábránd: olyan Istenen nyugszik, aki megtartja az ígéreteit.",
+"advent|candles.0.ask": "Mit remélsz ettől a karácsonytól? Isten melyik ígéretébe kapaszkodhatsz?",
+"advent|candles.0.prayer": "Ígéretek Istene, tölts be minket reménységgel, amíg Jézusra, a világ világosságára várunk. Ámen.",
+"advent|candles.1.name": "Béke",
+"advent|candles.1.text": "Zakariás azt énekelte, hogy Isten a béke útjára vezeti lábunkat. Jézus azért jött, hogy békét szerezzen köztünk és Isten között, és minden viharban nekünk adja a békéjét.",
+"advent|candles.1.ask": "Hol van most szükséged Isten békéjére? Kivel tudnál kibékülni?",
+"advent|candles.1.prayer": "Békesség Fejedelme, csendesítsd el a szívünket, és tégy minket olyanokká, akik a békédet viszik másoknak. Ámen.",
+"advent|candles.2.name": "Öröm",
+"advent|candles.2.text": "Az angyal nagy öröm jó hírét hozta az egész népnek. Ez az öröm nem azon múlik, hogyan alakul a nap; abból fakad, hogy Megtartó született nekünk.",
+"advent|candles.2.ask": "Mi okoz neked igazi örömet? Hogyan oszthatnád meg ezen a héten valakivel a Jézusról szóló jó hírt?",
+"advent|candles.2.prayer": "Uram, köszönjük a Jézus miatti nagy örömet. Legyen az otthonunk tele a te örömöddel. Ámen.",
+"advent|candles.3.name": "Szeretet",
+"advent|candles.3.text": "Úgy szerette Isten a világot, hogy egyszülött Fiát adta. A karácsony egy olyan szeretet története, amely egészen hozzánk jött le, és arra hív, hogy mi is így szeressünk másokat.",
+"advent|candles.3.ask": "Hogyan mutatta meg neked Isten a szeretetét? Kinek van szüksége ezen a héten szeretetre, és mit tehetnél?",
+"advent|candles.3.prayer": "Szerető Atyánk, köszönjük, hogy nekünk adtad Jézust. Segíts, hogy úgy szeressük egymást, ahogyan te szeretsz minket. Ámen.",
+"advent|candles.4.name": "Krisztus",
+"advent|candles.4.text": "Vége a várakozásnak: megszületett Jézus! A középső gyertya érte ég, az Igéért, aki testté lett és közöttünk lakott, teljes kegyelemmel és igazsággal.",
+"advent|candles.4.ask": "A karácsonyi történet melyik része jelenti neked a legtöbbet idén?",
+"advent|candles.4.prayer": "Jézus, légy üdvözölve! Imádunk téged, Megváltónk és Királyunk. Köszönjük, hogy eljöttél hozzánk. Ámen."
+}

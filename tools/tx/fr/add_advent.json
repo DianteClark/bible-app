@@ -1,0 +1,23 @@
+{
+"advent|intro": "Allumez une bougie chaque dimanche de l’Avent en attendant Noël. Lisez le passage ensemble, parlez-en et priez.",
+"advent|candles.0.name": "Espérance",
+"advent|candles.0.text": "Bien avant la naissance de Jésus, Dieu a promis une lumière au peuple qui marchait dans les ténèbres. Notre espérance n’est pas un vœu pieux : elle repose sur un Dieu qui tient ses promesses.",
+"advent|candles.0.ask": "Qu’espères-tu pour ce Noël ? À quelle promesse de Dieu peux-tu t’accrocher ?",
+"advent|candles.0.prayer": "Dieu des promesses, remplis-nous d’espérance pendant que nous attendons Jésus, la Lumière du monde. Amen.",
+"advent|candles.1.name": "Paix",
+"advent|candles.1.text": "Zacharie a chanté que Dieu dirigerait nos pas sur le chemin de la paix. Jésus est venu faire la paix entre nous et Dieu, et nous donner sa paix dans chaque tempête.",
+"advent|candles.1.ask": "Où as-tu besoin de la paix de Dieu en ce moment ? Avec qui pourrais-tu faire la paix ?",
+"advent|candles.1.prayer": "Prince de la paix, apaise nos cœurs et fais de nous des artisans de ta paix. Amen.",
+"advent|candles.2.name": "Joie",
+"advent|candles.2.text": "L’ange a annoncé une bonne nouvelle, une grande joie pour tout le peuple. Cette joie ne dépend pas de la journée ; elle vient de savoir qu’un Sauveur nous est né.",
+"advent|candles.2.ask": "Qu’est-ce qui te donne une vraie joie ? Comment peux-tu partager la bonne nouvelle de Jésus avec quelqu’un cette semaine ?",
+"advent|candles.2.prayer": "Seigneur, merci pour la grande joie de Jésus. Que notre maison soit remplie de ta joie. Amen.",
+"advent|candles.3.name": "Amour",
+"advent|candles.3.text": "Dieu a tant aimé le monde qu’il a donné son Fils unique. Noël est l’histoire d’un amour descendu jusqu’à nous, qui nous invite à aimer les autres de la même façon.",
+"advent|candles.3.ask": "Comment Dieu t’a-t-il montré son amour ? Qui a besoin de se sentir aimé cette semaine, et que pourrais-tu faire ?",
+"advent|candles.3.prayer": "Père plein d’amour, merci de nous avoir donné Jésus. Aide-nous à nous aimer les uns les autres comme tu nous aimes. Amen.",
+"advent|candles.4.name": "Christ",
+"advent|candles.4.text": "L’attente est finie : Jésus est né ! La bougie du centre brille pour lui, la Parole faite chair qui a habité parmi nous, pleine de grâce et de vérité.",
+"advent|candles.4.ask": "Quelle partie de l’histoire de Noël compte le plus pour toi cette année ?",
+"advent|candles.4.prayer": "Jésus, bienvenue ! Nous t’adorons, notre Sauveur et Roi. Merci d’être venu jusqu’à nous. Amen."
+}

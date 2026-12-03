@@ -1,12 +1,12 @@
 // Kids Zone learning games: Learn to Read, Bible Match and Story Order.
 import { esc, shuffle, confetti, toast } from '../ui.js';
-import { state, save, markActive } from '../store.js';
+import { save, markActive } from '../store.js';
 import * as bible from '../bible.js';
 import * as tts from '../tts.js';
 import * as sfx from '../sfx.js';
 import { content, t, contentLang } from '../i18n.js';
 
-const kidsState = () => (state.kids ||= { stories: {}, verses: {}, stars: 0 });
+import { kidsState } from '../kidprof.js';
 const addStars = n => { const k = kidsState(); k.stars = (k.stars || 0) + n; k.games = (k.games || 0) + 1; save(); markActive(); };
 const COLORS = ['#ff922b', '#4dabf7', '#51cf66', '#cc5de8', '#f06595', '#20c997'];
 const say = (text) => tts.play([{ id: 1, text }], { lang: contentLang(), label: t('kg.read', 'Learn to Read'), kid: true });

@@ -1,7 +1,7 @@
 // Offline support: app shell is pre-cached; Bible data is cached as you read.
-const VERSION = 'lamp-v62';
+const VERSION = 'lamp-v63';
 const SHELL = [
-  './', 'index.html', 'css/app.css', 'css/fonts.css', 'js/crisis.js', 'js/study.js', 'js/views/dict.js', 'js/views/help.js', 'js/views/kidgames.js', 'data/worship.json', 'data/games.json', 'js/rhythm.js', 'js/sleep.js', 'js/groups.js', 'js/offaudio.js', 'js/views/journal.js', 'js/views/quiet.js', 'data/intros.json', 'data/topics.json', 'assets/theme/theme.css', 'manifest.webmanifest',
+  './', 'index.html', 'css/app.css', 'css/fonts.css', 'js/crisis.js', 'js/study.js', 'js/views/dict.js', 'js/views/help.js', 'js/views/kidgames.js', 'js/views/advent.js', 'js/views/recap.js', 'js/views/sermon.js', 'js/views/drive.js', 'js/kidprof.js', 'data/advent.json', 'data/worship.json', 'data/games.json', 'js/rhythm.js', 'js/sleep.js', 'js/groups.js', 'js/offaudio.js', 'js/views/journal.js', 'js/views/quiet.js', 'data/intros.json', 'data/topics.json', 'assets/theme/theme.css', 'manifest.webmanifest',
   'js/app.js', 'js/ui.js', 'js/store.js', 'js/bible.js', 'js/tts.js', 'js/sync.js', 'js/config.js', 'js/achievements.js', 'js/sfx.js', 'assets/kenney/ui/frame_gold.png', 'assets/kenney/ui/panel_brown_corners_a.png', 'assets/kenney/ui/minimap_ring_brown_detail.png', 'assets/kenney/ui/banner_classic_curtain.png',
   'js/views/home.js', 'js/views/library.js', 'js/views/reader.js', 'js/views/search.js', 'js/views/stories.js',
   'js/views/trivia.js', 'js/views/worship.js', 'js/views/me.js', 'js/views/explore.js', 'js/views/kids.js', 'js/i18n.js', 'js/spots.js', 'js/views/plans.js', 'js/views/prayer.js', 'js/views/pray.js', 'data/prayers.json', 'js/views/memory.js', 'js/views/maps.js', 'js/verseimg.js', 'js/wordstudy.js', 'js/remind.js',

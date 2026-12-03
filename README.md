@@ -27,7 +27,10 @@ A free, installable Bible web app (PWA). No accounts, no ads, and it works offli
   - Artist cards (Forrest Frank, Hulvey, Jon Keith, gio., Sam Rivera, Tori Kelly, Alex Jean, Caleb Gordon and more)
   - Paste any Spotify / YouTube / Apple Music / SoundCloud link to play it in-app
   - Hymns: 28 classic hymns and carols with the story and Scripture behind each, a seasonal hymn of the day, and Psalms of praise
-- **Kids Zone:** simple stories, a quiz, memory verses, big questions, and learning games: Learn to Read, Bible Match, Bible Numbers, Who Am I? and Story Order
+- **Seasonal:** Advent wreath (a candle each Sunday with a family reading, question and prayer) and a year-end "Your year with God" recap
+- **Sermon notes:** Sunday notes with passages, takeaway and next step, saved to the journal
+- **Driving mode** and whole-book narrated audio downloads for offline listening
+- **Kids Zone:** simple stories, a quiz, memory verses, big questions, with family profiles (each child keeps their own stars), and learning games: Learn to Read, Bible Match, Bible Numbers, Who Am I? and Story Order
 - **Move to another device:** a transfer code holds all your data, with no server needed. Optional 6-letter short codes run through a free Cloudflare Worker (see `sync-worker/`).
 
 ## Run locally

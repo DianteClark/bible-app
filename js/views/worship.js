@@ -241,6 +241,10 @@ export async function playChapter(url, title, { onEnded, onNext, onPrev, start =
   showMini();
 }
 /** Sleep timer ran out: stop whatever is playing in the mini player. */
+/** For driving mode: is a narrated chapter loaded, and pause/resume or skip it. */
+export const chapterAudio = () => (audio && !currentStation ? { paused: audio.paused, time: audio.currentTime, dur: audio.duration || 0 } : null);
+export function chapterToggle() { if (audio && !currentStation) { if (audio.paused) audio.play().catch(() => { }); else audio.pause(); } }
+export function chapterSeek(d) { if (audio && !currentStation) audio.currentTime = Math.max(0, audio.currentTime + d); }
 export function sleepStop() { if (audio || $('#miniFrame').innerHTML) { stopAll(); $('#miniPlayer').hidden = true; document.body.classList.remove('has-mini'); document.dispatchEvent(new CustomEvent('lamp:nowplaying', { detail: {} })); } }
 function stopAll() {
   stopMeta(); currentStation = null;

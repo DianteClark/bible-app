@@ -2,6 +2,7 @@
 import { esc, toast, confetti, todayKey, sheet, share } from '../ui.js';
 import { state, save, markActive } from '../store.js';
 import * as bible from '../bible.js';
+import * as Advent from './advent.js';
 import { t } from '../i18n.js';
 import * as G from '../groups.js';
 const dayLbl = n => { const d = t('pl.day', 'Day'); return d.includes('{n}') ? d.replace('{n}', n) : `${d} ${n}`; };
@@ -71,6 +72,24 @@ export function activePlans() {
 const SEASON_T = { advent: () => t('pl.s.advent', 'Advent is here'), lent: () => t('pl.s.lent', 'Lent has begun'), holyweek: () => t('pl.s.holyweek', 'Holy Week is here') };
 /** Small card for the home screen. */
 export function plansCard() {
+  return extraCards() + plansCard0();
+}
+/** Seasonal extras: the Advent wreath and the year-end recap. */
+function extraCards() {
+  const now = new Date();
+  let out = '';
+  if (Advent.inSeason(now)) {
+    const n = Advent.litCount(now);
+    out += `<a class="card list-item season-card" href="#/advent" style="--c:#7048e8"><span style="font-size:26px">🕯️</span><div class="li-main"><div class="li-title">${t('adv.title', 'Advent Wreath')}</div><div class="li-sub">${n ? t('adv.lit', '{n} of 5 candles lit').replace('{n}', n) : t('adv.soon', 'The first candle is lit on the first Sunday of Advent')}</div></div><span class="chev">›</span></a>`;
+  }
+  if (now.getDay() === 0) out += `<a class="card list-item season-card" href="#/sermon" style="--c:#1c7ed6"><span style="font-size:26px">⛪</span><div class="li-main"><div class="li-title">${t('sn.sunday', 'At church today?')}</div><div class="li-sub">${t('sn.sundaysub', 'Take sermon notes; they save to your journal')}</div></div><span class="chev">›</span></a>`;
+  if (now.getMonth() === 11 || now.getMonth() === 0) {
+    const y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+    out += `<a class="card list-item season-card recap-card" href="#/recap?y=${y}" style="--c:#f59f00"><span style="font-size:26px">✨</span><div class="li-main"><div class="li-title">${t('rc.cardtitle', 'Your {y} with God').replace('{y}', y)}</div><div class="li-sub">${t('rc.cardsub', 'A look back at your year in the Word')}</div></div><span class="chev">›</span></a>`;
+  }
+  return out;
+}
+function plansCard0() {
   const a = activePlans();
   const sp = PLANS.find(p => p.season && p.season === season());
   const seasonal = sp && !store()[sp.id] ? `<a class="card list-item plan-mini season-card" href="#/plans/${sp.id}" style="--c:${sp.color}"><span style="font-size:26px">${sp.icon}</span><div class="li-main"><div class="li-title">${SEASON_T[sp.season]()}</div><div class="li-sub">${esc(pTitle(sp))} · ${sp.days} ${t('pl.days', 'days')}</div></div><span class="chev">›</span></a>` : '';
@@ -119,12 +138,13 @@ function planView({ el, setTitle, query }, p) {
     el.innerHTML = `<div class="card plan-hero" style="--c:${p.color}">
         <div class="row"><span class="plan-icon">${p.icon}</span><div style="flex:1"><b>${done} / ${days.length} ${t('pl.days', 'days')}</b><div class="small muted">${pr.finished ? '🎉 ' + t('pl.finished', 'Finished') : behind > 1 ? `${behind - 1} ${t('pl.behind', 'day(s) behind: no worries, just keep going')}` : t('pl.ontrack', "You're on track")}</div></div></div>
         <div class="pbar"><i style="width:${(done / days.length * 100).toFixed(1)}%"></i></div></div>
+      ${p.id === 'advent' ? `<a class="card list-item section" href="#/advent"><span style="font-size:24px">🕯️</span><div class="li-main"><div class="li-title">${t('adv.title', 'Advent Wreath')}</div><div class="li-sub">${t('adv.sub', 'Light a candle each Sunday with a family reading and prayer')}</div></div><span class="chev">›</span></a>` : ''}
       ${G.enabled() ? '<div id="together" class="section"></div>' : ''}
       <div class="plan-days">${days.map((d, i) => `
         <div class="card plan-day ${pr.done[i] ? 'done' : ''} ${i === next ? 'next' : ''}" id="d${i}">
-          <button class="check" data-day="${i}" aria-label="done">${pr.done[i] ? '✓' : ''}</button>
+          <button class="check" data-day="${i}" aria-label="${t('pl.markday', 'Mark this day done')}">${pr.done[i] ? '✓' : ''}</button>
           <div style="flex:1;min-width:0"><div class="small muted">${dayLbl(i + 1)}</div>
-            <div class="chips">${d.map(r => { const { book, ch } = bible.parseRef(r); const rd = state.read[`${book}.${ch}`]; return `<a class="chip ${rd ? 'active' : ''}" href="${bible.readerUrl(r)}${bible.readerUrl(r).includes('?') ? '&' : '?'}plan=${p.id}">${rd ? '✓ ' : ''}${esc(bible.refLabel(r))}</a>`; }).join('')}</div></div>
+            <div class="chips">${d.map(r => { const { book, ch, v1, v2 } = bible.parseRef(r); const rd = v1 ? state.readP?.[`${book}.${ch}.${v1}-${v2}`] : state.read[`${book}.${ch}`]; return `<a class="chip ${rd ? 'active' : ''}" href="${bible.readerUrl(r)}${bible.readerUrl(r).includes('?') ? '&' : '?'}plan=${p.id}">${rd ? '✓ ' : ''}${esc(bible.refLabel(r))}</a>`; }).join('')}</div></div>
         </div>`).join('')}</div>
       <button class="btn block ghost" id="reset" style="margin-top:18px">${t('pl.reset', 'Restart or leave this plan')}</button>`;
     el.querySelectorAll('[data-day]').forEach(b => b.onclick = () => toggle(+b.dataset.day));

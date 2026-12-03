@@ -67,7 +67,9 @@ export async function render(ctx) {
     setTitle(b.name);
     el.innerHTML = `<p class="muted small" style="margin:0 2px 14px">${esc(bible.secName(b.section))} · ${n} ${tx('chs', 'chapters')} · ${esc(bible.tr(trId).short)}</p>
       ${await bible.introHtml(b.id, { open: true })}
-      <div class="ch-grid section">${Array.from({ length: n }, (_, i) => `<a class="ch-btn row ${state.read[`${b.id}.${i + 1}`] ? 'read' : ''}" style="justify-content:center" href="#/read/${trId}/${b.id}/${i + 1}">${i + 1}</a>`).join('')}</div>`;
+      <div class="ch-grid section">${Array.from({ length: n }, (_, i) => `<a class="ch-btn row ${state.read[`${b.id}.${i + 1}`] ? 'read' : ''}" style="justify-content:center" href="#/read/${trId}/${b.id}/${i + 1}">${i + 1}</a>`).join('')}</div>
+      <div id="bookAudio" class="section"></div>`;
+    bookAudio(el.querySelector('#bookAudio'), b, n);
     return;
   }
   if (mode === 'xbook') {
@@ -134,4 +136,49 @@ export async function render(ctx) {
   el.querySelector('#trPick').onclick = () => pickTranslation(id => { state.settings.tr = id; explore().trs[id] = 1; save(); render(ctx); });
   el.querySelectorAll('[data-canon]').forEach(b => b.onclick = () => { state.settings.canon = b.dataset.canon; save(); render(ctx); });
   el.querySelectorAll('[data-order]').forEach(b => b.onclick = () => { state.settings.bookOrder = b.dataset.order; save(); render(ctx); });
+}
+
+/** "Listen offline": save a whole book of narrated audio in one go, for trips and flights. */
+async function bookAudio(box, b, n) {
+  const N = await import('../narrators.js'), OA = await import('../offaudio.js');
+  const ns = (await N.forChapter(b.id, 1)).filter(x => N.has(x, b.id, Math.min(n, 2)));
+  if (!ns.length || !box) return;
+  let cur = ns[0], busy = false, stop = false;
+  const srcs = async () => {
+    const out = [];
+    for (let c = 1; c <= n; c++) { if (!N.has(cur, b.id, c)) continue; const a = await N.url(cur, b.id, c); if (a && !out.some(x => x.src === a.src)) out.push({ src: a.src, c }); }
+    return out;
+  };
+  const draw = async () => {
+    const list = await srcs(), have = list.filter(x => OA.has(x.src)).length;
+    box.innerHTML = `<div class="card">
+      <div class="row" style="gap:10px"><span style="font-size:26px">🎧</span><div style="flex:1;min-width:0"><b>${tx('ba.title', 'Listen offline')}</b>
+        <div class="small muted">${esc(cur.name)} · ${esc(cur.reader)}</div></div></div>
+      ${ns.length > 1 ? `<div class="chips" style="margin-top:10px">${ns.map(x => `<button class="chip sm-chip ${x.id === cur.id ? 'active' : ''}" data-n="${x.id}">${esc(x.name)}</button>`).join('')}</div>` : ''}
+      <div class="pbar" style="margin-top:12px"><i style="width:${list.length ? (have / list.length * 100).toFixed(0) : 0}%"></i></div>
+      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="small muted" id="baInfo">${tx('ba.have', '{n} of {total} saved').replace('{n}', have).replace('{total}', list.length)}</span><span class="spacer"></span>
+        ${have < list.length ? `<button class="btn sm primary" id="baGo">⬇ ${tx('ba.save', 'Save this book')}</button>` : `<span class="small">✓ ${tx('ba.ready', 'Ready with no signal')}</span>`}
+        ${have ? `<button class="btn sm" id="baDel">🗑 ${tx('ba.remove', 'Remove')}</button>` : ''}</div>
+      <p class="tiny muted" style="margin:8px 0 0">${tx('ba.wifi', 'Audio files are large. Best on Wi-Fi.')}</p>
+      <a class="btn block" style="margin-top:10px" href="#/drive?b=${b.id}">🚗 ${tx('dr.title', 'Driving mode')}</a></div>`;
+    box.querySelectorAll('[data-n]').forEach(x => x.onclick = () => { if (busy) return; cur = ns.find(y => y.id === x.dataset.n); draw(); });
+    box.querySelector('#baDel')?.addEventListener('click', async () => { if (!confirm(tx('ba.removeq', 'Remove this book’s saved audio from your device?'))) return; for (const x of list) if (OA.has(x.src)) await OA.remove(x.src); draw(); });
+    const go = box.querySelector('#baGo');
+    if (go) go.onclick = async () => {
+      if (busy) { stop = true; return; }
+      busy = true; stop = false; go.textContent = '■ ' + tx('ba.cancel', 'Stop');
+      let done = have, failed = 0;
+      for (const x of list) {
+        if (stop) break;
+        if (OA.has(x.src)) continue;
+        try { await OA.add(x.src, `${bible.bookName(b.id)} ${x.c}`); done++; } catch { failed++; }
+        const info = box.querySelector('#baInfo'); if (info) info.textContent = tx('ba.have', '{n} of {total} saved').replace('{n}', done).replace('{total}', list.length);
+        const bar = box.querySelector('.pbar i'); if (bar) bar.style.width = (done / list.length * 100).toFixed(0) + '%';
+      }
+      busy = false;
+      if (failed) (await import('../ui.js')).toast(tx('oa.fail', 'Couldn’t save this one. Try again with a connection.'));
+      draw();
+    };
+  };
+  draw();
 }

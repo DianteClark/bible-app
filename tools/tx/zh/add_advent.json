@@ -1,0 +1,23 @@
+{
+"advent|intro": "等候圣诞的时候，在将临期的每个主日点一支蜡烛。一起读经文、聊一聊，并一起祷告。",
+"advent|candles.0.name": "盼望",
+"advent|candles.0.text": "早在耶稣降生以前，神就应许要给行在黑暗中的百姓光明。我们的盼望不是空想：它建立在信守应许的神身上。",
+"advent|candles.0.ask": "这个圣诞你盼望什么？你可以抓住神的哪个应许？",
+"advent|candles.0.prayer": "应许的神，在我们等候世上的光耶稣时，求你使我们满有盼望。阿们。",
+"advent|candles.1.name": "平安",
+"advent|candles.1.text": "撒迦利亚歌颂神要把我们的脚引到平安的路上。耶稣来，是要使我们与神和好，并在每一场风暴中赐我们祂的平安。",
+"advent|candles.1.ask": "你现在哪里需要神的平安？你可以和谁和好？",
+"advent|candles.1.prayer": "和平之君，求你使我们的心安静，让我们成为把你的平安带给别人的人。阿们。",
+"advent|candles.2.name": "喜乐",
+"advent|candles.2.text": "天使报给万民大喜的信息。这份喜乐不取决于今天过得怎样，而是来自知道救主为我们降生了。",
+"advent|candles.2.ask": "什么带给你真正的喜乐？这周你可以怎样把耶稣的好消息告诉别人？",
+"advent|candles.2.prayer": "主啊，感谢你借着耶稣赐下大喜乐。愿我们的家充满你的喜乐。阿们。",
+"advent|candles.3.name": "爱",
+"advent|candles.3.text": "神爱世人，甚至将祂的独生子赐给他们。圣诞是一个爱一路降到我们身边的故事，也邀请我们照样去爱别人。",
+"advent|candles.3.ask": "神是怎样向你显明祂的爱的？这周谁需要感受到被爱，你可以做什么？",
+"advent|candles.3.prayer": "慈爱的天父，感谢你把耶稣赐给我们。帮助我们彼此相爱，像你爱我们一样。阿们。",
+"advent|candles.4.name": "基督",
+"advent|candles.4.text": "等候结束了：耶稣降生了！中间的蜡烛为祂点亮，祂是道成了肉身，住在我们中间，充充满满地有恩典有真理。",
+"advent|candles.4.ask": "今年圣诞故事中哪一部分对你最有意义？",
+"advent|candles.4.prayer": "耶稣，欢迎你！我们敬拜你，我们的救主和君王。感谢你来到我们中间。阿们。"
+}

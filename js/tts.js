@@ -117,6 +117,7 @@ export function stop(silent) {
   if (wasPlaying && !silent && cb) cb();
 }
 export const isPlaying = () => playing;
+export const isPaused = () => playing && supported && synth.paused;
 
 function showBar(on) {
   $('#ttsBar').hidden = !on;

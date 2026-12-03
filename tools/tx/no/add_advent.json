@@ -1,0 +1,23 @@
+{
+"advent|intro": "Tenn et lys hver søndag i advent mens dere venter på jul. Les teksten sammen, snakk om den og be.",
+"advent|candles.0.name": "Håp",
+"advent|candles.0.text": "Lenge før Jesus ble født, lovet Gud et lys til folket som vandret i mørket. Håpet vårt er ikke ønsketenkning: Det hviler på en Gud som holder løftene sine.",
+"advent|candles.0.ask": "Hva håper du på denne julen? Hvilket av Guds løfter kan du holde fast ved?",
+"advent|candles.0.prayer": "Løftenes Gud, fyll oss med håp mens vi venter på Jesus, verdens lys. Amen.",
+"advent|candles.1.name": "Fred",
+"advent|candles.1.text": "Sakarja sang at Gud skulle lede føttene våre inn på fredens vei. Jesus kom for å skape fred mellom oss og Gud og gi oss sin fred i hver storm.",
+"advent|candles.1.ask": "Hvor trenger du Guds fred akkurat nå? Hvem kunne du slutte fred med?",
+"advent|candles.1.prayer": "Fredsfyrste, gjør hjertene våre stille og gjør oss til mennesker som bringer din fred til andre. Amen.",
+"advent|candles.2.name": "Glede",
+"advent|candles.2.text": "Engelen kom med et godt budskap om en stor glede for hele folket. Denne gleden avhenger ikke av hvordan dagen går; den kommer av å vite at en Frelser er født for oss.",
+"advent|candles.2.ask": "Hva gir deg ekte glede? Hvordan kan du dele det gode budskapet om Jesus med noen denne uken?",
+"advent|candles.2.prayer": "Herre, takk for den store gleden over Jesus. La hjemmet vårt være fullt av din glede. Amen.",
+"advent|candles.3.name": "Kjærlighet",
+"advent|candles.3.text": "Så høyt elsket Gud verden at han ga sin eneste Sønn. Julen er historien om en kjærlighet som kom helt ned til oss og inviterer oss til å elske andre på samme måte.",
+"advent|candles.3.ask": "Hvordan har Gud vist deg sin kjærlighet? Hvem trenger å føle seg elsket denne uken, og hva kunne du gjøre?",
+"advent|candles.3.prayer": "Kjærlige Far, takk for at du ga oss Jesus. Hjelp oss å elske hverandre slik du elsker oss. Amen.",
+"advent|candles.4.name": "Kristus",
+"advent|candles.4.text": "Ventetiden er over: Jesus er født! Lyset i midten skinner for ham, Ordet som ble menneske og tok bolig blant oss, full av nåde og sannhet.",
+"advent|candles.4.ask": "Hvilken del av juleevangeliet betyr mest for deg i år?",
+"advent|candles.4.prayer": "Velkommen, Jesus! Vi tilber deg, vår Frelser og Konge. Takk for at du kom til oss. Amen."
+}

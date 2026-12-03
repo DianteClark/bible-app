@@ -44,7 +44,8 @@ const words = s => s.split(/\s+/).filter(Boolean);
 const core = w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 
 function practice(ctx) {
-  const { el, setTitle } = ctx;
+  const { el, setTitle, query = {} } = ctx;
+  const pick = ['auto', 'blanks', 'letters', 'type'].includes(query.m) ? query.m : 'auto';
   setTitle(t('mv.practice', 'Practice'));
   const all = Object.entries(deck());
   let queue = all.filter(([, c]) => due(c));
@@ -61,22 +62,29 @@ function practice(ctx) {
       return;
     }
     const [, c] = queue[i];
-    // the mode gets harder as the box grows
-    const mode = c.box < 2 ? 'read' : c.box < 4 ? 'blanks' : 'letters';
+    // the mode gets harder as the box grows (or the one you picked): read → blanks → first letters → type it
+    const mode = pick !== 'auto' ? pick : c.box < 2 ? 'read' : c.box < 4 ? 'blanks' : c.box < 6 ? 'letters' : 'type';
     const ws = words(c.text);
-    const hideN = Math.max(1, Math.round(ws.length * (mode === 'blanks' ? .35 : 1)));
-    const hide = new Set(shuffle(ws.map((w, j) => core(w).length > 2 ? j : -1).filter(j => j >= 0)).slice(0, mode === 'read' ? 0 : hideN));
-    let revealed = mode === 'read';
+    // more blanks as you get to know it
+    const ratio = mode === 'blanks' ? (c.box <= 2 ? .3 : c.box === 3 ? .5 : .7) : 1;
+    const hideN = Math.max(1, Math.round(ws.length * ratio));
+    const hide = new Set(mode === 'type' ? ws.map((w, j) => core(w) ? j : -1).filter(j => j >= 0)
+      : shuffle(ws.map((w, j) => core(w).length > 2 ? j : -1).filter(j => j >= 0)).slice(0, mode === 'read' ? 0 : hideN));
+    let revealed = mode === 'read', misses = 0;
     const draw = () => {
-      el.innerHTML = `<div class="small muted">${i + 1} / ${queue.length} · ${mode === 'read' ? t('mv.m.read', 'Read it aloud 3 times') : mode === 'blanks' ? t('mv.m.blanks', 'Fill in the missing words') : t('mv.m.letters', 'First letters only: say the verse')}</div>
+      el.innerHTML = `<div class="chips mv-modes">${[['auto', '✨ ' + t('mv.m.auto', 'Auto')], ['blanks', '🧩 ' + t('mv.m.blanksS', 'Blanks')], ['letters', '🔤 ' + t('mv.m.lettersS', 'First letters')], ['type', '⌨️ ' + t('mv.m.typeS', 'Type it')]].map(([k, l]) => `<a class="chip sm-chip ${pick === k ? 'active' : ''}" href="#/memory/practice?m=${k}">${l}</a>`).join('')}</div>
+        <div class="small muted">${i + 1} / ${queue.length} · ${mode === 'read' ? t('mv.m.read', 'Read it aloud 3 times') : mode === 'blanks' ? t('mv.m.blanks', 'Fill in the missing words') : mode === 'type' ? t('mv.m.type', 'Type the first letter of each word') : t('mv.m.letters', 'First letters only: say the verse')}</div>
         <div class="card mv-card"><div class="eyebrow">${esc(c.ref)}</div>
           <div class="mv-text" translate="no">${ws.map((w, j) => {
             if (!hide.has(j) || revealed) return `<span>${esc(w)}</span>`;
             const cw = core(w);
+            if (mode === 'type') return `<span class="mv-blank" data-j="${j}">${w.replace(/\p{L}/gu, '_').replace(/_{9,}/, '________')}</span>`;
             if (mode === 'letters') return `<span class="mv-blank" data-j="${j}">${esc(w.replace(cw, cw[0] + '·'.repeat(Math.min(cw.length - 1, 6))))}</span>`;
             return `<span class="mv-blank" data-j="${j}">${'_'.repeat(Math.min(cw.length, 8))}</span>`;
           }).join(' ')}</div>
           <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm" id="say">🔊</button>${!revealed ? `<button class="btn sm" id="peek">👀 ${t('mv.show', 'Show answer')}</button>` : ''}</div>
+          ${mode === 'type' && !revealed ? `<input class="input mv-type" id="typeIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" placeholder="${t('mv.typeph', 'Type here…')}" aria-label="${t('mv.m.type', 'Type the first letter of each word')}"><div class="small muted" style="margin-top:6px">❌ <span id="miss">${misses}</span></div>` : ''}
+          ${mode === 'type' && revealed ? `<p class="small" style="margin:10px 0 0">${misses === 0 ? '🌟 ' + t('mv.perfect', 'Perfect!') : t('mv.misses', '{n} mistakes').replace('{n}', misses)}</p>` : ''}
           ${mode === 'blanks' && !revealed ? `<div class="chips" id="bank" style="margin-top:12px">${shuffle([...hide].map(j => core(ws[j]))).map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}
         </div>
         ${revealed ? `<p class="small muted center">${t('mv.rate', 'How well did you know it?')}</p>
@@ -85,6 +93,22 @@ function practice(ctx) {
       el.querySelector('#peek')?.addEventListener('click', () => { revealed = true; draw(); });
       // word bank: tap words in order to fill blanks
       const order = [...hide].sort((a, b) => a - b);
+      // type it: one keystroke per word, matched against the word's first letter (accents ignored)
+      const inp = el.querySelector('#typeIn');
+      if (inp) {
+        const base = ch => ch.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        inp.focus({ preventScroll: true });
+        inp.oninput = () => {
+          const typed = inp.value; inp.value = '';
+          for (const ch of typed) {
+            if (!/\p{L}|\p{N}/u.test(ch)) continue;
+            const j = order[0]; if (j == null) break;
+            if (base(ch) === base(core(ws[j])[0])) { hide.delete(j); order.shift(); const n = el.querySelector(`.mv-blank[data-j="${j}"]`); if (n) { n.textContent = ws[j]; n.className = 'mv-ok'; } }
+            else { misses++; const m = el.querySelector('#miss'); if (m) m.textContent = misses; const n = el.querySelector(`.mv-blank[data-j="${j}"]`); n?.classList.add('shake'); setTimeout(() => n?.classList.remove('shake'), 400); if (misses % 3 === 0 && n) { n.textContent = ws[j]; n.className = 'mv-hint'; hide.delete(j); order.shift(); } }
+          }
+          if (!hide.size) { revealed = true; draw(); }
+        };
+      }
       el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
         const j = order[0]; if (j == null) return;
         if (b.dataset.w.toLowerCase() === core(ws[j]).toLowerCase()) {

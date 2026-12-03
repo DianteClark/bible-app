@@ -1,0 +1,23 @@
+{
+"advent|intro": "Tänd ett ljus varje adventssöndag medan ni väntar på julen. Läs texten tillsammans, prata om den och be.",
+"advent|candles.0.name": "Hopp",
+"advent|candles.0.text": "Långt innan Jesus föddes lovade Gud ett ljus åt folket som vandrade i mörkret. Vårt hopp är inte önsketänkande: det vilar på en Gud som håller sina löften.",
+"advent|candles.0.ask": "Vad hoppas du på den här julen? Vilket av Guds löften kan du hålla fast vid?",
+"advent|candles.0.prayer": "Löftenas Gud, fyll oss med hopp medan vi väntar på Jesus, världens ljus. Amen.",
+"advent|candles.1.name": "Frid",
+"advent|candles.1.text": "Sakarias sjöng att Gud skulle leda våra fötter in på fridens väg. Jesus kom för att skapa frid mellan oss och Gud, och för att ge oss sin frid i varje storm.",
+"advent|candles.1.ask": "Var behöver du Guds frid just nu? Vem skulle du kunna sluta fred med?",
+"advent|candles.1.prayer": "Fridsfurste, stilla våra hjärtan och gör oss till människor som bär din frid till andra. Amen.",
+"advent|candles.2.name": "Glädje",
+"advent|candles.2.text": "Ängeln kom med ett glädjebud, en stor glädje för hela folket. Den glädjen hänger inte på hur dagen går; den kommer av att veta att en Frälsare är född åt oss.",
+"advent|candles.2.ask": "Vad ger dig verklig glädje? Hur kan du dela de goda nyheterna om Jesus med någon den här veckan?",
+"advent|candles.2.prayer": "Herre, tack för den stora glädjen i Jesus. Låt vårt hem vara fullt av din glädje. Amen.",
+"advent|candles.3.name": "Kärlek",
+"advent|candles.3.text": "Så älskade Gud världen att han gav sin ende Son. Julen är berättelsen om en kärlek som kom ända ner till oss och bjuder in oss att älska andra på samma sätt.",
+"advent|candles.3.ask": "Hur har Gud visat dig sin kärlek? Vem behöver känna sig älskad den här veckan, och vad kan du göra?",
+"advent|candles.3.prayer": "Kärleksfulle Fader, tack för att du gav oss Jesus. Hjälp oss att älska varandra så som du älskar oss. Amen.",
+"advent|candles.4.name": "Kristus",
+"advent|candles.4.text": "Väntan är över: Jesus är född! Ljuset i mitten lyser för honom, Ordet som blev människa och bodde bland oss, full av nåd och sanning.",
+"advent|candles.4.ask": "Vilken del av julberättelsen betyder mest för dig i år?",
+"advent|candles.4.prayer": "Jesus, välkommen! Vi tillber dig, vår Frälsare och Konung. Tack för att du kom till oss. Amen."
+}

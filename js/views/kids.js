@@ -7,7 +7,8 @@ import * as sfx from '../sfx.js';
 import { content, t, contentLang } from '../i18n.js';
 import { ordered } from './stories.js';
 
-const kidsState = () => (state.kids ||= { stories: {}, verses: {}, stars: 0 });
+import { kidsState } from '../kidprof.js';
+import * as KP from '../kidprof.js';
 
 export async function render(ctx) {
   document.body.classList.add('kids-mode');
@@ -15,7 +16,7 @@ export async function render(ctx) {
   const stories = { ...all, stories: ordered(all.stories).filter(s => kids.stories[s.id]) };
   const sub = ctx.params[0];
   markActive();
-  const cleanup = () => { document.body.classList.remove('kids-mode'); tts.stop(true); };
+  const cleanup = () => { if (!location.hash.startsWith('#/kids')) document.body.classList.remove('kids-mode'); tts.stop(true); };
   if (sub === 'story') await story(ctx, kids, stories);
   else if (sub === 'questions') questions(ctx, kids);
   else if (sub === 'verses') await verses(ctx, kids);
@@ -26,13 +27,14 @@ export async function render(ctx) {
   return cleanup;
 }
 
-function hub({ el, setTitle }, kids, stories) {
+function hub(ctx, kids, stories) {
+  const { el, setTitle } = ctx;
   setTitle(t('kids'));
-  const k = kidsState();
+  const k = kidsState(), kid = KP.current();
   el.innerHTML = `
     <div class="kids-hero pop">
-      <div class="kh-stars">⭐ ${k.stars}</div>
-      <h2>${t('k.hi', 'Hi friend!')} 👋</h2>
+      <div class="row" style="justify-content:space-between;gap:8px"><button class="kp-btn" id="kpBtn">${kid ? `${kid.av} ${esc(kid.name)}` : '👤 ' + t('kp.who', 'Who’s playing?')} ▾</button><div class="kh-stars">⭐ ${k.stars}</div></div>
+      <h2>${kid ? t('kp.hi', 'Hi, {name}!').replace('{name}', esc(kid.name)) : t('k.hi', 'Hi friend!')} 👋</h2>
       <p>${t('k.what', 'What do you want to do today?')}</p>
     </div>
     <div class="kids-grid">
@@ -51,6 +53,7 @@ function hub({ el, setTitle }, kids, stories) {
       <a class="kid-tile pop" style="--c:#e8590c;animation-delay:300ms" href="#/worship?t=hymns&f=kids"><span>🎵</span><b>${t('kg.songs', 'Sing Along')}</b><small>${t('kg.songssub', 'Songs for kids')}</small></a>
     </div>
     <p class="center small muted" style="margin-top:20px">${t('k.grownups', 'Grown-ups: everything in Kids Zone can be read aloud. Tap 🔊 on any page.')}</p>`;
+  el.querySelector('#kpBtn').onclick = () => KP.chooser(() => hub(ctx, kids, stories));
 }
 
 function storyList({ el, setTitle }, kids, stories) {

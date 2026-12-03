@@ -1,0 +1,23 @@
+{
+"advent|intro": "Zünde an jedem Adventssonntag eine Kerze an, während ihr auf Weihnachten wartet. Lest den Abschnitt gemeinsam, sprecht darüber und betet.",
+"advent|candles.0.name": "Hoffnung",
+"advent|candles.0.text": "Lange bevor Jesus geboren wurde, versprach Gott ein Licht für die Menschen, die im Dunkeln gehen. Unsere Hoffnung ist kein Wunschdenken: Sie gründet auf einem Gott, der seine Versprechen hält.",
+"advent|candles.0.ask": "Worauf hoffst du dieses Weihnachten? Welches Versprechen Gottes kannst du festhalten?",
+"advent|candles.0.prayer": "Gott der Verheißungen, erfülle uns mit Hoffnung, während wir auf Jesus warten, das Licht der Welt. Amen.",
+"advent|candles.1.name": "Frieden",
+"advent|candles.1.text": "Zacharias sang, dass Gott unsere Füße auf den Weg des Friedens lenken würde. Jesus kam, um Frieden zwischen uns und Gott zu schaffen und uns in jedem Sturm seinen Frieden zu geben.",
+"advent|candles.1.ask": "Wo brauchst du gerade Gottes Frieden? Mit wem könntest du Frieden schließen?",
+"advent|candles.1.prayer": "Friedefürst, beruhige unsere Herzen und mach uns zu Menschen, die deinen Frieden zu anderen bringen. Amen.",
+"advent|candles.2.name": "Freude",
+"advent|candles.2.text": "Der Engel brachte eine gute Nachricht von großer Freude für alle Menschen. Diese Freude hängt nicht davon ab, wie der Tag läuft; sie kommt daher, dass uns ein Retter geboren ist.",
+"advent|candles.2.ask": "Was macht dir echte Freude? Wie kannst du diese Woche jemandem die gute Nachricht von Jesus weitersagen?",
+"advent|candles.2.prayer": "Herr, danke für die große Freude über Jesus. Lass unser Zuhause voll von deiner Freude sein. Amen.",
+"advent|candles.3.name": "Liebe",
+"advent|candles.3.text": "So sehr hat Gott die Welt geliebt, dass er seinen einzigen Sohn gab. Weihnachten ist die Geschichte einer Liebe, die ganz zu uns herabkam und uns einlädt, andere genauso zu lieben.",
+"advent|candles.3.ask": "Wie hat Gott dir seine Liebe gezeigt? Wer braucht diese Woche Liebe, und was könntest du tun?",
+"advent|candles.3.prayer": "Liebender Vater, danke, dass du uns Jesus geschenkt hast. Hilf uns, einander zu lieben, wie du uns liebst. Amen.",
+"advent|candles.4.name": "Christus",
+"advent|candles.4.text": "Das Warten hat ein Ende: Jesus ist geboren! Die Kerze in der Mitte leuchtet für ihn, das Wort, das Mensch wurde und unter uns wohnte, voller Gnade und Wahrheit.",
+"advent|candles.4.ask": "Welcher Teil der Weihnachtsgeschichte bedeutet dir dieses Jahr am meisten?",
+"advent|candles.4.prayer": "Jesus, willkommen! Wir beten dich an, unseren Retter und König. Danke, dass du zu uns gekommen bist. Amen."
+}

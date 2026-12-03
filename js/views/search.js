@@ -105,8 +105,12 @@ const ABBR = { gen: 'GEN', ge: 'GEN', exo: 'EXO', ex: 'EXO', lev: 'LEV', num: 'N
   mat: 'MAT', matt: 'MAT', mt: 'MAT', mar: 'MRK', mk: 'MRK', mrk: 'MRK', luk: 'LUK', lk: 'LUK', jn: 'JHN', jhn: 'JHN', joh: 'JHN', act: 'ACT', acts: 'ACT', rom: 'ROM', '1cor': '1CO', '2cor': '2CO', '1co': '1CO', '2co': '2CO',
   gal: 'GAL', eph: 'EPH', phil: 'PHP', php: 'PHP', col: 'COL', '1th': '1TH', '2th': '2TH', '1thess': '1TH', '2thess': '2TH', '1tim': '1TI', '2tim': '2TI', '1ti': '1TI', '2ti': '2TI', tit: 'TIT', phm: 'PHM', philem: 'PHM',
   heb: 'HEB', jas: 'JAS', jam: 'JAS', '1pe': '1PE', '2pe': '2PE', '1pet': '1PE', '2pet': '2PE', '1jn': '1JN', '2jn': '2JN', '3jn': '3JN', '1john': '1JN', '2john': '2JN', '3john': '3JN', jud: 'JUD', jude: 'JUD', rev: 'REV', re: 'REV' };
-function parseHumanRef(q) {
+export function parseHumanRef(q) {
   // "john 3:16", "1 cor 13", "ii kings 2", "Johano 3:16", "Иоанна 3", "约翰福音3:16" …
+  // an optional verse range at the end ("3:16-18"); parsed off first so the rest stays as before
+  let v2 = null;
+  const rg = q.trim().match(/^(.*?\d+\s*[:.,]\s*\d+)\s*[-–—]\s*(\d+)$/);
+  if (rg) { q = rg[1]; v2 = +rg[2]; }
   const m = q.trim().toLowerCase().match(/^(?:([1-3]|i{1,3})(\s*))?(\p{L}[\p{L}\p{M}\s.'’-]*?)\.?\s*(\d+)(?:\s*[:.,]\s*(\d+))?$/u);
   if (!m) return null;
   const [, pre, gap, rest, ch, v] = m;
@@ -122,5 +126,5 @@ function parseHumanRef(q) {
     id = (hit(n => n === key) || (key.length >= 2 && hit(n => n.startsWith(key))))?.id;
   }
   if (!id) return null;
-  return { book: id, ch: +ch, v1: v ? +v : null };
+  return { book: id, ch: +ch, v1: v ? +v : null, v2: v && v2 > +v ? v2 : null };
 }

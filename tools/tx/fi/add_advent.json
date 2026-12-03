@@ -1,0 +1,23 @@
+{
+"advent|intro": "Sytytä kynttilä jokaisena adventtisunnuntaina, kun odotatte joulua. Lukekaa kohta yhdessä, puhukaa siitä ja rukoilkaa.",
+"advent|candles.0.name": "Toivo",
+"advent|candles.0.text": "Kauan ennen Jeesuksen syntymää Jumala lupasi valon pimeydessä vaeltavalle kansalle. Toivomme ei ole toiveajattelua: se lepää Jumalassa, joka pitää lupauksensa.",
+"advent|candles.0.ask": "Mitä toivot tältä joululta? Mihin Jumalan lupaukseen voit pitää kiinni?",
+"advent|candles.0.prayer": "Lupausten Jumala, täytä meidät toivolla, kun odotamme Jeesusta, maailman valoa. Aamen.",
+"advent|candles.1.name": "Rauha",
+"advent|candles.1.text": "Sakarias lauloi, että Jumala ohjaa jalkamme rauhan tielle. Jeesus tuli tekemään rauhan meidän ja Jumalan välille ja antamaan meille rauhansa jokaisessa myrskyssä.",
+"advent|candles.1.ask": "Missä tarvitset Jumalan rauhaa juuri nyt? Kenen kanssa voisit tehdä sovinnon?",
+"advent|candles.1.prayer": "Rauhanruhtinas, hiljennä sydämemme ja tee meistä ihmisiä, jotka vievät rauhaasi muille. Aamen.",
+"advent|candles.2.name": "Ilo",
+"advent|candles.2.text": "Enkeli toi hyvän uutisen suuresta ilosta koko kansalle. Tämä ilo ei riipu siitä, miten päivä menee; se tulee tiedosta, että meille on syntynyt Vapahtaja.",
+"advent|candles.2.ask": "Mikä tuo sinulle todellista iloa? Miten voisit kertoa hyvän uutisen Jeesuksesta jollekulle tällä viikolla?",
+"advent|candles.2.prayer": "Herra, kiitos suuresta ilosta Jeesuksessa. Täytä kotimme ilollasi. Aamen.",
+"advent|candles.3.name": "Rakkaus",
+"advent|candles.3.text": "Niin on Jumala maailmaa rakastanut, että hän antoi ainoan Poikansa. Joulu on kertomus rakkaudesta, joka tuli aivan meidän luoksemme ja kutsuu meitä rakastamaan muita samoin.",
+"advent|candles.3.ask": "Miten Jumala on näyttänyt rakkautensa sinulle? Kuka tarvitsee tällä viikolla rakkautta, ja mitä voisit tehdä?",
+"advent|candles.3.prayer": "Rakastava Isä, kiitos että annoit meille Jeesuksen. Auta meitä rakastamaan toisiamme niin kuin sinä rakastat meitä. Aamen.",
+"advent|candles.4.name": "Kristus",
+"advent|candles.4.text": "Odotus on ohi: Jeesus on syntynyt! Keskimmäinen kynttilä loistaa hänelle, Sanalle, joka tuli lihaksi ja asui meidän keskellämme täynnä armoa ja totuutta.",
+"advent|candles.4.ask": "Mikä osa jouluevankeliumista merkitsee sinulle eniten tänä vuonna?",
+"advent|candles.4.prayer": "Tervetuloa, Jeesus! Me palvomme sinua, Vapahtajaamme ja Kuningastamme. Kiitos, että tulit luoksemme. Aamen."
+}

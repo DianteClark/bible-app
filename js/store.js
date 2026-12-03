@@ -118,6 +118,15 @@ export function mergeState(inc) {
     if (b.start && (!a.start || b.start < a.start)) a.start = b.start;
     if (b.finished && !a.finished) a.finished = b.finished;
   }
+  // Kids profiles: union the children, and each extra child's progress the same way as the first.
+  if (inc.kidp?.list) {
+    const p = (s.kidp ||= { list: [], active: 'main' });
+    for (const kid of inc.kidp.list) if (!p.list.some(x => x.id === kid.id)) p.list.push(kid);
+  }
+  for (const [id, kk] of Object.entries(inc.kidsP || {})) {
+    const k = ((s.kidsP ||= {})[id] ||= { stories: {}, verses: {}, stars: 0 });
+    Object.assign(k.stories, kk.stories || {}); Object.assign(k.verses, kk.verses || {}); k.stars = Math.max(k.stars || 0, kk.stars || 0);
+  }
   // Kids Zone: union of stories and verses; stars never go down.
   if (inc.kids) {
     const k = (s.kids ||= { stories: {}, verses: {}, stars: 0 });
