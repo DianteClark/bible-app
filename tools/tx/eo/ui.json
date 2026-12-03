@@ -830,5 +830,7 @@
 "au.near": "komenciĝas proksime al ĉi tiu ĉapitro",
 "app.offpage": "Ĉi tiu paĝo ankoraŭ ne estas konservita en via aparato.",
 "app.offpagesub": "Konektiĝu al la interreto por malfermi ĝin. Por legi ie ajn, elŝutu tradukon en Agordoj → Senkonekta legado.",
-"app.retry": "Provi denove"
+"app.retry": "Provi denove",
+"w.paused": "Paŭzita",
+"w.reconnect": "Rekonektante…"
 }

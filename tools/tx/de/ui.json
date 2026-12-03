@@ -830,5 +830,7 @@
 "au.near": "beginnt in der Nähe dieses Kapitels",
 "app.offpage": "Diese Seite ist noch nicht auf deinem Gerät gespeichert.",
 "app.offpagesub": "Verbinde dich mit dem Internet, um sie zu öffnen. Um überall zu lesen, lade unter Einstellungen → Offline lesen eine Übersetzung herunter.",
-"app.retry": "Erneut versuchen"
+"app.retry": "Erneut versuchen",
+"w.paused": "Pausiert",
+"w.reconnect": "Verbindung wird wiederhergestellt…"
 }

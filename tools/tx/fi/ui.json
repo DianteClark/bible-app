@@ -830,5 +830,7 @@
 "au.near": "alkaa tämän luvun läheltä",
 "app.offpage": "Tätä sivua ei ole vielä tallennettu laitteellesi.",
 "app.offpagesub": "Avaa se yhdistämällä internetiin. Jos haluat lukea missä vain, lataa käännös kohdassa Asetukset → Lue offline-tilassa.",
-"app.retry": "Yritä uudelleen"
+"app.retry": "Yritä uudelleen",
+"w.paused": "Tauolla",
+"w.reconnect": "Yhdistetään uudelleen…"
 }

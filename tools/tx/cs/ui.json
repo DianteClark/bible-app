@@ -830,5 +830,7 @@
 "au.near": "začíná poblíž této kapitoly",
 "app.offpage": "Tato stránka zatím není uložená ve tvém zařízení.",
 "app.offpagesub": "Pro otevření se připoj k internetu. Chceš-li číst kdekoli, stáhni si překlad v Nastavení → Čtení offline.",
-"app.retry": "Zkusit znovu"
+"app.retry": "Zkusit znovu",
+"w.paused": "Pozastaveno",
+"w.reconnect": "Znovu se připojuji…"
 }

@@ -830,5 +830,7 @@
 "au.near": "nagsisimula malapit sa kabanatang ito",
 "app.offpage": "Hindi pa naka-save ang pahinang ito sa device mo.",
 "app.offpagesub": "Kumonekta sa internet para mabuksan ito. Para makabasa kahit saan, mag-download ng salin sa Settings → Magbasa nang offline.",
-"app.retry": "Subukan ulit"
+"app.retry": "Subukan ulit",
+"w.paused": "Naka-pause",
+"w.reconnect": "Kumokonekta ulit…"
 }

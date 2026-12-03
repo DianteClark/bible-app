@@ -830,5 +830,7 @@
 "au.near": "starter nær dette kapitlet",
 "app.offpage": "Denne siden er ikke lagret på enheten din ennå.",
 "app.offpagesub": "Koble til internett for å åpne den. For å lese hvor som helst, last ned en oversettelse under Innstillinger → Lese offline.",
-"app.retry": "Prøv igjen"
+"app.retry": "Prøv igjen",
+"w.paused": "Satt på pause",
+"w.reconnect": "Kobler til igjen…"
 }

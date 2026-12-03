@@ -830,5 +830,7 @@
 "au.near": "começa perto deste capítulo",
 "app.offpage": "Esta página ainda não está salva no seu aparelho.",
 "app.offpagesub": "Conecte-se à internet para abri-la. Para ler em qualquer lugar, baixe uma tradução em Configurações → Ler sem internet.",
-"app.retry": "Tentar de novo"
+"app.retry": "Tentar de novo",
+"w.paused": "Pausado",
+"w.reconnect": "Reconectando…"
 }

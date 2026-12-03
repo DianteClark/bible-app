@@ -830,5 +830,7 @@
 "au.near": "e fejezet közelében kezdődik",
 "app.offpage": "Ez az oldal még nincs elmentve az eszközödön.",
 "app.offpagesub": "Csatlakozz az internethez a megnyitásához. Ha bárhol olvasni szeretnél, tölts le egy fordítást itt: Beállítások → Offline olvasás.",
-"app.retry": "Próbáld újra"
+"app.retry": "Próbáld újra",
+"w.paused": "Szüneteltetve",
+"w.reconnect": "Újracsatlakozás…"
 }

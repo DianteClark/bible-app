@@ -830,5 +830,7 @@
 "au.near": "bắt đầu gần chương này",
 "app.offpage": "Trang này chưa được lưu trên thiết bị của bạn.",
 "app.offpagesub": "Hãy kết nối internet để mở. Để đọc ở bất cứ đâu, hãy tải một bản dịch trong Cài đặt → Đọc ngoại tuyến.",
-"app.retry": "Thử lại"
+"app.retry": "Thử lại",
+"w.paused": "Đã tạm dừng",
+"w.reconnect": "Đang kết nối lại…"
 }

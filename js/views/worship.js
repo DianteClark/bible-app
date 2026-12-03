@@ -135,7 +135,7 @@ function paintNow(st) {
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s ? s.title : st.name, artist: s ? `${s.artist} · ${st.name}` : (st.style || t('w.liveradio', "Live radio")), album: st.name, artwork: [{ src: s?.art || new URL('assets/icons/icon-512.png', location.href).href, sizes: '512x512', type: s?.art ? 'image/jpeg' : 'image/png' }] });
   document.dispatchEvent(new CustomEvent('lamp:nowplaying', { detail: { st, song: s } }));
 }
-export const nowPlaying = () => ({ song: nowSong, station: currentStation, playing: !!audio && !audio.paused });
+export const nowPlaying = () => ({ song: nowSong, station: currentStation, playing: !!audio && !audio.paused && !!audio.getAttribute('src') });
 let currentStation = null;
 export function playStream(url, st) {
   stopAll();
@@ -143,15 +143,40 @@ export function playStream(url, st) {
   $('#miniTitle').innerHTML = `<span class="eq"><i></i><i></i><i></i></span> ${esc(st.name)}${st.call ? ' · ' + esc(st.call) : ''}`;
   $('#miniFrame').innerHTML = `<div id="nowBox"></div><div style="padding:4px 14px 12px" class="row"><button class="btn sm primary" id="radioPP">⏸ ${t('w.pause', 'Pause')}</button><span class="small muted" id="radioStatus">${t('w.connecting', 'Connecting…')}</span>${st.home ? `<span class="spacer"></span><a class="btn sm ghost" href="${esc(st.home)}" target="_blank" rel="noopener">↗</a>` : ''}</div>`;
   paintNow(st);
-  audio = new Audio(url);
-  audio.play().catch(() => { $('#radioStatus').textContent = t('w.tapplay', 'Tap play to start'); $('#radioPP').textContent = '▶ ' + t('w.play', 'Play'); });
-  audio.onplaying = () => { $('#radioStatus').textContent = '● ' + t('w.live', 'Live'); $('#radioPP').textContent = '⏸ ' + t('w.pause', 'Pause'); $('#miniPlayer').classList.add('playing'); };
-  audio.onpause = () => { $('#radioPP') && ($('#radioPP').textContent = '▶ ' + t('w.play', 'Play')); $('#miniPlayer').classList.remove('playing'); };
-  audio.onerror = () => { $('#radioStatus').textContent = t('w.unavail', 'Stream unavailable right now'); };
-  $('#radioPP').onclick = () => audio.paused ? audio.play() : audio.pause();
+  // Live radio: "pause" really disconnects, and "play" reconnects to the live stream. Resuming a paused
+  // stream fails on phones (especially from the lock screen) because the connection has gone stale.
+  const a = audio = new Audio(url);
+  let want = true, tries = 0;
+  const status = txt => { const el = $('#radioStatus'); if (el && a === audio) el.textContent = txt; };
+  const button = playing => { const b = $('#radioPP'); if (b && a === audio) b.textContent = playing ? '⏸ ' + t('w.pause', 'Pause') : '▶ ' + t('w.play', 'Play'); };
+  const state = st2 => { if ('mediaSession' in navigator) try { navigator.mediaSession.playbackState = st2; } catch { } };
+  const connect = () => {
+    if (a !== audio) return;
+    want = true; status(t('w.connecting', 'Connecting…')); button(true); state('playing');
+    if (a.getAttribute('src') !== url) a.src = url; else a.load();
+    a.play().catch(() => { if (a !== audio) return; want = false; status(t('w.tapplay', 'Tap play to start')); button(false); state('paused'); });
+  };
+  const pause = () => {
+    if (a !== audio) return;
+    want = false; a.pause(); a.removeAttribute('src'); a.load();
+    status(t('w.paused', 'Paused')); button(false); state('paused'); $('#miniPlayer').classList.remove('playing');
+  };
+  a.onplaying = () => { if (a !== audio) return; tries = 0; status('● ' + t('w.live', 'Live')); button(true); state('playing'); $('#miniPlayer').classList.add('playing'); };
+  a.onpause = () => { if (a !== audio) return; button(false); state('paused'); $('#miniPlayer').classList.remove('playing'); };
+  // A dropped connection (tunnel, switching Wi-Fi to cell) reconnects by itself a few times.
+  const retry = () => {
+    if (a !== audio || !want) return;
+    if (tries++ < 4) { status(t('w.reconnect', 'Reconnecting…')); setTimeout(() => want && a === audio && connect(), 1500 * tries); }
+    else { want = false; status(t('w.unavail', 'Stream unavailable right now')); button(false); state('paused'); }
+  };
+  a.onerror = retry;
+  a.onstalled = () => { if (want && a.paused === false) setTimeout(() => { if (want && a === audio && a.readyState < 3) retry(); }, 8000); };
+  a.onended = retry;
+  connect();
+  $('#radioPP').onclick = () => (want && !a.paused ? pause() : connect());
   if ('mediaSession' in navigator) {
-    navigator.mediaSession.setActionHandler('play', () => audio && audio.play());
-    navigator.mediaSession.setActionHandler('pause', () => audio && audio.pause());
+    navigator.mediaSession.setActionHandler('play', connect);
+    navigator.mediaSession.setActionHandler('pause', pause);
     navigator.mediaSession.setActionHandler('stop', () => { stopAll(); $('#miniPlayer').hidden = true; });
   }
   showMini();

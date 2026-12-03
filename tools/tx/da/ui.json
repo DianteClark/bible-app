@@ -830,5 +830,7 @@
 "au.near": "starter tæt på dette kapitel",
 "app.offpage": "Denne side er ikke gemt på din enhed endnu.",
 "app.offpagesub": "Gå på internettet for at åbne den. Vil du kunne læse overalt, så download en oversættelse under Indstillinger → Læs offline.",
-"app.retry": "Prøv igen"
+"app.retry": "Prøv igen",
+"w.paused": "Sat på pause",
+"w.reconnect": "Forbinder igen…"
 }

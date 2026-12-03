@@ -830,5 +830,7 @@
 "au.near": "börjar nära det här kapitlet",
 "app.offpage": "Den här sidan är inte sparad på din enhet än.",
 "app.offpagesub": "Anslut till internet för att öppna den. För att läsa var som helst, ladda ner en översättning under Inställningar → Läsa offline.",
-"app.retry": "Försök igen"
+"app.retry": "Försök igen",
+"w.paused": "Pausad",
+"w.reconnect": "Ansluter igen…"
 }

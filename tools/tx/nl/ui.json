@@ -830,5 +830,7 @@
 "au.near": "begint in de buurt van dit hoofdstuk",
 "app.offpage": "Deze pagina is nog niet op je apparaat opgeslagen.",
 "app.offpagesub": "Maak verbinding met internet om haar te openen. Download een vertaling via Instellingen → Offline lezen om overal te kunnen lezen.",
-"app.retry": "Opnieuw proberen"
+"app.retry": "Opnieuw proberen",
+"w.paused": "Gepauzeerd",
+"w.reconnect": "Opnieuw verbinden…"
 }

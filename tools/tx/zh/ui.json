@@ -830,5 +830,7 @@
 "au.near": "从这一章附近开始",
 "app.offpage": "此页面尚未保存在你的设备上。",
 "app.offpagesub": "请连接网络后打开。如需随时随地阅读，请在设置 → 离线阅读中下载译本。",
-"app.retry": "重试"
+"app.retry": "重试",
+"w.paused": "已暂停",
+"w.reconnect": "正在重新连接…"
 }
