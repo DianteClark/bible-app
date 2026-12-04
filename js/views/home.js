@@ -68,6 +68,8 @@ export async function render(ctx) {
       </div>
     </section>
 
+    ${offset ? '' : `<button class="card lamp-daily" id="ldPlay"><span class="ld-icon">🎧</span><span class="ld-text"><b>${t('ld.title', 'Lamp Daily')}</b><small>${t('ld.sub', 'Today’s verse, what it means and a prayer, read to you · about 3 minutes')}</small></span><span class="ld-play">▶</span></button>`}
+
     <section class="card explain">
       <h3>📜 ${t('context')}</h3>
       <p data-tx lang="${contentLang()}" id="ctxText">${esc(item.context)}</p>
@@ -94,6 +96,7 @@ export async function render(ctx) {
       <div class="grow-row">
         <a class="grow-item" href="#/prayer"><span>🙏</span><b>${t('pr.title', 'Prayer Journal')}</b><small>${(state.prayers || []).filter(p => !p.ans).length} ${t('pr.praying', 'Praying')}</small></a>
         <a class="grow-item" href="#/memory"><span>🧠</span><b>${t('mv.title', 'Memory Verses')}</b><small>${memDue ? `⏰ ${memDue} ${t('mv.due', 'Due today')}` : Object.keys(state.memory || {}).length + ' ' + t('mv.verses', 'Verses')}</small></a>
+        <a class="grow-item" href="#/promise"><span>🫙</span><b>${t('pj.title', 'Promise Jar')}</b><small>${t('pj.short', 'Draw a promise')}</small></a>
         <a class="grow-item" href="#/journal"><span>✍️</span><b>${t('jr.title', 'Journal')}</b><small>${(state.journal || []).length}</small></a>
         <a class="grow-item" href="#/maps"><span>🗺️</span><b>${t('mp.title', 'Bible Maps')}</b><small>${t('mp.sub', 'Where it happened')}</small></a>
       </div></div>
@@ -117,6 +120,7 @@ export async function render(ctx) {
     </div>
   `;
 
+  if (state.groups?.buddy) import('../groups.js').then(G => G.push('buddy', streak())).catch(() => { });
   const pm = el.querySelector('#prayMini'); if (pm) prayerCard().then(h => { pm.innerHTML = h; }).catch(() => pm.remove());
   el.querySelector('#listen').onclick = () => {
     const parts = [{ id: 'ref', text: label + '.' }, ...verses.map(v => ({ id: v.v, text: v.text })),
@@ -124,6 +128,23 @@ export async function render(ctx) {
       { id: 'm', text: t('plain') + '. ' + el.querySelector('#meanText').textContent, lang: el.querySelector('#meanText').getAttribute('lang') }];
     tts.play(parts, { lang: bible.tr(tr).lang, label: t('votd') });
   };
+  // Lamp Daily: a short spoken devotional built from today's entry (great for the commute)
+  el.querySelector('#ldPlay')?.addEventListener('click', () => {
+    if (tts.isPlaying()) { tts.stop(); return; }
+    const cl = contentLang(), name = state.name ? ', ' + state.name : '';
+    const day = new Date().toLocaleDateString(uiLang(), { weekday: 'long', month: 'long', day: 'numeric' });
+    tts.play([
+      { id: 'hi', text: t('ld.hello', 'Welcome to Lamp Daily{name}. It’s {date}.').replace('{name}', name).replace('{date}', day), lang: uiLang() },
+      { id: 'title', text: (item.title || '') + '.', lang: cl },
+      { id: 'ref', text: t('ld.verse', 'Today’s verse is {ref}.').replace('{ref}', label), lang: uiLang() },
+      ...verses.map(v => ({ id: v.v, text: v.text })),
+      { id: 'c', text: item.context, lang: cl },
+      { id: 'm', text: item.meaning, lang: cl },
+      ...(item.reflect ? [{ id: 'r', text: t('ld.think', 'Take a moment to think about this.') + ' ' + item.reflect, lang: cl }] : []),
+      { id: 'p', text: t('ld.pray', 'Let’s pray. Lord, thank You for Your Word today. Help me remember it and live it, and walk with me through this day. In Jesus’ name, amen.'), lang: uiLang() },
+      { id: 'bye', text: t('ld.bye', 'Have a blessed day. See you tomorrow.'), lang: uiLang() },
+    ], { lang: bible.tr(tr).lang, label: '🎧 ' + t('ld.title', 'Lamp Daily'), onEnd: () => { state.ldDays = { ...(state.ldDays || {}), [todayKey()]: 1 }; save(); } });
+  });
   el.querySelector('#save').onclick = (e) => {
     for (let v = r.v1; v <= r.v2; v++) {
       const k = vkey(r.book, r.ch, v);

@@ -1,5 +1,5 @@
 // Lamp — app shell & router
-import { $, $$, esc } from './ui.js';
+import { $, $$, esc, closeStaleSheet } from './ui.js';
 import { state, markActive, onChange } from './store.js';
 import * as bible from './bible.js';
 import * as tts from './tts.js';
@@ -36,6 +36,10 @@ const routes = [
   [/^\/quiet$/, () => import('./views/quiet.js'), 'home'],
   [/^\/memory$/, () => import('./views/memory.js'), 'home'],
   [/^\/memory\/(practice)$/, () => import('./views/memory.js'), 'home'],
+  [/^\/party$/, () => import('./views/party.js'), 'trivia'],
+  [/^\/christmas$/, () => import('./views/christmas.js'), 'home'],
+  [/^\/buddy$/, () => import('./views/buddy.js'), 'home'],
+  [/^\/promise$/, () => import('./views/promise.js'), 'home'],
   [/^\/advent$/, () => import('./views/advent.js'), 'home'],
   [/^\/recap$/, () => import('./views/recap.js'), 'home'],
   [/^\/sermon(?:\/([\w-]+))?$/, () => import('./views/sermon.js'), 'home'],
@@ -101,6 +105,7 @@ let updateReady = false;
 async function route() {
   if (updateReady && !tts.isPlaying() && !music.nowPlaying().playing) { updateReady = false; sessionStorage.setItem('lamp.updated', '1'); location.reload(); return; }
   const my = ++routeSeq;
+  closeStaleSheet();
   const hash = location.hash.slice(1) || '/';
   scrollPos.set(lastHash, scrollY);
   const isBack = stack.length > 1 && stack[stack.length - 2] === (location.hash || '#/');

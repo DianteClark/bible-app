@@ -36,6 +36,7 @@ export async function render(ctx) {
         <div class="mc-sub">${dailyScore != null ? `✓ ${dailyScore}/5 · ${tx('tv.tomorrow', 'come back tomorrow')}` : tx('tv.dailysub', '5 questions, the same for everyone today · 2× XP')}</div></div></a>
       <a class="mode-card" href="#/trivia/play?mode=quick"><div class="mc-icon">🎲</div><div><div class="mc-title">${tx('tv.quick', 'Quick Play')}</div><div class="mc-sub">${tx('tv.quicksub', '10 random questions from everywhere')}</div></div></a>
       <a class="mode-card" href="#/trivia/play?mode=lightning"><div class="mc-icon">⚡</div><div><div class="mc-title">${tx('tv.lightning', 'Lightning Round')}</div><div class="mc-sub">${tx('tv.lightsub', '60 seconds. Answer as many as you can')} · ${tx('tv.best', 'Best')}: ${t.lightning}</div></div></a>
+      <a class="mode-card" href="#/party" style="border-color:#f06595"><div class="mc-icon">👨‍👩‍👧</div><div><div class="mc-title">${tx('gn.title', 'Family Game Night')}</div><div class="mc-sub">${tx('gn.sub', 'Pass the phone · 2–6 players · keep score')}</div></div></a>
       <a class="mode-card" href="#/trivia/play?mode=hard"><div class="mc-icon">🦉</div><div><div class="mc-title">${tx('tv.scholar', 'Scholar Mode')}</div><div class="mc-sub">${tx('tv.scholarsub', '10 hard questions only')}</div></div></a>
     </div>
     <div class="section"><div class="section-head"><h2>${tx('tv.cats', 'Categories & medals')}</h2></div>

@@ -428,6 +428,7 @@ async function hymns(body, query) {
     <div class="list">${data.psalms.map(p => `<a class="list-item" href="${bible.readerUrl(p.ref)}"><span class="hy-icon">📖</span><div class="li-main"><div class="li-title">${esc(bible.refLabel(p.ref))}</div><div class="li-sub" data-tx lang="${contentLang()}">${esc(p.label)}</div></div><span class="chev">›</span></a>`).join('')}</div>
     <p class="tiny muted" style="margin-top:14px">${t('hy.note', 'Hymn titles are shown in English, the language they were sung in. Recordings open in YouTube, Spotify or Apple Music.')}</p>`;
   body.querySelectorAll('[data-h]').forEach(b => b.onclick = () => hymnSheet(data.hymns.find(h => h.id === b.dataset.h), () => hymns(body, query)));
+  if (query.h && data.hymns.some(h => h.id === query.h)) hymnSheet(data.hymns.find(h => h.id === query.h), () => hymns(body, { ...query, h: '' }));
 }
 function hymnSheet(h, refresh) {
   const q = encodeURIComponent(`${h.hymn} hymn`);

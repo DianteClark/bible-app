@@ -10,7 +10,7 @@ overlays it on the English data at load time, so refs/ids never change.
 import json, os, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calendar', 'enoch', 'names', 'people', 'jesus', 'extra', 'maps', 'prayers', 'intros', 'topics', 'games', 'worship', 'advent']
+FILES = ['daily', 'stories', 'kids', 'trivia', 'connections', 'timeline', 'calendar', 'enoch', 'names', 'people', 'jesus', 'extra', 'maps', 'prayers', 'intros', 'topics', 'games', 'worship', 'advent', 'christmas']
 # keys whose string values are translatable
 TX = {'alt', 'who', 'when', 'title', 'subtitle', 'text', 'takeaway', 'q', 'a', 'why', 'context', 'meaning', 'reflect', 'summary', 'about', 'intro',
       'note', 'name', 'role', 'jesus', 'when', 'modern', 'season', 'label', 'simple', 'big', 'ask', 'tagline', 'who', 'k', 'v',

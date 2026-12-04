@@ -82,6 +82,8 @@ function extraCards() {
     const n = Advent.litCount(now);
     out += `<a class="card list-item season-card" href="#/advent" style="--c:#7048e8"><span style="font-size:26px">🕯️</span><div class="li-main"><div class="li-title">${t('adv.title', 'Advent Wreath')}</div><div class="li-sub">${n ? t('adv.lit', '{n} of 5 candles lit').replace('{n}', n) : t('adv.soon', 'The first candle is lit on the first Sunday of Advent')}</div></div><span class="chev">›</span></a>`;
   }
+  if (now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 26) out += `<a class="card list-item season-card" href="#/christmas" style="--c:#f59f00"><span style="font-size:26px">⭐</span><div class="li-main"><div class="li-title">${t('ce.title', 'Christmas Eve Service')}</div><div class="li-sub">${t('ce.cardsub', 'A 15-minute candlelight service for your family')}</div></div><span class="chev">›</span></a>`;
+  if (now.getMonth() === 11 && now.getDate() < 25) { const d = Math.ceil((new Date(now.getFullYear(), 11, 25) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5); out += `<div class="xmas-count">🎄 ${d === 1 ? t('ce.tomorrow', 'Christmas is tomorrow!') : t('ce.days', '{n} days until Christmas').replace('{n}', d)}</div>`; }
   if (now.getDay() === 0) out += `<a class="card list-item season-card" href="#/sermon" style="--c:#1c7ed6"><span style="font-size:26px">⛪</span><div class="li-main"><div class="li-title">${t('sn.sunday', 'At church today?')}</div><div class="li-sub">${t('sn.sundaysub', 'Take sermon notes; they save to your journal')}</div></div><span class="chev">›</span></a>`;
   if (now.getMonth() === 11 || now.getMonth() === 0) {
     const y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();

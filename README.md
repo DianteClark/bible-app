@@ -9,12 +9,14 @@ A free, installable Bible web app (PWA). No accounts, no ads, and it works offli
 ## Features
 
 - **Verse of the day:** 366 hand-picked verses, each with its context and a plain-English explanation, plus a reflection question. You can browse the archive, listen, save and share.
-- **Full Bible reader with 248 free translations in 143 languages:** BSB, KJV (with Apocrypha), NHEB, BBE, ASV, YLT, Darby, Douay-Rheims, CPDV, JPS Tanakh, Geneva 1599, Tyndale, Wycliffe and more, plus Hebrew/Greek originals and full Bibles from eBible.org in 143 languages. Interface fully translated into English, Spanish, Portuguese, French and German.
+- **Full Bible reader with 248 free translations in 143 languages:** BSB, KJV (with Apocrypha), NHEB, BBE, ASV, YLT, Darby, Douay-Rheims, CPDV, JPS Tanakh, Geneva 1599, Tyndale, Wycliffe and more, plus Hebrew/Greek originals and full Bibles from eBible.org in 143 languages. Interface fully translated into 24 languages, including right-to-left Hebrew.
   - Tap verses to highlight (5 colors), add notes, copy, share, or compare across translations
   - Bookmarks, reading progress and "mark as read"
   - Swipe between chapters
   - Search, including references like `john 3:16` or `ps 23`
-  - Paragraph or verse-by-verse layout, text size, line spacing, dark/light/sepia themes
+  - Paragraph or verse-by-verse layout, text size, line spacing, dark/light/sepia themes and a low-light Bedtime theme
+  - Interlinear mode: Hebrew or Greek words with transliteration and gloss under every verse, each linked to its word study
+  - Reading-time estimate for each chapter
 - **Canons:** Protestant, Catholic, Orthodox, Jewish Tanakh order and Ethiopian
   - The deuterocanon / Apocrypha: Tobit, Judith, Wisdom, Sirach, Baruch, 1–4 Maccabees, 1–2 Esdras, Prayer of Manasseh and more
   - **Lost Books & Early Writings** (43 books): 1 & 2 Enoch, Jubilees, Jasher, the Testaments of the Twelve Patriarchs, Life of Adam and Eve, Psalms and Odes of Solomon, the Didache, 1 Clement, Shepherd of Hermas, Epistle of Barnabas, and others
@@ -27,10 +29,16 @@ A free, installable Bible web app (PWA). No accounts, no ads, and it works offli
   - Artist cards (Forrest Frank, Hulvey, Jon Keith, gio., Sam Rivera, Tori Kelly, Alex Jean, Caleb Gordon and more)
   - Paste any Spotify / YouTube / Apple Music / SoundCloud link to play it in-app
   - Hymns: 28 classic hymns and carols with the story and Scripture behind each, a seasonal hymn of the day, and Psalms of praise
-- **Seasonal:** Advent wreath (a candle each Sunday with a family reading, question and prayer) and a year-end "Your year with God" recap
+- **Lamp Daily:** a 3-minute audio devotional (today's verse, its context and meaning, a reflection and a prayer) read aloud
+- **Seasonal:** Advent wreath (a candle each Sunday with a family reading, question and prayer), a Christmas countdown, a 15-minute candlelight Christmas Eve family service with readings and carols, and a year-end "Your year with God" recap
+- **Promise Jar:** draw one of 50 promises from Scripture, then listen, memorize, share or save it as a lock-screen wallpaper
+- **Verse images** in square, story, wide and lock-screen wallpaper sizes
+- **Prayer timer** (2–20 minutes) with gentle ACTS prompts: Adoration, Confession, Thanksgiving, Supplication
+- **Prayer Buddy:** pair with a friend to see each other's streaks and send encouragement and prayer requests (via the sync worker)
+- **Family Game Night:** pass-the-phone Bible trivia for 2–6 players with categories, difficulty and a scoreboard
 - **Sermon notes:** Sunday notes with passages, takeaway and next step, saved to the journal
 - **Driving mode** and whole-book narrated audio downloads for offline listening
-- **Kids Zone:** simple stories, a quiz, memory verses, big questions, with family profiles (each child keeps their own stars), and learning games: Learn to Read, Bible Match, Bible Numbers, Who Am I? and Story Order
+- **Kids Zone:** read-along stories that highlight each word as it's spoken, a quiz, memory verses, big questions, with family profiles (each child keeps their own stars), and learning games: Learn to Read, Bible Match, Bible Numbers, Who Am I? and Story Order
 - **Move to another device:** a transfer code holds all your data, with no server needed. Optional 6-letter short codes run through a free Cloudflare Worker (see `sync-worker/`).
 
 ## Run locally

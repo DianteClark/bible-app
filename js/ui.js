@@ -51,10 +51,12 @@ export function sheet(inner, { onClose } = {}) {
   let y0 = null;
   sh.addEventListener('touchstart', e => { if (sh.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
   sh.addEventListener('touchmove', e => { if (y0 != null && e.touches[0].clientY - y0 > 90) { y0 = null; close(); } }, { passive: true });
-  openSheet = { el: sh, close };
+  openSheet = { el: sh, close, hash: location.hash };
   return openSheet;
 }
 export function closeSheet() { openSheet && openSheet.close(); }
+/** Close a sheet left over from a page the person has navigated away from (Back button, links). */
+export function closeStaleSheet() { if (openSheet && openSheet.hash !== location.hash) openSheet.close(); }
 
 export function confetti(n = 80) {
   if (document.documentElement.classList.contains('reduce-motion')) return;

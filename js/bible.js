@@ -70,6 +70,12 @@ export function refLabel(ref) {
   return `${name} ${r.ch}:${r.v1}${r.v2 && r.v2 !== r.v1 ? '–' + r.v2 : ''}`;
 }
 /** Fetch the verse text for a reference in a translation (falls back if missing). */
+const PS_HEAD = /^([^.]{1,80}\.)\s+/, PS_KW = /psalm|song|maskil|miktam|prayer|choirmaster|chief musician|sons of korah|david|asaph|alamoth|sheminith|shiggaion|according to|stringed|flutes|tune/i;
+export function stripPsalmTitle(text) {
+  for (let m; (m = PS_HEAD.exec(text)) && PS_KW.test(m[1]);) text = text.slice(m[0].length);
+  return text;
+}
+
 export async function passage(ref, trId = state.settings.tr) {
   const r = typeof ref === 'string' ? parseRef(ref) : ref;
   const use = trFor(r.book, trId);
@@ -77,6 +83,9 @@ export async function passage(ref, trId = state.settings.tr) {
   const from = r.v1 || 1, to = r.v2 || verses.length;
   const out = [];
   for (let v = from; v <= to; v++) if (verses[v - 1]) out.push({ v, text: verses[v - 1] });
+  // English editions fold a psalm's title ("A Psalm of David.") into verse 1. When quoting a verse on its own
+  // (a card, the verse of the day, a promise) the title reads as if it were part of the verse, so drop it.
+  if (r.book === 'PSA' && r.v1 === 1 && out[0] && /^en/.test(tr(use)?.lang || '')) out[0] = { v: 1, text: stripPsalmTitle(out[0].text) };
   return { tr: use, verses: out };
 }
 

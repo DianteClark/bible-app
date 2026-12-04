@@ -27,6 +27,9 @@ export async function render(ctx) {
   return cleanup;
 }
 
+/** Story text as word spans that remember where each word starts (for read-along). */
+const words = text => { let out = '', last = 0; for (const m of text.matchAll(/\S+/g)) { out += esc(text.slice(last, m.index)) + `<span class="kw" data-at="${m.index}">${esc(m[0])}</span>`; last = m.index + m[0].length; } return out + esc(text.slice(last)); };
+
 function hub(ctx, kids, stories) {
   const { el, setTitle } = ctx;
   setTitle(t('kids'));
@@ -50,7 +53,8 @@ function hub(ctx, kids, stories) {
       <a class="kid-tile pop" style="--c:#7950f2;animation-delay:120ms" href="#/kids/count"><span>🔢</span><b>${t('kg.count', 'Bible Numbers')}</b><small>${t('kg.countsub', 'Count and learn')}</small></a>
       <a class="kid-tile pop" style="--c:#1c7ed6;animation-delay:180ms" href="#/kids/who"><span>🕵️</span><b>${t('kg.who', 'Who Am I?')}</b><small>${t('kg.whosub', 'Guess the Bible hero')}</small></a>
       <a class="kid-tile pop" style="--c:#fab005;animation-delay:240ms" href="#/kids/order"><span>🧩</span><b>${t('kg.order', 'Story Order')}</b><small>${t('kg.ordersub', 'Put the story back together')}</small></a>
-      <a class="kid-tile pop" style="--c:#e8590c;animation-delay:300ms" href="#/worship?t=hymns&f=kids"><span>🎵</span><b>${t('kg.songs', 'Sing Along')}</b><small>${t('kg.songssub', 'Songs for kids')}</small></a>
+      <a class="kid-tile pop" style="--c:#d6336c;animation-delay:330ms" href="#/party"><span>🎲</span><b>${t('gn.short', 'Game Night')}</b><small>${t('gn.kidsub', 'Play with your family')}</small></a>
+      <a class="kid-tile pop wide" style="--c:#e8590c;animation-delay:360ms" href="#/worship?t=hymns&f=kids"><span>🎵</span><b>${t('kg.songs', 'Sing Along')}</b><small>${t('kg.songssub', 'Songs for kids')}</small></a>
     </div>
     <p class="center small muted" style="margin-top:20px">${t('k.grownups', 'Grown-ups: everything in Kids Zone can be read aloud. Tap 🔊 on any page.')}</p>`;
   el.querySelector('#kpBtn').onclick = () => KP.chooser(() => hub(ctx, kids, stories));
@@ -76,7 +80,7 @@ async function story({ el, setTitle, setActions, params }, kids, stories) {
     <figure class="scene"><img src="assets/scenes/${id}.webp" alt=""></figure>
     <h2 class="kid-title">${esc(s.title)}</h2>
     <div id="kbody">
-    <div class="kid-text">${kid.text.map((t, j) => `<p data-p="${j}" data-tx lang="${contentLang()}">${esc(t)}</p>`).join('')}</div>
+    <div class="kid-text">${kid.text.map((t, j) => `<p data-p="${j}" data-tx lang="${contentLang()}">${words(t)}</p>`).join('')}</div>
     <div class="kid-big pop">💛 <b>${t('k.bigidea', 'Big idea')}:</b> <span data-tx lang="${contentLang()}">${esc(kid.big)}</span></div>
     <div class="kid-ask">🗣️ <b>${t('k.talk', 'Talk about it')}:</b> <span data-tx lang="${contentLang()}">${esc(kid.ask)}</span></div></div>
     <div class="center" style="margin-top:20px"><button class="btn primary big-btn" id="done">⭐ ${t('k.iread', 'I read it!')}</button></div>
@@ -87,8 +91,14 @@ async function story({ el, setTitle, setActions, params }, kids, stories) {
     const extra = [...el.querySelectorAll('.kid-big [data-tx], .kid-ask [data-tx]')];
     tts.play([{ id: 't', text: s.title + '.' }, ...ps.map((p, j) => ({ id: j, text: p.textContent, lang: p.getAttribute('lang') })), ...extra.map((n, k) => ({ id: 'e' + k, text: n.textContent, lang: n.getAttribute('lang') }))], {
       lang: contentLang(), label: s.title, kid: true,
-      onItem: id => { el.querySelectorAll('.kid-text p').forEach(p => p.classList.toggle('speaking', p.dataset.p === String(id))); },
-      onEnd: () => el.querySelectorAll('.kid-text p').forEach(p => p.classList.remove('speaking')),
+      onItem: id => { el.querySelectorAll('.kid-text p').forEach(p => p.classList.toggle('speaking', p.dataset.p === String(id))); el.querySelectorAll('.kw.on').forEach(w => w.classList.remove('on')); },
+      // read-along: light up each word as it's spoken, so children can follow with their eyes
+      onWord: (id, at) => {
+        const p = el.querySelector(`.kid-text p[data-p="${id}"]`); if (!p) return;
+        let hit = null; for (const w of p.querySelectorAll('.kw')) { if (+w.dataset.at <= at) hit = w; else break; }
+        el.querySelectorAll('.kw.on').forEach(w => w.classList.remove('on')); hit?.classList.add('on');
+      },
+      onEnd: () => { el.querySelectorAll('.kid-text p').forEach(p => p.classList.remove('speaking')); el.querySelectorAll('.kw.on').forEach(w => w.classList.remove('on')); },
     });
   };
   el.querySelector('#done').onclick = () => {

@@ -70,7 +70,8 @@ export async function render({ el, setTitle, query }) {
           <button class="btn" id="hear">🔊 ${t('adv.hear', 'Read it aloud')}</button>
           <button class="btn ${done[c.id] ? '' : 'primary'}" id="litBtn" ${open ? '' : 'disabled'}>${done[c.id] ? '✓ ' + t('adv.didlight', 'We lit this candle') : '🕯️ ' + t('adv.light', 'We lit it')}</button>
         </div>
-      </div>`;
+      </div>
+      <a class="card list-item section" href="#/christmas"><span style="font-size:24px">⭐</span><div class="li-main"><div class="li-title">${t('ce.title', 'Christmas Eve Service')}</div><div class="li-sub">${t('ce.cardsub', 'A 15-minute candlelight service for your family')}</div></div><span class="chev">›</span></a>`;
     el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { sel = +b.dataset.c; draw(); });
     el.querySelectorAll('.wc').forEach(g => g.addEventListener('click', () => { sel = +g.dataset.i; draw(); }));
     el.querySelector('#hear').onclick = async () => {

@@ -1,0 +1,16 @@
+{
+  "intro": "A simple candlelight service for your family on Christmas Eve. About 15 minutes: Scripture, carols and prayer. One person can lead, or take turns.",
+  "steps": [
+    {"step": "do", "icon": "🕯️", "title": "Gather", "text": "Turn down the lights and gather everyone close. Light the four candles of your Advent wreath, or any candles you have. Tonight we remember the night Jesus was born."},
+    {"step": "read", "icon": "📖", "title": "The journey to Bethlehem", "ref": "LUK.2.1-7", "text": "Mary and Joseph travel to Bethlehem, and there is no room for them. The King of all creation is born in a humble place."},
+    {"step": "sing", "icon": "🎵", "title": "Sing together", "hymn": "o-little-town", "text": "Sing a carol about the quiet little town where it all happened."},
+    {"step": "read", "icon": "📖", "title": "Angels and shepherds", "ref": "LUK.2.8-14", "text": "The first people to hear the news were ordinary shepherds working the night shift. God's good news is for everyone."},
+    {"step": "sing", "icon": "🎵", "title": "Sing together", "hymn": "hark-the-herald", "text": "Join the angels' song."},
+    {"step": "read", "icon": "📖", "title": "They went with haste", "ref": "LUK.2.15-20", "text": "The shepherds hurry to see Jesus and then tell everyone. Mary treasures all these things in her heart."},
+    {"step": "read", "icon": "✨", "title": "The Light of the world", "ref": "JHN.1.9-14", "text": "John tells the Christmas story another way: the true Light came into the world, and the Word became flesh and lived among us."},
+    {"step": "do", "icon": "🕯️", "title": "Light the Christ candle", "text": "Light the white candle in the center. Jesus is here! Take a quiet moment to look at the light together."},
+    {"step": "pray", "icon": "🙏", "title": "Pray together", "text": "Go around and let each person thank God for one thing. Then pray: Jesus, thank You for coming to be with us. Fill our home with Your peace and joy, tonight and always. Amen."},
+    {"step": "sing", "icon": "🎵", "title": "Sing together", "hymn": "silent-night", "text": "End softly, by candlelight."},
+    {"step": "read", "icon": "💛", "title": "A blessing", "ref": "NUM.6.24-26", "text": "Speak this blessing over one another. Merry Christmas!"}
+  ]
+}

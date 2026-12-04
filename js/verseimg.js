@@ -14,7 +14,7 @@ const GRADS = [
   ['Rose', ['#ffd6e7', '#ffc2a8'], '#5a2340'],
 ];
 const SCENES = ['creation', 'flood', 'redsea', 'sinai', 'david', 'elijah', 'jonah', 'birth', 'sermon', 'cross', 'resurrection', 'pentecost', 'newcreation', 'ruth', 'abraham', 'jacob'];
-const SIZES = { story: [1080, 1920], square: [1080, 1080], wide: [1600, 900] };
+const SIZES = { story: [1080, 1920], square: [1080, 1080], wide: [1600, 900], wall: [1179, 2556] };
 
 const imgCache = {};
 const loadImg = src => imgCache[src] ||= new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
@@ -52,15 +52,17 @@ async function draw(cv, o) {
   }
   await document.fonts.load(`600 60px ${o.font}`).catch(() => { });
   const pad = W * .1, maxW = W - pad * 2;
-  let size = Math.round(W * (o.size === 'wide' ? .05 : .068));
+  // Lock-screen wallpaper: keep the text below the clock (top third) and above the swipe bar.
+  const wall = o.size === 'wall', room = wall ? .42 : .62;
+  let size = Math.round(W * (o.size === 'wide' ? .05 : wall ? .074 : .068));
   let lines;
   for (; size > 26; size -= 2) {
     c.font = `${o.italic ? 'italic ' : ''}600 ${size}px ${o.font}`;
     lines = wrap(c, `“${nest(o.text)}”`, maxW);
-    if (lines.length * size * 1.35 < H * .62) break;
+    if (lines.length * size * 1.35 < H * room) break;
   }
   const lh = size * 1.35, blockH = lines.length * lh + size * 1.6;
-  let y = (H - blockH) / 2 + size;
+  let y = wall ? H * .36 + (H * room - blockH) / 2 + size : (H - blockH) / 2 + size;
   c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   c.shadowColor = o.bg.startsWith('scene:') ? 'rgba(0,0,0,.6)' : 'transparent'; c.shadowBlur = 18;
   for (const l of lines) { c.fillText(l, W / 2, y); y += lh; }
@@ -72,19 +74,21 @@ async function draw(cv, o) {
   c.globalAlpha = 1;
 }
 
-export function open(text, ref) {
-  const o = { text: text.replace(/\s+/g, ' ').trim(), ref, size: 'square', bg: 'Sunrise', font: 'Fraunces', italic: false };
+export function open(text, ref, size = 'square') {
+  const o = { text: text.replace(/\s+/g, ' ').trim(), ref, size, bg: 'Sunrise', font: 'Fraunces', italic: false };
   const s = sheet(`<h3>🖼️ ${t('vi.title', 'Verse image')}</h3>
     <div class="vi-wrap"><canvas id="vi"></canvas></div>
-    <div class="chips" id="sz">${[['square', '◻️ ' + t('vi.square', 'Square')], ['story', '📱 ' + t('vi.story', 'Story')], ['wide', '🖥️ ' + t('vi.wide', 'Wide')]].map(([k, l]) => `<button class="chip ${k === o.size ? 'active' : ''}" data-sz="${k}">${l}</button>`).join('')}</div>
+    <div class="chips" id="sz">${[['square', '◻️ ' + t('vi.square', 'Square')], ['story', '📱 ' + t('vi.story', 'Story')], ['wide', '🖥️ ' + t('vi.wide', 'Wide')], ['wall', '🔒 ' + t('vi.wall', 'Lock screen')]].map(([k, l]) => `<button class="chip ${k === o.size ? 'active' : ''}" data-sz="${k}">${l}</button>`).join('')}</div>
     <div class="vi-bgs" id="bgs">${GRADS.map(([n, cols]) => `<button class="vi-bg ${n === o.bg ? 'sel' : ''}" data-bg="${n}" style="background:linear-gradient(135deg,${cols.join(',')})" aria-label="${n}"></button>`).join('')}
       ${SCENES.map(n => `<button class="vi-bg" data-bg="scene:${n}" style="background-image:url(assets/scenes/${n}-t.webp)" aria-label="${n}"></button>`).join('')}</div>
     <div class="chips" id="fonts">${[['Fraunces', 'Aa Serif'], ['Literata', 'Aa Book'], ['Outfit', 'Aa Modern'], ['Fredoka', 'Aa Round']].map(([f, l]) => `<button class="chip ${f === o.font ? 'active' : ''}" data-f="${f}" style="font-family:${f}">${l}</button>`).join('')}</div>
+    <p class="tiny muted" id="wallTip" hidden>${t('vi.walltip', 'Save it, then set it as your wallpaper in your phone’s Photos or Settings.')}</p>
     <div class="row" style="gap:8px;margin-top:12px"><button class="btn block" id="dl">⬇ ${t('vi.save', 'Save')}</button><button class="btn block primary" id="sh">↗ ${t('share')}</button></div>`);
   const cv = s.el.querySelector('#vi');
   const redraw = () => draw(cv, o).catch(e => console.warn(e));
   const pick = (sel, attr, key) => s.el.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => {
     o[key] = b.getAttribute(attr); s.el.querySelectorAll(`[${attr}]`).forEach(x => x.classList.toggle(sel, x === b)); redraw();
+    s.el.querySelector('#wallTip').hidden = o.size !== 'wall';
   });
   pick('active', 'data-sz', 'size'); pick('sel', 'data-bg', 'bg'); pick('active', 'data-f', 'font');
   const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));

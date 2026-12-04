@@ -39,7 +39,7 @@ export function play(items, options = {}) {
 
 // Phones stop the browser voice when the screen sleeps, so keep the screen on while
 // reading aloud (Screen Wake Lock API). Turned off in Settings if the person prefers.
-let lock = null;
+let lock = null, wordTimer = null;
 async function keepAwake(on) {
   try {
     if (!on || state.settings.keepAwake === false) { const l = lock; lock = null; if (l) await l.release(); return; }
@@ -84,7 +84,26 @@ function speakCurrent() {
   const pr = PRESETS[state.settings.preset || 'natural'] || PRESETS.natural;
   u.rate = (state.settings.rate || 1) * pr.rate;
   u.pitch = Math.min(2, (state.settings.pitch || 1) * pr.pitch * (opts.kid ? 1.12 : 1));
-  u.onend = () => { if (!playing) return; idx++; speakCurrent(); };
+  // Word-by-word callbacks (kids read-along). Real word boundaries where the voice reports them;
+  // otherwise an estimate from the speaking rate so the highlight still moves along.
+  clearInterval(wordTimer);
+  if (opts.onWord) {
+    let real = false, guess = 0;
+    const starts = [...u.text.matchAll(/\S+/g)].map(m => m.index);
+    u.onboundary = e => { if (e.name && e.name !== 'word') return; real = true; clearInterval(wordTimer); opts.onWord(item.id, e.charIndex); };
+    u.onstart = () => {
+      opts.onWord(item.id, 0);
+      setTimeout(() => {
+        if (real || !playing || queue[idx] !== item) return;
+        wordTimer = setInterval(() => {
+          if (synth.paused) return;
+          if (++guess >= starts.length || queue[idx] !== item) { clearInterval(wordTimer); return; }
+          opts.onWord(item.id, starts[guess]);
+        }, 1000 / (2.6 * u.rate));
+      }, 600);
+    };
+  }
+  u.onend = () => { clearInterval(wordTimer); if (!playing) return; idx++; speakCurrent(); };
   u.onerror = (e) => { if (e.error === 'interrupted' || e.error === 'canceled') return; idx++; if (playing) speakCurrent(); };
   opts.onItem && opts.onItem(item.id, idx);
   $('#ttsLabel').textContent = (opts.label || 'Reading') + (queue.length > 1 ? ` · ${idx + 1}/${queue.length}` : '');
@@ -103,7 +122,7 @@ export function skip(d) {
   setTimeout(() => { if (playing) speakCurrent(); }, 60);
 }
 function finish() {
-  keepAwake(false);
+  keepAwake(false); clearInterval(wordTimer);
   if ('mediaSession' in navigator) try { navigator.mediaSession.playbackState = 'none'; } catch { }
   if (startedAt) { state.listenSecs = (state.listenSecs || 0) + Math.round((Date.now() - startedAt) / 1000); save(); startedAt = 0; }
   playing = false; queue = []; showBar(false);

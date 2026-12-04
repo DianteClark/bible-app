@@ -67,6 +67,7 @@ export async function render(ctx) {
       <div class="ch-sub">${esc(isX ? t('lost') : bible.secName(bible.book(bookId).section))}</div>
       <h2 class="ch-title">${esc(name)}</h2>
       <span class="ch-num-big">${ch}</span>
+      ${(() => { const txt = verses.filter(x => typeof x === 'string').join(' '), cjk = /^(zh|ja|ko)/.test(isX ? '' : bible.tr(trId).lang || ''); const m = Math.max(1, Math.round(cjk ? txt.length / 400 : txt.split(/\s+/).length / 220)); return txt ? `<div class="ch-time" dir="${document.dir || 'ltr'}">⏱ ${t('r.mins', '{n} min read').replace('{n}', m)}${state.read[chKey] ? ' · ✓ ' + t('r.readit', 'Read') : ''}</div>` : ''; })()}
       ${!isX && ch === 1 ? `<div dir="${document.dir || 'ltr'}" class="reader-intro">${await bible.introHtml(bookId)}</div>` : ''}
       <div id="verses">${body || `<p class="muted center">${t('r.empty', "This chapter is empty in this translation.")}</p>`}</div>
     </article>
@@ -78,6 +79,20 @@ export async function render(ctx) {
     </div>
     ${isX ? '' : `<p class="center small muted" style="margin-top:22px">${esc(bible.tr(trId).name)}</p>`}`;
 
+  // Interlinear: the original Hebrew / Greek words (with transliteration and gloss) under each verse.
+  const interlinear = async () => {
+    el.querySelectorAll('.il').forEach(n => n.remove());
+    const art = el.querySelector('article.reader'); art?.classList.toggle('il-mode', !!state.settings.interlinear);
+    if (!state.settings.interlinear || isX) return;
+    const ws = await fetch(`data/words/${bookId}/${ch}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!ws) return;
+    const heb = bible.books().findIndex(b => b.id === bookId) < 39; // the first 39 books are the Old Testament (Hebrew)
+    for (const [v, words] of Object.entries(ws)) {
+      const n = vEl(+v); if (!n || !words?.length) continue;
+      n.insertAdjacentHTML('afterend', `<div class="il" dir="${heb ? 'rtl' : 'ltr'}">${words.map(([o, tr, g, st]) => `<a class="il-w" href="#/word/${esc(st || '')}"><span class="il-o" lang="${heb ? 'he' : 'el'}">${esc(o)}</span><span class="il-t" dir="ltr">${esc(tr)}</span><span class="il-g" dir="ltr">${esc(g)}</span></a>`).join('')}</div>`);
+    }
+  };
+  interlinear();
   if (!isX) import('../study.js').then(async S => { const box = el.querySelector('#studyBox'); if (!box) return; box.innerHTML = await S.chapterHtml(bookId, ch); S.wire(box); });
 
   const vEls = () => [...el.querySelectorAll('.verse')];
@@ -335,6 +350,7 @@ export async function render(ctx) {
         <div><b>${t('r.theme', 'Theme')}</b><div class="chips" style="margin-top:6px">${['bright', 'light', 'sepia', 'dark', 'auto'].map(x => `<button class="chip ${s.theme === x ? 'active' : ''}" data-t="${x}">${t('th.' + x, x[0].toUpperCase() + x.slice(1))}</button>`).join('')}</div></div>
         <label class="row"><b style="flex:1">${t('r.autonext', 'Keep reading aloud into the next chapter')}</b><span class="toggle"><input type="checkbox" id="autoNext" ${s.autoNext ? 'checked' : ''}><span></span></span></label>
         <label class="row"><span style="flex:1"><b>${t('r.taptrack', 'Tap a verse to mark your place')}</b><br><span class="small muted">${t('r.taptracksub', 'It glows like the read-aloud voice. Tap it again to highlight, add a note or share.')}</span></span><span class="toggle"><input type="checkbox" id="tapTrack" ${s.tapTrack !== false ? 'checked' : ''}><span></span></span></label>
+        <label class="row"><span style="flex:1"><b>${t('r.interlinear', 'Original language (interlinear)')}</b><br><span class="small muted">${t('r.ilsub', 'Hebrew or Greek words under each verse. Tap one to study it.')}</span></span><span class="toggle"><input type="checkbox" id="ilin" ${s.interlinear ? 'checked' : ''}><span></span></span></label>
         <label class="row"><b style="flex:1">${t('r.awake', 'Keep the screen on while reading aloud')}</b><span class="toggle"><input type="checkbox" id="keepAwake" ${s.keepAwake !== false ? 'checked' : ''}><span></span></span></label>
       </div>`);
     const q = x => sh.el.querySelector(x);
@@ -349,6 +365,7 @@ export async function render(ctx) {
     q('#autoNext').onchange = e => { s.autoNext = e.target.checked; save(); };
     q('#keepAwake').onchange = e => { s.keepAwake = e.target.checked; save(); tts.refreshAwake(); };
     q('#tapTrack').onchange = e => { s.tapTrack = e.target.checked; save(); };
+    q('#ilin').onchange = e => { s.interlinear = e.target.checked; save(); interlinear(); };
   }
 
   function chapterSheet() {
